@@ -8,12 +8,13 @@
   const STAT_FIELDS = {
     'Pass Yards': 'pass_yards', 'Pass TDs': 'pass_tds', 'Rush Yards': 'rush_yards',
     'Rush TDs': 'rush_tds', 'Receiving Yards': 'rec_yards', 'Receptions': 'receptions',
-    'Fantasy Score': 'fantasy'
+    'Fantasy Score': 'fantasy', 'Rush + Rec Yards': ['rush_yards', 'rec_yards']
   };
   const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const el = id => document.getElementById(id);
 
-  const ui = { stat: 'ALL', game: 'ALL', pos: 'ALL', q: '', sort: 'l10', dir: -1 };
+  const ui = { book: 'PrizePicks', stat: 'ALL', game: 'ALL', pos: 'ALL', q: '', sort: 'l10', dir: -1 };
+  const BOOKS = ['PrizePicks', 'Underdog'], SHORT = { PrizePicks: 'PP', Underdog: 'UD' };
   let rows = [], meta = { updated: null, ready: false, error: null }, rawData = null, gamesByTeam = new Map();
 
   // PPR-style fantasy points, used when a game log has no fantasy total.
@@ -22,7 +23,7 @@
     return (g.pass_yards || 0) * .04 + (g.pass_tds || 0) * 4 + (g.rush_yards || 0) * .1 + (g.rush_tds || 0) * 6 +
       (g.receptions || 0) + (g.rec_yards || 0) * .1 + (g.rec_tds || 0) * 6;
   }
-  const valueOf = (g, field) => field === 'fantasy' ? fantasyOf(g) : Number(g[field] || 0);
+  const valueOf = (g, field) => Array.isArray(field) ? field.reduce((sum, f) => sum + valueOf(g, f), 0) : field === 'fantasy' ? fantasyOf(g) : Number(g[field] || 0);
 
   function nextGames(data) {
     const now = Date.now(), byTeam = new Map();
@@ -50,7 +51,7 @@
     starters.forEach(p => {
       const game = games.get(p.team);
       if (!game) return; // no upcoming game this week (bye or already played)
-      Object.entries(p.lines?.PrizePicks || {}).forEach(([stat, line]) => {
+      BOOKS.forEach(book => Object.entries(p.lines?.[book] || {}).forEach(([stat, line]) => {
         const field = STAT_FIELDS[stat];
         if (!field || line == null) return;
         const logs = (p.recent || []).slice().sort((a, b) => b.week - a.week);
@@ -66,14 +67,14 @@
           else break;
         }
         out.push({
-          key: p.id + '|' + stat, id: p.id, name: p.name, pos: p.position, team: p.team, headshot: p.headshot,
+          key: p.id + '|' + stat + (book === 'PrizePicks' ? '' : '|UD'), book, otherLine: p.lines?.[book === 'PrizePicks' ? 'Underdog' : 'PrizePicks']?.[stat] ?? null, id: p.id, name: p.name, pos: p.position, team: p.team, headshot: p.headshot,
           opp: game.opp, matchup: game.home ? p.team + ' vs ' + game.opp : p.team + ' @ ' + game.opp,
           gameLabel: game.label, gameDate: game.date, stat, line: Number(line),
           avg, diff: avg == null ? null : avg - line,
           l5: hitRate(values, line, 5), l10: hitRate(values, line, 10), l15: hitRate(values, line, 15),
           h2h: hitRate(h2hGames.map(g => valueOf(g, field)), line, 99), streak, games: values.length
         });
-      });
+      }));
     });
     return out;
   }
@@ -86,11 +87,17 @@
     const list = getPicks(), i = list.findIndex(x => x.key === key);
     if (i >= 0 && list[i].side === side) list.splice(i, 1);
     else if (i >= 0) list[i].side = side;
-    else list.push({ key, side, name: r.name, stat: r.stat, line: r.line, matchup: r.matchup, sport: 'NFL' });
+    else list.push({ key, side, name: r.name, stat: r.stat, line: r.line, matchup: r.matchup, sport: 'NFL', book: r.book });
     setPicks(list);
   }
 
   // ---------- rendering ----------
+  // The other book's line for the same prop, highlighted when it differs.
+  function otherLineHtml(r) {
+    if (r.otherLine == null) return '';
+    const other = r.book === 'PrizePicks' ? 'UD' : 'PP', diff = Number(r.otherLine) - r.line;
+    return ' · <span class="rpp-alt' + (diff ? ' rpp-alt-diff' : '') + '" title="' + (r.book === 'PrizePicks' ? 'Underdog' : 'PrizePicks') + ' line">' + other + ' ' + esc(fmt(Number(r.otherLine))) + '</span>';
+  }
   function heat(rate) {
     if (!rate) return '<td class="rpp-heat rpp-na">—</td>';
     const p = rate.pct, tone = p >= 60 ? 'good' : p <= 40 ? 'bad' : 'mid';
@@ -107,7 +114,7 @@
 
   function filtered() {
     const q = ui.q.trim().toLowerCase();
-    return rows.filter(r => (ui.stat === 'ALL' || r.stat === ui.stat) && (ui.game === 'ALL' || r.gameLabel === ui.game) &&
+    return rows.filter(r => r.book === ui.book && (ui.stat === 'ALL' || r.stat === ui.stat) && (ui.game === 'ALL' || r.gameLabel === ui.game) &&
       (ui.pos === 'ALL' || r.pos === ui.pos) && (!q || (r.name + ' ' + r.team + ' ' + r.opp).toLowerCase().includes(q)))
       .sort((a, b) => {
         const x = sortVal(a, ui.sort), y = sortVal(b, ui.sort);
@@ -128,7 +135,7 @@
         '<td class="rpp-player" data-key="' + esc(r.key) + '" title="Open player chart"><div class="rpp-player-in">' +
           '<span class="rpp-face">' + (r.headshot ? '<img src="' + esc(r.headshot) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '<b>' + esc(r.name.split(' ').map(s => s[0]).join('').slice(0, 2)) + '</b></span>' +
           '<div><div class="rpp-name">' + esc(r.name) + ' <span class="rpp-pos">(' + esc(r.pos) + ')</span> <span class="rpp-match">' + esc(r.matchup) + '</span></div>' +
-          '<div class="rpp-sub">' + esc(fmt(r.line)) + ' ' + esc(r.stat) + '</div></div></div></td>' +
+          '<div class="rpp-sub">' + esc(fmt(r.line)) + ' ' + esc(r.stat) + otherLineHtml(r) + '</div></div></div></td>' +
         '<td class="rpp-num rpp-line">' + esc(fmt(r.line)) + '</td>' +
         '<td class="rpp-num">' + fmt(r.avg) + '</td>' +
         '<td class="rpp-num ' + (r.diff == null ? '' : r.diff > 0 ? 'rpp-pos-diff' : 'rpp-neg-diff') + '">' + (r.diff == null ? '—' : (r.diff > 0 ? '+' : '') + fmt(r.diff)) + '</td>' +
@@ -136,7 +143,7 @@
         '<td class="rpp-pick"><button class="rpp-side' + (side === 'under' ? ' on' : '') + '" data-pick="' + esc(r.key) + '" data-side="under">Under</button>' +
         '<button class="rpp-side' + (side === 'over' ? ' on' : '') + '" data-pick="' + esc(r.key) + '" data-side="over">Over</button></td>' +
       '</tr>';
-    }).join('') : '<tr><td colspan="11" class="rpp-empty">No starter props match these filters.</td></tr>';
+    }).join('') : '<tr><td colspan="11" class="rpp-empty">' + (rows.some(r => r.book === ui.book) ? 'No starter props match these filters.' : 'No ' + esc(ui.book) + ' lines posted for this week yet.') + '</td></tr>';
     document.querySelectorAll('#' + VIEW_ID + ' th[data-sort]').forEach(th => {
       th.classList.toggle('on', th.dataset.sort === ui.sort);
       th.dataset.dir = th.dataset.sort === ui.sort ? (ui.dir > 0 ? 'asc' : 'desc') : '';
@@ -149,7 +156,7 @@
     el('rppPickCount').textContent = list.length;
     host.innerHTML = list.length ? list.map(p =>
       '<div class="rpp-pickcard"><div class="rpp-pickhead"><b>' + esc(p.name) + '</b><button class="rpp-x" data-remove="' + esc(p.key) + '" aria-label="Remove">✕</button></div>' +
-      '<div class="rpp-sub">' + esc(p.stat) + ': <b class="rpp-accent">' + esc(p.line) + '</b> · ' + esc(p.matchup) + '</div>' +
+      '<div class="rpp-sub">' + (p.book ? '<span class="rpp-book">' + esc(SHORT[p.book] || p.book) + '</span> ' : '') + esc(p.stat) + ': <b class="rpp-accent">' + esc(p.line) + '</b> · ' + esc(p.matchup) + '</div>' +
       '<div class="rpp-ou"><button class="rpp-side' + (p.side === 'under' ? ' on' : '') + '" data-pick="' + esc(p.key) + '" data-side="under">Under</button>' +
       '<button class="rpp-side' + (p.side === 'over' ? ' on' : '') + '" data-pick="' + esc(p.key) + '" data-side="over">Over</button></div></div>'
     ).join('') + '<button class="rpp-clear" id="rppClear">Clear picks</button>'
@@ -157,7 +164,9 @@
   }
 
   function renderFilters() {
-    const stats = [...new Set(rows.map(r => r.stat))].sort();
+    const counts = Object.fromEntries(BOOKS.map(b => [b, rows.filter(r => r.book === b).length]));
+    el('rppBook').innerHTML = BOOKS.map(b => '<option value="' + b + '"' + (b === ui.book ? ' selected' : '') + '>' + b + ' (' + counts[b] + ')</option>').join('');
+    const stats = [...new Set(rows.filter(r => r.book === ui.book).map(r => r.stat))].sort();
     const games = [...new Map(rows.map(r => [r.gameLabel, r.gameDate])).entries()].sort((a, b) => Date.parse(a[1]) - Date.parse(b[1])).map(x => x[0]);
     const opt = (v, label, cur) => '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(label) + '</option>';
     el('rppStat').innerHTML = opt('ALL', 'All Stats', ui.stat) + stats.map(s => opt(s, s, ui.stat)).join('');
@@ -183,6 +192,7 @@
           '<div class="rpp-top"><h2>Projections</h2><span class="rpp-chip">🏈 NFL · Starters only</span><span class="rpp-updated" id="rppUpdated"></span><span class="rpp-count" id="rppCount"></span></div>' +
           '<div class="rpp-filters">' +
             '<input id="rppSearch" type="search" placeholder="Search for a player or team…" autocomplete="off">' +
+            '<select id="rppBook" aria-label="Sportsbook"></select>' +
             '<select id="rppGame" aria-label="Game"></select><select id="rppStat" aria-label="Stat"></select>' +
             '<select id="rppPos" aria-label="Position"><option value="ALL">All Positions</option><option>QB</option><option>RB</option><option>WR</option><option>TE</option></select>' +
           '</div>' +
@@ -209,7 +219,7 @@
 
     view.addEventListener('click', e => {
       const pick = e.target.closest('[data-pick]'); if (pick) return togglePick(pick.dataset.pick, pick.dataset.side);
-      const who = e.target.closest('td.rpp-player'); if (who) { const r = rows.find(x => x.key === who.dataset.key); if (r) openDrawer(r.id, r.stat); return; }
+      const who = e.target.closest('td.rpp-player'); if (who) { const r = rows.find(x => x.key === who.dataset.key); if (r) openDrawer(r.id, r.stat, r.book); return; }
       const rm = e.target.closest('[data-remove]'); if (rm) return setPicks(getPicks().filter(p => p.key !== rm.dataset.remove));
       if (e.target.id === 'rppClear') return setPicks(getPicks().filter(p => p.sport !== 'NFL'));
       const th = e.target.closest('th[data-sort]');
@@ -217,6 +227,7 @@
     });
     el('rppSearch').addEventListener('input', e => { ui.q = e.target.value; renderTable(); });
     el('rppGame').addEventListener('change', e => { ui.game = e.target.value; renderTable(); });
+    el('rppBook').addEventListener('change', e => { ui.book = e.target.value; ui.stat = 'ALL'; renderFilters(); renderTable(); });
     el('rppStat').addEventListener('change', e => { ui.stat = e.target.value; renderTable(); });
     el('rppPos').addEventListener('change', e => { ui.pos = e.target.value; renderTable(); });
 
@@ -331,15 +342,15 @@
   }
 
   // ---------- player chart (drawer + Player Lab) ----------
-  function chartContext(id, stat) {
+  function chartContext(id, stat, book) {
     const p = (rawData?.players || []).find(x => String(x.id) === String(id));
     if (!p || !window.RalloPlayerChart) return null;
     const g = gamesByTeam.get(p.team);
     const oppTeam = g ? (rawData.teams || []).find(t => t.abbr === g.opp || t.id === g.opp) : null;
-    return { player: p, season: rawData.season, opponent: g?.opp, oppDefRank: oppTeam?.defense_rank || null, oppDef: oppTeam ? { pass: oppTeam.pass_def_rank, rush: oppTeam.rush_def_rank, passPg: oppTeam.pass_yds_allowed_pg, rushPg: oppTeam.rush_yds_allowed_pg, overall: oppTeam.defense_rank } : null, matchup: g ? (g.home ? p.team + ' vs ' + g.opp : p.team + ' @ ' + g.opp) : p.team, gameDate: g?.date, stat };
+    return { player: p, season: rawData.season, opponent: g?.opp, oppDefRank: oppTeam?.defense_rank || null, oppDef: oppTeam ? { pass: oppTeam.pass_def_rank, rush: oppTeam.rush_def_rank, passPg: oppTeam.pass_yds_allowed_pg, rushPg: oppTeam.rush_yds_allowed_pg, overall: oppTeam.defense_rank } : null, matchup: g ? (g.home ? p.team + ' vs ' + g.opp : p.team + ' @ ' + g.opp) : p.team, gameDate: g?.date, stat, book };
   }
-  function openDrawer(id, stat) {
-    const ctx = chartContext(id, stat); if (!ctx) return;
+  function openDrawer(id, stat, book) {
+    const ctx = chartContext(id, stat, book); if (!ctx) return;
     closeDrawer();
     const bg = document.createElement('div');
     bg.className = 'pc-drawer-bg'; bg.id = 'pcDrawer';

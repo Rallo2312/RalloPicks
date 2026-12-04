@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - "scripts/update_nba.py"
+      - "scripts/underdog.py"
       - ".github/workflows/update-nba.yml"
   schedule:
     # Every 2 hours from late morning to past midnight Eastern, so starters

@@ -38,7 +38,8 @@ PROP_ALIASES = {
     "rebsasts": "Rebs+Asts", "reboundsassists": "Rebs+Asts",
     "3ptmade": "3-PT Made", "3pointersmade": "3-PT Made", "threepointersmade": "3-PT Made", "3ptm": "3-PT Made",
     "blockedshots": "Blocks", "blocks": "Blocks", "steals": "Steals",
-    "blksstls": "Blks+Stls", "blocksandsteals": "Blks+Stls", "stealsblocks": "Blks+Stls",
+    "blksstls": "Blks+Stls", "blocksandsteals": "Blks+Stls", "stealsblocks": "Blks+Stls", "blockssteals": "Blks+Stls",
+    "fantasypoints": "Fantasy Score", "3pointers": "3-PT Made",
     "turnovers": "Turnovers", "fantasyscore": "Fantasy Score",
 }
 
@@ -250,6 +251,18 @@ except (urllib.error.URLError, TimeoutError, ValueError) as error:
     feed["error"] = type(error).__name__
 print(f"PrizePicks NBA: {feed}")
 
+# 5a) Underdog lines (same market names as PrizePicks). Stored in p["ud_lines"].
+from underdog import fetch_lines as fetch_underdog_lines
+
+ud_feed, ud_rows = fetch_underdog_lines("NBA")
+for name, display, line in ud_rows:
+    player = by_name.get(normalized(name))
+    stat = PROP_ALIASES.get(normalized(display))
+    if player and stat:
+        player.setdefault("ud_lines", {})[stat] = line
+ud_feed["matched_lines"] = sum(len(p.get("ud_lines", {})) for p in players.values())
+print(f"Underdog NBA: {ud_feed}")
+
 # 5b) Team defense: what each team allows per game, from the box score cache.
 #     Rank 1 = fewest allowed (toughest matchup), last = most allowed.
 DEF_STATS = ("pts", "reb", "ast", "fg3m")
@@ -282,12 +295,13 @@ for p in players.values():
     p["starter_confirmed"] = bool(start and start["confirmed"])
     p["injury"] = injuries.get(normalized(p["name"])) or None
     p.setdefault("lines", {})
+    p.setdefault("ud_lines", {})
     out_players.append(p)
 out_players.sort(key=lambda p: (not p["starter_today"], p.get("team") or "", p["name"] or ""))
 
 OUT.write_text(json.dumps({
     "updated_at": now.isoformat(), "date": today.isoformat(), "season": "2026-27",
-    "games": games, "defense": defense, "teams_ranked": len(defense), "prizepicks_feed": feed, "injury_feed": injury_status,
+    "games": games, "defense": defense, "teams_ranked": len(defense), "prizepicks_feed": feed, "underdog_feed": ud_feed, "injury_feed": injury_status,
     "starters": len(starters), "players": out_players,
 }, separators=(",", ":")), encoding="utf-8")
 CACHE.write_text(json.dumps(cache, separators=(",", ":")), encoding="utf-8")

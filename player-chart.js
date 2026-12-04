@@ -14,7 +14,7 @@
     pass_tds: { label: 'Pass TDs', tab: 'PASS TD', market: 'Pass TDs', parts: [['pass_tds', 'Pass TD']] },
     pass_rush: { label: 'Pass + Rush Yards', tab: 'PASS+RUSH', market: 'Pass+Rush Yds', parts: [['pass_yards', 'Pass'], ['rush_yards', 'Rush']] },
     rush_yards: { label: 'Rush Yards', tab: 'RUSH YDS', market: 'Rush Yards', parts: [['rush_yards', 'Rush']] },
-    rush_rec: { label: 'Rush + Rec Yards', tab: 'RUSH+REC', market: 'Rush+Rec Yds', parts: [['rush_yards', 'Rush'], ['rec_yards', 'Rec']] },
+    rush_rec: { label: 'Rush + Rec Yards', tab: 'RUSH+REC', market: 'Rush + Rec Yards', parts: [['rush_yards', 'Rush'], ['rec_yards', 'Rec']] },
     rec_yards: { label: 'Receiving Yards', tab: 'REC YDS', market: 'Receiving Yards', parts: [['rec_yards', 'Rec']] },
     receptions: { label: 'Receptions', tab: 'REC', market: 'Receptions', parts: [['receptions', 'Rec']] },
     tds: { label: 'Rush + Rec TDs (Anytime TD)', tab: 'TDs', market: 'Anytime TD', parts: [['rush_tds', 'Rush TD'], ['rec_tds', 'Rec TD']] },
@@ -76,7 +76,7 @@
     NFL: {
       stats: STATS,
       keys: p => (BY_POS[p.position] || BY_POS.WR).slice(),
-      lines: p => p.lines?.PrizePicks || {},
+      books: p => ({ PrizePicks: p.lines?.PrizePicks || {}, Underdog: p.lines?.Underdog || {} }),
       pos: p => p.position,
       support: p => SUPPORT[p.position] || SUPPORT.WR,
       logs: (p, ctx) => gameLogs(p, ctx.season),
@@ -87,7 +87,7 @@
     NBA: {
       stats: NBA_STATS,
       keys: () => Object.keys(NBA_STATS),
-      lines: p => p.lines || {},
+      books: p => ({ PrizePicks: p.lines || {}, Underdog: p.ud_lines || {} }),
       pos: p => p.pos || '',
       support: () => NBA_SUPPORT,
       logs: (p, ctx) => (p.logs || []).map(g => ({ ...g, opponent: g.o, season: ctx.season })).sort((a, b) => String(b.d).localeCompare(String(a.d))),
@@ -125,7 +125,14 @@
     CUR = STATS;
     const all = sp.logs(p, ctx);
     const keys = sp.keys(p);
-    const lines = sp.lines(p);
+    // Lines from each book. `lines` is the selected book's line for each market,
+    // falling back to the other book when the selected one has none.
+    const books = sp.books(p), BOOK_SHORT = { PrizePicks: 'PP', Underdog: 'UD' };
+    let book = ctx.book && books[ctx.book] ? ctx.book : 'PrizePicks', lines = {};
+    const otherBook = () => book === 'PrizePicks' ? 'Underdog' : 'PrizePicks';
+    const setBook = b => { book = b; lines = { ...books[otherBook()], ...books[book] }; };
+    const lineBook = m => books[book][m] != null ? book : books[otherBook()][m] != null ? otherBook() : null;
+    setBook(book);
     const keyFromMarket = m => Object.keys(STATS).find(k => STATS[k].market === m || STATS[k].label === m);
     const firstWithLine = keys.find(k => lines[STATS[k].market] != null);
     const st = {
@@ -180,6 +187,14 @@
         (d.overall ? '<small>Points allowed #' + d.overall + '</small>' : '') + '</div>' + cells + '</div>';
     }
 
+    // PP / UD buttons when both books post this market (line shopping).
+    function bookSwitch(market) {
+      const pp = books.PrizePicks[market], ud = books.Underdog[market];
+      if (pp == null || ud == null) return '';
+      return '<div class="pc-books" role="group" aria-label="Sportsbook">' + [['PrizePicks', pp], ['Underdog', ud]].map(([b, v]) =>
+        '<button data-book="' + b + '" class="' + (b === book ? 'on' : '') + '" title="' + b + ' line">' + BOOK_SHORT[b] + ' <b>' + esc(v) + '</b></button>').join('') + '</div>';
+    }
+
     function draw() {
       CUR = STATS;
       const meta = STATS[st.key], posted = lines[meta.market];
@@ -223,9 +238,10 @@
           '</div>' +
           '<div class="pc-tabs">' + keys.map(k => '<button data-stat="' + k + '"' + (k === st.key ? ' class="on"' : '') + '>' + esc(STATS[k].tab) +
             (lines[STATS[k].market] != null ? '<span>' + esc(lines[STATS[k].market]) + '</span>' : '') + '</button>').join('') + '</div>' +
-          '<div class="pc-title"><h4>' + esc(meta.label) + '</h4><span class="pc-src">' + (posted != null ? 'PrizePicks line ' + esc(posted) : st.key === 'tds' ? 'Over 0.5 = scored at least one TD' : 'No posted line · using L10 average') + '</span></div>' + defenseStrip() +
+          '<div class="pc-title"><h4>' + esc(meta.label) + '</h4><span class="pc-src">' + (posted != null ? esc(lineBook(meta.market)) + ' line ' + esc(posted) : st.key === 'tds' ? 'Over 0.5 = scored at least one TD' : 'No posted line · using L10 average') + '</span></div>' + defenseStrip() +
           '<div class="pc-controls">' +
             '<div class="pc-line"><button data-step="-1" aria-label="Lower line">−</button><input id="pcLine" inputmode="decimal" value="' + st.line + '" aria-label="Line"><button data-step="1" aria-label="Raise line">+</button></div>' +
+            bookSwitch(meta.market) +
             (posted != null && posted !== st.line ? '<button class="pc-reset" data-reset="1">Reset to ' + esc(posted) + '</button>' : '') +
             '<label><span>Opponent</span><select data-filter="opp"><option value="ALL">All</option>' + opps.map(o => '<option' + (o === st.opp ? ' selected' : '') + '>' + esc(o) + '</option>').join('') + '</select></label>' +
             '<label><span>' + esc(sp.second.label) + '</span><select data-filter="second"><option value="ALL">All</option>' + sp.second.options(ctx).map(([v, label]) => '<option value="' + esc(v) + '"' + (v === st.second ? ' selected' : '') + '>' + esc(label) + '</option>').join('') + '</select></label>' +
@@ -239,6 +255,7 @@
     host.onclick = e => {
       const t = e.target.closest('button'); if (!t) return;
       if (t.dataset.stat) { st.key = t.dataset.stat; st.line = defaultLine(st.key); }
+      else if (t.dataset.book) { setBook(t.dataset.book); st.line = defaultLine(st.key); }
       else if (t.dataset.range) st.range = t.dataset.range;
       else if (t.dataset.step) { const step = SMALL_STEP.has(st.key) ? .5 : 1; st.line = Math.max(0, round1(st.line + Number(t.dataset.step) * step)); }
       else if (t.dataset.reset) st.line = Number(lines[STATS[st.key].market]);

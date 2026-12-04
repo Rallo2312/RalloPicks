@@ -127,3 +127,13 @@
 #rpTdBoard .rpp-empty { padding: 32px !important; color: var(--sb-muted, #8b93a1); white-space: normal !important; }
 #rpTdBoard .rpp-foot { color: var(--sb-muted, #8b93a1); font-size: 12px; line-height: 1.5; margin: 10px 2px 0; }
 @media (max-width: 560px) { #rpTdBoard td.rpp-player { min-width: 160px; } #rpTdBoard .rpp-updated { margin-left: 0; } }
+
+/* Sportsbook filter: other book's line and pick-builder tag */
+:is(#nflProjectionsView, #nbaProjectionsView) .rpp-filters { grid-template-columns: minmax(200px, 2fr) repeat(4, minmax(110px, 1fr)); }
+#nbaProjectionsView .rpp-filters { grid-template-columns: minmax(200px, 2fr) repeat(3, minmax(120px, 1fr)); }
+.rpp-alt { color: var(--sb-muted, #8b93a1); font-weight: 700; }
+.rpp-alt.rpp-alt-diff { color: var(--sb-amber, #f5b83d); }
+.rpp-book { display: inline-block; font-size: 10px; font-weight: 800; padding: 0 5px; border-radius: 4px; background: var(--sb-surface-3, #232833); color: var(--sb-text, #f2f4f7); }
+@media (max-width: 980px) {
+  :is(#nflProjectionsView, #nbaProjectionsView) .rpp-filters { grid-template-columns: 1fr 1fr; }
+}

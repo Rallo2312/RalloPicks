@@ -7,6 +7,7 @@ on:
     paths:
       - "scripts/update_arsenals.py"
       - "scripts/update_nfl.py"
+      - "scripts/underdog.py"
       - "scripts/update_hr_odds.py"
       - "scripts/update_pitcher_strikeouts.py"
       - ".github/workflows/update-data.yml"

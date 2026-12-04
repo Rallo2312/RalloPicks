@@ -463,6 +463,7 @@ def canonical_prop_name(value):
         "rushrecyards": "Rush + Rec Yards", "rushingreceivingyards": "Rush + Rec Yards",
         "fantasyscore": "Fantasy Score", "fantasypoints": "Fantasy Score",
         "rushingtds": "Rush TDs", "rushtds": "Rush TDs",
+        "rushingattempts": "Rush Attempts", "passattempts": "Pass Attempts", "passingattempts": "Pass Attempts",
         "receivingtds": "Receiving TDs", "rectds": "Receiving TDs",
     }
     return aliases.get(key)
@@ -507,6 +508,18 @@ print(
     f"status={feed_status['status']} projections={feed_status['projection_count']} "
     f"matched_players={feed_status['matched_players']} exact_lines={feed_status['line_count']}"
 )
+# Underdog lines, matched the same way. Underdog fantasy points use different
+# scoring from PrizePicks (half-PPR), so that market is skipped.
+from underdog import fetch_lines as fetch_underdog_lines
+
+underdog_feed, underdog_rows = fetch_underdog_lines("NFL")
+for name, display, line in underdog_rows:
+    player = players_by_name.get(normalized(name))
+    stat_name = canonical_prop_name(display)
+    if player and stat_name and stat_name != "Fantasy Score":
+        player["lines"].setdefault("Underdog", {})[stat_name] = line
+underdog_feed["matched_lines"] = sum(len(player["lines"].get("Underdog", {})) for player in players)
+print(f"Underdog NFL feed: {underdog_feed}")
 position_order = {"QB": 0, "RB": 1, "WR": 2, "TE": 3}
 players.sort(key=lambda player: (position_order[player["position"]], player["team"], player["name"] or ""))
 
@@ -516,6 +529,7 @@ OUT.write_text(json.dumps({
     "games": games,
     "remaining_weeks": remaining_weeks,
     "prizepicks_feed": feed_status,
+    "underdog_feed": underdog_feed,
     "depth_chart": depth_status,
     "teams": teams,
     "players": players,
