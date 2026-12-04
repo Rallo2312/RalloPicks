@@ -62,9 +62,15 @@
       : 'https://a.espncdn.com/i/teamlogos/nfl/500/' + (NFL_LOGO[a] || a.toLowerCase()) + '.png';
   }
   const logo = (sport, abbr, cls) => abbr ? '<img class="' + (cls || 'pc-logo') + '" src="' + esc(logoUrl(sport, abbr)) + '" alt="" loading="lazy" onerror="this.remove()">' : '';
-  // Which opponent defense matters for each NFL stat tab.
-  const DEF_FOCUS = { pass_yards: ['pass'], pass_tds: ['pass'], pass_rush: ['pass', 'rush'], rush_yards: ['rush'], rush_rec: ['rush', 'pass'],
-    rec_yards: ['pass'], receptions: ['pass'], tds: ['rush', 'pass'], fantasy: ['rush', 'pass'] };
+  // Which opponent defense numbers matter for each stat tab.
+  const DEF = {
+    NFL: { of: 32, unit: ' yds/g allowed', labels: { pass: 'Pass defense', rush: 'Run defense' }, fallback: ['rush', 'pass'],
+      focus: { pass_yards: ['pass'], pass_tds: ['pass'], pass_rush: ['pass', 'rush'], rush_yards: ['rush'], rush_rec: ['rush', 'pass'],
+        rec_yards: ['pass'], receptions: ['pass'], tds: ['rush', 'pass'], fantasy: ['rush', 'pass'] } },
+    NBA: { of: 30, unit: ' allowed per game', labels: { pts: 'Points defense', reb: 'Rebounds defense', ast: 'Assists defense', fg3m: '3-PT defense' }, fallback: ['pts'],
+      focus: { pts: ['pts'], reb: ['reb'], ast: ['ast'], pra: ['pts', 'reb', 'ast'], pr: ['pts', 'reb'], pa: ['pts', 'ast'], ra: ['reb', 'ast'],
+        fg3m: ['fg3m'], nbafantasy: ['pts', 'reb', 'ast'] } }
+  };
 
   const SPORTS = {
     NFL: {
@@ -158,19 +164,19 @@
     }
     // Opponent's run / pass defense for the selected tab. Rank 1 = fewest yards allowed.
     function defenseStrip() {
-      const d = ctx.oppDef;
-      if (sport !== 'NFL' || !d || !ctx.opponent) return '';
-      const focus = DEF_FOCUS[st.key] || ['rush', 'pass'];
-      const cells = focus.map(kind => {
+      const d = ctx.oppDef, cfg = DEF[sport];
+      if (!cfg || !d || !ctx.opponent) return '';
+      const of = d.of || cfg.of;
+      const cells = (cfg.focus[st.key] || cfg.fallback).map(kind => {
         const rank = d[kind], pg = d[kind + 'Pg'];
         if (!rank) return '';
-        const tone = rank <= 10 ? 'tough' : rank >= 23 ? 'soft' : 'avg';
+        const tone = rank <= Math.round(of / 3) ? 'tough' : rank > of - Math.round(of / 3) ? 'soft' : 'avg';
         const word = tone === 'tough' ? 'Tough' : tone === 'soft' ? 'Weak' : 'Average';
-        return '<div class="pc-def ' + tone + '"><span>' + (kind === 'pass' ? 'Pass defense' : 'Run defense') + '</span>' +
-          '<b>#' + rank + '<small> of 32</small></b><small>' + (pg != null ? pg + ' yds/g allowed · ' : '') + word + ' matchup</small></div>';
+        return '<div class="pc-def ' + tone + '"><span>' + esc(cfg.labels[kind]) + '</span>' +
+          '<b>#' + rank + '<small> of ' + of + '</small></b><small>' + (pg != null ? pg + cfg.unit + ' · ' : '') + word + ' matchup</small></div>';
       }).join('');
       if (!cells) return '';
-      return '<div class="pc-defs"><div class="pc-def-opp">' + logo('NFL', ctx.opponent, 'pc-def-logo') + '<span>vs ' + esc(ctx.opponent) + '</span>' +
+      return '<div class="pc-defs"><div class="pc-def-opp">' + logo(sport, ctx.opponent, 'pc-def-logo') + '<span>vs ' + esc(ctx.opponent) + '</span>' +
         (d.overall ? '<small>Points allowed #' + d.overall + '</small>' : '') + '</div>' + cells + '</div>';
     }
 

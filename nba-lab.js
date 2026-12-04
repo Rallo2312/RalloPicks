@@ -142,10 +142,17 @@
   }
   function renderAll() { renderFilters(); renderTable(); renderPicks(); renderLabList(); }
 
+  // Opponent's per-game allowed stats and ranks (1 = fewest allowed) from data.defense.
+  function defenseFor(team) {
+    const d = team && data?.defense?.[team]; if (!d) return null;
+    const out = { of: data.teams_ranked || Object.keys(data.defense).length };
+    for (const k of ['pts', 'reb', 'ast', 'fg3m']) if (d[k]) { out[k] = d[k].rank; out[k + 'Pg'] = d[k].pg; }
+    return out;
+  }
   function contextFor(id, statKey) {
     const p = (data?.players || []).find(x => String(x.id) === String(id)); if (!p) return null;
     const g = gameFor(p.team);
-    return { sport: 'NBA', player: p, season: data.season, opponent: opponent(p.team, g), matchup: matchup(p.team, g), gameDate: g?.date, stat: statKey,
+    return { sport: 'NBA', player: p, season: data.season, opponent: opponent(p.team, g), oppDef: defenseFor(opponent(p.team, g)), matchup: matchup(p.team, g), gameDate: g?.date, stat: statKey,
       note: p.injury ? p.injury : p.starter_today ? (p.starter_confirmed ? 'Starting' : 'Projected starter') : '' };
   }
   function openPlayer(id, statKey) {

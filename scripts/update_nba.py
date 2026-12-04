@@ -250,6 +250,27 @@ except (urllib.error.URLError, TimeoutError, ValueError) as error:
     feed["error"] = type(error).__name__
 print(f"PrizePicks NBA: {feed}")
 
+# 5b) Team defense: what each team allows per game, from the box score cache.
+#     Rank 1 = fewest allowed (toughest matchup), last = most allowed.
+DEF_STATS = ("pts", "reb", "ast", "fg3m")
+allowed = {}
+for game in cache["games"].values():
+    per_team = {}
+    for r in game["rows"]:
+        tot = per_team.setdefault(r["o"], {k: 0.0 for k in DEF_STATS})   # r["o"] is the defending team
+        for k in DEF_STATS:
+            tot[k] += r.get(k, 0) or 0
+    for team, tot in per_team.items():
+        if team:
+            allowed.setdefault(team, []).append(tot)
+defense = {}
+for team, games_allowed in allowed.items():
+    defense[team] = {"games": len(games_allowed),
+                     **{k: {"pg": round(sum(g[k] for g in games_allowed) / len(games_allowed), 1)} for k in DEF_STATS}}
+for k in DEF_STATS:
+    for i, team in enumerate(sorted(defense, key=lambda t: defense[t][k]["pg"]), 1):
+        defense[team][k]["rank"] = i
+
 # 6) Output: players with a game in the last 21 days, plus today's starters.
 cutoff = (today - dt.timedelta(days=21)).isoformat()
 out_players = []
@@ -266,7 +287,7 @@ out_players.sort(key=lambda p: (not p["starter_today"], p.get("team") or "", p["
 
 OUT.write_text(json.dumps({
     "updated_at": now.isoformat(), "date": today.isoformat(), "season": "2026-27",
-    "games": games, "prizepicks_feed": feed, "injury_feed": injury_status,
+    "games": games, "defense": defense, "teams_ranked": len(defense), "prizepicks_feed": feed, "injury_feed": injury_status,
     "starters": len(starters), "players": out_players,
 }, separators=(",", ":")), encoding="utf-8")
 CACHE.write_text(json.dumps(cache, separators=(",", ":")), encoding="utf-8")
