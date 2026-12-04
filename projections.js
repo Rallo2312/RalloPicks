@@ -1,0 +1,273 @@
+/* RalloPicks Projections: a sortable table of today's starter prop lines
+   with hit-rate heat cells (L5 / L10 / L15 / H2H / streak) and a pick builder.
+   NFL is fed by data/nfl.json (PrizePicks lines + nflverse game logs). */
+(function () {
+  'use strict';
+  const VIEW_ID = 'nflProjectionsView';
+  const PICKS_KEY = 'rallopicks_pick_builder_v1';
+  const STAT_FIELDS = {
+    'Pass Yards': 'pass_yards', 'Pass TDs': 'pass_tds', 'Rush Yards': 'rush_yards',
+    'Rush TDs': 'rush_tds', 'Receiving Yards': 'rec_yards', 'Receptions': 'receptions',
+    'Fantasy Score': 'fantasy'
+  };
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const el = id => document.getElementById(id);
+
+  const ui = { stat: 'ALL', game: 'ALL', pos: 'ALL', q: '', sort: 'l10', dir: -1 };
+  let rows = [], meta = { updated: null, ready: false, error: null };
+
+  // PPR-style fantasy points, used when a game log has no fantasy total.
+  function fantasyOf(g) {
+    if (g.fantasy != null && Number.isFinite(Number(g.fantasy))) return Number(g.fantasy);
+    return (g.pass_yards || 0) * .04 + (g.pass_tds || 0) * 4 + (g.rush_yards || 0) * .1 + (g.rush_tds || 0) * 6 +
+      (g.receptions || 0) + (g.rec_yards || 0) * .1 + (g.rec_tds || 0) * 6;
+  }
+  const valueOf = (g, field) => field === 'fantasy' ? fantasyOf(g) : Number(g[field] || 0);
+
+  function nextGames(data) {
+    const now = Date.now(), byTeam = new Map();
+    const all = [...(data.games || []), ...(data.remaining_weeks || []).flatMap(w => w.games || [])];
+    all.filter(g => g.status !== 'Final' && Date.parse(g.date) > now - 4 * 3600e3)
+      .sort((a, b) => Date.parse(a.date) - Date.parse(b.date))
+      .forEach(g => {
+        [['home', 'away'], ['away', 'home']].forEach(([me, them]) => {
+          const team = g[me]?.abbr || g[me]?.id;
+          if (team && !byTeam.has(team)) byTeam.set(team, { opp: g[them]?.abbr || g[them]?.id, label: g.short_name, date: g.date, home: me === 'home' });
+        });
+      });
+    return byTeam;
+  }
+
+  function hitRate(values, line, n) {
+    const games = values.slice(0, n);
+    if (!games.length) return null;
+    return { pct: Math.round(games.filter(v => v > line).length / games.length * 100), n: games.length };
+  }
+
+  function buildRows(data) {
+    const games = nextGames(data), out = [];
+    const starters = (data.players || []).filter(p => data.depth_chart?.status !== 'available' || p.starter);
+    starters.forEach(p => {
+      const game = games.get(p.team);
+      if (!game) return; // no upcoming game this week (bye or already played)
+      Object.entries(p.lines?.PrizePicks || {}).forEach(([stat, line]) => {
+        const field = STAT_FIELDS[stat];
+        if (!field || line == null) return;
+        const logs = (p.recent || []).slice().sort((a, b) => b.week - a.week);
+        const values = logs.map(g => valueOf(g, field));
+        const l10 = values.slice(0, 10);
+        const avg = l10.length ? l10.reduce((a, b) => a + b, 0) / l10.length : null;
+        const h2hGames = [...logs, ...((p.previous_season?.recent) || [])].filter(g => g.opponent === game.opp);
+        let streak = 0;
+        for (const v of values) {
+          const over = v > line;
+          if (streak === 0) streak = over ? 1 : -1;
+          else if ((streak > 0) === over) streak += over ? 1 : -1;
+          else break;
+        }
+        out.push({
+          key: p.id + '|' + stat, id: p.id, name: p.name, pos: p.position, team: p.team, headshot: p.headshot,
+          opp: game.opp, matchup: game.home ? p.team + ' vs ' + game.opp : p.team + ' @ ' + game.opp,
+          gameLabel: game.label, gameDate: game.date, stat, line: Number(line),
+          avg, diff: avg == null ? null : avg - line,
+          l5: hitRate(values, line, 5), l10: hitRate(values, line, 10), l15: hitRate(values, line, 15),
+          h2h: hitRate(h2hGames.map(g => valueOf(g, field)), line, 99), streak, games: values.length
+        });
+      });
+    });
+    return out;
+  }
+
+  // ---------- pick builder ----------
+  const getPicks = () => { try { return JSON.parse(localStorage.getItem(PICKS_KEY) || '[]'); } catch (e) { return []; } };
+  const setPicks = list => { localStorage.setItem(PICKS_KEY, JSON.stringify(list)); renderPicks(); renderTable(); };
+  function togglePick(key, side) {
+    const r = rows.find(x => x.key === key); if (!r) return;
+    const list = getPicks(), i = list.findIndex(x => x.key === key);
+    if (i >= 0 && list[i].side === side) list.splice(i, 1);
+    else if (i >= 0) list[i].side = side;
+    else list.push({ key, side, name: r.name, stat: r.stat, line: r.line, matchup: r.matchup, sport: 'NFL' });
+    setPicks(list);
+  }
+
+  // ---------- rendering ----------
+  function heat(rate) {
+    if (!rate) return '<td class="rpp-heat rpp-na">—</td>';
+    const p = rate.pct, tone = p >= 60 ? 'good' : p <= 40 ? 'bad' : 'mid';
+    const strength = tone === 'mid' ? 0 : Math.min(1, Math.abs(p - 50) / 50);
+    return '<td class="rpp-heat rpp-' + tone + '" style="--rpp-s:' + strength.toFixed(2) + '" title="' + rate.n + ' games">' + p + '%</td>';
+  }
+  function streakCell(s) {
+    if (!s) return '<td class="rpp-heat rpp-na">—</td>';
+    const tone = s > 0 ? 'good' : 'bad', strength = Math.min(1, Math.abs(s) / 6);
+    return '<td class="rpp-heat rpp-' + tone + '" style="--rpp-s:' + strength.toFixed(2) + '" title="' + Math.abs(s) + ' straight ' + (s > 0 ? 'overs' : 'unders') + '">' + (s > 0 ? '' : '−') + Math.abs(s) + '</td>';
+  }
+  const fmt = (v, d = 1) => v == null ? '—' : (Math.round(v * 10 ** d) / 10 ** d).toString();
+  const sortVal = (r, k) => ({ name: r.name, line: r.line, avg: r.avg, diff: r.diff, l5: r.l5?.pct, l10: r.l10?.pct, l15: r.l15?.pct, h2h: r.h2h?.pct, streak: r.streak }[k]);
+
+  function filtered() {
+    const q = ui.q.trim().toLowerCase();
+    return rows.filter(r => (ui.stat === 'ALL' || r.stat === ui.stat) && (ui.game === 'ALL' || r.gameLabel === ui.game) &&
+      (ui.pos === 'ALL' || r.pos === ui.pos) && (!q || (r.name + ' ' + r.team + ' ' + r.opp).toLowerCase().includes(q)))
+      .sort((a, b) => {
+        const x = sortVal(a, ui.sort), y = sortVal(b, ui.sort);
+        if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;
+        return (typeof x === 'string' ? x.localeCompare(y) : x - y) * ui.dir;
+      });
+  }
+
+  function renderTable() {
+    const body = el('rppBody'); if (!body) return;
+    if (meta.error) { body.innerHTML = '<tr><td colspan="11" class="rpp-empty">' + esc(meta.error) + '</td></tr>'; return; }
+    if (!meta.ready) { body.innerHTML = '<tr><td colspan="11" class="rpp-empty">Loading projections…</td></tr>'; return; }
+    const list = filtered(), picks = new Map(getPicks().map(p => [p.key, p.side]));
+    el('rppCount').textContent = list.length + ' props';
+    body.innerHTML = list.length ? list.map(r => {
+      const side = picks.get(r.key);
+      return '<tr>' +
+        '<td class="rpp-player"><div class="rpp-player-in">' +
+          '<span class="rpp-face">' + (r.headshot ? '<img src="' + esc(r.headshot) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '<b>' + esc(r.name.split(' ').map(s => s[0]).join('').slice(0, 2)) + '</b></span>' +
+          '<div><div class="rpp-name">' + esc(r.name) + ' <span class="rpp-pos">(' + esc(r.pos) + ')</span> <span class="rpp-match">' + esc(r.matchup) + '</span></div>' +
+          '<div class="rpp-sub">' + esc(fmt(r.line)) + ' ' + esc(r.stat) + '</div></div></div></td>' +
+        '<td class="rpp-num rpp-line">' + esc(fmt(r.line)) + '</td>' +
+        '<td class="rpp-num">' + fmt(r.avg) + '</td>' +
+        '<td class="rpp-num ' + (r.diff == null ? '' : r.diff > 0 ? 'rpp-pos-diff' : 'rpp-neg-diff') + '">' + (r.diff == null ? '—' : (r.diff > 0 ? '+' : '') + fmt(r.diff)) + '</td>' +
+        heat(r.l5) + heat(r.l10) + heat(r.l15) + heat(r.h2h) + streakCell(r.streak) +
+        '<td class="rpp-pick"><button class="rpp-side' + (side === 'under' ? ' on' : '') + '" data-pick="' + esc(r.key) + '" data-side="under">Under</button>' +
+        '<button class="rpp-side' + (side === 'over' ? ' on' : '') + '" data-pick="' + esc(r.key) + '" data-side="over">Over</button></td>' +
+      '</tr>';
+    }).join('') : '<tr><td colspan="11" class="rpp-empty">No starter props match these filters.</td></tr>';
+    document.querySelectorAll('#' + VIEW_ID + ' th[data-sort]').forEach(th => {
+      th.classList.toggle('on', th.dataset.sort === ui.sort);
+      th.dataset.dir = th.dataset.sort === ui.sort ? (ui.dir > 0 ? 'asc' : 'desc') : '';
+    });
+  }
+
+  function renderPicks() {
+    const host = el('rppPicks'); if (!host) return;
+    const list = getPicks().filter(p => p.sport === 'NFL');
+    el('rppPickCount').textContent = list.length;
+    host.innerHTML = list.length ? list.map(p =>
+      '<div class="rpp-pickcard"><div class="rpp-pickhead"><b>' + esc(p.name) + '</b><button class="rpp-x" data-remove="' + esc(p.key) + '" aria-label="Remove">✕</button></div>' +
+      '<div class="rpp-sub">' + esc(p.stat) + ': <b class="rpp-accent">' + esc(p.line) + '</b> · ' + esc(p.matchup) + '</div>' +
+      '<div class="rpp-ou"><button class="rpp-side' + (p.side === 'under' ? ' on' : '') + '" data-pick="' + esc(p.key) + '" data-side="under">Under</button>' +
+      '<button class="rpp-side' + (p.side === 'over' ? ' on' : '') + '" data-pick="' + esc(p.key) + '" data-side="over">Over</button></div></div>'
+    ).join('') + '<button class="rpp-clear" id="rppClear">Clear picks</button>'
+      : '<div class="rpp-sub rpp-hint">Tap Over or Under on any prop to add it here.</div>';
+  }
+
+  function renderFilters() {
+    const stats = [...new Set(rows.map(r => r.stat))].sort();
+    const games = [...new Map(rows.map(r => [r.gameLabel, r.gameDate])).entries()].sort((a, b) => Date.parse(a[1]) - Date.parse(b[1])).map(x => x[0]);
+    const opt = (v, label, cur) => '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(label) + '</option>';
+    el('rppStat').innerHTML = opt('ALL', 'All Stats', ui.stat) + stats.map(s => opt(s, s, ui.stat)).join('');
+    el('rppGame').innerHTML = opt('ALL', 'All Games', ui.game) + games.map(g => opt(g, g, ui.game)).join('');
+    el('rppUpdated').textContent = meta.updated ? 'Updated ' + ago(meta.updated) : '';
+  }
+  function ago(iso) {
+    const m = Math.round((Date.now() - Date.parse(iso)) / 60000);
+    if (!Number.isFinite(m)) return '';
+    return m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' hr ago' : Math.round(m / 1440) + ' days ago';
+  }
+
+  function mount() {
+    if (el(VIEW_ID)) return;
+    const home = el('nflHomeView'), nav = el('nflNav');
+    if (!home || !nav) return;
+    const view = document.createElement('div');
+    view.id = VIEW_ID; view.className = 'board'; view.style.display = 'none';
+    view.innerHTML =
+      '<div class="rpp-shell">' +
+        '<aside class="rpp-side-col"><div class="rpp-builder"><div class="rpp-builder-title">Pick Builder <span class="rpp-badge" id="rppPickCount">0</span></div><div id="rppPicks"></div></div></aside>' +
+        '<div class="rpp-main">' +
+          '<div class="rpp-top"><h2>Projections</h2><span class="rpp-chip">🏈 NFL · Starters only</span><span class="rpp-updated" id="rppUpdated"></span><span class="rpp-count" id="rppCount"></span></div>' +
+          '<div class="rpp-filters">' +
+            '<input id="rppSearch" type="search" placeholder="Search for a player or team…" autocomplete="off">' +
+            '<select id="rppGame" aria-label="Game"></select><select id="rppStat" aria-label="Stat"></select>' +
+            '<select id="rppPos" aria-label="Position"><option value="ALL">All Positions</option><option>QB</option><option>RB</option><option>WR</option><option>TE</option></select>' +
+          '</div>' +
+          '<div class="rpp-table-wrap"><table class="rpp-table"><thead><tr>' +
+            '<th data-sort="name" class="rpp-left">Player</th><th data-sort="line">Line</th><th data-sort="avg">Avg L10</th><th data-sort="diff">Diff</th>' +
+            '<th data-sort="l5">L5</th><th data-sort="l10">L10</th><th data-sort="l15">L15</th><th data-sort="h2h">H2H</th><th data-sort="streak">Streak</th><th>Pick</th>' +
+          '</tr></thead><tbody id="rppBody"></tbody></table></div>' +
+          '<p class="rpp-foot">Hit rates show how often the player went <b>over</b> this line in their last 5, 10 and 15 games this season. H2H counts games against this week’s opponent (this season and last). Streak is consecutive overs (green) or unders (red). Research only, not betting advice.</p>' +
+        '</div>' +
+      '</div>';
+    home.parentNode.insertBefore(view, home);
+
+    const btn = document.createElement('button');
+    btn.dataset.nflView = 'projections'; btn.textContent = '📋 Projections';
+    nav.insertBefore(btn, nav.firstChild);
+
+    view.addEventListener('click', e => {
+      const pick = e.target.closest('[data-pick]'); if (pick) return togglePick(pick.dataset.pick, pick.dataset.side);
+      const rm = e.target.closest('[data-remove]'); if (rm) return setPicks(getPicks().filter(p => p.key !== rm.dataset.remove));
+      if (e.target.id === 'rppClear') return setPicks(getPicks().filter(p => p.sport !== 'NFL'));
+      const th = e.target.closest('th[data-sort]');
+      if (th) { const k = th.dataset.sort; ui.dir = ui.sort === k ? -ui.dir : (k === 'name' ? 1 : -1); ui.sort = k; renderTable(); }
+    });
+    el('rppSearch').addEventListener('input', e => { ui.q = e.target.value; renderTable(); });
+    el('rppGame').addEventListener('change', e => { ui.game = e.target.value; renderTable(); });
+    el('rppStat').addEventListener('change', e => { ui.stat = e.target.value; renderTable(); });
+    el('rppPos').addEventListener('change', e => { ui.pos = e.target.value; renderTable(); });
+
+    // The page has several older nav routers (one grabs clicks on desktop in the
+    // capture phase), so this listens on window, which runs before all of them.
+    window.addEventListener('click', e => {
+      const b = e.target.closest && e.target.closest('#nflNav button');
+      if (!b) return;
+      userPicked = true;
+      if (b.dataset.nflView === 'projections') { e.preventDefault(); e.stopImmediatePropagation(); showProjections(); }
+      else hideProjections();
+    }, true);
+
+    const original = window.switchNflView;
+    if (typeof original === 'function') {
+      window.switchNflView = function (name) {
+        if (name === 'projections') return showProjections();
+        hideProjections();
+        return original.apply(this, arguments);
+      };
+    }
+    const sport = window.setSport;
+    if (typeof sport === 'function') {
+      window.setSport = function (name) {
+        const r = sport.apply(this, arguments);
+        if (name === 'NFL') setTimeout(showProjections, 0); // after the other sport handlers finish
+        else hideProjections();
+        return r;
+      };
+    }
+    renderPicks(); renderTable();
+    // Other start-up scripts open NFL Home on load; reopen Projections after them
+    // unless the visitor has already picked a tab.
+    if (localStorage.getItem('ralloSport') === 'NFL') [0, 500, 1500].forEach(ms => setTimeout(() => {
+      if (!userPicked && localStorage.getItem('ralloSport') === 'NFL') showProjections();
+    }, ms));
+  }
+
+  const NFL_VIEWS = ['nflHomeView', 'nflBoardView', 'nflResearchView', 'nflPlayersView', 'nflRanksView', 'nflMoneylineView', 'nflStandingsView'];
+  function showProjections() {
+    NFL_VIEWS.forEach(id => { const v = el(id); if (v) v.style.setProperty('display', 'none', 'important'); });
+    const v = el(VIEW_ID); if (v) v.style.setProperty('display', 'block', 'important');
+    document.querySelectorAll('#nflNav button').forEach(b => b.classList.toggle('active', b.dataset.nflView === 'projections'));
+    load();
+  }
+  function hideProjections() {
+    const v = el(VIEW_ID); if (v) v.style.setProperty('display', 'none', 'important');
+  }
+
+  let loading = null, userPicked = false;
+  function load() {
+    if (meta.ready || loading) return loading;
+    loading = fetch('data/nfl.json?d=' + Date.now(), { cache: 'no-store' })
+      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(data => { rows = buildRows(data); meta = { updated: data.updated_at, ready: true, error: null }; renderFilters(); renderTable(); })
+      .catch(() => { meta.error = 'NFL projections could not load. Please refresh in a minute.'; renderTable(); })
+      .finally(() => { loading = null; });
+    return loading;
+  }
+
+  window.RalloProjections = { buildRows, hitRate }; // exposed for tests
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
+})();

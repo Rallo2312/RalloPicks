@@ -1,0 +1,89 @@
+/* Projections table (projections.js). Uses the sportsbook.css palette. */
+#nflProjectionsView { --rpp-good: 34, 211, 107; --rpp-bad: 255, 92, 92; }
+#nflProjectionsView .rpp-shell { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 16px; align-items: start; }
+#nflProjectionsView .rpp-side-col { position: sticky; top: 96px; }
+#nflProjectionsView .rpp-builder {
+  background: var(--sb-surface, #14171c); border: 1px solid var(--sb-border, #262b35); border-radius: 12px; padding: 12px;
+}
+#nflProjectionsView .rpp-builder-title { font-weight: 800; font-size: 14px; display: flex; align-items: center; gap: 8px; margin-bottom: 10px; color: var(--sb-text, #f2f4f7); }
+#nflProjectionsView .rpp-badge { background: var(--sb-accent, #22d36b); color: var(--sb-accent-ink, #04140a); border-radius: 999px; padding: 1px 8px; font-size: 11px; }
+#nflProjectionsView .rpp-pickcard { background: var(--sb-surface-2, #1b1f26); border: 1px solid var(--sb-border, #262b35); border-radius: 10px; padding: 10px; margin-bottom: 8px; }
+#nflProjectionsView .rpp-pickhead { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 13px; }
+#nflProjectionsView .rpp-x { background: none !important; border: 0 !important; color: var(--sb-muted, #8b93a1) !important; cursor: pointer; font-size: 12px; padding: 2px 4px !important; }
+#nflProjectionsView .rpp-x:hover { color: var(--sb-red, #ff5c5c) !important; }
+#nflProjectionsView .rpp-ou { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+#nflProjectionsView .rpp-clear { width: 100%; margin-top: 4px; background: transparent !important; color: var(--sb-muted, #8b93a1) !important; border: 1px solid var(--sb-border, #262b35) !important; border-radius: 8px !important; padding: 8px !important; cursor: pointer; font-weight: 700; }
+#nflProjectionsView .rpp-hint { line-height: 1.5; }
+#nflProjectionsView .rpp-accent { color: var(--sb-accent, #22d36b); }
+
+#nflProjectionsView .rpp-main { min-width: 0; }
+#nflProjectionsView { min-width: 0; max-width: 100%; }
+#nflProjectionsView .rpp-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+#nflProjectionsView .rpp-top h2 { margin: 0; font-size: 24px; }
+#nflProjectionsView .rpp-chip { background: var(--sb-surface-2, #1b1f26); border: 1px solid var(--sb-border-strong, #343a47); border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 700; }
+#nflProjectionsView .rpp-updated, #nflProjectionsView .rpp-count { color: var(--sb-muted, #8b93a1); font-size: 12px; }
+#nflProjectionsView .rpp-count { margin-left: auto; }
+
+#nflProjectionsView .rpp-filters { display: grid; grid-template-columns: minmax(200px, 2fr) repeat(3, minmax(120px, 1fr)); gap: 8px; margin-bottom: 12px; }
+#nflProjectionsView .rpp-filters input, #nflProjectionsView .rpp-filters select { height: 40px; padding: 0 12px; font-size: 13px; width: 100%; }
+
+#nflProjectionsView .rpp-table-wrap { overflow-x: auto; border: 1px solid var(--sb-border, #262b35); border-radius: 12px; background: var(--sb-surface, #14171c); }
+#nflProjectionsView .rpp-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; min-width: 860px; }
+#nflProjectionsView .rpp-table th {
+  position: sticky; top: 0; z-index: 2; background: var(--sb-surface, #14171c); color: var(--sb-muted, #8b93a1);
+  font-weight: 700; font-size: 12px; text-align: center; padding: 12px 8px; border-bottom: 1px solid var(--sb-border, #262b35);
+  white-space: nowrap; cursor: pointer; user-select: none;
+}
+#nflProjectionsView .rpp-table th[data-sort]::after { content: ' ⇅'; opacity: .45; }
+#nflProjectionsView .rpp-table th.on { color: var(--sb-text, #f2f4f7); }
+#nflProjectionsView .rpp-table th.on[data-dir="desc"]::after { content: ' ↓'; opacity: 1; color: var(--sb-accent, #22d36b); }
+#nflProjectionsView .rpp-table th.on[data-dir="asc"]::after { content: ' ↑'; opacity: 1; color: var(--sb-accent, #22d36b); }
+#nflProjectionsView .rpp-table th.rpp-left { text-align: left; padding-left: 14px; }
+#nflProjectionsView .rpp-table td { padding: 8px; border-bottom: 1px solid var(--sb-border, #262b35); text-align: center; white-space: nowrap; }
+#nflProjectionsView .rpp-table tbody tr:hover td:not(.rpp-heat) { background-color: var(--sb-surface-2, #1b1f26); }
+#nflProjectionsView .rpp-table tbody tr:last-child td { border-bottom: 0; }
+
+#nflProjectionsView td.rpp-player { text-align: left; padding-left: 14px; position: sticky; left: 0; z-index: 1; background: var(--sb-surface, #14171c); min-width: 240px; }
+#nflProjectionsView .rpp-player-in { display: flex; align-items: center; gap: 10px; }
+#nflProjectionsView .rpp-face { position: relative; width: 36px; height: 36px; border-radius: 10px; overflow: hidden; background: var(--sb-surface-3, #232833); flex: 0 0 auto; display: grid; place-items: center; }
+#nflProjectionsView .rpp-face b { font-size: 11px; color: var(--sb-muted, #8b93a1); }
+#nflProjectionsView .rpp-face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#nflProjectionsView .rpp-name { font-weight: 750; color: var(--sb-text, #f2f4f7); }
+#nflProjectionsView .rpp-pos { color: var(--sb-muted, #8b93a1); font-weight: 600; }
+#nflProjectionsView .rpp-match { color: var(--sb-muted, #8b93a1); font-size: 11px; font-weight: 600; margin-left: 4px; }
+#nflProjectionsView .rpp-sub { color: var(--sb-muted, #8b93a1); font-size: 12px; margin-top: 2px; }
+#nflProjectionsView .rpp-num { font-variant-numeric: tabular-nums; }
+#nflProjectionsView .rpp-line { font-weight: 800; color: var(--sb-text, #f2f4f7); }
+#nflProjectionsView .rpp-pos-diff { color: var(--sb-accent, #22d36b); }
+#nflProjectionsView .rpp-neg-diff { color: var(--sb-red, #ff5c5c); }
+
+/* Heat cells: green above 60%, red below 40%, grey in between. */
+#nflProjectionsView td.rpp-heat { font-weight: 750; font-variant-numeric: tabular-nums; min-width: 64px; border-left: 2px solid var(--sb-surface, #14171c); }
+#nflProjectionsView td.rpp-good { background: rgba(var(--rpp-good), calc(.10 + var(--rpp-s) * .32)); color: #d9ffe8; box-shadow: inset 0 -2px 0 rgba(var(--rpp-good), .8); }
+#nflProjectionsView td.rpp-bad { background: rgba(var(--rpp-bad), calc(.10 + var(--rpp-s) * .32)); color: #ffe1e1; box-shadow: inset 0 -2px 0 rgba(var(--rpp-bad), .8); }
+#nflProjectionsView td.rpp-mid { background: var(--sb-surface-3, #232833); color: var(--sb-text, #f2f4f7); }
+#nflProjectionsView td.rpp-na { color: var(--sb-muted, #8b93a1); }
+
+#nflProjectionsView .rpp-pick { display: table-cell; }
+#nflProjectionsView .rpp-side {
+  background: var(--sb-surface-2, #1b1f26) !important; color: var(--sb-text, #f2f4f7) !important;
+  border: 1px solid var(--sb-border-strong, #343a47) !important; border-radius: 8px !important;
+  padding: 6px 10px !important; font-size: 12px !important; font-weight: 700 !important; cursor: pointer; margin: 0 2px;
+}
+#nflProjectionsView .rpp-side:hover { border-color: var(--sb-accent, #22d36b) !important; }
+#nflProjectionsView .rpp-side[data-side="over"].on { background: var(--sb-accent, #22d36b) !important; color: var(--sb-accent-ink, #04140a) !important; border-color: var(--sb-accent, #22d36b) !important; }
+#nflProjectionsView .rpp-side[data-side="under"].on { background: var(--sb-red, #ff5c5c) !important; color: #1a0505 !important; border-color: var(--sb-red, #ff5c5c) !important; }
+#nflProjectionsView .rpp-empty { padding: 32px !important; color: var(--sb-muted, #8b93a1); white-space: normal !important; }
+#nflProjectionsView .rpp-foot { color: var(--sb-muted, #8b93a1); font-size: 12px; line-height: 1.5; margin: 10px 2px 0; }
+
+@media (max-width: 980px) {
+  #nflProjectionsView .rpp-shell { grid-template-columns: minmax(0, 1fr); }
+  #nflProjectionsView .rpp-side-col { position: static; order: 2; }
+  #nflProjectionsView .rpp-filters { grid-template-columns: 1fr 1fr; }
+  #nflProjectionsView .rpp-filters input { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  #nflProjectionsView td.rpp-player { min-width: 170px; }
+  #nflProjectionsView .rpp-match { display: block; margin: 0; }
+  #nflProjectionsView .rpp-count { margin-left: 0; }
+}

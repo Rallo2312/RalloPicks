@@ -302,7 +302,7 @@ for player_id, row in latest_roster.items():
     })
 
 weekly_stats_url = (
-    f"https://github.com/nflverse/nflverse-data/releases/download/player_stats/"
+    f"https://github.com/nflverse/nflverse-data/releases/download/stats_player/"
     f"stats_player_week_{season}.csv"
 )
 try:
@@ -337,6 +337,7 @@ for row in weekly_rows:
         "rush_attempts": number(row.get("carries", row.get("rushing_attempts"))),
         "receptions": number(row.get("receptions")), "targets": number(row.get("targets")),
         "rec_yards": number(row.get("receiving_yards")), "rec_tds": number(row.get("receiving_tds")),
+        "fantasy": number(row.get("fantasy_points_ppr")),
     }
     player["recent"].append(game)
 
