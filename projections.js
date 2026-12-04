@@ -15,6 +15,7 @@
 
   const ui = { book: 'PrizePicks', stat: 'ALL', game: 'ALL', pos: 'ALL', q: '', sort: 'l10', dir: -1 };
   const BOOKS = ['PrizePicks', 'Underdog'], SHORT = { PrizePicks: 'PP', Underdog: 'UD' };
+  let leaders = null;
   let rows = [], meta = { updated: null, ready: false, error: null }, rawData = null, gamesByTeam = new Map();
 
   // PPR-style fantasy points, used when a game log has no fantasy total.
@@ -45,6 +46,13 @@
     return { pct: Math.round(games.filter(v => v > line).length / games.length * 100), n: games.length };
   }
 
+  // Opening line vs current, from the updater's line history.
+  function lineMove(p, book, stat) {
+    const pts = p.line_moves?.[book + '|' + stat];
+    if (!pts || pts.length < 2) return { move: 0, open: null };
+    const open = Number(pts[0][1]);
+    return { move: Math.round((Number(pts[pts.length - 1][1]) - open) * 10) / 10, open };
+  }
   function buildRows(data) {
     const games = nextGames(data), out = [];
     const starters = (data.players || []).filter(p => data.depth_chart?.status !== 'available' || p.starter);
@@ -67,7 +75,7 @@
           else break;
         }
         out.push({
-          key: p.id + '|' + stat + (book === 'PrizePicks' ? '' : '|UD'), book, otherLine: p.lines?.[book === 'PrizePicks' ? 'Underdog' : 'PrizePicks']?.[stat] ?? null, id: p.id, name: p.name, pos: p.position, team: p.team, headshot: p.headshot,
+          key: p.id + '|' + stat + (book === 'PrizePicks' ? '' : '|UD'), book, otherLine: p.lines?.[book === 'PrizePicks' ? 'Underdog' : 'PrizePicks']?.[stat] ?? null, ...lineMove(p, book, stat), id: p.id, name: p.name, pos: p.position, team: p.team, headshot: p.headshot,
           opp: game.opp, matchup: game.home ? p.team + ' vs ' + game.opp : p.team + ' @ ' + game.opp,
           gameLabel: game.label, gameDate: game.date, stat, line: Number(line),
           avg, diff: avg == null ? null : avg - line,
@@ -98,6 +106,7 @@
     const other = r.book === 'PrizePicks' ? 'UD' : 'PP', diff = Number(r.otherLine) - r.line;
     return ' · <span class="rpp-alt' + (diff ? ' rpp-alt-diff' : '') + '" title="' + (r.book === 'PrizePicks' ? 'Underdog' : 'PrizePicks') + ' line">' + other + ' ' + esc(fmt(Number(r.otherLine))) + '</span>';
   }
+  const moveTag = r => r.move ? '<small class="rpp-move ' + (r.move > 0 ? 'up' : 'down') + '" title="Opened at ' + esc(r.open) + '">' + (r.move > 0 ? '▲' : '▼') + Math.abs(r.move) + '</small>' : '';
   function heat(rate) {
     if (!rate) return '<td class="rpp-heat rpp-na">—</td>';
     const p = rate.pct, tone = p >= 60 ? 'good' : p <= 40 ? 'bad' : 'mid';
@@ -110,7 +119,7 @@
     return '<td class="rpp-heat rpp-' + tone + '" style="--rpp-s:' + strength.toFixed(2) + '" title="' + Math.abs(s) + ' straight ' + (s > 0 ? 'overs' : 'unders') + '">' + (s > 0 ? '' : '−') + Math.abs(s) + '</td>';
   }
   const fmt = (v, d = 1) => v == null ? '—' : (Math.round(v * 10 ** d) / 10 ** d).toString();
-  const sortVal = (r, k) => ({ name: r.name, line: r.line, avg: r.avg, diff: r.diff, l5: r.l5?.pct, l10: r.l10?.pct, l15: r.l15?.pct, h2h: r.h2h?.pct, streak: r.streak }[k]);
+  const sortVal = (r, k) => ({ name: r.name, move: Math.abs(r.move || 0) || null, line: r.line, avg: r.avg, diff: r.diff, l5: r.l5?.pct, l10: r.l10?.pct, l15: r.l15?.pct, h2h: r.h2h?.pct, streak: r.streak }[k]);
 
   function filtered() {
     const q = ui.q.trim().toLowerCase();
@@ -125,6 +134,7 @@
 
   function renderTable() {
     const body = el('rppBody'); if (!body) return;
+    leaders?.refresh();
     if (meta.error) { body.innerHTML = '<tr><td colspan="11" class="rpp-empty">' + esc(meta.error) + '</td></tr>'; return; }
     if (!meta.ready) { body.innerHTML = '<tr><td colspan="11" class="rpp-empty">Loading projections…</td></tr>'; return; }
     const list = filtered(), picks = new Map(getPicks().map(p => [p.key, p.side]));
@@ -136,7 +146,7 @@
           '<span class="rpp-face">' + (r.headshot ? '<img src="' + esc(r.headshot) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '<b>' + esc(r.name.split(' ').map(s => s[0]).join('').slice(0, 2)) + '</b></span>' +
           '<div><div class="rpp-name">' + esc(r.name) + ' <span class="rpp-pos">(' + esc(r.pos) + ')</span> <span class="rpp-match">' + esc(r.matchup) + '</span></div>' +
           '<div class="rpp-sub">' + esc(fmt(r.line)) + ' ' + esc(r.stat) + otherLineHtml(r) + '</div></div></div></td>' +
-        '<td class="rpp-num rpp-line">' + esc(fmt(r.line)) + '</td>' +
+        '<td class="rpp-num rpp-line">' + esc(fmt(r.line)) + moveTag(r) + '</td>' +
         '<td class="rpp-num">' + fmt(r.avg) + '</td>' +
         '<td class="rpp-num ' + (r.diff == null ? '' : r.diff > 0 ? 'rpp-pos-diff' : 'rpp-neg-diff') + '">' + (r.diff == null ? '—' : (r.diff > 0 ? '+' : '') + fmt(r.diff)) + '</td>' +
         heat(r.l5) + heat(r.l10) + heat(r.l15) + heat(r.h2h) + streakCell(r.streak) +
@@ -204,6 +214,7 @@
         '</div>' +
       '</div>';
     home.parentNode.insertBefore(view, home);
+    leaders = window.RalloLeaderboard?.attach({ view, rows: () => rows, onOpen: r => openDrawer(r.id, r.stat, r.book) });
 
     const btn = document.createElement('button');
     btn.dataset.nflView = 'projections'; btn.textContent = '📋 Projections';
@@ -342,12 +353,21 @@
   }
 
   // ---------- player chart (drawer + Player Lab) ----------
+  // Over/under, spread and both teams' pace rank (plays per game) for the chart.
+  function gameInfo(team, opp) {
+    if (!opp) return null;
+    const game = (rawData.games || []).find(x => [x.home?.abbr, x.away?.abbr].includes(team) && [x.home?.abbr, x.away?.abbr].includes(opp));
+    const o = game?.odds || {}, hs = Number(o.home_spread);
+    const spread = Number.isFinite(hs) && hs ? (hs < 0 ? game.home.abbr : game.away.abbr) + ' -' + Math.abs(hs) : '';
+    const rank = abbr => (rawData.teams || []).find(t => t.abbr === abbr)?.pace_rank || null;
+    return { total: o.total ?? null, spread, teamPace: rank(team), oppPace: rank(opp), paceOf: 32 };
+  }
   function chartContext(id, stat, book) {
     const p = (rawData?.players || []).find(x => String(x.id) === String(id));
     if (!p || !window.RalloPlayerChart) return null;
     const g = gamesByTeam.get(p.team);
     const oppTeam = g ? (rawData.teams || []).find(t => t.abbr === g.opp || t.id === g.opp) : null;
-    return { player: p, season: rawData.season, opponent: g?.opp, oppDefRank: oppTeam?.defense_rank || null, oppDef: oppTeam ? { pass: oppTeam.pass_def_rank, rush: oppTeam.rush_def_rank, passPg: oppTeam.pass_yds_allowed_pg, rushPg: oppTeam.rush_yds_allowed_pg, overall: oppTeam.defense_rank } : null, matchup: g ? (g.home ? p.team + ' vs ' + g.opp : p.team + ' @ ' + g.opp) : p.team, gameDate: g?.date, stat, book };
+    return { player: p, season: rawData.season, opponent: g?.opp, oppDefRank: oppTeam?.defense_rank || null, oppDef: oppTeam ? { pass: oppTeam.pass_def_rank, rush: oppTeam.rush_def_rank, passPg: oppTeam.pass_yds_allowed_pg, rushPg: oppTeam.rush_yds_allowed_pg, overall: oppTeam.defense_rank } : null, matchup: g ? (g.home ? p.team + ' vs ' + g.opp : p.team + ' @ ' + g.opp) : p.team, gameDate: g?.date, stat, book, game: gameInfo(p.team, g?.opp) };
   }
   function openDrawer(id, stat, book) {
     const ctx = chartContext(id, stat, book); if (!ctx) return;

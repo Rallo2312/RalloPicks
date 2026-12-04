@@ -137,3 +137,32 @@
 @media (max-width: 980px) {
   :is(#nflProjectionsView, #nbaProjectionsView) .rpp-filters { grid-template-columns: 1fr 1fr; }
 }
+.rpp-move { display: block; font-size: 10px; font-weight: 800; line-height: 1.1; }
+.rpp-move.up { color: var(--sb-accent, #22d36b); }
+.rpp-move.down { color: var(--sb-red, #ff5c5c); }
+
+/* Hit-rate leaderboard (leaderboard.js) */
+.rlb-mode { display: inline-flex; border: 1px solid var(--sb-border-strong, #343a47); border-radius: 999px; overflow: hidden; }
+html body:not(#sb-x) .rlb-mode button { background: transparent !important; border: 0 !important; border-radius: 0 !important; color: var(--sb-muted, #8b93a1) !important; font-size: 12px !important; font-weight: 800 !important; padding: 6px 12px !important; cursor: pointer; width: auto !important; }
+html body:not(#sb-x) .rlb-mode button.on { background: var(--sb-accent, #22d36b) !important; color: var(--sb-accent-ink, #04140a) !important; }
+.rlb-books { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+html body:not(#sb-x) .rlb-books button { background: var(--sb-surface-2, #1b1f26) !important; border: 1px solid var(--sb-border, #262b35) !important; color: var(--sb-muted, #8b93a1) !important; border-radius: 999px !important; padding: 6px 12px !important; font-size: 12px !important; font-weight: 700 !important; cursor: pointer; width: auto !important; }
+html body:not(#sb-x) .rlb-books button.on { color: var(--sb-text, #f2f4f7) !important; border-color: var(--sb-text, #f2f4f7) !important; }
+.rlb-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.rlb-col { background: var(--sb-surface, #14171c); border: 1px solid var(--sb-border, #262b35); border-radius: 12px; padding: 12px; min-width: 0; }
+.rlb-col h3 { margin: 0; font-size: 16px; }
+.rlb-col > p { margin: 2px 0 10px; color: var(--sb-muted, #8b93a1); font-size: 12px; }
+html body:not(#sb-x) .rlb-item { display: flex !important; align-items: center; gap: 8px; width: 100% !important; text-align: left; background: transparent !important; border: 0 !important; border-top: 1px solid var(--sb-border, #262b35) !important; border-radius: 0 !important; padding: 8px 2px !important; color: var(--sb-text, #f2f4f7) !important; cursor: pointer; }
+html body:not(#sb-x) .rlb-item:hover { background: var(--sb-surface-2, #1b1f26) !important; }
+.rlb-rank { width: 18px; color: var(--sb-muted, #8b93a1); font-size: 12px; font-weight: 800; text-align: center; flex: 0 0 auto; }
+.rlb-item .rpp-face { flex: 0 0 auto; }
+.rlb-who { flex: 1; min-width: 0; display: grid; }
+.rlb-who b { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rlb-who small { color: var(--sb-muted, #8b93a1); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rlb-val { display: grid; text-align: right; flex: 0 0 auto; }
+.rlb-big { font-size: 17px; font-weight: 800; color: var(--sb-accent, #22d36b); }
+.rlb-col:nth-child(2) .rlb-big { color: #6cb6ff; }
+.rlb-big.up { color: var(--sb-accent, #22d36b); }
+.rlb-big.down { color: var(--sb-red, #ff5c5c); }
+.rlb-val small { color: var(--sb-muted, #8b93a1); font-size: 10px; white-space: nowrap; }
+@media (max-width: 1100px) { .rlb-grid { grid-template-columns: 1fr; } }

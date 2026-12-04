@@ -50,6 +50,14 @@
     tov: { label: 'Turnovers', tab: 'TO', market: 'Turnovers', parts: [['tov', 'TO']] },
     nbafantasy: { label: 'Fantasy Score', tab: 'FANTASY', market: 'Fantasy Score', parts: [['nbafantasy', 'Fantasy']] }
   };
+  // Usage: workload numbers compared last 5 vs season. pct = shown with %.
+  const USAGE = {
+    QB: [['snap_pct', 'Snap %', 1], ['pass_attempts', 'Pass att'], ['rush_attempts', 'Carries']],
+    RB: [['snap_pct', 'Snap %', 1], ['rush_attempts', 'Carries'], ['carry_share', 'Carry share', 1], ['targets', 'Targets'], ['target_share', 'Target share', 1]],
+    WR: [['snap_pct', 'Snap %', 1], ['targets', 'Targets'], ['target_share', 'Target share', 1], ['receptions', 'Catches']],
+    TE: [['snap_pct', 'Snap %', 1], ['targets', 'Targets'], ['target_share', 'Target share', 1], ['receptions', 'Catches']]
+  };
+  const NBA_USAGE = [['min', 'Minutes'], ['fga', 'FG att'], ['fg3a', '3PT att'], ['fta', 'FT att']];
   const NBA_SUPPORT = [['min', 'Minutes'], ['pts', 'Points'], ['reb', 'Rebounds'], ['ast', 'Assists'], ['fg3m', '3PM']];
   const SMALL_STEP = new Set(['pass_tds', 'tds', 'receptions', 'fantasy', 'reb', 'ast', 'fg3m', 'blk', 'stl', 'bs', 'tov', 'ra', 'nbafantasy']);
 
@@ -79,6 +87,10 @@
       books: p => ({ PrizePicks: p.lines?.PrizePicks || {}, Underdog: p.lines?.Underdog || {} }),
       pos: p => p.position,
       support: p => SUPPORT[p.position] || SUPPORT.WR,
+      usage: p => USAGE[p.position] || USAGE.WR,
+      // Game id used to match injured-teammate splits (this season only).
+      gameKey: (g, ctx) => String(g.season) === String(ctx.season) ? 'w' + g.week : null,
+      outKeys: t => (t.weeks || []).map(w => 'w' + w),
       logs: (p, ctx) => gameLogs(p, ctx.season),
       xLabel: g => '<b>W' + esc(g.week) + "<small> '" + String(g.season).slice(2) + '</small></b><span>' + logo('NFL', g.opponent, 'pc-xlogo') + esc(g.opponent || '') + '</span>',
       seasonLabel: ctx => String(ctx.season),
@@ -90,6 +102,9 @@
       books: p => ({ PrizePicks: p.lines || {}, Underdog: p.ud_lines || {} }),
       pos: p => p.pos || '',
       support: () => NBA_SUPPORT,
+      usage: () => NBA_USAGE,
+      gameKey: g => g.g,
+      outKeys: t => t.games || [],
       logs: (p, ctx) => (p.logs || []).map(g => ({ ...g, opponent: g.o, season: ctx.season })).sort((a, b) => String(b.d).localeCompare(String(a.d))),
       xLabel: g => '<b>' + esc(Number(g.d.slice(5, 7)) + '/' + Number(g.d.slice(8, 10))) + '</b><span>' + logo('NBA', g.o, 'pc-xlogo') + (g.h ? '' : '@') + esc(g.o || '') + '</span>',
       seasonLabel: ctx => String(ctx.season),
@@ -137,8 +152,10 @@
     const firstWithLine = keys.find(k => lines[STATS[k].market] != null);
     const st = {
       key: (ctx.stat && (STATS[ctx.stat] ? ctx.stat : keyFromMarket(ctx.stat))) || firstWithLine || keys[0],
-      range: 'l10', opp: 'ALL', second: 'ALL', line: null
+      range: 'l10', opp: 'ALL', second: 'ALL', line: null, without: null
     };
+    const outList = (p.teammates_out || []).map(t => ({ ...t, keys: new Set(sp.outKeys(t)) })).filter(t => t.keys.size);
+    const withoutTest = g => { if (!st.without) return true; const t = outList.find(x => x.id === st.without); return !!t && t.keys.has(sp.gameKey(g, ctx)); };
     if (!keys.includes(st.key)) keys.push(st.key);
 
     function defaultLine(key) {
@@ -151,15 +168,15 @@
     st.line = defaultLine(st.key);
 
     function pool() {
-      return all.filter(g => (st.opp === 'ALL' || g.opponent === st.opp) && (st.second === 'ALL' || sp.second.test(g, st.second)));
+      return all.filter(g => (st.opp === 'ALL' || g.opponent === st.opp) && (st.second === 'ALL' || sp.second.test(g, st.second)) && withoutTest(g));
     }
     function rangeGames(range) {
       const base = pool();
       if (range === 'l5') return base.slice(0, 5);
       if (range === 'l10') return base.slice(0, 10);
       if (range === 'l15') return base.slice(0, 15);
-      if (range === 'season') return all.filter(g => g.season === ctx.season && (st.opp === 'ALL' || g.opponent === st.opp));
-      if (range === 'h2h') return all.filter(g => g.opponent === ctx.opponent);
+      if (range === 'season') return all.filter(g => g.season === ctx.season && (st.opp === 'ALL' || g.opponent === st.opp) && withoutTest(g));
+      if (range === 'h2h') return all.filter(g => g.opponent === ctx.opponent && withoutTest(g));
       return base;
     }
 
@@ -171,8 +188,8 @@
     }
     // Opponent's run / pass defense for the selected tab. Rank 1 = fewest yards allowed.
     function defenseStrip() {
-      const d = ctx.oppDef, cfg = DEF[sport];
-      if (!cfg || !d || !ctx.opponent) return '';
+      const d = ctx.oppDef || {}, cfg = DEF[sport], game = gameCard();
+      if (!cfg || !ctx.opponent) return game ? '<div class="pc-defs">' + game + '</div>' : '';
       const of = d.of || cfg.of;
       const cells = (cfg.focus[st.key] || cfg.fallback).map(kind => {
         const rank = d[kind], pg = d[kind + 'Pg'];
@@ -182,9 +199,9 @@
         return '<div class="pc-def ' + tone + '"><span>' + esc(cfg.labels[kind]) + '</span>' +
           '<b>#' + rank + '<small> of ' + of + '</small></b><small>' + (pg != null ? pg + cfg.unit + ' · ' : '') + word + ' matchup</small></div>';
       }).join('');
-      if (!cells) return '';
+      if (!cells) return game ? '<div class="pc-defs">' + game + '</div>' : '';
       return '<div class="pc-defs"><div class="pc-def-opp">' + logo(sport, ctx.opponent, 'pc-def-logo') + '<span>vs ' + esc(ctx.opponent) + '</span>' +
-        (d.overall ? '<small>Points allowed #' + d.overall + '</small>' : '') + '</div>' + cells + '</div>';
+        (d.overall ? '<small>Points allowed #' + d.overall + '</small>' : '') + '</div>' + cells + game + '</div>';
     }
 
     // PP / UD buttons when both books post this market (line shopping).
@@ -193,6 +210,58 @@
       if (pp == null || ud == null) return '';
       return '<div class="pc-books" role="group" aria-label="Sportsbook">' + [['PrizePicks', pp], ['Underdog', ud]].map(([b, v]) =>
         '<button data-book="' + b + '" class="' + (b === book ? 'on' : '') + '" title="' + b + ' line">' + BOOK_SHORT[b] + ' <b>' + esc(v) + '</b></button>').join('') + '</div>';
+    }
+
+    // Game total (over/under), spread and both teams' pace.
+    function gameCard() {
+      const g = ctx.game; if (!g || (g.total == null && !g.teamPace)) return '';
+      const of = g.paceOf || (sport === 'NBA' ? 30 : 32);
+      const paceTxt = (abbr, rank) => rank ? '<span>' + logo(sport, abbr, 'pc-mini-logo') + esc(abbr) + ' #' + rank + '</span>' : '';
+      const fast = [g.teamPace, g.oppPace].filter(Boolean);
+      const tone = g.total == null ? 'avg' : fast.length && fast.every(r => r <= of / 3) ? 'soft' : fast.length && fast.every(r => r > of * 2 / 3) ? 'tough' : 'avg';
+      return '<div class="pc-def pc-game ' + tone + '"><span>Game</span><b>' + (g.total != null ? 'O/U ' + esc(g.total) : '—') + '</b>' +
+        '<small>' + (g.spread ? esc(g.spread) + ' · ' : '') + (fast.length ? 'Pace ' + paceTxt(p.team, g.teamPace) + ' ' + paceTxt(ctx.opponent, g.oppPace) + ' of ' + of : '') + '</small></div>';
+    }
+    // Opening line vs now for the selected book.
+    function moveHtml(market) {
+      const b = lineBook(market); if (!b) return '';
+      const pts = (p.line_moves || {})[b + '|' + market];
+      if (!pts || pts.length < 2) return '';
+      const open = Number(pts[0][1]), now = Number(pts[pts.length - 1][1]), diff = Math.round((now - open) * 10) / 10;
+      if (!diff) return '';
+      const when = new Date(pts[pts.length - 1][0]).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      return ' <span class="pc-move ' + (diff > 0 ? 'up' : 'down') + '" title="Moved at ' + esc(when) + '">' + (diff > 0 ? '▲' : '▼') + Math.abs(diff) + ' from ' + esc(open) + '</span>';
+    }
+    // Usage: last 5 vs season average, with an arrow when it moved 10%+.
+    function usageHtml() {
+      const season = all.filter(g => String(g.season) === String(ctx.season));
+      if (!season.length) return '';
+      const avg = (list, f) => { const v = list.map(g => g[f]).filter(x => x != null); return v.length ? v.reduce((a, b) => a + Number(b), 0) / v.length : null; };
+      const cells = sp.usage(p).map(([f, label, pct]) => {
+        const l5 = avg(season.slice(0, 5), f), full = avg(season, f);
+        if (l5 == null) return '';
+        const ch = full ? (l5 - full) / full : 0, dir = ch >= .1 ? 'up' : ch <= -.1 ? 'down' : '';
+        const fmtv = v => v == null ? '—' : round1(v) + (pct ? '%' : '');
+        return '<div class="' + dir + '"><span>' + esc(label) + '</span><b>' + fmtv(l5) + (dir ? '<i>' + (dir === 'up' ? '▲' : '▼') + '</i>' : '') + '</b><small>Season ' + fmtv(full) + '</small></div>';
+      }).join('');
+      return cells ? '<div class="pc-support pc-usage"><h5>Usage trend <small>last 5 games vs season</small></h5><div class="pc-support-row">' + cells + '</div></div>' : '';
+    }
+    // Injury boost: this stat with vs without each injured key teammate.
+    function boostHtml() {
+      if (!outList.length) return '';
+      const season = all.filter(g => sp.gameKey(g, ctx) != null);
+      const rows = outList.slice(0, 3).map(t => {
+        const wo = season.filter(g => t.keys.has(sp.gameKey(g, ctx))), w = season.filter(g => !t.keys.has(sp.gameKey(g, ctx)));
+        if (!wo.length) return '';
+        const sWo = summary(wo.map(g => statValue(g, st.key)), st.line), sW = summary(w.map(g => statValue(g, st.key)), st.line);
+        const diff = sW ? sWo.avg - sW.avg : null, tone = diff == null ? '' : diff > 0 ? 'up' : diff < 0 ? 'down' : '';
+        return '<div class="pc-boost-row"><div><b>Without ' + esc(t.name) + '</b> <span class="pc-boost-status">' + esc(t.status || 'Out') + '</span>' +
+          '<small>' + wo.length + ' game' + (wo.length > 1 ? 's' : '') + ': avg <b>' + round1(sWo.avg) + '</b>, over ' + st.line + ' in ' + sWo.pct + '%' +
+          (sW ? ' · with him: avg ' + round1(sW.avg) + ' (' + sW.n + 'g)' : '') + '</small></div>' +
+          (diff != null ? '<em class="' + tone + '">' + (diff > 0 ? '+' : '') + round1(diff) + '</em>' : '') +
+          '<button data-without="' + esc(t.id) + '" class="' + (st.without === t.id ? 'on' : '') + '">' + (st.without === t.id ? 'Show all games' : 'Show these games') + '</button></div>';
+      }).join('');
+      return rows ? '<div class="pc-boost"><h5>Injury boost <small>teammates out for this game</small></h5>' + rows + '</div>' : '';
     }
 
     function draw() {
@@ -238,7 +307,7 @@
           '</div>' +
           '<div class="pc-tabs">' + keys.map(k => '<button data-stat="' + k + '"' + (k === st.key ? ' class="on"' : '') + '>' + esc(STATS[k].tab) +
             (lines[STATS[k].market] != null ? '<span>' + esc(lines[STATS[k].market]) + '</span>' : '') + '</button>').join('') + '</div>' +
-          '<div class="pc-title"><h4>' + esc(meta.label) + '</h4><span class="pc-src">' + (posted != null ? esc(lineBook(meta.market)) + ' line ' + esc(posted) : st.key === 'tds' ? 'Over 0.5 = scored at least one TD' : 'No posted line · using L10 average') + '</span></div>' + defenseStrip() +
+          '<div class="pc-title"><h4>' + esc(meta.label) + '</h4><span class="pc-src">' + (posted != null ? esc(lineBook(meta.market)) + ' line ' + esc(posted) + moveHtml(meta.market) : st.key === 'tds' ? 'Over 0.5 = scored at least one TD' : 'No posted line · using L10 average') + '</span></div>' + defenseStrip() + boostHtml() +
           '<div class="pc-controls">' +
             '<div class="pc-line"><button data-step="-1" aria-label="Lower line">−</button><input id="pcLine" inputmode="decimal" value="' + st.line + '" aria-label="Line"><button data-step="1" aria-label="Raise line">+</button></div>' +
             bookSwitch(meta.market) +
@@ -248,6 +317,7 @@
           '</div>' +
           '<div class="pc-tiles">' + tiles + '</div>' +
           '<div class="pc-chart">' + chart + '</div>' +
+          usageHtml() +
           '<div class="pc-support"><h5>Supporting stats <small>average over the games shown</small></h5><div class="pc-support-row">' + support + '</div></div>' +
         '</div>';
     }
@@ -255,6 +325,7 @@
     host.onclick = e => {
       const t = e.target.closest('button'); if (!t) return;
       if (t.dataset.stat) { st.key = t.dataset.stat; st.line = defaultLine(st.key); }
+      else if (t.dataset.without != null) { st.without = st.without === t.dataset.without ? null : t.dataset.without; }
       else if (t.dataset.book) { setBook(t.dataset.book); st.line = defaultLine(st.key); }
       else if (t.dataset.range) st.range = t.dataset.range;
       else if (t.dataset.step) { const step = SMALL_STEP.has(st.key) ? .5 : 1; st.line = Math.max(0, round1(st.line + Number(t.dataset.step) * step)); }
