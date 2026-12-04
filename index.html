@@ -2339,7 +2339,7 @@ async function loadTop20HR(){await ensureHrModelData();
    const g=games.get(Number(x.gamePk));if(!g||Date.parse(g.gameDate)<=Date.now())return [];
    if(Number(opponentStarter(g,x.team.id)?.id)!==Number(x.starterId))return [];
    const active=rosters.get(x.team.id);if(!active||!active.has(Number(x.person.id)))return [];
-   const lineup=lineupInfo(lineups,x.team.id,x.person.id,g.gamePk);if(lineup.status==='out')return [];
+   const lineup=lineupInfo(lineups,x.team.id,x.person.id,g.gamePk);if(lineup.status!=='confirmed')return [];
    return [{...x,dailyResearch:true,gameDate:g.gameDate,lineup,lineupSpot:lineup.spot}];
   });
   const top=eligible(feed.top10||[]).sort((a,b)=>modelScoreForCandidate(b)-modelScoreForCandidate(a)),other=eligible(feed.underrated||[]);renderHrModelLeaderboard([...top,...other]);renderHrTrackerMini();
@@ -2349,8 +2349,8 @@ async function loadTop20HR(){await ensureHrModelData();
   const top3Root=document.getElementById('top3HrRows');
   if(top3Root)top3Root.innerHTML=leaders.length?leaders.map((x,i)=>renderHrListRow(x,i)).join(''):'<div class="empty">Waiting for confirmed lineups and sufficient matchup evidence.</div>';
   const heroRoot=document.getElementById('rpTopHrHero'),heroPick=leaders[0]||top[0];if(heroRoot&&heroPick){const s=modelScoreForCandidate(heroPick),q=heroPick.contactQuality||{},pp=heroPick.research?.pitcher||{},od=heroPick.bestHrOdds||heroPick.verifiedOdds||'—';heroRoot.innerHTML='<div class="rp-hero-kicker">👑 TOP HR PICK • #1 RESEARCH RANK</div><div class="rp-hero-body">'+playerAvatar(heroPick.person.fullName,heroPick.person.id)+'<div class="rp-hero-copy"><h3>'+esc(heroPick.person.fullName)+'</h3><p>'+esc(heroPick.team?.abbreviation||'')+' • vs '+esc(heroPick.starterName||'TBD')+' • Verified HR odds '+esc(od)+'</p><div class="rp-hero-signals"><span>BARREL '+(q.barrelRate==null?'—':Number(q.barrelRate).toFixed(1)+'%')+'</span><span>HARD HIT '+(q.hardHitRate==null?'—':Number(q.hardHitRate).toFixed(1)+'%')+'</span><span>P HR/9 '+(pp.hr9==null?'—':Number(pp.hr9).toFixed(2))+'</span><span>L10 HR '+(heroPick.recentHR??'—')+'</span></div></div><div class="rp-hero-score">'+Number(s).toFixed(1)+'<small>RALLO SCORE</small></div></div>'}
-  if(root)root.innerHTML=stamp+(top.map((x,i)=>renderHrListRow(x,i)).join('')||'<div class="empty">No researched Top 10 players remain eligible.</div>')+method;
-  if(under)under.innerHTML=stamp+(other.map((x,i)=>renderHrListRow(x,i,true)).join('')||'<div class="empty">No researched Underrated players remain eligible.</div>');
+  if(root)root.innerHTML=stamp+(top.map((x,i)=>renderHrListRow(x,i)).join('')||'<div class="empty">No researched Top 10 players are in a confirmed starting lineup yet. Lineups usually post 2–4 hours before first pitch.</div>')+method;
+  if(under)under.innerHTML=stamp+(other.map((x,i)=>renderHrListRow(x,i,true)).join('')||'<div class="empty">No researched Underrated players are in a confirmed starting lineup yet.</div>');
   state.hrBoardReady=true;state.hrBoardChecked=Date.now();window.researchFresh?.('hr',feed.checkedAt);
   if(lineups.unavailable)window.researchFailed?.('lineups');else window.researchFresh?.('lineups',Date.now());
  }catch(e){empty('Current slate or player status could not be verified. Please refresh; saved picks are withheld until checks succeed.');state.hrBoardReady=false;window.researchFailed?.('hr');}
@@ -2370,16 +2370,16 @@ function renderDailyBatterRanks(query=''){
  const q=String(query).trim().toLowerCase(),root=document.getElementById('dailyRankGames'),rows=state.dailyBatterRanks.filter(x=>!q||(x.name+' '+x.teamAbbr+' '+x.opponent).toLowerCase().includes(q));
  if(dailyRankView==='team'){
   const teams=new Map();for(const x of rows){if(!teams.has(x.teamAbbr))teams.set(x.teamAbbr,[]);teams.get(x.teamAbbr).push(x)}
-  root.innerHTML=[...teams.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([team,batters])=>'<section class="team-rank-section"><div class="team-rank-heading"><b>⚾ '+esc(team)+' HR RANK</b><span>'+batters.length+' BATTERS</span></div><div class="rank-batters">'+batters.sort((a,b)=>(a.teamRank||99)-(b.teamRank||99)).map(x=>dailyRankCard(x,true)).join('')+'</div></section>').join('')||'<div class="nfl-empty-note">No active batter matches that filter.</div>';
+  root.innerHTML=[...teams.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([team,batters])=>'<section class="team-rank-section"><div class="team-rank-heading"><b>⚾ '+esc(team)+' HR RANK</b><span>'+batters.length+' BATTERS</span></div><div class="rank-batters">'+batters.sort((a,b)=>(a.teamRank||99)-(b.teamRank||99)).map(x=>dailyRankCard(x,true)).join('')+'</div></section>').join('')||(q?'<div class="nfl-empty-note">No starting batter matches that filter.</div>':'<div class="nfl-empty-note">No confirmed starting lineups yet. Lineups usually post 2–4 hours before first pitch.</div>');
   return;
  }
  const groups=[];for(const game of state.games){const batters=rows.filter(x=>x.gamePk===game.gamePk);if(batters.length)groups.push({game,batters})}
  root.innerHTML=groups.map((group,gi)=>{const g=group.game,time=new Date(g.gameDate).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),away=g.teams.away.team.abbreviation||g.teams.away.team.name,home=g.teams.home.team.abbreviation||g.teams.home.team.name;
-  return '<details class="rank-game" '+(gi===0?'open':'')+'><summary><div>'+esc(away)+' @ '+esc(home)+'<small>'+esc(time)+' • '+esc(g.venue?.name||'Venue TBD')+'</small></div><span class="rank-game-count">'+group.batters.length+' BATTERS ▾</span></summary><div class="rank-batters">'+group.batters.map(x=>dailyRankCard(x,false)).join('')+'</div></details>'}).join('')||'<div class="nfl-empty-note">No active batter matches that filter.</div>';
+  return '<details class="rank-game" '+(gi===0?'open':'')+'><summary><div>'+esc(away)+' @ '+esc(home)+'<small>'+esc(time)+' • '+esc(g.venue?.name||'Venue TBD')+'</small></div><span class="rank-game-count">'+group.batters.length+' BATTERS ▾</span></summary><div class="rank-batters">'+group.batters.map(x=>dailyRankCard(x,false)).join('')+'</div></details>'}).join('')||(q?'<div class="nfl-empty-note">No starting batter matches that filter.</div>':'<div class="nfl-empty-note">No confirmed starting lineups yet. Lineups usually post 2–4 hours before first pitch.</div>');
 }
 function filterDailyRanks(query){renderDailyBatterRanks(query)}
 async function loadDailyBatterRanks(){
- const root=document.getElementById('dailyRankGames');if(state.dailyRanksReady){renderDailyBatterRanks(document.getElementById('dailyRankSearch').value);window.renderSleeperFinder?.();window.renderHrMatchupSpotlights?.();return}if(state.dailyRanksLoading)return;state.dailyRanksLoading=true;root.innerHTML='<div class="empty">Deep-ranking every active hitter across today’s slate…</div>';
+ const root=document.getElementById('dailyRankGames');if(state.dailyRanksReady){renderDailyBatterRanks(document.getElementById('dailyRankSearch').value);window.renderSleeperFinder?.();window.renderHrMatchupSpotlights?.();return}if(state.dailyRanksLoading)return;state.dailyRanksLoading=true;root.innerHTML='<div class="empty">Deep-ranking today’s confirmed starters…</div>';
  try{
   await ensureHrModelData();if(!state.weatherReady)await loadWeatherEdges();
   try{if(!state.hrOdds){const r=await fetch('data/hr-odds.json?d='+Date.now(),{cache:'no-store'});if(r.ok)state.hrOdds=await r.json()}}catch(e){}
@@ -2411,11 +2411,11 @@ async function loadDailyBatterRanks(){
    const score=clamp(raw,10,99);
    const breakdown={pitcher:Math.round(pitcherScore),pitchMatch:Math.round(pitchScore),contact:Math.round(contactScore),barrelWatch:Math.round(barrelWatch),airPower:Math.round(airPower),recentContact:Math.round(recentContactScore),pitcherDamage:Math.round(pitcherDamageScore),hotZoneFit:Math.round(hotZonePitchFit),environment:Math.round(envScore),lineup:Math.round(lineupScore),market:Math.round(marketScore),season:Math.round(seasonScore)};
    return {id:hitter.id,name:hitter.fullName,teamId:hitter.teamId,teamAbbr:hitter.teamAbbr,gamePk:g?.gamePk,opponent:opp?.abbreviation||opp?.name||'TBD',pitcher:starter?.fullName||'Starter TBD',venue,hr,ops:s.ops||null,slg:s.slugging||null,hr9:pp.hr9,lineupSpot,lineup,score,modelScore:score,weather,barrelRate:q.barrelRate??null,hardHitRate:q.hardHitRate??null,exitVelocity:q.exitVelocity??null,pitchMatch:mix.label,bestHrOdds:odds?.bestOdds||null,bestHrBook:odds?.bestBookName||null,breakdown};
-  }).filter(x=>x.lineup.status!=='out'&&isUpcomingResearchGame(state.games.find(g=>Number(g.gamePk)===Number(x.gamePk)))).sort((a,b)=>b.score-a.score);
+  }).filter(x=>x.lineup.status==='confirmed'&&isUpcomingResearchGame(state.games.find(g=>Number(g.gamePk)===Number(x.gamePk)))).sort((a,b)=>b.score-a.score);
   ranked.forEach((x,i)=>x.rank=i+1);
   const teamBuckets=new Map();for(const x of ranked){if(!teamBuckets.has(x.teamId))teamBuckets.set(x.teamId,[]);teamBuckets.get(x.teamId).push(x)}
   for(const arr of teamBuckets.values())arr.sort((a,b)=>b.score-a.score).forEach((x,i)=>x.teamRank=i+1);
-  state.dailyBatterRanks=ranked;state.dailyRanksReady=true;renderReferenceHomeCards();renderHrModelLeaderboard(ranked);window.researchFresh?.('ranks',Date.now());document.getElementById('batterRankStamp').textContent=ranked.length+' hitters deep-ranked';renderDailyBatterRanks();window.renderSleeperFinder?.();window.renderHrMatchupSpotlights?.();
+  state.dailyBatterRanks=ranked;state.dailyRanksReady=true;renderReferenceHomeCards();renderHrModelLeaderboard(ranked);window.researchFresh?.('ranks',Date.now());document.getElementById('batterRankStamp').textContent=ranked.length+' confirmed starters ranked';renderDailyBatterRanks();window.renderSleeperFinder?.();window.renderHrMatchupSpotlights?.();
  }catch(e){root.innerHTML='<div class="nfl-empty-note">Daily batter rankings are temporarily unavailable. Please refresh in a few minutes.</div>'}
  state.dailyRanksLoading=false;
 }
@@ -2533,7 +2533,7 @@ function filteredNFLPlayers(query=''){
 }
 function renderNFLPlayerResults(query=''){
  const rows=filteredNFLPlayers(query),root=document.getElementById('nflPlayerResults');
- document.getElementById('nflPlayerCount').textContent=state.nfl.players.length+' players';
+ document.getElementById('nflPlayerCount').textContent=state.nfl.players.length+(state.nfl.depthChart?.status==='available'?' starters':' players');
  root.innerHTML=rows.length?rows.map(nflPlayerCard).join(''):'<div class="nfl-empty-note">No active player matches that search.</div>';
 }
 function searchNFLPlayers(query){renderNFLPlayerResults(query)}
@@ -2668,7 +2668,7 @@ function renderNFL(){
 }
 async function loadNFL(force=false){
  if(state.nflLoaded&&!force){renderNFL();return}
- try{const response=await fetch(`data/nfl.json?d=${Date.now()}`);if(!response.ok)throw new Error(response.status);const data=await response.json();state.nfl={games:data.games||[],remainingWeeks:data.remaining_weeks||[],prizepicksFeed:data.prizepicks_feed||null,teams:data.teams||[],players:data.players||[],season:data.season,updatedAt:data.updated_at};state.nflLoaded=true;window.researchFresh?.('nfl',data.updated_at);renderNFL();if(state.nflCurrentPlayer)openNFLPlayer(state.nflCurrentPlayer,false)}catch(e){window.researchFailed?.('nfl');['nflMatchups','nflMoneylines','nflRankGrid','nflRankQuick','nflStandings','nflPlayerResults'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='<div class="nfl-empty-note">NFL research is temporarily unavailable. Please refresh in a few minutes.</div>'})}
+ try{const response=await fetch(`data/nfl.json?d=${Date.now()}`);if(!response.ok)throw new Error(response.status);const data=await response.json();state.nfl={games:data.games||[],remainingWeeks:data.remaining_weeks||[],prizepicksFeed:data.prizepicks_feed||null,teams:data.teams||[],players:(data.players||[]).filter(p=>data.depth_chart?.status!=='available'||p.starter),depthChart:data.depth_chart||null,season:data.season,updatedAt:data.updated_at};state.nflLoaded=true;window.researchFresh?.('nfl',data.updated_at);renderNFL();if(state.nflCurrentPlayer)openNFLPlayer(state.nflCurrentPlayer,false)}catch(e){window.researchFailed?.('nfl');['nflMatchups','nflMoneylines','nflRankGrid','nflRankQuick','nflStandings','nflPlayerResults'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='<div class="nfl-empty-note">NFL research is temporarily unavailable. Please refresh in a few minutes.</div>'})}
 }
 async function renderStrikeoutBoard(){
  const root=document.getElementById('strikeoutRows');if(!root)return;
@@ -2889,6 +2889,7 @@ document.addEventListener('click',function(e){const b=e.target.closest('#rpBotto
 <link rel="stylesheet" href="nba-props.css?v=1">
 <script src="nba-props.js?v=1"></script>
 <script src="nba-live.js?v=1"></script>
+<link rel="stylesheet" href="sportsbook.css?v=6">
 </body>
 </html>
 

@@ -17,6 +17,36 @@ ESPN_SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/sc
 ESPN_STANDINGS = "https://site.api.espn.com/apis/v2/sports/football/nfl/standings"
 ODDS = "https://api.the-odds-api.com/v4/sports/americanfootball_nfl/odds/"
 NFLVERSE_GAMES = "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv"
+NFLVERSE_DEPTH_CHARTS = (
+    "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_{season}.csv"
+)
+# Offensive starters on the depth chart: QB1, RB1, TE1 and the top three WRs.
+STARTER_DEPTH = {"QB": 1, "RB": 1, "TE": 1, "WR": 3}
+
+
+def load_depth_chart_starters(season):
+    """Return {gsis_id: depth_rank} for the latest published depth chart, or None."""
+    url = NFLVERSE_DEPTH_CHARTS.format(season=season)
+    request = urllib.request.Request(url, headers={"User-Agent": "RalloPicks/1.0"})
+    try:
+        with urllib.request.urlopen(request, timeout=120) as response:
+            latest_dt, latest_rows = "", []
+            for row in csv.DictReader(io.TextIOWrapper(response, encoding="utf-8")):
+                stamp = row.get("dt") or ""
+                if stamp > latest_dt:
+                    latest_dt, latest_rows = stamp, []
+                if stamp == latest_dt and row.get("pos_abb") in STARTER_DEPTH:
+                    latest_rows.append(row)
+    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, csv.Error) as error:
+        print(f"Depth chart unavailable: {error}")
+        return None, None
+    starters = {}
+    for row in latest_rows:
+        rank = int(number(row.get("pos_rank"), 99))
+        player_id = row.get("gsis_id")
+        if player_id and rank <= STARTER_DEPTH[row["pos_abb"]]:
+            starters[player_id] = min(rank, starters.get(player_id, 99))
+    return (starters or None), latest_dt
 
 
 def get_json(url, params=None):
@@ -282,6 +312,16 @@ try:
 except (urllib.error.HTTPError, urllib.error.URLError):
     weekly_rows = []
 
+depth_starters, depth_updated = load_depth_chart_starters(season)
+depth_status = {"status": "unavailable", "updated_at": depth_updated, "starters": 0}
+if depth_starters:
+    players = [player for player in players if player["id"] in depth_starters]
+    for player in players:
+        player["starter"] = True
+        player["depth_rank"] = depth_starters[player["id"]]
+    depth_status = {"status": "available", "updated_at": depth_updated, "starters": len(players)}
+print(f"Depth chart: {depth_status}")
+
 players_by_id = {player["id"]: player for player in players}
 for row in weekly_rows:
     if row.get("season_type") not in {"REG", "Regular", None, ""}:
@@ -445,6 +485,7 @@ OUT.write_text(json.dumps({
     "games": games,
     "remaining_weeks": remaining_weeks,
     "prizepicks_feed": feed_status,
+    "depth_chart": depth_status,
     "teams": teams,
     "players": players,
 }, indent=2), encoding="utf-8")

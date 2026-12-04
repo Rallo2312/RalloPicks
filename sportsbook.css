@@ -1,0 +1,386 @@
+/* RalloPicks: clean dark sportsbook theme.
+   Loaded last, so it overrides the older layered styles in index.html.
+   One accent color (green), flat surfaces, no glows or gradients. */
+
+:root,
+html body:not(#sb-x),
+html body:not(#sb-x)[data-platform] {
+  --sb-bg: #0b0d10;
+  --sb-surface: #14171c;
+  --sb-surface-2: #1b1f26;
+  --sb-surface-3: #232833;
+  --sb-border: #262b35;
+  --sb-border-strong: #343a47;
+  --sb-text: #f2f4f7;
+  --sb-muted: #8b93a1;
+  --sb-accent: #22d36b;
+  --sb-accent-ink: #04140a;
+  --sb-accent-soft: rgba(34, 211, 107, .12);
+  --sb-red: #ff5c5c;
+  --sb-amber: #f5b83d;
+  --sb-radius: 12px;
+  --sb-font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* Map the site's older variables onto the new palette. */
+  --bg: var(--sb-bg) !important;
+  --panel: var(--sb-surface) !important;
+  --card: var(--sb-surface-2) !important;
+  --card2: var(--sb-surface) !important;
+  --text: var(--sb-text) !important;
+  --ink: var(--sb-text) !important;
+  --muted: var(--sb-muted) !important;
+  --line: var(--sb-border) !important;
+  --green: var(--sb-accent) !important;
+  --yellow: var(--sb-accent) !important;
+  --red: var(--sb-red) !important;
+  --blue: var(--sb-accent) !important;
+  --purple: var(--sb-accent) !important;
+  --orange: var(--sb-amber) !important;
+  --rp-bg: var(--sb-bg) !important;
+  --rp-panel: var(--sb-surface) !important;
+  --rp-panel2: var(--sb-surface-2) !important;
+  --rp-accent: var(--sb-accent) !important;
+  --rp-accent2: var(--sb-accent) !important;
+  --rp-hot: var(--sb-accent) !important;
+  --rp-mint: var(--sb-accent) !important;
+  --rp-amber: var(--sb-amber) !important;
+  --rp-red: var(--sb-red) !important;
+  --rp-text: var(--sb-text) !important;
+  --rp-muted: var(--sb-muted) !important;
+  --rp-border: var(--sb-border) !important;
+  color-scheme: dark;
+}
+
+html body:not(#sb-x) {
+  background: var(--sb-bg) !important;
+  background-image: none !important;
+  color: var(--sb-text) !important;
+  font-family: var(--sb-font) !important;
+  -webkit-font-smoothing: antialiased;
+}
+html body:not(#sb-x) * { font-family: var(--sb-font) !important; letter-spacing: normal; }
+html body:not(#sb-x)::before, html body:not(#sb-x)::after { display: none !important; }
+
+html body:not(#sb-x) .app,
+html body:not(#sb-x) main,
+html body:not(#sb-x) .layout {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* Dashboard quick links */
+html body:not(#sb-x) .rp-dash-actions button,
+html body:not(#sb-x) .rp-dash-actions a {
+  background: var(--sb-surface) !important;
+  border: 1px solid var(--sb-border) !important;
+  color: var(--sb-text) !important;
+  border-radius: var(--sb-radius) !important;
+}
+html body:not(#sb-x) .rp-dash-actions button:hover,
+html body:not(#sb-x) .rp-dash-actions a:hover { border-color: var(--sb-accent) !important; }
+
+/* ---------- Surfaces: flatten every card, panel and hero ---------- */
+html body:not(#sb-x) .panel,
+html body:not(#sb-x) section[class*="panel"],
+html body:not(#sb-x) [class*="-card"],
+html body:not(#sb-x) [class*="card-"],
+html body:not(#sb-x) [class*="hero"],
+html body:not(#sb-x) [class*="tile"],
+html body:not(#sb-x) article,
+html body:not(#sb-x) details,
+html body:not(#sb-x) .board > section,
+html body:not(#sb-x) .note-box,
+html body:not(#sb-x) .rp-dashboard-v2 > *,
+html body:not(#sb-x) .home-prop-lab,
+html body:not(#sb-x) .membership-bar,
+html body:not(#sb-x) .locked-dashboard,
+html body:not(#sb-x) #nbaLivePanel,
+html body:not(#sb-x) #ralloNbaProps .nba-panel {
+  background: var(--sb-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--sb-border) !important;
+  border-radius: var(--sb-radius) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+/* Cards inside cards sit one step lighter. */
+html body:not(#sb-x) :is(.panel, article, details, [class*="-card"], [class*="hero"]) :is(article, [class*="-card"], [class*="tile"], .metric, .mini, .matchup-stat, .bvp-stat, .rp-model-stat, .rp-lab-cell, .nl-card, .nl-row) {
+  background: var(--sb-surface-2) !important;
+  background-image: none !important;
+  border-color: var(--sb-border) !important;
+  box-shadow: none !important;
+}
+
+/* Headers and label rows inside cards are not boxes of their own. */
+html body:not(#sb-x) [class*="-head"]:not(.topbar),
+html body:not(#sb-x) [class*="card-head"],
+html body:not(#sb-x) [class*="-title"] {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* ---------- Typography ---------- */
+html body:not(#sb-x) h1, html body:not(#sb-x) h2, html body:not(#sb-x) h3, html body:not(#sb-x) h4 {
+  color: var(--sb-text) !important;
+  font-weight: 750 !important;
+  letter-spacing: -.01em !important;
+  text-shadow: none !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html body:not(#sb-x) .section-title h2,
+html body:not(#sb-x) .rallo-picker-head h2,
+html body:not(#sb-x) .home-prop-lab-head h2 {
+  font-size: clamp(22px, 2.4vw, 30px) !important;
+  font-weight: 750 !important;
+  color: var(--sb-text) !important;
+}
+html body:not(#sb-x) small,
+html body:not(#sb-x) .tiny,
+html body:not(#sb-x) .sub,
+html body:not(#sb-x) .nl-sub,
+html body:not(#sb-x) .nl-muted,
+html body:not(#sb-x) .hr-list-note { color: var(--sb-muted) !important; }
+html body:not(#sb-x) a { color: var(--sb-accent); }
+
+/* Small uppercase labels ("MLB • LIVE RESEARCH", "HOME RUNS") */
+html body:not(#sb-x) .rp-dash-hero small,
+html body:not(#sb-x) .hr-hub-section-label,
+html body:not(#sb-x) .rp-card-head small,
+html body:not(#sb-x) .analytics-title {
+  color: var(--sb-accent) !important;
+  letter-spacing: .08em !important;
+  font-weight: 700 !important;
+}
+
+/* ---------- Top bar ---------- */
+html body:not(#sb-x) .topbar {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 50 !important;
+  background: rgba(11, 13, 16, .92) !important;
+  background-image: none !important;
+  backdrop-filter: blur(10px) !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--sb-border) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+html body:not(#sb-x) .brand h1 { font-size: 22px !important; font-weight: 800 !important; color: var(--sb-text) !important; }
+html body:not(#sb-x) .brand h1 em { color: var(--sb-accent) !important; font-style: normal !important; }
+html body:not(#sb-x) .brand-logo {
+  background: var(--sb-accent) !important;
+  background-image: none !important;
+  color: var(--sb-accent-ink) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+html body:not(#sb-x) .brand-logo span { color: var(--sb-accent-ink) !important; font-weight: 900 !important; }
+
+/* Search */
+html body:not(#sb-x) input,
+html body:not(#sb-x) select,
+html body:not(#sb-x) textarea,
+html body:not(#sb-x) .header-search {
+  background: var(--sb-surface-2) !important;
+  background-image: none !important;
+  color: var(--sb-text) !important;
+  border: 1px solid var(--sb-border-strong) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+html body:not(#sb-x) input::placeholder, html body:not(#sb-x) textarea::placeholder { color: var(--sb-muted) !important; }
+html body:not(#sb-x) input:focus, html body:not(#sb-x) select:focus, html body:not(#sb-x) textarea:focus {
+  outline: none !important;
+  border-color: var(--sb-accent) !important;
+  box-shadow: 0 0 0 3px var(--sb-accent-soft) !important;
+}
+html body:not(#sb-x) .header-search-wrap,
+html body:not(#sb-x) .rp-global-search { background: none !important; border: 0 !important; box-shadow: none !important; }
+
+/* Sport and platform switches: segmented control */
+html body:not(#sb-x) .sport-switch,
+html body:not(#sb-x) .platform-switch {
+  background: var(--sb-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--sb-border) !important;
+  border-radius: 999px !important;
+  padding: 4px !important;
+  box-shadow: none !important;
+}
+html body:not(#sb-x) .sport-switch button,
+html body:not(#sb-x) .platform-switch button {
+  background: transparent !important;
+  background-image: none !important;
+  color: var(--sb-muted) !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  font-weight: 700 !important;
+}
+html body:not(#sb-x) .sport-switch button:hover,
+html body:not(#sb-x) .platform-switch button:hover { color: var(--sb-text) !important; }
+html body:not(#sb-x) .sport-switch button.active,
+html body:not(#sb-x) .platform-switch button.active {
+  background: var(--sb-accent) !important;
+  color: var(--sb-accent-ink) !important;
+}
+
+/* Section nav: tabs with an underline */
+html body:not(#sb-x) .nav,
+html body:not(#sb-x) .app-main-nav {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--sb-border) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+html body:not(#sb-x) .nav button {
+  background: transparent !important;
+  background-image: none !important;
+  color: var(--sb-muted) !important;
+  border: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-weight: 700 !important;
+  letter-spacing: .02em !important;
+}
+html body:not(#sb-x) .nav button:hover { color: var(--sb-text) !important; }
+html body:not(#sb-x) .nav button.active {
+  color: var(--sb-text) !important;
+  border-bottom-color: var(--sb-accent) !important;
+}
+
+/* ---------- Buttons ---------- */
+html body:not(#sb-x) button:not(.nav button):not(.sport-switch button):not(.platform-switch button) {
+  box-shadow: none !important;
+  background-image: none !important;
+}
+html body:not(#sb-x) .pill-btn,
+html body:not(#sb-x) .tier-btn,
+html body:not(#sb-x) .range-tabs button,
+html body:not(#sb-x) .nl-tabs button,
+html body:not(#sb-x) .nl-actions button,
+html body:not(#sb-x) .clear-saved,
+html body:not(#sb-x) .account-link,
+html body:not(#sb-x) .manage-link {
+  background: var(--sb-surface-2) !important;
+  color: var(--sb-text) !important;
+  border: 1px solid var(--sb-border-strong) !important;
+  border-radius: 999px !important;
+}
+html body:not(#sb-x) .pill-btn.active,
+html body:not(#sb-x) .tier-btn.active,
+html body:not(#sb-x) .range-tabs button.active,
+html body:not(#sb-x) .nl-tabs button.active,
+html body:not(#sb-x) .nl-actions button.primary,
+html body:not(#sb-x) .locked-dashboard button,
+html body:not(#sb-x) button[type="submit"] {
+  background: var(--sb-accent) !important;
+  color: var(--sb-accent-ink) !important;
+  border-color: var(--sb-accent) !important;
+}
+
+/* ---------- Status pills and tags ---------- */
+html body:not(#sb-x) .rp-dash-live,
+html body:not(#sb-x) .rp-health-pill,
+html body:not(#sb-x) .lineup-tag,
+html body:not(#sb-x) .factor-chip {
+  background: var(--sb-surface-3) !important;
+  color: var(--sb-text) !important;
+  border: 1px solid var(--sb-border-strong) !important;
+  box-shadow: none !important;
+}
+html body:not(#sb-x) .rp-dash-live,
+html body:not(#sb-x) .rp-health-pill.live,
+html body:not(#sb-x) .lineup-tag.confirmed {
+  background: var(--sb-accent-soft) !important;
+  color: var(--sb-accent) !important;
+  border-color: rgba(34, 211, 107, .35) !important;
+}
+html body:not(#sb-x) .lineup-tag.pending,
+html body:not(#sb-x) .rp-health-pill.pending {
+  background: rgba(245, 184, 61, .1) !important;
+  color: var(--sb-amber) !important;
+  border-color: rgba(245, 184, 61, .3) !important;
+}
+html body:not(#sb-x) .lineup-tag.out { background: rgba(255, 92, 92, .1) !important; color: var(--sb-red) !important; border-color: rgba(255, 92, 92, .3) !important; }
+
+/* Scores and numbers read as the accent. */
+html body:not(#sb-x) .rp-hero-score,
+html body:not(#sb-x) .rp-ufc-score,
+html body:not(#sb-x) .nl-line,
+html body:not(#sb-x) .nba-score,
+html body:not(#sb-x) .hit-rate { color: var(--sb-accent) !important; text-shadow: none !important; }
+
+/* Empty states */
+html body:not(#sb-x) .empty,
+html body:not(#sb-x) .nfl-empty-note,
+html body:not(#sb-x) .nl-empty,
+html body:not(#sb-x) .nba-empty,
+html body:not(#sb-x) .home-lab-placeholder {
+  background: var(--sb-surface-2) !important;
+  background-image: none !important;
+  border: 1px dashed var(--sb-border-strong) !important;
+  border-radius: var(--sb-radius) !important;
+  color: var(--sb-muted) !important;
+}
+
+/* NBA desk keeps its layout but uses the theme. */
+html body:not(#sb-x) #nbaLivePanel h3,
+html body:not(#sb-x) .nba-hero h2 { color: var(--sb-text) !important; }
+html body:not(#sb-x) .nl-tag { color: var(--sb-accent) !important; }
+
+/* Footer legal strip */
+html body:not(#sb-x) footer,
+html body:not(#sb-x) .legal-links,
+html body:not(#sb-x) [class*="legal"] {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* Scrollbars */
+html body:not(#sb-x) ::-webkit-scrollbar { width: 10px; height: 10px; }
+html body:not(#sb-x) ::-webkit-scrollbar-thumb { background: var(--sb-surface-3); border-radius: 10px; }
+html body:not(#sb-x) ::-webkit-scrollbar-track { background: transparent; }
+
+@media (max-width: 760px) {
+  html body:not(#sb-x) .topbar { padding-left: 12px !important; padding-right: 12px !important; }
+  html body:not(#sb-x) .nav { overflow-x: auto !important; display: flex !important; flex-wrap: nowrap !important; gap: 4px !important; scrollbar-width: none; }
+  html body:not(#sb-x) .nav::-webkit-scrollbar { display: none; }
+  html body:not(#sb-x) .nav button { flex: 0 0 auto !important; width: auto !important; white-space: nowrap !important; padding: 12px 12px !important; }
+}
+
+/* NFL / MLB reference player rows */
+html body:not(#sb-x) .reference-player-list { background: transparent !important; }
+html body:not(#sb-x) .reference-prop-box,
+html body:not(#sb-x) .reference-side {
+  background: var(--sb-surface-2) !important;
+  background-image: none !important;
+  border: 1px solid var(--sb-border) !important;
+  box-shadow: none !important;
+}
+html body:not(#sb-x) .reference-side.over {
+  background: var(--sb-accent-soft) !important;
+  border-color: rgba(34, 211, 107, .4) !important;
+}
+html body:not(#sb-x) .reference-ring { --sb-ring: var(--sb-accent); }
+html body:not(#sb-x) .reference-metrics > div {
+  background: var(--sb-surface-2) !important;
+  border: 1px solid var(--sb-border) !important;
+  box-shadow: none !important;
+}
+html body:not(#sb-x) .legal-links button,
+html body:not(#sb-x) .legal-links a {
+  background: transparent !important;
+  color: var(--sb-muted) !important;
+  border: 1px solid var(--sb-border) !important;
+  border-radius: 999px !important;
+}
+html body:not(#sb-x) .legal-links button:hover,
+html body:not(#sb-x) .legal-links a:hover { color: var(--sb-text) !important; }

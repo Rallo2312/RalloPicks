@@ -4,6 +4,9 @@
   const PRIZEPICKS_URL = 'https://api.prizepicks.com/projections?league_id=7&per_page=250&single_stat=true&include=new_player,league';
   const ESPN_SCOREBOARD = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard';
   const ESPN_INJURIES = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries';
+  const ESPN_NBA = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba';
+  const normName = v => String(v || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\b(jr|sr|ii|iii|iv)\b/g,'').replace(/[^a-z0-9]/g,'');
+  const OUT_STATUS = /\b(out|doubtful|suspended)\b/i;
   const esc = value => String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const localDate = () => {
     const d = new Date();
@@ -42,7 +45,7 @@
   document.head.appendChild(style);
 
   let activeTab = 'props';
-  let latest = { props: [], games: [], injuries: [], errors: [] };
+  let latest = { props: [], games: [], injuries: [], starters: [], errors: [] };
   let loadedAt = null;
   const playerMap = included => {
     const map = {};
@@ -87,7 +90,7 @@
       const home = comps.find(c=>c.homeAway==='home') || comps[0] || {};
       const away = comps.find(c=>c.homeAway==='away') || comps[1] || {};
       const status = event.status && event.status.type ? event.status.type.shortDetail || event.status.type.description : 'Scheduled';
-      return {name:(away.team?.abbreviation || away.team?.displayName || 'Away')+' @ '+(home.team?.abbreviation || home.team?.displayName || 'Home'), detail:status, time:fmtTime(event.date), completed:!!event.status?.type?.completed};
+      return {id:event.id, state:event.status?.type?.state || 'pre', teams:[away,home].map(c=>({id:c.team?.id, abbr:c.team?.abbreviation || c.team?.displayName || ''})).filter(t=>t.id), name:(away.team?.abbreviation || away.team?.displayName || 'Away')+' @ '+(home.team?.abbreviation || home.team?.displayName || 'Home'), detail:status, time:fmtTime(event.date), completed:!!event.status?.type?.completed};
     });
   }
   function parseInjuries(json) {
@@ -98,22 +101,52 @@
       const status = entry.status || entry.type?.description || entry.details || entry.injuryStatus || '';
       const name = athlete.displayName || athlete.fullName || athlete.name || '';
       const team = entry.team?.abbreviation || athlete.team?.abbreviation || '';
-      if (name) out.push({name,team,status:String(status || 'Status not listed')});
+      if (name && !Array.isArray(entry.injuries)) out.push({name,team,status:String(status || 'Status not listed')});
+      (entry.injuries || []).forEach(i=>{const a=i.athlete||{};const n=a.displayName||a.fullName;if(n)out.push({name:n,team:entry.abbreviation||a.team?.abbreviation||entry.displayName||'',status:String(i.status||i.type?.description||'Status not listed')})});
       (entry.athletes || []).forEach(a=>{const n=a.displayName||a.fullName||a.name;if(n)out.push({name:n,team:entry.team?.abbreviation||'',status:String(a.status||a.injuryStatus||status||'Status not listed')})});
     });
     const seen = new Set();
-    return out.filter(x=>{const k=x.name+'|'+x.team+'|'+x.status;if(seen.has(k))return false;seen.add(k);return true;}).slice(0,30);
+    return out.filter(x=>{if(!x.name||x.name===x.team)return false;const k=x.name+'|'+x.team+'|'+x.status;if(seen.has(k))return false;seen.add(k);return true;});
   }
   async function getJSON(url, options={}) {
     const response = await fetch(url, {cache:'no-store', ...options});
     if (!response.ok) throw new Error('HTTP '+response.status);
     return response.json();
   }
+  // Starters from an ESPN box score: [{name, team}] for one team or both.
+  function boxStarters(summary, teamId) {
+    const out = [];
+    (summary?.boxscore?.players || []).forEach(side => {
+      if (teamId && String(side.team?.id) !== String(teamId)) return;
+      (side.statistics || []).forEach(group => (group.athletes || []).forEach(a => {
+        if (a.starter && a.athlete?.displayName) out.push({name:a.athlete.displayName, team:side.team?.abbreviation || ''});
+      }));
+    });
+    return out;
+  }
+  async function lastGameStarters(team) {
+    const sched = await getJSON(ESPN_NBA+'/teams/'+team.id+'/schedule');
+    const done = (sched.events || []).filter(e => e.competitions?.[0]?.status?.type?.completed).sort((a,b) => String(b.date).localeCompare(String(a.date)));
+    if (!done.length) return [];
+    return boxStarters(await getJSON(ESPN_NBA+'/summary?event='+done[0].id), team.id);
+  }
+  // Tipped-off games use the real box score. Upcoming games use who started the
+  // team's last game, minus anyone on the injury report as out or doubtful.
+  async function loadStarters(games, injuries) {
+    const ruledOut = new Set(injuries.filter(i => OUT_STATUS.test(i.status)).map(i => normName(i.name)));
+    const results = await Promise.allSettled(games.flatMap(g => {
+      if (g.state !== 'pre') return [getJSON(ESPN_NBA+'/summary?event='+g.id).then(s => boxStarters(s).map(p => ({...p, game:g.name, confirmed:true})))];
+      return g.teams.map(t => lastGameStarters(t).then(list => list.map(p => ({...p, team:t.abbr || p.team, game:g.name, confirmed:false}))));
+    }));
+    const failed = results.filter(r => r.status === 'rejected').length;
+    const starters = results.flatMap(r => r.status === 'fulfilled' ? r.value : []).filter(p => p.confirmed || !ruledOut.has(normName(p.name)));
+    return {starters, failed};
+  }
   function mountPanel(root) {
     if (document.getElementById('nbaLivePanel')) return;
     const panel = document.createElement('section');
     panel.id = 'nbaLivePanel';
-    panel.innerHTML = '<div class="nl-head"><div><h3>⚡ Live NBA Data Desk</h3><div class="nl-sub">PrizePicks projections · ESPN schedule · injury feed, when available</div></div><div class="nl-actions"><button class="primary" id="nbaLiveRefresh">↻ Refresh data</button></div></div><div id="nbaLiveStatus" class="nl-status">Connecting to public data feeds…</div><div class="nl-tabs"><button data-nltab="props" class="active">PrizePicks Lines</button><button data-nltab="games">Today’s Games</button><button data-nltab="injuries">Injuries</button></div><div id="nbaLiveContent"></div><div class="nl-status">Live lines are displayed as source data, not as picks. The Rallo Score still needs verified player logs, minutes/role context, and matchup analysis before it can make a research-based ranking.</div>';
+    panel.innerHTML = '<div class="nl-head"><div><h3>⚡ Live NBA Data Desk</h3><div class="nl-sub">PrizePicks projections · ESPN schedule · injury feed, when available</div></div><div class="nl-actions"><button class="primary" id="nbaLiveRefresh">↻ Refresh data</button></div></div><div id="nbaLiveStatus" class="nl-status">Connecting to public data feeds…</div><div class="nl-tabs"><button data-nltab="props" class="active">Starter Props</button><button data-nltab="starters">Today’s Starters</button><button data-nltab="games">Today’s Games</button><button data-nltab="injuries">Injuries</button></div><div id="nbaLiveContent"></div><div class="nl-status">Live lines are displayed as source data, not as picks. The Rallo Score still needs verified player logs, minutes/role context, and matchup analysis before it can make a research-based ranking.</div>';
     const hero = root.querySelector('.nba-hero');
     if (hero) hero.after(panel); else root.prepend(panel);
     panel.querySelectorAll('[data-nltab]').forEach(button=>button.addEventListener('click',()=>{activeTab=button.dataset.nltab;panel.querySelectorAll('[data-nltab]').forEach(b=>b.classList.toggle('active',b===button));renderPanel();}));
@@ -126,12 +159,22 @@
     if (!host || !status) return;
     const available = [];
     if (latest.props.length) available.push('PrizePicks '+latest.props.length+' props');
+    if (latest.starters.length) available.push(latest.starters.length+' starters');
     if (latest.games.length) available.push(latest.games.length+' games');
     if (latest.injuries.length) available.push(latest.injuries.length+' injury entries');
     status.textContent = (loadedAt ? 'Updated '+loadedAt.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+' · ' : '') + (available.join(' · ') || 'No feeds returned data yet.') + (latest.errors.length ? ' · '+latest.errors.join(' / ') : '');
     if (activeTab === 'props') {
-      const rows = latest.props.slice(0,60);
-      host.innerHTML = rows.length ? '<div class="nl-grid">'+rows.map(p=>'<article class="nl-card"><div class="nl-player">'+esc(p.player)+'</div><div class="nl-market">'+esc(p.team ? p.team+' · ' : '')+esc(p.market)+'</div><div class="nl-line">'+esc(p.line)+'</div><div class="nl-tag">PrizePicks source line</div></article>').join('')+'</div>' : '<div class="nl-empty">Live PrizePicks lines could not be loaded in this browser session. Use the manual prop form below and enter only lines you can verify in the PrizePicks app. A blocked public endpoint is not treated as a zero line.</div>';
+      const starterNames = new Set(latest.starters.map(p => normName(p.name)));
+      const rows = latest.props.filter(p => starterNames.has(normName(p.player))).slice(0,60);
+      if (latest.props.length && !latest.starters.length) {
+        host.innerHTML = '<div class="nl-empty">Props loaded, but today’s starters could not be verified yet, so no lines are shown. Refresh closer to tip-off.</div>';
+        return;
+      }
+      host.innerHTML = rows.length ? '<div class="nl-grid">'+rows.map(p=>'<article class="nl-card"><div class="nl-player">'+esc(p.player)+'</div><div class="nl-market">'+esc(p.team ? p.team+' · ' : '')+esc(p.market)+'</div><div class="nl-line">'+esc(p.line)+'</div><div class="nl-tag">'+(latest.starters.find(s=>normName(s.name)===normName(p.player))?.confirmed?'✓ Confirmed starter':'◷ Projected starter')+'</div></article>').join('')+'</div>' : '<div class="nl-empty">Live PrizePicks lines could not be loaded in this browser session. Use the manual prop form below and enter only lines you can verify in the PrizePicks app. A blocked public endpoint is not treated as a zero line.</div>';
+    } else if (activeTab === 'starters') {
+      const byGame = new Map();
+      latest.starters.forEach(p => { if (!byGame.has(p.game)) byGame.set(p.game, []); byGame.get(p.game).push(p); });
+      host.innerHTML = byGame.size ? '<div class="nl-list">'+[...byGame.entries()].map(([game, list]) => '<div class="nl-row"><strong>'+esc(game)+'</strong><span class="nl-muted">'+list.map(p => esc(p.name)+' ('+esc(p.team)+')'+(p.confirmed?' ✓':'')).join(' · ')+'</span></div>').join('')+'</div><div class="nl-sub">✓ = confirmed from the live box score. Others started their team’s last game and are not listed as out or doubtful.</div>' : '<div class="nl-empty">No starters available yet for today’s games. Refresh closer to tip-off.</div>';
     } else if (activeTab === 'games') {
       host.innerHTML = latest.games.length ? '<div class="nl-list">'+latest.games.map(g=>'<div class="nl-row"><strong>'+esc(g.name)+'</strong><span class="nl-muted">'+esc(g.time)+' · '+esc(g.detail)+'</span></div>').join('')+'</div>' : '<div class="nl-empty">ESPN’s schedule feed is unavailable right now. Refresh to try again.</div>';
     } else {
@@ -147,13 +190,19 @@
       getJSON(ESPN_SCOREBOARD+'?dates='+date),
       getJSON(ESPN_INJURIES)
     ]);
-    latest = {props:[],games:[],injuries:[],errors:[]};
+    latest = {props:[],games:[],injuries:[],starters:[],errors:[]};
     if (tasks[0].status==='fulfilled') latest.props=parseProps(tasks[0].value);
     else latest.errors.push('PrizePicks feed blocked/unavailable');
     if (tasks[1].status==='fulfilled') latest.games=parseGames(tasks[1].value);
     else latest.errors.push('ESPN schedule unavailable');
     if (tasks[2].status==='fulfilled') latest.injuries=parseInjuries(tasks[2].value);
     else latest.errors.push('Injury feed unavailable');
+    if (latest.games.length) {
+      renderPanel();
+      const {starters, failed} = await loadStarters(latest.games.filter(g => !g.completed), latest.injuries);
+      latest.starters = starters;
+      if (failed) latest.errors.push(failed+' starter lookups failed');
+    }
     loadedAt = new Date();
     renderPanel();
   }
