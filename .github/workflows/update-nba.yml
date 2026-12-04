@@ -1,0 +1,49 @@
+name: Update NBA Data
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, starters-and-sportsbook-design]
+    paths:
+      - "scripts/update_nba.py"
+      - ".github/workflows/update-nba.yml"
+  schedule:
+    # Every 2 hours from late morning to past midnight Eastern, so starters
+    # and lines stay current through the slate.
+    - cron: "40 15,17,19,21,23 * * *"
+    - cron: "40 1,3 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-nba-data-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout RalloPicks
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Update NBA games, starters, game logs and lines
+        run: python scripts/update_nba.py
+
+      - name: Save fresh NBA data
+        run: |
+          git config user.name "rallopicks-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/nba.json data/nba-boxscores.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Auto-update NBA data"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 5
+          done
+          exit 1

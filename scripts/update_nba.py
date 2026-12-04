@@ -1,0 +1,273 @@
+"""Build data/nba.json for the NBA Projections table and Player Lab.
+
+Sources (all public, no key):
+- ESPN scoreboard + box scores: game logs and who started each game.
+- ESPN injury report: players ruled out or doubtful.
+- PrizePicks NBA projections: today's standard lines.
+
+Box scores are cached in data/nba-boxscores.json so each run only fetches
+games it has not seen before.
+"""
+import datetime as dt
+import json
+import re
+import time
+import unicodedata
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+OUT = Path("data/nba.json")
+CACHE = Path("data/nba-boxscores.json")
+ESPN = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
+PRIZEPICKS = "https://partner-api.prizepicks.com/projections"
+PRIZEPICKS_NBA = 7
+EASTERN = ZoneInfo("America/New_York")
+SEASON_START = dt.date(2026, 10, 20)   # 2026-27 regular season
+MAX_LOGS = 30                          # most recent games kept per player
+RULED_OUT = re.compile(r"\b(out|doubtful|suspended)\b", re.I)
+
+STAT_LABELS = {"MIN": "min", "PTS": "pts", "REB": "reb", "AST": "ast", "STL": "stl", "BLK": "blk", "TO": "tov", "3PT": "fg3m"}
+PROP_ALIASES = {
+    "points": "Points", "rebounds": "Rebounds", "assists": "Assists",
+    "ptsrebsasts": "Pts+Rebs+Asts", "pointsreboundsassists": "Pts+Rebs+Asts", "pra": "Pts+Rebs+Asts",
+    "ptsrebs": "Pts+Rebs", "pointsrebounds": "Pts+Rebs",
+    "ptsasts": "Pts+Asts", "pointsassists": "Pts+Asts",
+    "rebsasts": "Rebs+Asts", "reboundsassists": "Rebs+Asts",
+    "3ptmade": "3-PT Made", "3pointersmade": "3-PT Made", "threepointersmade": "3-PT Made", "3ptm": "3-PT Made",
+    "blockedshots": "Blocks", "blocks": "Blocks", "steals": "Steals",
+    "blksstls": "Blks+Stls", "blocksandsteals": "Blks+Stls", "stealsblocks": "Blks+Stls",
+    "turnovers": "Turnovers", "fantasyscore": "Fantasy Score",
+}
+
+
+def get_json(url, params=None, timeout=30):
+    if params:
+        url = f"{url}?{urllib.parse.urlencode(params)}"
+    request = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36",
+        "Accept": "application/json,text/plain,*/*",
+    })
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                return json.load(response)
+        except (urllib.error.URLError, TimeoutError) as error:
+            if attempt == 2:
+                raise
+            print(f"Retrying {url}: {error}")
+            time.sleep(2 * (attempt + 1))
+
+
+def normalized(value):
+    text = unicodedata.normalize("NFKD", str(value or "")).encode("ascii", "ignore").decode().lower()
+    text = re.sub(r"\b(jr|sr|ii|iii|iv)\b", "", text)
+    return re.sub(r"[^a-z0-9]", "", text)
+
+
+def stat_number(label, raw):
+    raw = str(raw or "").strip()
+    if label == "3PT":           # "3-7" -> 3 made
+        raw = raw.split("-")[0]
+    try:
+        return float(raw)
+    except ValueError:
+        return 0.0
+
+
+def eastern_date(iso):
+    return dt.datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(EASTERN).date()
+
+
+def scoreboard(day):
+    return get_json(f"{ESPN}/scoreboard", {"dates": day.strftime("%Y%m%d"), "limit": 50}).get("events", [])
+
+
+def game_teams(event):
+    comps = (event.get("competitions") or [{}])[0].get("competitors", [])
+    out = {}
+    for c in comps:
+        team = c.get("team", {})
+        out[c.get("homeAway")] = {"id": str(team.get("id")), "abbr": team.get("abbreviation"), "name": team.get("displayName")}
+    return out
+
+
+def parse_box(event, summary):
+    """One compact row per player who played."""
+    teams = game_teams(event)
+    by_id = {t["id"]: (side, t) for side, t in teams.items()}
+    rows = []
+    for side_block in summary.get("boxscore", {}).get("players", []):
+        team_id = str(side_block.get("team", {}).get("id"))
+        side, team = by_id.get(team_id, (None, {}))
+        if not side:
+            continue
+        opp = teams["away" if side == "home" else "home"]
+        for group in side_block.get("statistics", []):
+            labels = group.get("labels") or group.get("names") or []
+            for a in group.get("athletes", []):
+                stats = a.get("stats") or []
+                if a.get("didNotPlay") or not stats:
+                    continue
+                ath = a.get("athlete", {})
+                row = {
+                    "pid": str(ath.get("id")), "name": ath.get("displayName"),
+                    "pos": (ath.get("position") or {}).get("abbreviation"),
+                    "headshot": (ath.get("headshot") or {}).get("href"),
+                    "team": team.get("abbr"), "o": opp.get("abbr"), "h": side == "home",
+                    "s": bool(a.get("starter")),
+                }
+                for label, key in STAT_LABELS.items():
+                    if label in labels and labels.index(label) < len(stats):
+                        row[key] = stat_number(label, stats[labels.index(label)])
+                if row.get("min", 0) > 0:
+                    rows.append(row)
+    return rows
+
+
+now = dt.datetime.now(dt.timezone.utc)
+today = now.astimezone(EASTERN).date()
+cache = json.loads(CACHE.read_text()) if CACHE.exists() else {"games": {}, "dates_done": []}
+dates_done = set(cache.get("dates_done", []))
+
+# 1) Completed games -> box score cache (only new dates/games).
+day, fetched = SEASON_START, 0
+while day < today:
+    key = day.isoformat()
+    if key not in dates_done:
+        try:
+            events = scoreboard(day)
+            all_final = True
+            for event in events:
+                status = event.get("status", {}).get("type", {})
+                if not status.get("completed"):
+                    all_final = False
+                    continue
+                if event["id"] in cache["games"]:
+                    continue
+                summary = get_json(f"{ESPN}/summary", {"event": event["id"]})
+                cache["games"][event["id"]] = {"date": key, "rows": parse_box(event, summary)}
+                fetched += 1
+                time.sleep(0.15)
+            if all_final:
+                dates_done.add(key)
+        except (urllib.error.URLError, TimeoutError, ValueError) as error:
+            print(f"Skipping {key}: {error}")
+    day += dt.timedelta(days=1)
+cache["dates_done"] = sorted(dates_done)
+print(f"Box scores: fetched {fetched} new, {len(cache['games'])} cached")
+
+# 2) Player game logs from the cache, newest first.
+players = {}
+for game_id, game in cache["games"].items():
+    for r in game["rows"]:
+        p = players.setdefault(r["pid"], {"id": r["pid"], "name": r["name"], "pos": r.get("pos"), "headshot": r.get("headshot"), "logs": []})
+        p["logs"].append({"d": game["date"], "g": game_id, "team": r["team"], "o": r["o"], "h": r["h"], "s": r["s"],
+                          **{k: r.get(k, 0) for k in STAT_LABELS.values()}})
+for p in players.values():
+    p["logs"].sort(key=lambda g: g["d"], reverse=True)
+    latest = p["logs"][0]
+    p["team"] = latest["team"]           # current team = team in most recent game
+    p["last_game"] = latest["d"]
+    p["logs"] = p["logs"][:MAX_LOGS]
+
+# 3) Injury report.
+injuries = {}
+try:
+    for team in get_json(f"{ESPN}/injuries").get("injuries", []):
+        for item in team.get("injuries", []):
+            ath = item.get("athlete", {})
+            name = ath.get("displayName")
+            if name:
+                injuries[normalized(name)] = str(item.get("status") or item.get("type", {}).get("description") or "")
+    injury_status = "available"
+except (urllib.error.URLError, TimeoutError, ValueError) as error:
+    injury_status = "unavailable"
+    print(f"Injuries unavailable: {error}")
+
+# 4) Today's games and starters.
+#    Tipped-off games: starters from the live box score (confirmed).
+#    Not started: who started the team's last game, minus out/doubtful (projected).
+games = []
+try:
+    todays = scoreboard(today)
+except (urllib.error.URLError, TimeoutError, ValueError):
+    todays = []
+team_last_game = {}
+for game_id, game in cache["games"].items():
+    for r in game["rows"]:
+        if game["date"] >= team_last_game.get(r["team"], ("", None))[0]:
+            team_last_game[r["team"]] = (game["date"], game_id)
+
+starters = {}   # player id -> {"confirmed": bool}
+for event in todays:
+    state = event.get("status", {}).get("type", {}).get("state", "pre")
+    teams = game_teams(event)
+    games.append({"id": event["id"], "date": event.get("date"), "state": state,
+                  "home": teams.get("home"), "away": teams.get("away"),
+                  "short_name": event.get("shortName")})
+    if state != "pre":
+        try:
+            for r in parse_box(event, get_json(f"{ESPN}/summary", {"event": event["id"]})):
+                if r["s"]:
+                    starters[r["pid"]] = {"confirmed": True}
+                    players.setdefault(r["pid"], {"id": r["pid"], "name": r["name"], "pos": r.get("pos"), "headshot": r.get("headshot"), "logs": [], "team": r["team"]})
+            continue
+        except (urllib.error.URLError, TimeoutError, ValueError):
+            pass
+    for side in ("home", "away"):
+        abbr = (teams.get(side) or {}).get("abbr")
+        last = team_last_game.get(abbr)
+        if not last:
+            continue
+        for r in cache["games"][last[1]]["rows"]:
+            if r["team"] == abbr and r["s"] and players.get(r["pid"], {}).get("team") == abbr \
+                    and not RULED_OUT.search(injuries.get(normalized(r["name"]), "")):
+                starters[r["pid"]] = {"confirmed": False}
+
+# 5) PrizePicks lines.
+feed = {"status": "unavailable", "projection_count": 0, "line_count": 0}
+by_name = {normalized(p["name"]): p for p in players.values()}
+try:
+    pp = get_json(PRIZEPICKS, {"league_id": PRIZEPICKS_NBA, "per_page": 1000, "single_stat": "true"})
+    feed["status"] = "available"
+    pp_players = {i.get("id"): i.get("attributes", {}) for i in pp.get("included", []) if i.get("type") in ("new_player", "player")}
+    for proj in pp.get("data", []):
+        attrs = proj.get("attributes", {})
+        if attrs.get("status") not in (None, "", "pre_game") or attrs.get("odds_type") not in (None, "", "standard"):
+            continue
+        ref = (proj.get("relationships", {}).get("new_player", {}) or {}).get("data") or {}
+        who = pp_players.get(ref.get("id"), {})
+        player = by_name.get(normalized(who.get("display_name") or who.get("name")))
+        stat = PROP_ALIASES.get(normalized(attrs.get("stat_display_name") or attrs.get("stat_type")))
+        if player and stat and attrs.get("line_score") is not None:
+            player.setdefault("lines", {})[stat] = float(attrs["line_score"])
+    feed["projection_count"] = len(pp.get("data", []))
+    feed["line_count"] = sum(len(p.get("lines", {})) for p in players.values())
+except (urllib.error.URLError, TimeoutError, ValueError) as error:
+    feed["error"] = type(error).__name__
+print(f"PrizePicks NBA: {feed}")
+
+# 6) Output: players with a game in the last 21 days, plus today's starters.
+cutoff = (today - dt.timedelta(days=21)).isoformat()
+out_players = []
+for p in players.values():
+    start = starters.get(p["id"])
+    if not start and p.get("last_game", "") < cutoff:
+        continue
+    p["starter_today"] = bool(start)
+    p["starter_confirmed"] = bool(start and start["confirmed"])
+    p["injury"] = injuries.get(normalized(p["name"])) or None
+    p.setdefault("lines", {})
+    out_players.append(p)
+out_players.sort(key=lambda p: (not p["starter_today"], p.get("team") or "", p["name"] or ""))
+
+OUT.write_text(json.dumps({
+    "updated_at": now.isoformat(), "date": today.isoformat(), "season": "2026-27",
+    "games": games, "prizepicks_feed": feed, "injury_feed": injury_status,
+    "starters": len(starters), "players": out_players,
+}, separators=(",", ":")), encoding="utf-8")
+CACHE.write_text(json.dumps(cache, separators=(",", ":")), encoding="utf-8")
+print(f"Wrote {OUT}: {len(games)} games today, {len(starters)} starters, {len(out_players)} players")
