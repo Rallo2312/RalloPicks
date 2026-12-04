@@ -89,3 +89,41 @@
 }
 #nflProjectionsView td.rpp-player { cursor: pointer; }
 #nflProjectionsView td.rpp-player:hover .rpp-name { color: var(--sb-accent, #22d36b); }
+
+/* Anytime TD board (replaces the old NFL Research content) */
+#nflResearchView > :not(#rpTdBoard) { display: none !important; }
+#rpTdBoard { --rpp-good: 34, 211, 107; --rpp-bad: 255, 92, 92; }
+#rpTdBoard .rpp-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+#rpTdBoard .rpp-top h2 { margin: 0; font-size: 24px; }
+#rpTdBoard .rpp-chip { background: var(--sb-surface-2, #1b1f26); border: 1px solid var(--sb-border-strong, #343a47); border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 700; }
+#rpTdBoard .rpp-updated { color: var(--sb-muted, #8b93a1); font-size: 12px; margin-left: auto; }
+#rpTdBoard .rpp-table-wrap { overflow-x: auto; border: 1px solid var(--sb-border, #262b35); border-radius: 12px; background: var(--sb-surface, #14171c); }
+#rpTdBoard .rpp-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; min-width: 820px; }
+#rpTdBoard .rpp-table th { background: var(--sb-surface, #14171c); color: var(--sb-muted, #8b93a1); font-weight: 700; font-size: 12px; text-align: center; padding: 12px 8px; border-bottom: 1px solid var(--sb-border, #262b35); white-space: nowrap; }
+#rpTdBoard .rpp-table th.rpp-left { text-align: left; }
+#rpTdBoard .rpp-table td { padding: 8px; border-bottom: 1px solid var(--sb-border, #262b35); text-align: center; white-space: nowrap; }
+#rpTdBoard .rpp-table tbody tr { cursor: pointer; }
+#rpTdBoard .rpp-table tbody tr:hover td:not(.rpp-heat) { background-color: var(--sb-surface-2, #1b1f26); }
+#rpTdBoard .rpp-table tbody tr:hover .rpp-name { color: var(--sb-accent, #22d36b); }
+#rpTdBoard .rpp-table tbody tr:last-child td { border-bottom: 0; }
+#rpTdBoard td.rpp-player { text-align: left; position: sticky; left: 0; z-index: 1; background: var(--sb-surface, #14171c); min-width: 200px; }
+#rpTdBoard .rpp-player-in { display: flex; align-items: center; gap: 10px; }
+#rpTdBoard .rpp-face { position: relative; width: 36px; height: 36px; border-radius: 10px; overflow: hidden; background: var(--sb-surface-3, #232833); flex: 0 0 auto; display: grid; place-items: center; }
+#rpTdBoard .rpp-face b { font-size: 11px; color: var(--sb-muted, #8b93a1); }
+#rpTdBoard .rpp-face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#rpTdBoard .rpp-name { font-weight: 750; color: var(--sb-text, #f2f4f7); }
+#rpTdBoard .rpp-pos, #rpTdBoard .rpp-sub { color: var(--sb-muted, #8b93a1); font-weight: 600; }
+#rpTdBoard .rpp-sub { font-size: 12px; margin-top: 2px; }
+#rpTdBoard .rpp-num { font-variant-numeric: tabular-nums; font-weight: 700; }
+#rpTdBoard .rptd-rank { font-weight: 800; color: var(--sb-muted, #8b93a1); width: 36px; }
+#rpTdBoard tr:nth-child(-n+3) .rptd-rank { color: var(--sb-accent, #22d36b); }
+#rpTdBoard td.rpp-heat { font-weight: 750; min-width: 80px; border-left: 2px solid var(--sb-surface, #14171c); }
+#rpTdBoard td.rpp-good { background: rgba(var(--rpp-good), calc(.10 + var(--rpp-s) * .32)); color: #d9ffe8; box-shadow: inset 0 -2px 0 rgba(var(--rpp-good), .8); }
+#rpTdBoard td.rpp-bad { background: rgba(var(--rpp-bad), calc(.10 + var(--rpp-s) * .32)); color: #ffe1e1; box-shadow: inset 0 -2px 0 rgba(var(--rpp-bad), .8); }
+#rpTdBoard td.rpp-mid { background: var(--sb-surface-3, #232833); color: var(--sb-text, #f2f4f7); }
+#rpTdBoard .rptd-score { display: flex; align-items: center; gap: 8px; min-width: 120px; position: relative; }
+#rpTdBoard .rptd-score b { font-size: 16px; color: var(--sb-accent, #22d36b); width: 28px; text-align: right; }
+#rpTdBoard .rptd-score i { display: block; height: 6px; border-radius: 6px; background: var(--sb-accent, #22d36b); max-width: 80px; }
+#rpTdBoard .rpp-empty { padding: 32px !important; color: var(--sb-muted, #8b93a1); white-space: normal !important; }
+#rpTdBoard .rpp-foot { color: var(--sb-muted, #8b93a1); font-size: 12px; line-height: 1.5; margin: 10px 2px 0; }
+@media (max-width: 560px) { #rpTdBoard td.rpp-player { min-width: 160px; } #rpTdBoard .rpp-updated { margin-left: 0; } }

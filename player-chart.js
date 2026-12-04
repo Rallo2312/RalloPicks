@@ -17,13 +17,14 @@
     rush_rec: { label: 'Rush + Rec Yards', tab: 'RUSH+REC', market: 'Rush+Rec Yds', parts: [['rush_yards', 'Rush'], ['rec_yards', 'Rec']] },
     rec_yards: { label: 'Receiving Yards', tab: 'REC YDS', market: 'Receiving Yards', parts: [['rec_yards', 'Rec']] },
     receptions: { label: 'Receptions', tab: 'REC', market: 'Receptions', parts: [['receptions', 'Rec']] },
+    tds: { label: 'Rush + Rec TDs (Anytime TD)', tab: 'TDs', market: 'Anytime TD', parts: [['rush_tds', 'Rush TD'], ['rec_tds', 'Rec TD']] },
     fantasy: { label: 'Fantasy Score', tab: 'FANTASY', market: 'Fantasy Score', parts: [['fantasy', 'Fantasy']] }
   };
   const BY_POS = {
-    QB: ['pass_yards', 'pass_tds', 'pass_rush', 'rush_yards', 'fantasy'],
-    RB: ['rush_yards', 'rush_rec', 'rec_yards', 'receptions', 'fantasy'],
-    WR: ['rec_yards', 'receptions', 'rush_rec', 'fantasy'],
-    TE: ['rec_yards', 'receptions', 'fantasy']
+    QB: ['pass_yards', 'pass_tds', 'pass_rush', 'rush_yards', 'tds', 'fantasy'],
+    RB: ['rush_yards', 'rush_rec', 'rec_yards', 'receptions', 'tds', 'fantasy'],
+    WR: ['rec_yards', 'receptions', 'rush_rec', 'tds', 'fantasy'],
+    TE: ['rec_yards', 'receptions', 'tds', 'fantasy']
   };
   const SUPPORT = {
     QB: [['pass_attempts', 'Pass Att'], ['pass_yards', 'Pass Yds'], ['pass_tds', 'Pass TD'], ['rush_attempts', 'Rush Att'], ['rush_yards', 'Rush Yds']],
@@ -70,6 +71,7 @@
     function defaultLine(key) {
       const posted = lines[STATS[key].market];
       if (posted != null) return Number(posted);
+      if (key === 'tds') return .5;
       const vals = all.slice(0, 10).map(g => statValue(g, key));
       return vals.length ? roundHalf(vals.reduce((a, b) => a + b, 0) / vals.length) : .5;
     }
@@ -129,7 +131,7 @@
           '</div>' +
           '<div class="pc-tabs">' + keys.map(k => '<button data-stat="' + k + '"' + (k === st.key ? ' class="on"' : '') + '>' + esc(STATS[k].tab) +
             (lines[STATS[k].market] != null ? '<span>' + esc(lines[STATS[k].market]) + '</span>' : '') + '</button>').join('') + '</div>' +
-          '<div class="pc-title"><h4>' + esc(meta.label) + '</h4><span class="pc-src">' + (posted != null ? 'PrizePicks line ' + esc(posted) : 'No posted line · using L10 average') + '</span></div>' +
+          '<div class="pc-title"><h4>' + esc(meta.label) + '</h4><span class="pc-src">' + (posted != null ? 'PrizePicks line ' + esc(posted) : st.key === 'tds' ? 'Over 0.5 = scored at least one TD' : 'No posted line · using L10 average') + '</span></div>' +
           '<div class="pc-controls">' +
             '<div class="pc-line"><button data-step="-1" aria-label="Lower line">−</button><input id="pcLine" inputmode="decimal" value="' + st.line + '" aria-label="Line"><button data-step="1" aria-label="Raise line">+</button></div>' +
             (posted != null && posted !== st.line ? '<button class="pc-reset" data-reset="1">Reset to ' + esc(posted) + '</button>' : '') +

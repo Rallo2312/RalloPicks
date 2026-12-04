@@ -198,6 +198,14 @@
     const btn = document.createElement('button');
     btn.dataset.nflView = 'projections'; btn.textContent = '📋 Projections';
     nav.insertBefore(btn, nav.firstChild);
+    // NFL keeps three tabs: Projections, Player Lab and Anytime TD (the old Research tab).
+    nav.querySelectorAll('button[data-nfl-view]').forEach(b => {
+      if (REMOVED_VIEWS.includes(b.dataset.nflView)) b.remove();
+      if (b.dataset.nflView === 'research') b.textContent = '🏈 Anytime TD';
+    });
+    const players = nav.querySelector('[data-nfl-view="players"]'), research = nav.querySelector('[data-nfl-view="research"]');
+    if (players && research) nav.insertBefore(players, research);
+    mountTdBoard();
 
     view.addEventListener('click', e => {
       const pick = e.target.closest('[data-pick]'); if (pick) return togglePick(pick.dataset.pick, pick.dataset.side);
@@ -219,15 +227,17 @@
       if (!b) return;
       userPicked = true;
       if (b.dataset.nflView === 'projections') { e.preventDefault(); e.stopImmediatePropagation(); showProjections(); }
-      else hideProjections();
+      else { hideProjections(); if (b.dataset.nflView === 'research') setTimeout(renderTdBoard, 0); }
     }, true);
 
     const original = window.switchNflView;
     if (typeof original === 'function') {
       window.switchNflView = function (name) {
-        if (name === 'projections') return showProjections();
+        if (name === 'projections' || REMOVED_VIEWS.includes(name)) return showProjections();
         hideProjections();
-        return original.apply(this, arguments);
+        const r = original.apply(this, arguments);
+        if (name === 'research') setTimeout(renderTdBoard, 0);
+        return r;
       };
     }
     const sport = window.setSport;
@@ -256,6 +266,68 @@
   }
   function hideProjections() {
     const v = el(VIEW_ID); if (v) v.style.setProperty('display', 'none', 'important');
+  }
+
+  // ---------- Anytime TD board: the top TD candidate on each team ----------
+  const REMOVED_VIEWS = ['home', 'ranks', 'board', 'moneyline', 'standings'];
+  const clampN = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  function tdScore(p, game, teams) {
+    const opp = teams.find(t => t.abbr === game.opp || t.id === game.opp);
+    const def = Number(opp?.defense_rank) || 16.5;
+    const recent = (p.recent || []).slice().sort((a, b) => b.week - a.week).slice(0, 10);
+    const tdGames = recent.filter(g => Number(g.rush_tds || 0) + Number(g.rec_tds || 0) > 0).length;
+    const tdRate = recent.length ? tdGames / recent.length : 0;
+    const touches = recent.length ? recent.reduce((a, g) => a + Number(g.rush_attempts || 0) + Number(g.targets || 0), 0) / recent.length : 0;
+    const season = p.season || {}, seasonTds = Number(season.rush_tds || 0) + Number(season.rec_tds || 0);
+    const games = Math.max(1, Number(season.games || recent.length || 1));
+    // Same weights as the site's original TD ranking: matchup, role, recent TD rate, season TD rate.
+    const score = clampN(18 + clampN((def - 8) / 24 * 22, 0, 22) + clampN(touches * 1.35, 0, 25) + clampN(tdRate * 24, 0, 24) + clampN(seasonTds / games * 18, 0, 18), 10, 99);
+    return { score, tdGames, recentGames: recent.length, touches, seasonTds, games: season.games || 0, defRank: opp?.defense_rank || null };
+  }
+  function tdRows() {
+    if (!rawData) return [];
+    const teams = rawData.teams || [], soon = Date.now() + 8 * 864e5, best = new Map();
+    (rawData.players || []).filter(p => rawData.depth_chart?.status !== 'available' || p.starter).forEach(p => {
+      const game = gamesByTeam.get(p.team);
+      if (!game || Date.parse(game.date) > soon) return;
+      const t = tdScore(p, game, teams);
+      const row = { p, game, ...t };
+      const cur = best.get(p.team);
+      if (!cur || row.score > cur.score) best.set(p.team, row);
+    });
+    return [...best.values()].sort((a, b) => b.score - a.score);
+  }
+  function mountTdBoard() {
+    const view = el('nflResearchView'); if (!view || el('rpTdBoard')) return;
+    const board = document.createElement('div');
+    board.id = 'rpTdBoard';
+    board.innerHTML = '<div class="rpp-top"><h2>Anytime TD</h2><span class="rpp-chip">🏈 Best TD pick on each team</span><span class="rpp-updated" id="rptdUpdated"></span></div>' +
+      '<div class="rpp-table-wrap"><table class="rpp-table rptd-table"><thead><tr><th>#</th><th class="rpp-left">Player</th><th>Game</th><th>TD games L10</th><th>Season TDs</th><th>Touches / game</th><th>Opp D rank</th><th>TD score</th></tr></thead><tbody id="rptdBody"><tr><td colspan="8" class="rpp-empty">Loading…</td></tr></tbody></table></div>' +
+      '<p class="rpp-foot">One player per team: the starter with the highest TD score for his team’s next game. The score weighs touches (carries + targets), how often he scored in his last 10 games, his season TD rate and the opponent’s defense rank (32 = allows the most points). It is a relative research score, not a probability. Tap a player to see his TD history.</p>';
+    view.prepend(board);
+    board.addEventListener('click', e => { const r = e.target.closest('[data-td-player]'); if (r) openDrawer(r.dataset.tdPlayer, 'tds'); });
+  }
+  function renderTdBoard() {
+    const body = el('rptdBody'); if (!body) return;
+    if (!meta.ready) { load().then(renderTdBoard); return; }
+    const rows = tdRows();
+    el('rptdUpdated').textContent = rows.length + ' teams';
+    const when = d => new Date(d).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+    body.innerHTML = rows.length ? rows.map((r, i) => {
+      const p = r.p, rate = r.recentGames ? r.tdGames / r.recentGames : 0;
+      const tone = rate >= .5 ? 'good' : rate <= .2 ? 'bad' : 'mid';
+      return '<tr data-td-player="' + esc(p.id) + '">' +
+        '<td class="rptd-rank">' + (i + 1) + '</td>' +
+        '<td class="rpp-player"><div class="rpp-player-in"><span class="rpp-face">' + (p.headshot ? '<img src="' + esc(p.headshot) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '<b>' + esc(p.name.split(' ').map(x => x[0]).join('').slice(0, 2)) + '</b></span>' +
+          '<div><div class="rpp-name">' + esc(p.name) + ' <span class="rpp-pos">(' + esc(p.position) + ')</span></div><div class="rpp-sub">' + esc(p.team) + '</div></div></div></td>' +
+        '<td><div class="rpp-name">' + esc(r.game.home ? p.team + ' vs ' + r.game.opp : p.team + ' @ ' + r.game.opp) + '</div><div class="rpp-sub">' + esc(when(r.game.date)) + '</div></td>' +
+        '<td class="rpp-heat rpp-' + tone + '" style="--rpp-s:' + Math.min(1, Math.abs(rate - .35) / .5).toFixed(2) + '">' + r.tdGames + ' / ' + r.recentGames + '</td>' +
+        '<td class="rpp-num">' + r.seasonTds + ' <span class="rpp-sub">in ' + r.games + 'g</span></td>' +
+        '<td class="rpp-num">' + (Math.round(r.touches * 10) / 10) + '</td>' +
+        '<td class="rpp-num">' + (r.defRank ? '#' + r.defRank : '—') + '</td>' +
+        '<td><div class="rptd-score"><b>' + Math.round(r.score) + '</b><i style="width:' + Math.round(r.score) + '%"></i></div></td>' +
+      '</tr>';
+    }).join('') : '<tr><td colspan="8" class="rpp-empty">No upcoming NFL games found in the data.</td></tr>';
   }
 
   // ---------- player chart (drawer + Player Lab) ----------
@@ -313,6 +385,6 @@
     return loading;
   }
 
-  window.RalloProjections = { buildRows, hitRate, openDrawer }; // exposed for tests
+  window.RalloProjections = { buildRows, hitRate, openDrawer, tdRows, renderTdBoard }; // exposed for tests
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();
