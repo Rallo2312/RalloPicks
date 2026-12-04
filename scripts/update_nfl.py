@@ -350,6 +350,36 @@ for player in players:
                     "receptions", "targets", "rec_yards", "rec_tds"):
             season_stats[key] += game[key]
 
+# Yards each defense allows per game, from this season's weekly player stats.
+# Rank 1 = fewest yards allowed (toughest), 32 = most allowed (easiest).
+def build_yards_allowed(rows):
+    allowed = {}
+    for row in rows:
+        if row.get("season_type") not in {"REG", "Regular", None, ""}:
+            continue
+        team, week = row.get("opponent_team"), row.get("week")
+        if not team or not week:
+            continue
+        game = allowed.setdefault(team, {}).setdefault(week, [0.0, 0.0])
+        game[0] += number(row.get("passing_yards"))
+        game[1] += number(row.get("rushing_yards"))
+    return {team: (sum(g[0] for g in weeks.values()) / len(weeks), sum(g[1] for g in weeks.values()) / len(weeks))
+            for team, weeks in allowed.items() if weeks}
+
+
+def apply_yards_allowed(team_rows, allowed):
+    for team in team_rows:
+        pass_pg, rush_pg = allowed.get(team["abbr"], (None, None))
+        team["pass_yds_allowed_pg"] = round(pass_pg, 1) if pass_pg is not None else None
+        team["rush_yds_allowed_pg"] = round(rush_pg, 1) if rush_pg is not None else None
+    for key, rank_key in (("pass_yds_allowed_pg", "pass_def_rank"), ("rush_yds_allowed_pg", "rush_def_rank")):
+        ranked = sorted((t for t in team_rows if t.get(key) is not None), key=lambda t: t[key])
+        for i, team in enumerate(ranked, 1):
+            team[rank_key] = i
+
+
+apply_yards_allowed(teams, build_yards_allowed(weekly_rows))
+
 # Add previous-season game logs as a stabilizing research baseline.
 # Current-season role, matchup, and lines remain the primary signals in the UI/model.
 previous_season = season - 1

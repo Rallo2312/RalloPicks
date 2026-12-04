@@ -117,3 +117,31 @@ html body:not(#sb-x) #nflPlayerResults .nfl-player-card:hover { border-color: va
 @media (min-width: 900px) {
   html body:not(#sb-x) #nflPlayerResults { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
 }
+
+/* Team logos and the opponent defense strip */
+.pc-logo { width: 18px; height: 18px; object-fit: contain; vertical-align: -4px; margin-right: 4px; }
+.pc-matchup .pc-team { color: var(--sb-text, #f2f4f7); font-weight: 700; white-space: nowrap; }
+.pc-matchup .pc-vs { margin: 0 2px; }
+.pc-x span { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.pc-xlogo { width: 20px; height: 20px; object-fit: contain; }
+.pc-defs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+.pc-def-opp { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px 12px; background: var(--sb-surface-2, #1b1f26); border: 1px solid var(--sb-border, #262b35); border-radius: 10px; min-width: 76px; }
+.pc-def-opp span { font-size: 12px; font-weight: 800; }
+.pc-def-opp small { font-size: 10px; color: var(--sb-muted, #8b93a1); white-space: nowrap; }
+.pc-def-logo { width: 30px; height: 30px; object-fit: contain; }
+.pc-def { flex: 1 1 150px; display: grid; gap: 2px; padding: 9px 12px; background: var(--sb-surface-2, #1b1f26); border: 1px solid var(--sb-border, #262b35); border-left-width: 3px; border-radius: 10px; }
+.pc-def > span { font-size: 11px; font-weight: 800; color: var(--sb-muted, #8b93a1); text-transform: uppercase; letter-spacing: .04em; }
+.pc-def b { font-size: 20px; font-weight: 800; }
+.pc-def b small { font-size: 12px; color: var(--sb-muted, #8b93a1); font-weight: 700; }
+.pc-def > small { font-size: 12px; color: var(--sb-muted, #8b93a1); }
+.pc-def.soft { border-left-color: var(--sb-accent, #22d36b); }
+.pc-def.soft b { color: var(--sb-accent, #22d36b); }
+.pc-def.tough { border-left-color: var(--sb-red, #ff5c5c); }
+.pc-def.tough b { color: var(--sb-red, #ff5c5c); }
+.pc-def.avg { border-left-color: var(--sb-amber, #f5b83d); }
+.pc-def.avg b { color: var(--sb-amber, #f5b83d); }
+@media (max-width: 560px) {
+  .pc-xlogo { width: 14px; height: 14px; }
+  .pc-def { flex-basis: 120px; padding: 8px 10px; }
+  .pc-def b { font-size: 17px; }
+}

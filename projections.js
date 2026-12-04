@@ -336,7 +336,7 @@
     if (!p || !window.RalloPlayerChart) return null;
     const g = gamesByTeam.get(p.team);
     const oppTeam = g ? (rawData.teams || []).find(t => t.abbr === g.opp || t.id === g.opp) : null;
-    return { player: p, season: rawData.season, opponent: g?.opp, oppDefRank: oppTeam?.defense_rank || null, matchup: g ? (g.home ? p.team + ' vs ' + g.opp : p.team + ' @ ' + g.opp) : p.team, gameDate: g?.date, stat };
+    return { player: p, season: rawData.season, opponent: g?.opp, oppDefRank: oppTeam?.defense_rank || null, oppDef: oppTeam ? { pass: oppTeam.pass_def_rank, rush: oppTeam.rush_def_rank, passPg: oppTeam.pass_yds_allowed_pg, rushPg: oppTeam.rush_yds_allowed_pg, overall: oppTeam.defense_rank } : null, matchup: g ? (g.home ? p.team + ' vs ' + g.opp : p.team + ' @ ' + g.opp) : p.team, gameDate: g?.date, stat };
   }
   function openDrawer(id, stat) {
     const ctx = chartContext(id, stat); if (!ctx) return;

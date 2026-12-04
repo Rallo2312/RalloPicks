@@ -53,6 +53,19 @@
   const NBA_SUPPORT = [['min', 'Minutes'], ['pts', 'Points'], ['reb', 'Rebounds'], ['ast', 'Assists'], ['fg3m', '3PM']];
   const SMALL_STEP = new Set(['pass_tds', 'tds', 'receptions', 'fantasy', 'reb', 'ast', 'fg3m', 'blk', 'stl', 'bs', 'tov', 'ra', 'nbafantasy']);
 
+  // Team logos from ESPN. NFL data uses nflverse codes; NBA data already uses ESPN codes.
+  const NFL_LOGO = { LA: 'lar', WAS: 'wsh' };
+  function logoUrl(sport, abbr) {
+    if (!abbr) return '';
+    const a = String(abbr).toUpperCase();
+    return sport === 'NBA' ? 'https://a.espncdn.com/i/teamlogos/nba/500/' + a.toLowerCase() + '.png'
+      : 'https://a.espncdn.com/i/teamlogos/nfl/500/' + (NFL_LOGO[a] || a.toLowerCase()) + '.png';
+  }
+  const logo = (sport, abbr, cls) => abbr ? '<img class="' + (cls || 'pc-logo') + '" src="' + esc(logoUrl(sport, abbr)) + '" alt="" loading="lazy" onerror="this.remove()">' : '';
+  // Which opponent defense matters for each NFL stat tab.
+  const DEF_FOCUS = { pass_yards: ['pass'], pass_tds: ['pass'], pass_rush: ['pass', 'rush'], rush_yards: ['rush'], rush_rec: ['rush', 'pass'],
+    rec_yards: ['pass'], receptions: ['pass'], tds: ['rush', 'pass'], fantasy: ['rush', 'pass'] };
+
   const SPORTS = {
     NFL: {
       stats: STATS,
@@ -61,7 +74,7 @@
       pos: p => p.position,
       support: p => SUPPORT[p.position] || SUPPORT.WR,
       logs: (p, ctx) => gameLogs(p, ctx.season),
-      xLabel: g => '<b>W' + esc(g.week) + "<small> '" + String(g.season).slice(2) + '</small></b><span>' + esc(g.opponent || '') + '</span>',
+      xLabel: g => '<b>W' + esc(g.week) + "<small> '" + String(g.season).slice(2) + '</small></b><span>' + logo('NFL', g.opponent, 'pc-xlogo') + esc(g.opponent || '') + '</span>',
       seasonLabel: ctx => String(ctx.season),
       second: { key: 'season', label: 'Season', options: ctx => [[String(ctx.season), String(ctx.season)], [String(ctx.season - 1), String(ctx.season - 1)]], test: (g, v) => String(g.season) === v }
     },
@@ -72,7 +85,7 @@
       pos: p => p.pos || '',
       support: () => NBA_SUPPORT,
       logs: (p, ctx) => (p.logs || []).map(g => ({ ...g, opponent: g.o, season: ctx.season })).sort((a, b) => String(b.d).localeCompare(String(a.d))),
-      xLabel: g => '<b>' + esc(Number(g.d.slice(5, 7)) + '/' + Number(g.d.slice(8, 10))) + '</b><span>' + (g.h ? '' : '@') + esc(g.o || '') + '</span>',
+      xLabel: g => '<b>' + esc(Number(g.d.slice(5, 7)) + '/' + Number(g.d.slice(8, 10))) + '</b><span>' + logo('NBA', g.o, 'pc-xlogo') + (g.h ? '' : '@') + esc(g.o || '') + '</span>',
       seasonLabel: ctx => String(ctx.season),
       second: { key: 'loc', label: 'Home/Away', options: () => [['home', 'Home'], ['away', 'Away']], test: (g, v) => (v === 'home') === !!g.h }
     }
@@ -137,6 +150,30 @@
       return base;
     }
 
+    const sport = SPORTS[ctx.sport] ? ctx.sport : 'NFL';
+    function matchupHtml() {
+      const m = String(ctx.matchup || p.team || '').match(/^(\S+) (vs|@) (\S+)$/);
+      if (!m) return logo(sport, p.team) + esc(ctx.matchup || p.team);
+      return '<span class="pc-team">' + logo(sport, m[1]) + esc(m[1]) + '</span> <span class="pc-vs">' + m[2] + '</span> <span class="pc-team">' + logo(sport, m[3]) + esc(m[3]) + '</span>';
+    }
+    // Opponent's run / pass defense for the selected tab. Rank 1 = fewest yards allowed.
+    function defenseStrip() {
+      const d = ctx.oppDef;
+      if (sport !== 'NFL' || !d || !ctx.opponent) return '';
+      const focus = DEF_FOCUS[st.key] || ['rush', 'pass'];
+      const cells = focus.map(kind => {
+        const rank = d[kind], pg = d[kind + 'Pg'];
+        if (!rank) return '';
+        const tone = rank <= 10 ? 'tough' : rank >= 23 ? 'soft' : 'avg';
+        const word = tone === 'tough' ? 'Tough' : tone === 'soft' ? 'Weak' : 'Average';
+        return '<div class="pc-def ' + tone + '"><span>' + (kind === 'pass' ? 'Pass defense' : 'Run defense') + '</span>' +
+          '<b>#' + rank + '<small> of 32</small></b><small>' + (pg != null ? pg + ' yds/g allowed · ' : '') + word + ' matchup</small></div>';
+      }).join('');
+      if (!cells) return '';
+      return '<div class="pc-defs"><div class="pc-def-opp">' + logo('NFL', ctx.opponent, 'pc-def-logo') + '<span>vs ' + esc(ctx.opponent) + '</span>' +
+        (d.overall ? '<small>Points allowed #' + d.overall + '</small>' : '') + '</div>' + cells + '</div>';
+    }
+
     function draw() {
       CUR = STATS;
       const meta = STATS[st.key], posted = lines[meta.market];
@@ -174,14 +211,13 @@
         '<div class="pc-wrap">' +
           '<div class="pc-head">' +
             '<span class="pc-face">' + (p.headshot ? '<img src="' + esc(p.headshot) + '" alt="" onerror="this.remove()">' : '') + '<b>' + esc((p.name || '').split(' ').map(s => s[0]).join('').slice(0, 2)) + '</b></span>' +
-            '<div><h3>' + esc(p.name) + ' <small>' + esc(sp.pos(p)) + '</small></h3><p>' + esc(ctx.matchup || p.team) +
+            '<div><h3>' + esc(p.name) + ' <small>' + esc(sp.pos(p)) + '</small></h3><p class="pc-matchup">' + matchupHtml() +
             (ctx.note ? ' · ' + esc(ctx.note) : '') +
-            (ctx.oppDefRank ? ' · ' + esc(ctx.opponent) + ' defense #' + esc(ctx.oppDefRank) + ' of 32' : '') +
             (ctx.gameDate ? ' · ' + esc(new Date(ctx.gameDate).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' })) : '') + '</p></div>' +
           '</div>' +
           '<div class="pc-tabs">' + keys.map(k => '<button data-stat="' + k + '"' + (k === st.key ? ' class="on"' : '') + '>' + esc(STATS[k].tab) +
             (lines[STATS[k].market] != null ? '<span>' + esc(lines[STATS[k].market]) + '</span>' : '') + '</button>').join('') + '</div>' +
-          '<div class="pc-title"><h4>' + esc(meta.label) + '</h4><span class="pc-src">' + (posted != null ? 'PrizePicks line ' + esc(posted) : st.key === 'tds' ? 'Over 0.5 = scored at least one TD' : 'No posted line · using L10 average') + '</span></div>' +
+          '<div class="pc-title"><h4>' + esc(meta.label) + '</h4><span class="pc-src">' + (posted != null ? 'PrizePicks line ' + esc(posted) : st.key === 'tds' ? 'Over 0.5 = scored at least one TD' : 'No posted line · using L10 average') + '</span></div>' + defenseStrip() +
           '<div class="pc-controls">' +
             '<div class="pc-line"><button data-step="-1" aria-label="Lower line">−</button><input id="pcLine" inputmode="decimal" value="' + st.line + '" aria-label="Line"><button data-step="1" aria-label="Raise line">+</button></div>' +
             (posted != null && posted !== st.line ? '<button class="pc-reset" data-reset="1">Reset to ' + esc(posted) + '</button>' : '') +
