@@ -29,7 +29,11 @@ SEASON_START = dt.date(2026, 10, 20)   # 2026-27 regular season
 MAX_LOGS = 30                          # most recent games kept per player
 RULED_OUT = re.compile(r"\b(out|doubtful|suspended)\b", re.I)
 
-STAT_LABELS = {"MIN": "min", "PTS": "pts", "REB": "reb", "AST": "ast", "STL": "stl", "BLK": "blk", "TO": "tov", "3PT": "fg3m"}
+STAT_LABELS = {"MIN": "min", "PTS": "pts", "REB": "reb", "AST": "ast", "STL": "stl", "BLK": "blk", "TO": "tov", "3PT": "fg3m", "OREB": "oreb"}
+# Attempts come from "made-attempted" cells: "8-15" -> 15.
+ATTEMPT_LABELS = {"FG": "fga", "3PT": "fg3a", "FT": "fta"}
+LOG_KEYS = list(STAT_LABELS.values()) + list(ATTEMPT_LABELS.values())
+CACHE_VERSION = 2                      # bump to refetch every box score
 PROP_ALIASES = {
     "points": "Points", "rebounds": "Rebounds", "assists": "Assists",
     "ptsrebsasts": "Pts+Rebs+Asts", "pointsreboundsassists": "Pts+Rebs+Asts", "pra": "Pts+Rebs+Asts",
@@ -123,6 +127,9 @@ def parse_box(event, summary):
                 for label, key in STAT_LABELS.items():
                     if label in labels and labels.index(label) < len(stats):
                         row[key] = stat_number(label, stats[labels.index(label)])
+                for label, key in ATTEMPT_LABELS.items():
+                    if label in labels and labels.index(label) < len(stats):
+                        row[key] = stat_number("ATT", str(stats[labels.index(label)]).split("-")[-1])
                 if row.get("min", 0) > 0:
                     rows.append(row)
     return rows
@@ -130,7 +137,9 @@ def parse_box(event, summary):
 
 now = dt.datetime.now(dt.timezone.utc)
 today = now.astimezone(EASTERN).date()
-cache = json.loads(CACHE.read_text()) if CACHE.exists() else {"games": {}, "dates_done": []}
+cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
+if cache.get("version") != CACHE_VERSION:      # new fields: fetch every box score again
+    cache = {"version": CACHE_VERSION, "games": {}, "dates_done": []}
 dates_done = set(cache.get("dates_done", []))
 
 # 1) Completed games -> box score cache (only new dates/games).
@@ -166,7 +175,7 @@ for game_id, game in cache["games"].items():
     for r in game["rows"]:
         p = players.setdefault(r["pid"], {"id": r["pid"], "name": r["name"], "pos": r.get("pos"), "headshot": r.get("headshot"), "logs": []})
         p["logs"].append({"d": game["date"], "g": game_id, "team": r["team"], "o": r["o"], "h": r["h"], "s": r["s"],
-                          **{k: r.get(k, 0) for k in STAT_LABELS.values()}})
+                          **{k: r.get(k, 0) for k in LOG_KEYS}})
 for p in players.values():
     p["logs"].sort(key=lambda g: g["d"], reverse=True)
     latest = p["logs"][0]
@@ -206,9 +215,11 @@ starters = {}   # player id -> {"confirmed": bool}
 for event in todays:
     state = event.get("status", {}).get("type", {}).get("state", "pre")
     teams = game_teams(event)
+    odds = ((event.get("competitions") or [{}])[0].get("odds") or [{}])[0]
     games.append({"id": event["id"], "date": event.get("date"), "state": state,
                   "home": teams.get("home"), "away": teams.get("away"),
-                  "short_name": event.get("shortName")})
+                  "short_name": event.get("shortName"),
+                  "total": odds.get("overUnder"), "spread": odds.get("details")})
     if state != "pre":
         try:
             for r in parse_box(event, get_json(f"{ESPN}/summary", {"event": event["id"]})):
@@ -284,6 +295,48 @@ for k in DEF_STATS:
     for i, team in enumerate(sorted(defense, key=lambda t: defense[t][k]["pg"]), 1):
         defense[team][k]["rank"] = i
 
+# 5c) Pace: possessions per game = FGA + 0.44*FTA - OREB + TOV, summed per team.
+#     pace_rank 1 = fastest.
+poss = {}
+for game in cache["games"].values():
+    per_team = {}
+    for r in game["rows"]:
+        per_team[r["team"]] = per_team.get(r["team"], 0) + r.get("fga", 0) + .44 * r.get("fta", 0) - r.get("oreb", 0) + r.get("tov", 0)
+    for team, value in per_team.items():
+        poss.setdefault(team, []).append(value)
+for team, values in poss.items():
+    if team in defense:
+        defense[team]["pace"] = round(sum(values) / len(values), 1)
+for i, team in enumerate(sorted((t for t in defense if defense[t].get("pace")), key=lambda t: -defense[t]["pace"]), 1):
+    defense[team]["pace_rank"] = i
+
+# 5d) Injury boost: key teammates (24+ minutes a game) who are out or doubtful
+#     today, and the team's games they missed while on the team.
+team_games = {}
+appear = {}     # pid -> {team: {game ids}}
+minutes = {}
+for game_id, game in cache["games"].items():
+    for r in game["rows"]:
+        team_games.setdefault(r["team"], {})[game_id] = game["date"]
+        appear.setdefault(r["pid"], {}).setdefault(r["team"], set()).add(game_id)
+        minutes.setdefault((r["pid"], r["team"]), []).append(r.get("min", 0))
+teammates_out = {}
+for p in players.values():
+    status = injuries.get(normalized(p["name"]), "")
+    team = p.get("team")
+    if not RULED_OUT.search(status) or not team:
+        continue
+    mins = minutes.get((p["id"], team), [])
+    if not mins or sum(mins) / len(mins) < 24:
+        continue
+    played = appear.get(p["id"], {}).get(team, set())
+    first = min(team_games[team][g] for g in played)
+    missed = sorted((g for g, d in team_games.get(team, {}).items() if d > first and g not in played),
+                    key=lambda g: team_games[team][g])
+    if missed:
+        teammates_out.setdefault(team, []).append({"id": p["id"], "name": p["name"], "status": status, "games": missed})
+print(f"Teammates out with missed games: {sum(len(v) for v in teammates_out.values())}")
+
 # 6) Output: players with a game in the last 21 days, plus today's starters.
 cutoff = (today - dt.timedelta(days=21)).isoformat()
 out_players = []
@@ -297,6 +350,19 @@ for p in players.values():
     p.setdefault("lines", {})
     p.setdefault("ud_lines", {})
     out_players.append(p)
+for p in out_players:
+    p["teammates_out"] = [t for t in teammates_out.get(p.get("team"), []) if t["id"] != p["id"]]
+
+# Line movement for today's slate (history resets each morning, Eastern).
+from line_history import update_line_history
+
+previous_output = json.loads(OUT.read_text()) if OUT.exists() else {}
+day_start = dt.datetime.combine(today, dt.time(4), EASTERN)
+update_line_history(
+    out_players, previous_output.get("players", []), now,
+    current=lambda p: {**{f"PrizePicks|{m}": v for m, v in p["lines"].items()}, **{f"Underdog|{m}": v for m, v in p["ud_lines"].items()}},
+    keep=now - day_start,
+)
 out_players.sort(key=lambda p: (not p["starter_today"], p.get("team") or "", p["name"] or ""))
 
 OUT.write_text(json.dumps({

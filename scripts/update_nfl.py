@@ -338,6 +338,8 @@ for row in weekly_rows:
         "receptions": number(row.get("receptions")), "targets": number(row.get("targets")),
         "rec_yards": number(row.get("receiving_yards")), "rec_tds": number(row.get("receiving_tds")),
         "fantasy": number(row.get("fantasy_points_ppr")),
+        "target_share": round(number(row.get("target_share")) * 100, 1),
+        "team": row.get("team"),
     }
     player["recent"].append(game)
 
@@ -349,6 +351,103 @@ for player in players:
         for key in ("pass_yards", "pass_tds", "rush_yards", "rush_tds",
                     "receptions", "targets", "rec_yards", "rec_tds"):
             season_stats[key] += game[key]
+
+# ---------- Usage: snap share and carry share ----------
+# Carry share = player's carries / team carries that week. Snap share comes from
+# nflverse snap counts (matched by name + team + week).
+team_week = {}
+for row in weekly_rows:
+    if row.get("season_type") not in {"REG", "Regular", None, ""}:
+        continue
+    key = (row.get("team"), int(number(row.get("week"))))
+    tw = team_week.setdefault(key, {"carries": 0.0, "plays": 0.0})
+    tw["carries"] += number(row.get("carries"))
+    tw["plays"] += number(row.get("attempts")) + number(row.get("carries"))
+for player in players:
+    for game in player["recent"]:
+        tw = team_week.get((game.get("team"), game["week"]))
+        game["carry_share"] = round(game["rush_attempts"] / tw["carries"] * 100, 1) if tw and tw["carries"] else 0.0
+
+snap_counts_url = f"https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_{season}.csv"
+try:
+    snap_request = urllib.request.Request(snap_counts_url, headers={"User-Agent": "RalloPicks/1.0"})
+    with urllib.request.urlopen(snap_request, timeout=60) as response:
+        snap_rows = list(csv.DictReader(io.TextIOWrapper(response, encoding="utf-8")))
+except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError):
+    snap_rows = []
+snaps = {}
+for row in snap_rows:
+    if row.get("game_type") not in {"REG", None, ""}:
+        continue
+    pct = number(row.get("offense_pct"))
+    snaps[(normalized(row.get("player")), row.get("team"), int(number(row.get("week"))))] = round(pct * 100 if pct <= 1 else pct)
+snap_matches = 0
+for player in players:
+    for game in player["recent"]:
+        pct = snaps.get((normalized(player["name"]), game.get("team"), game["week"]))
+        if pct is not None:
+            game["snap_pct"] = pct
+            snap_matches += 1
+print(f"Snap counts: {len(snap_rows)} rows, {snap_matches} player-games matched")
+
+# ---------- Pace: offensive plays per game (pass attempts + carries) ----------
+# pace_rank 1 = most plays per game.
+team_plays = {}
+for (team, week), tw in team_week.items():
+    team_plays.setdefault(team, []).append(tw["plays"])
+for team in teams:
+    plays = team_plays.get(team["abbr"]) or []
+    team["plays_pg"] = round(sum(plays) / len(plays), 1) if plays else None
+for i, team in enumerate(sorted((t for t in teams if t.get("plays_pg")), key=lambda t: -t["plays_pg"]), 1):
+    team["pace_rank"] = i
+
+# ---------- Injury boost: games each starter played without an injured teammate ----------
+# A teammate counts when he is listed Out or Doubtful on this week's injury report,
+# had a real role this season (QB 15+ attempts, or 4+ targets, or 8+ carries a game),
+# and missed weeks his team played after he first appeared for them.
+injuries_url = f"https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_{season}.csv"
+try:
+    injury_request = urllib.request.Request(injuries_url, headers={"User-Agent": "RalloPicks/1.0"})
+    with urllib.request.urlopen(injury_request, timeout=60) as response:
+        injury_rows = list(csv.DictReader(io.TextIOWrapper(response, encoding="utf-8")))
+except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError):
+    injury_rows = []
+latest_injury_week = max((int(number(r.get("week"))) for r in injury_rows if r.get("season_type") in {"REG", None, ""}), default=0)
+injured_now = {
+    r.get("gsis_id"): {"name": r.get("full_name"), "team": r.get("team"), "pos": r.get("position"), "status": r.get("report_status")}
+    for r in injury_rows
+    if int(number(r.get("week"))) == latest_injury_week and r.get("report_status") in {"Out", "Doubtful"}
+    and r.get("position") in {"QB", "RB", "WR", "TE"}
+}
+played_weeks = {}   # gsis id -> {team: {week: row}}
+for row in weekly_rows:
+    if row.get("season_type") not in {"REG", "Regular", None, ""}:
+        continue
+    played_weeks.setdefault(row.get("player_id"), {}).setdefault(row.get("team"), {})[int(number(row.get("week")))] = row
+team_weeks_played = {}
+for (team, week) in team_week:
+    team_weeks_played.setdefault(team, set()).add(week)
+
+def had_role(rows):
+    n = len(rows) or 1
+    att = sum(number(r.get("attempts")) for r in rows) / n
+    tgt = sum(number(r.get("targets")) for r in rows) / n
+    car = sum(number(r.get("carries")) for r in rows) / n
+    return att >= 15 or tgt >= 4 or car >= 8
+
+teammates_out = {}   # team -> [{id, name, pos, status, weeks}]
+for gsis, info in injured_now.items():
+    team_rows = played_weeks.get(gsis, {}).get(info["team"], {})
+    if not team_rows or not had_role(list(team_rows.values())):
+        continue
+    first = min(team_rows)
+    missed = sorted(w for w in team_weeks_played.get(info["team"], set()) if w > first and w not in team_rows)
+    if missed:
+        teammates_out.setdefault(info["team"], []).append(
+            {"id": gsis, "name": info["name"], "pos": info["pos"], "status": info["status"], "weeks": missed})
+for player in players:
+    player["teammates_out"] = [t for t in teammates_out.get(player["team"], []) if t["id"] != player["id"]]
+print(f"Injury report week {latest_injury_week}: {sum(len(v) for v in teammates_out.values())} key players out with missed games")
 
 # Yards each defense allows per game, from this season's weekly player stats.
 # Rank 1 = fewest yards allowed (toughest), 32 = most allowed (easiest).
@@ -520,6 +619,18 @@ for name, display, line in underdog_rows:
         player["lines"].setdefault("Underdog", {})[stat_name] = line
 underdog_feed["matched_lines"] = sum(len(player["lines"].get("Underdog", {})) for player in players)
 print(f"Underdog NFL feed: {underdog_feed}")
+# ---------- Line movement ----------
+# Each run appends a line when it changes, so the first entry is the opening line
+# seen by the site. History older than 7 days is dropped (lines are weekly).
+from line_history import update_line_history
+
+previous_output = json.loads(OUT.read_text()) if OUT.exists() else {}
+update_line_history(
+    players, previous_output.get("players", []), now,
+    current=lambda p: {f"{book}|{market}": line for book, lines in p["lines"].items() for market, line in lines.items()},
+    keep=dt.timedelta(days=7),
+)
+
 position_order = {"QB": 0, "RB": 1, "WR": 2, "TE": 3}
 players.sort(key=lambda player: (position_order[player["position"]], player["team"], player["name"] or ""))
 

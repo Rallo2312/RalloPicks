@@ -7,6 +7,7 @@ on:
     paths:
       - "scripts/update_nba.py"
       - "scripts/underdog.py"
+      - "scripts/line_history.py"
       - ".github/workflows/update-nba.yml"
   schedule:
     # Every 2 hours from late morning to past midnight Eastern, so starters
