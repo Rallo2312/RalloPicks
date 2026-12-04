@@ -8,9 +8,11 @@ import time
 import urllib.error
 import urllib.request
 
+# Underdog retires old versions with HTTP 426, so the newest path is tried first.
 ENDPOINTS = (
-    "https://api.underdogfantasy.com/beta/v5/over_under_lines",
+    "https://api.underdogfantasy.com/v1/over_under_lines",
     "https://api.underdogfantasy.com/beta/v6/over_under_lines",
+    "https://api.underdogfantasy.com/beta/v5/over_under_lines",
 )
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36",
@@ -62,7 +64,7 @@ def fetch_lines(sport):
     for url in ENDPOINTS:
         try:
             rows = parse(_get(url), sport)
-            return {"status": "available", "source": url.rsplit("/", 2)[-2], "line_count": len(rows)}, rows
+            return {"status": "available", "source": url.split(".com/", 1)[-1], "line_count": len(rows)}, rows
         except (urllib.error.URLError, TimeoutError, ValueError) as error:
             last_error = error
     return {"status": "unavailable", "error": type(last_error).__name__ if last_error else "unknown", "line_count": 0}, []
