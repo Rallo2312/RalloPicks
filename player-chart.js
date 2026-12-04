@@ -127,6 +127,7 @@
           '<div class="pc-head">' +
             '<span class="pc-face">' + (p.headshot ? '<img src="' + esc(p.headshot) + '" alt="" onerror="this.remove()">' : '') + '<b>' + esc((p.name || '').split(' ').map(s => s[0]).join('').slice(0, 2)) + '</b></span>' +
             '<div><h3>' + esc(p.name) + ' <small>' + esc(p.position) + '</small></h3><p>' + esc(ctx.matchup || p.team) +
+            (ctx.oppDefRank ? ' · ' + esc(ctx.opponent) + ' defense #' + esc(ctx.oppDefRank) + ' of 32' : '') +
             (ctx.gameDate ? ' · ' + esc(new Date(ctx.gameDate).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' })) : '') + '</p></div>' +
           '</div>' +
           '<div class="pc-tabs">' + keys.map(k => '<button data-stat="' + k + '"' + (k === st.key ? ' class="on"' : '') + '>' + esc(STATS[k].tab) +

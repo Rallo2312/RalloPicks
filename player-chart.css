@@ -97,3 +97,23 @@
   .pc-guide span { right: -32px; }
   .pc-segs i { font-size: 9px; }
 }
+
+/* Player Lab: when a player is open, show only the chart. */
+#nflPlayersView.pc-player-open > .section-title,
+#nflPlayersView.pc-player-open > .nfl-player-tools,
+#nflPlayersView.pc-player-open > #nflPlayerResults,
+#nflPlayerDetail > :not(#pcLabWrap) { display: none !important; }
+#pcLabWrap .pc-back {
+  background: var(--sb-surface-2, #1b1f26) !important; color: var(--sb-text, #f2f4f7) !important;
+  border: 1px solid var(--sb-border-strong, #343a47) !important; border-radius: 999px !important;
+  padding: 8px 14px !important; font-weight: 700 !important; font-size: 13px !important; cursor: pointer;
+}
+#pcLabWrap .pc-lab-panel { margin-top: 10px; }
+
+/* Player Lab list */
+html body:not(#sb-x) #nflPlayerResults .open-cue { color: var(--sb-accent, #22d36b) !important; font-size: 12px !important; font-weight: 800 !important; }
+html body:not(#sb-x) #nflPlayerResults .nfl-player-card { cursor: pointer; transition: border-color .15s; }
+html body:not(#sb-x) #nflPlayerResults .nfl-player-card:hover { border-color: var(--sb-accent, #22d36b) !important; }
+@media (min-width: 900px) {
+  html body:not(#sb-x) #nflPlayerResults { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+}

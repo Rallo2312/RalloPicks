@@ -335,7 +335,8 @@
     const p = (rawData?.players || []).find(x => String(x.id) === String(id));
     if (!p || !window.RalloPlayerChart) return null;
     const g = gamesByTeam.get(p.team);
-    return { player: p, season: rawData.season, opponent: g?.opp, matchup: g ? (g.home ? p.team + ' vs ' + g.opp : p.team + ' @ ' + g.opp) : p.team, gameDate: g?.date, stat };
+    const oppTeam = g ? (rawData.teams || []).find(t => t.abbr === g.opp || t.id === g.opp) : null;
+    return { player: p, season: rawData.season, opponent: g?.opp, oppDefRank: oppTeam?.defense_rank || null, matchup: g ? (g.home ? p.team + ' vs ' + g.opp : p.team + ' @ ' + g.opp) : p.team, gameDate: g?.date, stat };
   }
   function openDrawer(id, stat) {
     const ctx = chartContext(id, stat); if (!ctx) return;
@@ -355,10 +356,22 @@
     const detail = el('nflPlayerDetail'); if (!detail) return;
     const draw = () => {
       const ctx = chartContext(id); if (!ctx) return;
-      let panel = el('pcLabPanel');
-      if (!panel) { panel = document.createElement('div'); panel.id = 'pcLabPanel'; panel.className = 'pc-lab-panel'; }
-      detail.prepend(panel);
-      window.RalloPlayerChart.render(panel, ctx);
+      let wrap = el('pcLabWrap');
+      if (!wrap) {
+        wrap = document.createElement('div'); wrap.id = 'pcLabWrap';
+        wrap.innerHTML = '<button type="button" class="pc-back" id="pcLabBack">← All players</button><div id="pcLabPanel" class="pc-lab-panel"></div>';
+      }
+      detail.prepend(wrap);
+      // Show just the chart: hide the search list and the older research blocks.
+      el('nflPlayersView')?.classList.add('pc-player-open');
+      el('pcLabBack').onclick = () => {
+        el('nflPlayersView')?.classList.remove('pc-player-open');
+        wrap.remove();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+      window.RalloPlayerChart.render(el('pcLabPanel'), ctx);
+      const view = el('nflPlayersView');
+      if (view) window.scrollTo({ top: Math.max(0, view.getBoundingClientRect().top + window.scrollY - 140), behavior: 'smooth' });
     };
     if (meta.ready) draw(); else load().then(draw);
   }
