@@ -1,4 +1,4 @@
-/* RalloPicks Player Chart: per-player prop research for NFL.
+/* RalloPicks Player Chart: per-player prop research for NFL and NBA.
    Stat tabs, adjustable line, opponent/season filters, hit-rate tiles and a
    game-by-game bar chart (green = over the line, red = under).
    Used by the NFL Player Lab and by tapping a player in Projections. */
@@ -32,8 +32,54 @@
     WR: [['targets', 'Targets'], ['receptions', 'Rec'], ['rec_yards', 'Rec Yds'], ['rec_tds', 'Rec TD']],
     TE: [['targets', 'Targets'], ['receptions', 'Rec'], ['rec_yards', 'Rec Yds'], ['rec_tds', 'Rec TD']]
   };
-  const partValue = (g, field) => field === 'fantasy' ? fantasy(g) : Number(g[field] || 0);
-  const statValue = (g, key) => STATS[key].parts.reduce((sum, [f]) => sum + partValue(g, f), 0);
+  // ---------- NBA ----------
+  // PrizePicks NBA fantasy: PTS 1, REB 1.2, AST 1.5, STL 3, BLK 3, TO -1.
+  const nbaFantasy = g => (g.pts || 0) + (g.reb || 0) * 1.2 + (g.ast || 0) * 1.5 + (g.stl || 0) * 3 + (g.blk || 0) * 3 - (g.tov || 0);
+  const NBA_STATS = {
+    pts: { label: 'Points', tab: 'PTS', market: 'Points', parts: [['pts', 'Pts']] },
+    reb: { label: 'Rebounds', tab: 'REB', market: 'Rebounds', parts: [['reb', 'Reb']] },
+    ast: { label: 'Assists', tab: 'AST', market: 'Assists', parts: [['ast', 'Ast']] },
+    pra: { label: 'Pts + Rebs + Asts', tab: 'PRA', market: 'Pts+Rebs+Asts', parts: [['pts', 'Pts'], ['reb', 'Reb'], ['ast', 'Ast']] },
+    pr: { label: 'Pts + Rebs', tab: 'PR', market: 'Pts+Rebs', parts: [['pts', 'Pts'], ['reb', 'Reb']] },
+    pa: { label: 'Pts + Asts', tab: 'PA', market: 'Pts+Asts', parts: [['pts', 'Pts'], ['ast', 'Ast']] },
+    ra: { label: 'Rebs + Asts', tab: 'RA', market: 'Rebs+Asts', parts: [['reb', 'Reb'], ['ast', 'Ast']] },
+    fg3m: { label: '3-Pointers Made', tab: '3PM', market: '3-PT Made', parts: [['fg3m', '3PM']] },
+    blk: { label: 'Blocks', tab: 'BLK', market: 'Blocks', parts: [['blk', 'Blk']] },
+    stl: { label: 'Steals', tab: 'STL', market: 'Steals', parts: [['stl', 'Stl']] },
+    bs: { label: 'Blocks + Steals', tab: 'BLK+STL', market: 'Blks+Stls', parts: [['blk', 'Blk'], ['stl', 'Stl']] },
+    tov: { label: 'Turnovers', tab: 'TO', market: 'Turnovers', parts: [['tov', 'TO']] },
+    nbafantasy: { label: 'Fantasy Score', tab: 'FANTASY', market: 'Fantasy Score', parts: [['nbafantasy', 'Fantasy']] }
+  };
+  const NBA_SUPPORT = [['min', 'Minutes'], ['pts', 'Points'], ['reb', 'Rebounds'], ['ast', 'Assists'], ['fg3m', '3PM']];
+  const SMALL_STEP = new Set(['pass_tds', 'tds', 'receptions', 'fantasy', 'reb', 'ast', 'fg3m', 'blk', 'stl', 'bs', 'tov', 'ra', 'nbafantasy']);
+
+  const SPORTS = {
+    NFL: {
+      stats: STATS,
+      keys: p => (BY_POS[p.position] || BY_POS.WR).slice(),
+      lines: p => p.lines?.PrizePicks || {},
+      pos: p => p.position,
+      support: p => SUPPORT[p.position] || SUPPORT.WR,
+      logs: (p, ctx) => gameLogs(p, ctx.season),
+      xLabel: g => '<b>W' + esc(g.week) + "<small> '" + String(g.season).slice(2) + '</small></b><span>' + esc(g.opponent || '') + '</span>',
+      seasonLabel: ctx => String(ctx.season),
+      second: { key: 'season', label: 'Season', options: ctx => [[String(ctx.season), String(ctx.season)], [String(ctx.season - 1), String(ctx.season - 1)]], test: (g, v) => String(g.season) === v }
+    },
+    NBA: {
+      stats: NBA_STATS,
+      keys: () => Object.keys(NBA_STATS),
+      lines: p => p.lines || {},
+      pos: p => p.pos || '',
+      support: () => NBA_SUPPORT,
+      logs: (p, ctx) => (p.logs || []).map(g => ({ ...g, opponent: g.o, season: ctx.season })).sort((a, b) => String(b.d).localeCompare(String(a.d))),
+      xLabel: g => '<b>' + esc(Number(g.d.slice(5, 7)) + '/' + Number(g.d.slice(8, 10))) + '</b><span>' + (g.h ? '' : '@') + esc(g.o || '') + '</span>',
+      seasonLabel: ctx => String(ctx.season),
+      second: { key: 'loc', label: 'Home/Away', options: () => [['home', 'Home'], ['away', 'Away']], test: (g, v) => (v === 'home') === !!g.h }
+    }
+  };
+  let CUR = STATS;
+  const partValue = (g, field) => field === 'fantasy' ? fantasy(g) : field === 'nbafantasy' ? nbaFantasy(g) : Number(g[field] || 0);
+  const statValue = (g, key) => CUR[key].parts.reduce((sum, [f]) => sum + partValue(g, f), 0);
   const round1 = v => Math.round(v * 10) / 10;
   const roundHalf = v => Math.max(.5, Math.floor(v * 2) / 2 + (Number.isInteger(Math.floor(v * 2) / 2) ? .5 : 0));
 
@@ -56,15 +102,16 @@
    * Render into host. ctx: { player, season, opponent, matchup, gameDate, stat (market name or key) }
    */
   function render(host, ctx) {
-    const p = ctx.player, pos = BY_POS[p.position] ? p.position : 'WR';
-    const all = gameLogs(p, ctx.season);
-    const keys = BY_POS[pos];
-    const lines = p.lines?.PrizePicks || {};
+    const sp = SPORTS[ctx.sport] || SPORTS.NFL, STATS = sp.stats, p = ctx.player;
+    CUR = STATS;
+    const all = sp.logs(p, ctx);
+    const keys = sp.keys(p);
+    const lines = sp.lines(p);
     const keyFromMarket = m => Object.keys(STATS).find(k => STATS[k].market === m || STATS[k].label === m);
     const firstWithLine = keys.find(k => lines[STATS[k].market] != null);
     const st = {
       key: (ctx.stat && (STATS[ctx.stat] ? ctx.stat : keyFromMarket(ctx.stat))) || firstWithLine || keys[0],
-      range: 'l10', opp: 'ALL', season: 'ALL', line: null
+      range: 'l10', opp: 'ALL', second: 'ALL', line: null
     };
     if (!keys.includes(st.key)) keys.push(st.key);
 
@@ -78,7 +125,7 @@
     st.line = defaultLine(st.key);
 
     function pool() {
-      return all.filter(g => (st.opp === 'ALL' || g.opponent === st.opp) && (st.season === 'ALL' || String(g.season) === st.season));
+      return all.filter(g => (st.opp === 'ALL' || g.opponent === st.opp) && (st.second === 'ALL' || sp.second.test(g, st.second)));
     }
     function rangeGames(range) {
       const base = pool();
@@ -91,8 +138,9 @@
     }
 
     function draw() {
+      CUR = STATS;
       const meta = STATS[st.key], posted = lines[meta.market];
-      const tiles = [['l5', 'L5'], ['l10', 'L10'], ['l15', 'L15'], ['season', String(ctx.season)], ['h2h', 'H2H']].map(([k, label]) => {
+      const tiles = [['l5', 'L5'], ['l10', 'L10'], ['l15', 'L15'], ['season', sp.seasonLabel(ctx)], ['h2h', 'H2H']].map(([k, label]) => {
         const s = summary(rangeGames(k).map(g => statValue(g, st.key)), st.line);
         const tone = !s ? '' : s.pct >= 60 ? 'good' : s.pct <= 40 ? 'bad' : 'mid';
         return '<button class="pc-tile ' + tone + (st.range === k ? ' on' : '') + '" data-range="' + k + '"' + (s ? '' : ' disabled') + '><span>' + esc(label) + (k === 'h2h' && s ? ' · ' + s.n + 'G' : '') + '</span>' +
@@ -111,12 +159,12 @@
         return '<div class="pc-col"><div class="pc-bar ' + (over ? 'over' : 'under') + '" style="height:' + Math.max(1.5, total / max * 100).toFixed(1) + '%">' +
           '<em>' + round1(total) + '</em>' + (segs ? '<div class="pc-segs">' + segs + '</div>' : '') + '</div></div>';
       }).join('');
-      const xLabels = games.map(g => '<div class="pc-col"><b>W' + esc(g.week) + "<small> '" + String(g.season).slice(2) + '</small></b><span>' + esc(g.opponent || '') + '</span></div>').join('');
+      const xLabels = games.map(g => '<div class="pc-col">' + sp.xLabel(g) + '</div>').join('');
       const chart = games.length
         ? '<div class="pc-plot"><div class="pc-guide" style="bottom:' + (st.line / max * 100).toFixed(1) + '%"><span>' + st.line + '</span></div><div class="pc-row">' + bars + '</div></div><div class="pc-row pc-x">' + xLabels + '</div>'
         : '<div class="pc-none">No games match these filters.</div>';
 
-      const support = (SUPPORT[pos] || SUPPORT.WR).map(([f, label]) => {
+      const support = sp.support(p).map(([f, label]) => {
         const vals = games.map(g => Number(g[f] || 0));
         return '<div><span>' + esc(label) + '</span><b>' + (vals.length ? round1(vals.reduce((a, b) => a + b, 0) / vals.length) : '—') + '</b></div>';
       }).join('');
@@ -126,7 +174,8 @@
         '<div class="pc-wrap">' +
           '<div class="pc-head">' +
             '<span class="pc-face">' + (p.headshot ? '<img src="' + esc(p.headshot) + '" alt="" onerror="this.remove()">' : '') + '<b>' + esc((p.name || '').split(' ').map(s => s[0]).join('').slice(0, 2)) + '</b></span>' +
-            '<div><h3>' + esc(p.name) + ' <small>' + esc(p.position) + '</small></h3><p>' + esc(ctx.matchup || p.team) +
+            '<div><h3>' + esc(p.name) + ' <small>' + esc(sp.pos(p)) + '</small></h3><p>' + esc(ctx.matchup || p.team) +
+            (ctx.note ? ' · ' + esc(ctx.note) : '') +
             (ctx.oppDefRank ? ' · ' + esc(ctx.opponent) + ' defense #' + esc(ctx.oppDefRank) + ' of 32' : '') +
             (ctx.gameDate ? ' · ' + esc(new Date(ctx.gameDate).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' })) : '') + '</p></div>' +
           '</div>' +
@@ -137,7 +186,7 @@
             '<div class="pc-line"><button data-step="-1" aria-label="Lower line">−</button><input id="pcLine" inputmode="decimal" value="' + st.line + '" aria-label="Line"><button data-step="1" aria-label="Raise line">+</button></div>' +
             (posted != null && posted !== st.line ? '<button class="pc-reset" data-reset="1">Reset to ' + esc(posted) + '</button>' : '') +
             '<label><span>Opponent</span><select data-filter="opp"><option value="ALL">All</option>' + opps.map(o => '<option' + (o === st.opp ? ' selected' : '') + '>' + esc(o) + '</option>').join('') + '</select></label>' +
-            '<label><span>Season</span><select data-filter="season"><option value="ALL">All</option>' + [ctx.season, ctx.season - 1].map(s => '<option' + (String(s) === st.season ? ' selected' : '') + '>' + s + '</option>').join('') + '</select></label>' +
+            '<label><span>' + esc(sp.second.label) + '</span><select data-filter="second"><option value="ALL">All</option>' + sp.second.options(ctx).map(([v, label]) => '<option value="' + esc(v) + '"' + (v === st.second ? ' selected' : '') + '>' + esc(label) + '</option>').join('') + '</select></label>' +
           '</div>' +
           '<div class="pc-tiles">' + tiles + '</div>' +
           '<div class="pc-chart">' + chart + '</div>' +
@@ -149,7 +198,7 @@
       const t = e.target.closest('button'); if (!t) return;
       if (t.dataset.stat) { st.key = t.dataset.stat; st.line = defaultLine(st.key); }
       else if (t.dataset.range) st.range = t.dataset.range;
-      else if (t.dataset.step) { const step = st.key.includes('td') || st.key === 'receptions' ? .5 : (st.key === 'fantasy' ? .5 : 1); st.line = Math.max(0, round1(st.line + Number(t.dataset.step) * step)); }
+      else if (t.dataset.step) { const step = SMALL_STEP.has(st.key) ? .5 : 1; st.line = Math.max(0, round1(st.line + Number(t.dataset.step) * step)); }
       else if (t.dataset.reset) st.line = Number(lines[STATS[st.key].market]);
       else return;
       draw();
@@ -162,5 +211,5 @@
     draw();
   }
 
-  window.RalloPlayerChart = { render, gameLogs, statValue, STATS };
+  window.RalloPlayerChart = { render, gameLogs, statValue, STATS, NBA_STATS, nbaFantasy };
 })();

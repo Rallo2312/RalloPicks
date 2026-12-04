@@ -3,7 +3,7 @@ name: Update NBA Data
 on:
   workflow_dispatch:
   push:
-    branches: [main, starters-and-sportsbook-design]
+    branches: [main]
     paths:
       - "scripts/update_nba.py"
       - ".github/workflows/update-nba.yml"
