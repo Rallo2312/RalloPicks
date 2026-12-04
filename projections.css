@@ -87,3 +87,5 @@
   #nflProjectionsView .rpp-match { display: block; margin: 0; }
   #nflProjectionsView .rpp-count { margin-left: 0; }
 }
+#nflProjectionsView td.rpp-player { cursor: pointer; }
+#nflProjectionsView td.rpp-player:hover .rpp-name { color: var(--sb-accent, #22d36b); }

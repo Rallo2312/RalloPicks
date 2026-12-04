@@ -14,7 +14,7 @@
   const el = id => document.getElementById(id);
 
   const ui = { stat: 'ALL', game: 'ALL', pos: 'ALL', q: '', sort: 'l10', dir: -1 };
-  let rows = [], meta = { updated: null, ready: false, error: null };
+  let rows = [], meta = { updated: null, ready: false, error: null }, rawData = null, gamesByTeam = new Map();
 
   // PPR-style fantasy points, used when a game log has no fantasy total.
   function fantasyOf(g) {
@@ -125,7 +125,7 @@
     body.innerHTML = list.length ? list.map(r => {
       const side = picks.get(r.key);
       return '<tr>' +
-        '<td class="rpp-player"><div class="rpp-player-in">' +
+        '<td class="rpp-player" data-key="' + esc(r.key) + '" title="Open player chart"><div class="rpp-player-in">' +
           '<span class="rpp-face">' + (r.headshot ? '<img src="' + esc(r.headshot) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '<b>' + esc(r.name.split(' ').map(s => s[0]).join('').slice(0, 2)) + '</b></span>' +
           '<div><div class="rpp-name">' + esc(r.name) + ' <span class="rpp-pos">(' + esc(r.pos) + ')</span> <span class="rpp-match">' + esc(r.matchup) + '</span></div>' +
           '<div class="rpp-sub">' + esc(fmt(r.line)) + ' ' + esc(r.stat) + '</div></div></div></td>' +
@@ -201,6 +201,7 @@
 
     view.addEventListener('click', e => {
       const pick = e.target.closest('[data-pick]'); if (pick) return togglePick(pick.dataset.pick, pick.dataset.side);
+      const who = e.target.closest('td.rpp-player'); if (who) { const r = rows.find(x => x.key === who.dataset.key); if (r) openDrawer(r.id, r.stat); return; }
       const rm = e.target.closest('[data-remove]'); if (rm) return setPicks(getPicks().filter(p => p.key !== rm.dataset.remove));
       if (e.target.id === 'rppClear') return setPicks(getPicks().filter(p => p.sport !== 'NFL'));
       const th = e.target.closest('th[data-sort]');
@@ -238,7 +239,7 @@
         return r;
       };
     }
-    renderPicks(); renderTable();
+    renderPicks(); renderTable(); hookPlayerLab();
     // Other start-up scripts open NFL Home on load; reopen Projections after them
     // unless the visitor has already picked a tab.
     if (localStorage.getItem('ralloSport') === 'NFL') [0, 500, 1500].forEach(ms => setTimeout(() => {
@@ -257,17 +258,61 @@
     const v = el(VIEW_ID); if (v) v.style.setProperty('display', 'none', 'important');
   }
 
+  // ---------- player chart (drawer + Player Lab) ----------
+  function chartContext(id, stat) {
+    const p = (rawData?.players || []).find(x => String(x.id) === String(id));
+    if (!p || !window.RalloPlayerChart) return null;
+    const g = gamesByTeam.get(p.team);
+    return { player: p, season: rawData.season, opponent: g?.opp, matchup: g ? (g.home ? p.team + ' vs ' + g.opp : p.team + ' @ ' + g.opp) : p.team, gameDate: g?.date, stat };
+  }
+  function openDrawer(id, stat) {
+    const ctx = chartContext(id, stat); if (!ctx) return;
+    closeDrawer();
+    const bg = document.createElement('div');
+    bg.className = 'pc-drawer-bg'; bg.id = 'pcDrawer';
+    bg.innerHTML = '<div class="pc-drawer" role="dialog" aria-label="Player chart"><div class="pc-drawer-top"><b>Player chart</b><button type="button" data-close="1">Close ✕</button></div><div id="pcDrawerBody"></div></div>';
+    bg.addEventListener('click', e => { if (e.target === bg || e.target.closest('[data-close]')) closeDrawer(); });
+    document.body.appendChild(bg);
+    document.body.style.overflow = 'hidden';
+    window.RalloPlayerChart.render(el('pcDrawerBody'), ctx);
+  }
+  function closeDrawer() { const d = el('pcDrawer'); if (d) d.remove(); document.body.style.overflow = ''; }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+
+  function labPanel(id) {
+    const detail = el('nflPlayerDetail'); if (!detail) return;
+    const draw = () => {
+      const ctx = chartContext(id); if (!ctx) return;
+      let panel = el('pcLabPanel');
+      if (!panel) { panel = document.createElement('div'); panel.id = 'pcLabPanel'; panel.className = 'pc-lab-panel'; }
+      detail.prepend(panel);
+      window.RalloPlayerChart.render(panel, ctx);
+    };
+    if (meta.ready) draw(); else load().then(draw);
+  }
+  function hookPlayerLab() {
+    const original = window.openNFLPlayer;
+    if (typeof original !== 'function' || original.__chart) return;
+    const wrapped = function (id) {
+      const r = original.apply(this, arguments);
+      labPanel(id);
+      return r;
+    };
+    wrapped.__chart = true;
+    window.openNFLPlayer = wrapped;
+  }
+
   let loading = null, userPicked = false;
   function load() {
     if (meta.ready || loading) return loading;
     loading = fetch('data/nfl.json?d=' + Date.now(), { cache: 'no-store' })
       .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(data => { rows = buildRows(data); meta = { updated: data.updated_at, ready: true, error: null }; renderFilters(); renderTable(); })
+      .then(data => { rawData = data; gamesByTeam = nextGames(data); rows = buildRows(data); meta = { updated: data.updated_at, ready: true, error: null }; renderFilters(); renderTable(); })
       .catch(() => { meta.error = 'NFL projections could not load. Please refresh in a minute.'; renderTable(); })
       .finally(() => { loading = null; });
     return loading;
   }
 
-  window.RalloProjections = { buildRows, hitRate }; // exposed for tests
+  window.RalloProjections = { buildRows, hitRate, openDrawer }; // exposed for tests
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();
