@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T20:27:27.705351+00:00",
+  "updated_at": "2026-12-04T20:30:21.206820+00:00",
   "season": 2026,
   "games": [
     {
@@ -123,7 +123,7 @@
       "odds": {
         "book": "DraftKings",
         "home_moneyline": 225,
-        "away_moneyline": -274,
+        "away_moneyline": -275,
         "home_spread": 5.5,
         "spread_price": 102,
         "total": 43.5,
@@ -314,7 +314,7 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": -315,
+        "home_moneyline": -314,
         "away_moneyline": 255,
         "home_spread": -7.0,
         "spread_price": -107,
@@ -346,8 +346,8 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": 398,
-        "away_moneyline": -523,
+        "home_moneyline": 397,
+        "away_moneyline": -521,
         "home_spread": 8.5,
         "spread_price": -106,
         "total": 44.5,
@@ -2557,16 +2557,16 @@
   ],
   "prizepicks_feed": {
     "status": "available",
-    "updated_at": "2026-12-04T20:27:27.705351+00:00",
-    "projection_count": 6518,
+    "updated_at": "2026-12-04T20:30:21.206820+00:00",
+    "projection_count": 6521,
     "matched_players": 130,
     "line_count": 335
   },
   "underdog_feed": {
-    "status": "unavailable",
-    "error": "HTTPError",
-    "line_count": 0,
-    "matched_lines": 0
+    "status": "available",
+    "source": "v1/over_under_lines",
+    "line_count": 3268,
+    "matched_lines": 410
   },
   "depth_chart": {
     "status": "available",
@@ -4574,7 +4574,12 @@
           "Rush Yards": 26.5,
           "Fantasy Score": 20.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Pass Yards": 227.5,
+          "Pass TDs": 1.5,
+          "Rush Yards": 25.5,
+          "Pass Attempts": 27.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -5239,7 +5244,12 @@
           "Rush Yards": 2.5,
           "Pass TDs": 1.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Pass Yards": 227.5,
+          "Pass TDs": 1.5,
+          "Rush Yards": 2.5,
+          "Pass Attempts": 34.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -5858,7 +5868,12 @@
           "Rush Yards": 18.5,
           "Fantasy Score": 16.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Pass Yards": 221.5,
+          "Pass TDs": 1.5,
+          "Rush Yards": 18.5,
+          "Pass Attempts": 31.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -6550,7 +6565,12 @@
           "Fantasy Score": 18.0,
           "Rush Yards": 8.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Pass Yards": 241.5,
+          "Pass TDs": 1.5,
+          "Rush Yards": 8.5,
+          "Pass Attempts": 34.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -6886,7 +6906,12 @@
           "Fantasy Score": 13.0,
           "Pass TDs": 1.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Pass TDs": 0.5,
+          "Rush Yards": 22.5,
+          "Pass Yards": 184.5,
+          "Pass Attempts": 29.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -7342,7 +7367,12 @@
           "Rush Yards": 7.5,
           "Pass TDs": 1.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Pass Yards": 255.5,
+          "Pass TDs": 1.5,
+          "Rush Yards": 7.5,
+          "Pass Attempts": 37.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -8034,7 +8064,12 @@
           "Fantasy Score": 15.0,
           "Rush Yards": 7.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Pass Yards": 198.5,
+          "Pass TDs": 1.5,
+          "Rush Yards": 7.5,
+          "Pass Attempts": 30.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -8726,7 +8761,12 @@
           "Fantasy Score": 19.0,
           "Rush Yards": 1.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Pass Yards": 257.5,
+          "Pass TDs": 2.5,
+          "Rush Yards": 1.5,
+          "Pass Attempts": 31.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -9418,7 +9458,12 @@
           "Fantasy Score": 17.5,
           "Rush Yards": 2.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Pass Yards": 262.5,
+          "Pass TDs": 1.5,
+          "Rush Yards": 2.5,
+          "Pass Attempts": 33.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -10054,7 +10099,12 @@
           "Fantasy Score": 15.0,
           "Rush Yards": 13.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Pass Yards": 218.5,
+          "Pass TDs": 1.5,
+          "Rush Yards": 12.5,
+          "Pass Attempts": 32.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -10809,7 +10859,12 @@
           "Fantasy Score": 15.5,
           "Rush Yards": 11.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Pass Yards": 223.5,
+          "Pass TDs": 1.5,
+          "Rush Yards": 10.5,
+          "Pass Attempts": 31.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -12806,7 +12861,12 @@
           "Rush Yards": 24.5,
           "Fantasy Score": 13.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Pass Yards": 184.5,
+          "Pass TDs": 0.5,
+          "Rush Yards": 24.5,
+          "Pass Attempts": 26.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -13453,7 +13513,12 @@
           "Pass Attempts": 31.5,
           "Rush Yards": 6.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Pass Yards": 138.5,
+          "Pass TDs": 0.5,
+          "Rush Yards": 6.5,
+          "Pass Attempts": 31.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -13682,7 +13747,12 @@
           "Fantasy Score": 15.5,
           "Rush Yards": 0.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Pass Yards": 237.5,
+          "Pass TDs": 1.5,
+          "Rush Yards": 0.5,
+          "Pass Attempts": 33.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -14073,7 +14143,12 @@
           "Rush Yards": 19.5,
           "Fantasy Score": 12.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Pass Yards": 164.5,
+          "Pass TDs": 0.5,
+          "Rush Yards": 18.5,
+          "Pass Attempts": 28.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -14746,7 +14821,12 @@
           "Fantasy Score": 14.5,
           "Rush Yards": 13.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Pass Yards": 223.5,
+          "Pass TDs": 1.5,
+          "Rush Yards": 13.5,
+          "Pass Attempts": 31.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -15991,7 +16071,12 @@
           "Fantasy Score": 9.5,
           "Rush Yards": 5.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Pass Yards": 158.5,
+          "Pass TDs": 0.5,
+          "Rush Yards": 6.5,
+          "Pass Attempts": 26.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -16303,7 +16388,12 @@
           "Rush Yards": 5.5,
           "Pass TDs": 2.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Pass Yards": 245.5,
+          "Pass TDs": 2.5,
+          "Rush Yards": 5.5,
+          "Pass Attempts": 31.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -16980,7 +17070,12 @@
           "Fantasy Score": 18.0,
           "Rush Yards": 13.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Pass Yards": 251.5,
+          "Pass TDs": 1.5,
+          "Rush Yards": 13.5,
+          "Pass Attempts": 30.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -17403,7 +17498,12 @@
           "Fantasy Score": 15.0,
           "Rush Yards": 12.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Pass Yards": 201.5,
+          "Pass TDs": 1.5,
+          "Rush Yards": 11.5,
+          "Pass Attempts": 28.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -18092,11 +18192,16 @@
         "PrizePicks": {
           "Pass Yards": 179.5,
           "Pass Attempts": 30.5,
-          "Rush Yards": 16.5,
+          "Rush Yards": 15.5,
           "Fantasy Score": 13.5,
           "Pass TDs": 1.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Pass Yards": 178.5,
+          "Pass TDs": 1.5,
+          "Rush Yards": 15.5,
+          "Pass Attempts": 30.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -18758,7 +18863,12 @@
           "Pass Attempts": 27.5,
           "Fantasy Score": 17.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Pass Yards": 187.5,
+          "Pass TDs": 1.5,
+          "Rush Yards": 29.5,
+          "Pass Attempts": 27.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -19184,7 +19294,12 @@
           "Fantasy Score": 11.5,
           "Receiving Yards": 8.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Rush Yards": 63.5,
+          "Receiving Yards": 7.5,
+          "Rush + Rec Yards": 77.5,
+          "Receptions": 1.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -19875,7 +19990,13 @@
           "Receiving Yards": 30.5,
           "Fantasy Score": 21.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Rush Yards": 86.5,
+          "Receiving Yards": 32.5,
+          "Rush + Rec Yards": 124.5,
+          "Receptions": 3.5,
+          "Targets": 5.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -21264,7 +21385,12 @@
       ],
       "lines": {
         "PrizePicks": {},
-        "Underdog": {}
+        "Underdog": {
+          "Rush Yards": 89.5,
+          "Receiving Yards": 7.5,
+          "Rush + Rec Yards": 99.5,
+          "Receptions": 1.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -21955,7 +22081,13 @@
           "Receiving Yards": 16.5,
           "Fantasy Score": 15.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Rush Yards": 68.5,
+          "Receiving Yards": 16.5,
+          "Rush + Rec Yards": 90.5,
+          "Receptions": 2.5,
+          "Targets": 4.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -22590,7 +22722,13 @@
           "Receiving Yards": 16.5,
           "Fantasy Score": 12.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Rush Yards": 45.5,
+          "Receiving Yards": 16.5,
+          "Rush + Rec Yards": 66.5,
+          "Receptions": 2.5,
+          "Targets": 3.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -23253,7 +23391,13 @@
           "Receiving Yards": 17.5,
           "Fantasy Score": 12.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Rush Yards": 39.5,
+          "Receiving Yards": 17.5,
+          "Targets": 4.5,
+          "Rush + Rec Yards": 60.5,
+          "Receptions": 3.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -23929,7 +24073,12 @@
           "Fantasy Score": 9.5,
           "Receiving Yards": 7.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Rush Yards": 45.5,
+          "Receiving Yards": 6.5,
+          "Rush + Rec Yards": 57.5,
+          "Receptions": 1.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -24552,7 +24701,13 @@
           "Receiving Yards": 10.5,
           "Rush TDs": 0.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Rush Yards": 57.5,
+          "Receiving Yards": 10.5,
+          "Rush + Rec Yards": 72.5,
+          "Receptions": 2.5,
+          "Targets": 3.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -25155,7 +25310,13 @@
           "Fantasy Score": 17.5,
           "Receiving Yards": 16.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Rush Yards": 76.5,
+          "Receiving Yards": 17.5,
+          "Rush + Rec Yards": 97.5,
+          "Receptions": 2.5,
+          "Targets": 4.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -25368,7 +25529,13 @@
           "Receiving Yards": 31.5,
           "Fantasy Score": 25.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Rush Yards": 103.5,
+          "Receiving Yards": 31.5,
+          "Rush + Rec Yards": 140.5,
+          "Receptions": 4.5,
+          "Targets": 5.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -25940,7 +26107,13 @@
           "Fantasy Score": 13.5,
           "Rush TDs": 0.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Rush Yards": 58.5,
+          "Receiving Yards": 15.5,
+          "Rush + Rec Yards": 78.5,
+          "Receptions": 2.5,
+          "Targets": 3.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -26515,7 +26688,12 @@
           "Receiving Yards": 9.5,
           "Fantasy Score": 9.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Rush Yards": 42.5,
+          "Receiving Yards": 9.5,
+          "Rush + Rec Yards": 56.5,
+          "Receptions": 1.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -29883,7 +30061,12 @@
           "Fantasy Score": 12.5,
           "Receiving Yards": 9.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Rush Yards": 66.5,
+          "Receiving Yards": 9.5,
+          "Rush + Rec Yards": 79.5,
+          "Receptions": 1.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -31668,7 +31851,12 @@
           "Fantasy Score": 8.5,
           "Receiving Yards": 3.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Rush Yards": 55.5,
+          "Receiving Yards": 2.5,
+          "Rush + Rec Yards": 60.5,
+          "Receptions": 0.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -32331,7 +32519,13 @@
           "Receiving Yards": 19.5,
           "Fantasy Score": 13.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Rush Yards": 53.5,
+          "Receiving Yards": 21.5,
+          "Rush + Rec Yards": 81.5,
+          "Receptions": 3.5,
+          "Targets": 4.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -34524,7 +34718,12 @@
           "Fantasy Score": 9.5,
           "Receiving Yards": 5.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Rush Yards": 51.5,
+          "Receiving Yards": 4.5,
+          "Rush + Rec Yards": 60.5,
+          "Receptions": 1.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -35187,7 +35386,13 @@
           "Receiving Yards": 15.5,
           "Fantasy Score": 13.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Rush Yards": 62.5,
+          "Receiving Yards": 16.5,
+          "Rush + Rec Yards": 83.5,
+          "Receptions": 2.5,
+          "Targets": 3.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -35745,7 +35950,12 @@
           "Fantasy Score": 13.5,
           "Receiving Yards": 10.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Rush Yards": 68.5,
+          "Receiving Yards": 9.5,
+          "Rush + Rec Yards": 82.5,
+          "Receptions": 1.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -36408,7 +36618,13 @@
           "Receiving Yards": 33.5,
           "Fantasy Score": 19.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Rush Yards": 61.5,
+          "Receiving Yards": 33.5,
+          "Rush + Rec Yards": 98.5,
+          "Receptions": 4.5,
+          "Targets": 5.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -37099,7 +37315,13 @@
           "Receiving Yards": 18.5,
           "Fantasy Score": 18.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Rush Yards": 92.5,
+          "Receiving Yards": 17.5,
+          "Rush + Rec Yards": 115.5,
+          "Receptions": 2.5,
+          "Targets": 4.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -37595,7 +37817,13 @@
           "Fantasy Score": 16.0,
           "Rush TDs": 0.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Rush Yards": 76.5,
+          "Receiving Yards": 17.5,
+          "Rush + Rec Yards": 98.5,
+          "Receptions": 3.5,
+          "Targets": 4.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -38226,7 +38454,12 @@
           "Fantasy Score": 12.0,
           "Receiving Yards": 8.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Rush Yards": 54.5,
+          "Receiving Yards": 8.5,
+          "Rush + Rec Yards": 65.5,
+          "Receptions": 1.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -39082,7 +39315,11 @@
           "Receiving Yards": 32.5,
           "Fantasy Score": 6.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 30.5,
+          "Receptions": 2.5,
+          "Targets": 4.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -39492,7 +39729,11 @@
           "Receiving Yards": 77.5,
           "Fantasy Score": 16.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 77.5,
+          "Receptions": 5.5,
+          "Targets": 9.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -42628,7 +42869,11 @@
           "Fantasy Score": 10.5,
           "Rush Yards": 0.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 53.5,
+          "Receptions": 3.5,
+          "Targets": 5.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -43318,7 +43563,10 @@
           "Receiving Yards": 19.5,
           "Fantasy Score": 4.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 19.5,
+          "Receptions": 1.5
+        }
       },
       "starter": true,
       "depth_rank": 3,
@@ -43868,7 +44116,11 @@
           "Receiving Yards": 37.5,
           "Fantasy Score": 8.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 36.5,
+          "Receptions": 3.5,
+          "Targets": 5.5
+        }
       },
       "starter": true,
       "depth_rank": 2,
@@ -44515,7 +44767,11 @@
           "Receiving Yards": 47.5,
           "Fantasy Score": 9.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 46.5,
+          "Receptions": 3.5,
+          "Targets": 6.5
+        }
       },
       "starter": true,
       "depth_rank": 2,
@@ -45022,7 +45278,10 @@
           "Receiving Yards": 8.5,
           "Fantasy Score": 2.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 8.5,
+          "Receptions": 1.5
+        }
       },
       "starter": true,
       "depth_rank": 3,
@@ -45600,7 +45859,11 @@
           "Receiving Yards": 58.5,
           "Fantasy Score": 12.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 58.5,
+          "Receptions": 4.5,
+          "Targets": 7.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -46290,7 +46553,11 @@
           "Receiving Yards": 24.5,
           "Fantasy Score": 6.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 23.5,
+          "Receptions": 2.5,
+          "Targets": 4.5
+        }
       },
       "starter": true,
       "depth_rank": 3,
@@ -47559,7 +47826,11 @@
           "Receiving Yards": 52.5,
           "Fantasy Score": 10.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 52.5,
+          "Receptions": 3.5,
+          "Targets": 5.5
+        }
       },
       "starter": true,
       "depth_rank": 2,
@@ -47989,7 +48260,10 @@
           "Receiving Yards": 12.5,
           "Fantasy Score": 3.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 12.5,
+          "Receptions": 1.5
+        }
       },
       "starter": true,
       "depth_rank": 3,
@@ -48623,7 +48897,11 @@
           "Receiving Yards": 74.5,
           "Fantasy Score": 16.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 74.5,
+          "Targets": 10.5,
+          "Receptions": 6.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -49270,7 +49548,10 @@
           "Receiving Yards": 50.5,
           "Fantasy Score": 11.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 50.5,
+          "Receptions": 4.5
+        }
       },
       "starter": true,
       "depth_rank": 2,
@@ -49888,7 +50169,10 @@
         "PrizePicks": {
           "Receiving Yards": 35.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 35.5,
+          "Receptions": 2.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -50085,7 +50369,10 @@
           "Receiving Yards": 20.5,
           "Fantasy Score": 4.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 20.5,
+          "Receptions": 1.5
+        }
       },
       "starter": true,
       "depth_rank": 3,
@@ -50772,7 +51059,11 @@
       ],
       "lines": {
         "PrizePicks": {},
-        "Underdog": {}
+        "Underdog": {
+          "Targets": 7.5,
+          "Receiving Yards": 39.5,
+          "Receptions": 3.5
+        }
       },
       "starter": true,
       "depth_rank": 2,
@@ -50999,7 +51290,11 @@
           "Receiving Yards": 82.5,
           "Fantasy Score": 18.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 82.5,
+          "Receptions": 7.5,
+          "Targets": 12.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -51577,7 +51872,11 @@
           "Receiving Yards": 63.5,
           "Fantasy Score": 13.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 63.5,
+          "Receptions": 5.5,
+          "Targets": 8.5
+        }
       },
       "starter": true,
       "depth_rank": 2,
@@ -52267,7 +52566,11 @@
           "Receiving Yards": 22.5,
           "Fantasy Score": 5.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 22.5,
+          "Receptions": 2.5,
+          "Targets": 3.5
+        }
       },
       "starter": true,
       "depth_rank": 3,
@@ -52901,7 +53204,11 @@
           "Receiving Yards": 24.5,
           "Fantasy Score": 6.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 22.5,
+          "Receptions": 2.5,
+          "Targets": 3.5
+        }
       },
       "starter": true,
       "depth_rank": 2,
@@ -53591,7 +53898,11 @@
           "Receiving Yards": 39.5,
           "Fantasy Score": 9.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 39.5,
+          "Receptions": 3.5,
+          "Targets": 6.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -54193,7 +54504,11 @@
           "Receiving Yards": 26.5,
           "Fantasy Score": 6.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 26.5,
+          "Receptions": 2.5,
+          "Targets": 4.5
+        }
       },
       "starter": true,
       "depth_rank": 3,
@@ -54771,7 +55086,11 @@
           "Receiving Yards": 76.5,
           "Fantasy Score": 17.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 75.5,
+          "Receptions": 6.5,
+          "Targets": 10.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -55446,7 +55765,10 @@
           "Receiving Yards": 14.5,
           "Fantasy Score": 4.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 14.5,
+          "Receptions": 1.5
+        }
       },
       "starter": true,
       "depth_rank": 3,
@@ -56052,7 +56374,11 @@
           "Receiving Yards": 54.5,
           "Fantasy Score": 11.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 54.5,
+          "Receptions": 3.5,
+          "Targets": 5.5
+        }
       },
       "starter": true,
       "depth_rank": 2,
@@ -56742,7 +57068,11 @@
           "Receiving Yards": 70.5,
           "Fantasy Score": 14.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 73.5,
+          "Receptions": 4.5,
+          "Targets": 7.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -57236,7 +57566,11 @@
           "Receiving Yards": 73.5,
           "Fantasy Score": 15.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 74.5,
+          "Receptions": 5.5,
+          "Targets": 8.5
+        }
       },
       "starter": true,
       "depth_rank": 2,
@@ -57768,7 +58102,11 @@
           "Rush Yards": 5.5,
           "Fantasy Score": 5.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 16.5,
+          "Receptions": 2.5,
+          "Targets": 3.5
+        }
       },
       "starter": true,
       "depth_rank": 3,
@@ -58790,7 +59128,11 @@
           "Receiving Yards": 59.5,
           "Fantasy Score": 12.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 58.5,
+          "Receptions": 4.5,
+          "Targets": 8.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -59424,7 +59766,11 @@
           "Receiving Yards": 23.5,
           "Fantasy Score": 6.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 22.5,
+          "Receptions": 2.5,
+          "Targets": 4.5
+        }
       },
       "starter": true,
       "depth_rank": 2,
@@ -61754,7 +62100,11 @@
           "Receiving Yards": 56.5,
           "Fantasy Score": 12.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 56.5,
+          "Receptions": 4.5,
+          "Targets": 7.5
+        }
       },
       "starter": true,
       "depth_rank": 2,
@@ -65876,7 +66226,11 @@
           "Receiving Yards": 37.5,
           "Fantasy Score": 8.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 39.5,
+          "Receptions": 3.5,
+          "Targets": 6.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -66523,7 +66877,10 @@
           "Receiving Yards": 18.5,
           "Fantasy Score": 4.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 18.5,
+          "Receptions": 1.5
+        }
       },
       "starter": true,
       "depth_rank": 3,
@@ -67086,7 +67443,11 @@
           "Receiving Yards": 32.5,
           "Fantasy Score": 7.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 32.5,
+          "Receptions": 3.5,
+          "Targets": 5.5
+        }
       },
       "starter": true,
       "depth_rank": 2,
@@ -69590,7 +69951,11 @@
           "Receiving Yards": 38.5,
           "Fantasy Score": 8.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 39.5,
+          "Receptions": 3.5,
+          "Targets": 6.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -69787,7 +70152,11 @@
           "Receiving Yards": 17.5,
           "Fantasy Score": 4.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 18.5,
+          "Receptions": 2.5,
+          "Targets": 4.5
+        }
       },
       "starter": true,
       "depth_rank": 2,
@@ -70724,7 +71093,11 @@
           "Receiving Yards": 82.5,
           "Fantasy Score": 18.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 81.5,
+          "Receptions": 6.5,
+          "Targets": 11.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -71353,7 +71726,11 @@
         "PrizePicks": {
           "Receiving Yards": 15.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 15.5,
+          "Receptions": 2.5,
+          "Targets": 3.5
+        }
       },
       "starter": true,
       "depth_rank": 3,
@@ -73708,7 +74085,11 @@
           "Receiving Yards": 64.5,
           "Fantasy Score": 13.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 64.5,
+          "Receptions": 5.5,
+          "Targets": 8.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -74370,7 +74751,11 @@
           "Receiving Yards": 24.5,
           "Fantasy Score": 6.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 25.5,
+          "Receptions": 2.5,
+          "Targets": 5.5
+        }
       },
       "starter": true,
       "depth_rank": 3,
@@ -74731,7 +75116,11 @@
           "Receiving Yards": 35.5,
           "Fantasy Score": 9.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 36.5,
+          "Receptions": 3.5,
+          "Targets": 6.5
+        }
       },
       "starter": true,
       "depth_rank": 2,
@@ -74940,7 +75329,10 @@
       ],
       "lines": {
         "PrizePicks": {},
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 19.5,
+          "Receptions": 1.5
+        }
       },
       "starter": true,
       "depth_rank": 3,
@@ -75574,7 +75966,11 @@
           "Receiving Yards": 43.5,
           "Fantasy Score": 8.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 41.5,
+          "Receptions": 2.5,
+          "Targets": 5.5
+        }
       },
       "starter": true,
       "depth_rank": 2,
@@ -75786,7 +76182,10 @@
           "Receiving Yards": 61.5,
           "Fantasy Score": 13.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 61.5,
+          "Receptions": 5.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -77133,7 +77532,11 @@
           "Receiving Yards": 24.5,
           "Fantasy Score": 6.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 24.5,
+          "Receptions": 2.5,
+          "Targets": 3.5
+        }
       },
       "starter": true,
       "depth_rank": 3,
@@ -77440,7 +77843,11 @@
           "Receiving Yards": 76.5,
           "Fantasy Score": 15.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 76.5,
+          "Receptions": 5.5,
+          "Targets": 9.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -78130,7 +78537,11 @@
           "Receiving Yards": 37.5,
           "Fantasy Score": 9.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 37.5,
+          "Receptions": 3.5,
+          "Targets": 6.5
+        }
       },
       "starter": true,
       "depth_rank": 2,
@@ -78342,7 +78753,11 @@
           "Receiving Yards": 30.5,
           "Fantasy Score": 7.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 30.5,
+          "Receptions": 2.5,
+          "Targets": 4.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -78961,7 +79376,11 @@
           "Receiving Yards": 22.5,
           "Fantasy Score": 6.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 22.5,
+          "Receptions": 2.5,
+          "Targets": 4.5
+        }
       },
       "starter": true,
       "depth_rank": 3,
@@ -79755,7 +80174,11 @@
           "Receiving Yards": 25.5,
           "Fantasy Score": 6.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 23.5,
+          "Receptions": 2.5,
+          "Targets": 4.5
+        }
       },
       "starter": true,
       "depth_rank": 3,
@@ -80417,7 +80840,11 @@
           "Receiving Yards": 111.5,
           "Fantasy Score": 22.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 112.5,
+          "Receptions": 7.5,
+          "Targets": 12.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -81077,7 +81504,11 @@
           "Receiving Yards": 21.5,
           "Fantasy Score": 6.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 21.5,
+          "Receptions": 2.5,
+          "Targets": 3.5
+        }
       },
       "starter": true,
       "depth_rank": 2,
@@ -83053,7 +83484,11 @@
           "Receiving Yards": 59.5,
           "Fantasy Score": 12.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 59.5,
+          "Receptions": 4.5,
+          "Targets": 6.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -83927,7 +84362,11 @@
           "Receiving Yards": 41.5,
           "Fantasy Score": 10.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 41.5,
+          "Receptions": 3.5,
+          "Targets": 6.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -84784,7 +85223,11 @@
           "Receiving Yards": 51.5,
           "Fantasy Score": 11.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 51.5,
+          "Receptions": 4.5,
+          "Targets": 7.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -85683,7 +86126,10 @@
           "Receiving Yards": 25.5,
           "Fantasy Score": 6.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 25.5,
+          "Receptions": 2.5
+        }
       },
       "starter": true,
       "depth_rank": 3,
@@ -86539,7 +86985,11 @@
           "Receiving Yards": 44.5,
           "Fantasy Score": 10.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 43.5,
+          "Receptions": 4.5,
+          "Targets": 6.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -87199,7 +87649,10 @@
           "Receiving Yards": 23.5,
           "Fantasy Score": 5.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 23.5,
+          "Receptions": 1.5
+        }
       },
       "starter": true,
       "depth_rank": 3,
@@ -87652,7 +88105,11 @@
           "Receiving Yards": 54.5,
           "Fantasy Score": 14.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 54.5,
+          "Receptions": 6.5,
+          "Targets": 10.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -88339,7 +88796,11 @@
       ],
       "lines": {
         "PrizePicks": {},
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 37.5,
+          "Receptions": 3.5,
+          "Targets": 5.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -89716,7 +90177,11 @@
           "Receiving Yards": 38.5,
           "Fantasy Score": 8.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 38.5,
+          "Receptions": 3.5,
+          "Targets": 4.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -90266,7 +90731,11 @@
           "Receiving Yards": 17.5,
           "Fantasy Score": 4.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 16.5,
+          "Receptions": 1.5,
+          "Targets": 3.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -91544,7 +92013,10 @@
           "Receiving Yards": 19.5,
           "Fantasy Score": 5.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 21.5,
+          "Receptions": 2.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -93398,7 +93870,11 @@
           "Receiving Yards": 16.5,
           "Fantasy Score": 5.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 16.5,
+          "Receptions": 1.5,
+          "Targets": 3.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -94060,7 +94536,11 @@
           "Receiving Yards": 42.5,
           "Fantasy Score": 9.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 42.5,
+          "Receptions": 3.5,
+          "Targets": 5.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -94526,7 +95006,11 @@
           "Receiving Yards": 35.5,
           "Fantasy Score": 9.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 35.5,
+          "Receptions": 3.5,
+          "Targets": 5.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -94964,7 +95448,10 @@
           "Receiving Yards": 25.5,
           "Fantasy Score": 6.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 25.5,
+          "Receptions": 2.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -98036,7 +98523,11 @@
           "Receiving Yards": 11.5,
           "Fantasy Score": 3.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 11.5,
+          "Receptions": 1.5,
+          "Targets": 3.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -98599,7 +99090,11 @@
           "Receiving Yards": 22.5,
           "Fantasy Score": 5.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 21.5,
+          "Receptions": 2.5,
+          "Targets": 4.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -99050,7 +99545,11 @@
           "Receiving Yards": 46.5,
           "Fantasy Score": 11.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 47.5,
+          "Receptions": 4.5,
+          "Targets": 7.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -99684,7 +100183,11 @@
           "Receiving Yards": 25.5,
           "Fantasy Score": 6.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 25.5,
+          "Receptions": 2.5,
+          "Targets": 4.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -100356,9 +100859,12 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Receiving Yards": 17.5
+          "Receiving Yards": 20.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 20.5,
+          "Receptions": 2.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -101048,7 +101554,11 @@
           "Receiving Yards": 46.5,
           "Fantasy Score": 11.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 50.5,
+          "Receptions": 4.5,
+          "Targets": 7.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -102744,7 +103254,11 @@
           "Receiving Yards": 14.5,
           "Fantasy Score": 4.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 14.5,
+          "Receptions": 1.5,
+          "Targets": 3.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -103378,7 +103892,11 @@
           "Receiving Yards": 24.5,
           "Fantasy Score": 7.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 24.5,
+          "Receptions": 2.5,
+          "Targets": 4.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -104068,7 +104586,11 @@
           "Receiving Yards": 51.5,
           "Fantasy Score": 12.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 50.5,
+          "Receptions": 4.5,
+          "Targets": 6.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -104575,7 +105097,11 @@
           "Receiving Yards": 24.5,
           "Fantasy Score": 7.0
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 24.5,
+          "Receptions": 2.5,
+          "Targets": 4.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -105194,7 +105720,11 @@
           "Receiving Yards": 19.5,
           "Fantasy Score": 5.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 19.5,
+          "Receptions": 2.5,
+          "Targets": 4.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -105826,7 +106356,10 @@
           "Receiving Yards": 36.5,
           "Fantasy Score": 9.5
         },
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 37.5,
+          "Receptions": 4.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
