@@ -41,7 +41,7 @@ jobs:
         continue-on-error: true
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-        run: python scripts/update_ufc.py
+        run: python scripts/probe_ufc.py
 
       - name: Save fresh NBA data
         run: |
