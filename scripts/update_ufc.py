@@ -261,7 +261,10 @@ def espn_odds(event_id, comp_id):
             if not aid:
                 continue
             opening = ((o.get("open") or {}).get("moneyLine") or {}).get("american")
+            vm = (o.get("current") or {}).get("victoryMethod") or {}
+            methods = {key: num((vm.get(src) or {}).get("american")) for key, src in (("KO", "koTkoDq"), ("SUB", "submission"), ("DEC", "points"))}
             out[aid.group(1)] = {"line": o.get("moneyLine"), "open": num(opening) if opening else None,
+                                 "methods": {k: v for k, v in methods.items() if v is not None},
                                  "book": (item.get("provider") or {}).get("name")}
         if out:
             break
@@ -411,6 +414,75 @@ def model(a, b, day, five_rounds):
     return min(PROB_RANGE[1], max(PROB_RANGE[0], p)), fs
 
 
+# ---------------------------------------------------------------- method of victory
+# UFC base rates for how fights end, by weight class (KO/TKO, submission, decision).
+METHOD_BASE = {
+    "heavyweight": (0.47, 0.17, 0.36), "light heavyweight": (0.42, 0.17, 0.41), "middleweight": (0.35, 0.19, 0.46),
+    "welterweight": (0.30, 0.19, 0.51), "lightweight": (0.27, 0.21, 0.52), "featherweight": (0.25, 0.18, 0.57),
+    "bantamweight": (0.22, 0.17, 0.61), "flyweight": (0.18, 0.19, 0.63),
+    "women's bantamweight": (0.20, 0.20, 0.60), "women's flyweight": (0.12, 0.17, 0.71), "women's strawweight": (0.10, 0.18, 0.72),
+}
+METHODS = ("KO", "SUB", "DEC")
+METHOD_PRIOR = 4          # fights of weight-class average blended into each fighter's own history
+
+
+def method_key(text_value):
+    t = (text_value or "").lower()
+    return "KO" if "ko" in t else "SUB" if "sub" in t else "DEC" if any(w in t for w in ("dec", "unanim", "split", "major", "point")) else None
+
+
+def method_base(weight_class):
+    wc = (weight_class or "").lower()
+    key = max((k for k in METHOD_BASE if k in wc), key=len, default=None)
+    return METHOD_BASE.get(key, (0.28, 0.19, 0.53))
+
+
+def method_split(winner, loser, base):
+    """P(KO, SUB, DEC | winner wins): how the winner wins + how the loser loses, each blended with the base rate."""
+    rw, rl = winner.get("record") or {}, loser.get("record") or {}
+    wins, losses = rw.get("w") or 0, rl.get("l") or 0
+    w_counts = (winner.get("ko_wins") or 0, winner.get("sub_wins") or 0)
+    l_counts = (loser.get("ko_losses") or 0, loser.get("sub_losses") or 0)
+    w_counts += (max(0, wins - sum(w_counts)),)
+    l_counts += (max(0, losses - sum(l_counts)),)
+    win_rate = [(c + base[i] * METHOD_PRIOR) / (wins + METHOD_PRIOR) for i, c in enumerate(w_counts)]
+    loss_rate = [(c + base[i] * METHOD_PRIOR) / (losses + METHOD_PRIOR) for i, c in enumerate(l_counts)]
+    mix = [(a + b) / 2 for a, b in zip(win_rate, loss_rate)]
+    total = sum(mix)
+    return [m / total for m in mix]
+
+
+def method_block(red, blue, p_red, weight_class, lines, thin):
+    base = method_base(weight_class)
+    outcomes = []
+    for side, f, opp, p_win in (("red", red, blue, p_red), ("blue", blue, red, 1 - p_red)):
+        split = method_split(f, opp, base)
+        prices = (lines.get(f["id"]) or {}).get("methods") or {}
+        for m, share in zip(METHODS, split):
+            outcomes.append({"side": side, "method": m, "prob": round(p_win * share, 3), "odds": prices.get(m)})
+    # Market: implied chance of each of the six outcomes, vig removed.
+    imps = [implied(o["odds"]) for o in outcomes]
+    if all(i is not None for i in imps):
+        total = sum(imps)
+        for o, i in zip(outcomes, imps):
+            o["market"] = round(i / total, 3)
+    pick = max(outcomes, key=lambda o: o["prob"])
+    value = None
+    if not thin:
+        priced = [o for o in outcomes if o.get("market") is not None]
+        best = max(priced, key=lambda o: o["prob"] - o["market"], default=None)
+        if best and best["prob"] - best["market"] >= 0.04:
+            value = {k: best[k] for k in ("side", "method", "prob", "market", "odds")}
+            value["name"] = (red if best["side"] == "red" else blue)["name"]
+    distance = sum(o["prob"] for o in outcomes if o["method"] == "DEC")
+    return {
+        "methods": outcomes,
+        "method_pick": {"side": pick["side"], "method": pick["method"], "prob": pick["prob"], "name": (red if pick["side"] == "red" else blue)["name"]},
+        "method_value": value,
+        "distance": round(distance, 3),
+    }
+
+
 def implied(american):
     if american is None:
         return None
@@ -526,6 +598,7 @@ def main():
             "pick": pick, "confidence": round(p_pick, 3), "edge": None if edge is None else round(edge, 3),
             "underdog": underdog, "tag": tag, "reasons": reasons, "risk": risk,
             "factors": [{k: f[k] for k in ("key", "value", "weight", "score")} for f in fs],
+            **method_block(red, blue, p_red, fight["weight_class"], lines, thin),
         })
 
     # Store this card's picks; they freeze once the first fight starts.
@@ -538,7 +611,8 @@ def main():
         ev["fights"] = [{"comp": fight["id"], "red": f["red"]["name"], "blue": f["blue"]["name"],
                          "pick": f[f["pick"]]["name"], "confidence": f["confidence"], "edge": f["edge"], "tag": f["tag"],
                          "market_pick": None if f["red"]["market_prob"] is None else (f["red"]["name"] if f["red"]["market_prob"] >= 0.5 else f["blue"]["name"]),
-                         "winner": None} for fight, f in zip(fights, out_fights)]
+                         "method_pick": f["method_pick"], "method_value": f.get("method_value"),
+                         "winner": None, "method": None} for fight, f in zip(fights, out_fights)]
     settle(history, event)       # settles fights already finished on a card in progress
     history["events"] = sorted(history["events"], key=lambda e: e["date"])[-40:]
     record = summarize(history)
@@ -571,6 +645,10 @@ def settle(history, event):
             winners[normalized(n)] = win or "draw"
     for f in ev["fights"]:
         f["winner"] = winners.get(f.get("comp")) or winners.get(normalized(f["red"])) or f.get("winner")
+        if f.get("winner") and not f.get("method") and f.get("comp"):
+            status = core(f"{CORE}/leagues/ufc/events/{event['id']}/competitions/{f['comp']}/status")
+            result = status.get("result") or {}
+            f["method"] = method_key(result.get("displayName") or result.get("name") or "")
 
 
 def public_fighter(f, line, books, model_prob, market_prob, opening=None):
@@ -603,7 +681,14 @@ def summarize(history):
         "value_underdogs": rec([f for f in settled if f.get("tag") == "value_underdog"]),
         "market_favorites": rec([{**f, "pick": f["market_pick"]} for f in priced]),
         "strong": rec([f for f in settled if (f.get("confidence") or 0) >= 0.65]),
+        "methods": method_rec([f for f in settled if f.get("method_pick") and f.get("method")]),
+        "method_values": method_rec([{**f, "method_pick": f["method_value"]} for f in settled if f.get("method_value") and f.get("method")]),
     }
+
+
+def method_rec(items):
+    wins = sum(1 for f in items if f["method_pick"]["name"] == f["winner"] and f["method_pick"]["method"] == f["method"])
+    return {"wins": wins, "losses": len(items) - wins}
 
 
 if __name__ == "__main__":

@@ -88,3 +88,24 @@ html body:not(#sb-x) #uflRoot .ufl-more { margin-top: 10px; background: transpar
 .ufl-result.hit { color: var(--sb-accent, #22d36b); }
 .ufl-result.miss { color: var(--sb-red, #ff5c5c); }
 .ufl-tag.thin { background: var(--sb-surface-3, #232833); color: var(--sb-muted, #8b93a1); }
+
+/* Method of victory */
+.ufl-method { margin-top: 10px; background: var(--sb-surface-2, #1b1f26); border: 1px solid var(--sb-border, #262b35); border-radius: 10px; padding: 9px 10px; }
+.ufl-method-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.ufl-method-head span { font-size: 11px; font-weight: 800; color: var(--sb-muted, #8b93a1); letter-spacing: .06em; }
+.ufl-method-head b { font-size: 14px; }
+.ufl-method-head em { font-style: normal; font-weight: 800; color: var(--sb-accent, #22d36b); }
+.ufl-method-head small { margin-left: auto; color: var(--sb-muted, #8b93a1); font-size: 12px; }
+.ufl-method table { width: 100%; border-collapse: separate; border-spacing: 4px; table-layout: fixed; }
+.ufl-method thead th { font-size: 10px; color: var(--sb-muted, #8b93a1); font-weight: 800; text-transform: uppercase; }
+.ufl-method tbody th { font-size: 12px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 24%; }
+.ufl-method td { text-align: center; background: var(--sb-surface-3, #232833); border-radius: 7px; padding: 4px 2px; border: 1px solid transparent; }
+.ufl-method td b { display: block; font-size: 13px; }
+.ufl-method td small { font-size: 10px; color: var(--sb-muted, #8b93a1); }
+.ufl-method td.pick { border-color: var(--sb-accent, #22d36b); }
+.ufl-method td.pick b { color: var(--sb-accent, #22d36b); }
+.ufl-method td.value { background: rgba(110, 182, 255, .14); }
+.ufl-mvalue { margin: 6px 0 0; font-size: 12px; color: var(--sb-muted, #8b93a1); }
+.ufl-mvalue b { color: #6cb6ff; }
+@media (max-width: 900px) { .ufl-record { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 901px) { .ufl-record { grid-template-columns: repeat(6, minmax(0, 1fr)); } }

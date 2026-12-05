@@ -81,9 +81,31 @@
       '<div class="ufl-pick"><span>RALLO PICK</span><b>' + esc(pickF.name) + '</b><em>' + pct(f.confidence) + ' · ' + conf + '</em>' + edge + '</div>' +
       (f.reasons?.length ? '<ul class="ufl-why">' + f.reasons.map(r => '<li>' + esc(r) + '</li>').join('') + '</ul>' : '') +
       (f.risk ? '<p class="ufl-risk"><b>Risk:</b> ' + esc(f.risk) + '</p>' : '') +
+      methodHtml(f) +
       '<button class="ufl-more" data-tape="' + f.order + '">' + (isOpen ? 'Hide tale of the tape ▲' : 'Tale of the tape ▼') + '</button>' +
       (isOpen ? tape(f) : '') +
     '</article>';
+  }
+
+  // Method of victory: six outcomes (each fighter by KO/TKO, submission or decision).
+  const METHOD_LABEL = { KO: 'KO/TKO', SUB: 'Submission', DEC: 'Decision' };
+  function methodHtml(f) {
+    if (!f.methods?.length) return '';
+    const mp = f.method_pick, mv = f.method_value;
+    const cell = (side, m) => {
+      const o = f.methods.find(x => x.side === side && x.method === m); if (!o) return '<td>—</td>';
+      const isPick = mp && mp.side === side && mp.method === m, isValue = mv && mv.side === side && mv.method === m;
+      return '<td class="' + (isPick ? 'pick ' : '') + (isValue ? 'value' : '') + '" title="Rallo ' + pct(o.prob) + (o.market != null ? ' · odds ' + pct(o.market) : '') + '">' +
+        '<b>' + pct(o.prob) + '</b><small>' + (o.odds != null ? odds(o.odds) : '—') + '</small></td>';
+    };
+    const row = side => '<tr><th>' + esc(f[side].name.split(' ').slice(-1)[0]) + '</th>' + ['KO', 'SUB', 'DEC'].map(m => cell(side, m)).join('') + '</tr>';
+    return '<div class="ufl-method">' +
+      '<div class="ufl-method-head"><span>METHOD PICK</span><b>' + esc(mp.name) + ' by ' + METHOD_LABEL[mp.method] + '</b><em>' + pct(mp.prob) + '</em>' +
+        '<small>Goes the distance: ' + pct(f.distance) + '</small></div>' +
+      '<table><thead><tr><th></th><th>KO/TKO</th><th>Sub</th><th>Decision</th></tr></thead><tbody>' + row('red') + row('blue') + '</tbody></table>' +
+      (mv ? '<p class="ufl-mvalue">💎 Method value: <b>' + esc(mv.name) + ' by ' + METHOD_LABEL[mv.method] + '</b>' + (mv.odds != null ? ' at ' + odds(mv.odds) : '') +
+        ' · Rallo ' + pct(mv.prob) + ' vs odds ' + pct(mv.market) + '</p>' : '') +
+    '</div>';
   }
 
   function recordHtml() {
@@ -95,7 +117,9 @@
       cell('Rallo picks', r.all, 'Every model pick, settled after each event.') +
       cell('Value underdogs', r.value_underdogs, 'Underdogs the model liked more than the odds did.') +
       cell('Strong picks (65%+)', r.strong, 'Model picks at 65% or higher.') +
-      cell('Odds favorites', r.market_favorites, 'How the betting favorite did in the same fights, for comparison.') + '</div>';
+      cell('Odds favorites', r.market_favorites, 'How the betting favorite did in the same fights, for comparison.') +
+      cell('Method picks', r.methods, 'Right fighter and right method (KO/TKO, submission or decision).') +
+      cell('Method value', r.method_values, 'Method bets the model rated higher than the odds.') + '</div>';
   }
 
   function resultsHtml() {
@@ -103,7 +127,8 @@
     const rows = ev.fights.filter(f => f.winner).map(f => {
       const hit = f.pick === f.winner, push = ['draw', 'nc'].includes(f.winner);
       return '<li class="' + (push ? '' : hit ? 'hit' : 'miss') + '"><b>' + (push ? '–' : hit ? '✓' : '✗') + '</b> ' + esc(f.red) + ' vs ' + esc(f.blue) +
-        '<small>Pick: ' + esc(f.pick) + (f.tag === 'value_underdog' ? ' 🐶' : '') + ' · Winner: ' + esc(push ? f.winner.toUpperCase() : f.winner) + '</small></li>';
+        '<small>Pick: ' + esc(f.pick) + (f.tag === 'value_underdog' ? ' 🐶' : '') + ' · Winner: ' + esc(push ? f.winner.toUpperCase() : f.winner) + (f.method ? ' by ' + METHOD_LABEL[f.method] : '') +
+        (f.method_pick ? ' · Method pick: ' + esc(f.method_pick.name) + ' by ' + METHOD_LABEL[f.method_pick.method] + (f.method && f.method_pick.name === f.winner && f.method_pick.method === f.method ? ' ✓' : '') : '') + '</small></li>';
     }).join('');
     return '<section class="ufl-results"><h3>Last card: ' + esc(ev.name) + '</h3><ul>' + rows + '</ul></section>';
   }
@@ -113,7 +138,8 @@
     if (!data) { host.innerHTML = '<div class="rpp-empty">Loading the next UFC card…</div>'; return; }
     const fights = data.fights || [];
     const dogs = fights.filter(f => f.tag === 'value_underdog').length;
-    const list = fights.filter(f => filter === 'all' || (filter === 'dogs' && f.tag === 'value_underdog') || (filter === 'main' && f.order <= 5) || (filter === 'prelims' && f.order > 5));
+    const mvals = fights.filter(f => f.method_value).length;
+    const list = fights.filter(f => filter === 'all' || (filter === 'dogs' && f.tag === 'value_underdog') || (filter === 'method' && f.method_value) || (filter === 'main' && f.order <= 5) || (filter === 'prelims' && f.order > 5));
     const when = new Date(data.event.date.length > 10 ? data.event.date : data.event.date + 'T12:00:00');
     const day = when.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' }) + (data.event.date.length > 10 ? ' · ' + when.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '');
     const mins = Math.round((Date.now() - Date.parse(data.updated_at)) / 60000);
@@ -123,7 +149,7 @@
         (Number.isFinite(mins) ? ' · Updated ' + (mins < 60 ? mins + ' min' : Math.round(mins / 60) + ' hr') + ' ago' : '') + '</p>' +
         '<p class="ufl-how">Rallo picks winners from <b>fighter stats only</b>: striking and takedown numbers against this opponent, recent form, KO losses, reach, age and experience. The odds are added afterwards. When the model rates an underdog higher than the odds do, it’s flagged <b class="ufl-tag dog">🐶 Value underdog</b>.</p></section>' +
       recordHtml() +
-      '<div class="ufl-filters">' + [['all', 'All fights'], ['dogs', '🐶 Value underdogs (' + dogs + ')'], ['main', 'Main card'], ['prelims', 'Prelims']].map(([k, l]) =>
+      '<div class="ufl-filters">' + [['all', 'All fights'], ['dogs', '🐶 Value underdogs (' + dogs + ')'], ['method', '💎 Method value (' + mvals + ')'], ['main', 'Main card'], ['prelims', 'Prelims']].map(([k, l]) =>
         '<button data-ufl-filter="' + k + '" class="' + (filter === k ? 'on' : '') + '">' + l + '</button>').join('') + '</div>' +
       (!data.odds_source ? '<p class="ufl-note">Odds aren’t posted for this card yet, so picks show without the odds comparison.</p>' : '') +
       '<div class="ufl-grid">' + (list.length ? list.map(fightHtml).join('') : '<div class="rpp-empty">No fights match this filter.</div>') + '</div>' +
