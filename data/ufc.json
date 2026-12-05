@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-05T14:07:39.514987+00:00",
+ "updated_at": "2026-12-05T14:10:40.973673+00:00",
  "event": {
   "id": "600062700",
   "name": "UFC Fight Night: Adesanya vs Kopylov",
@@ -231,7 +231,66 @@
      "weight": 0.2,
      "score": -0.026901159394895187
     }
-   ]
+   ],
+   "methods": [
+    {
+     "side": "red",
+     "method": "KO",
+     "prob": 0.175,
+     "odds": 240.0,
+     "market": 0.249
+    },
+    {
+     "side": "red",
+     "method": "SUB",
+     "prob": 0.075,
+     "odds": 3000.0,
+     "market": 0.027
+    },
+    {
+     "side": "red",
+     "method": "DEC",
+     "prob": 0.201,
+     "odds": 165.0,
+     "market": 0.319
+    },
+    {
+     "side": "blue",
+     "method": "KO",
+     "prob": 0.318,
+     "odds": 225.0,
+     "market": 0.26
+    },
+    {
+     "side": "blue",
+     "method": "SUB",
+     "prob": 0.059,
+     "odds": 1800.0,
+     "market": 0.045
+    },
+    {
+     "side": "blue",
+     "method": "DEC",
+     "prob": 0.172,
+     "odds": 750.0,
+     "market": 0.1
+    }
+   ],
+   "method_pick": {
+    "side": "blue",
+    "method": "KO",
+    "prob": 0.318,
+    "name": "Roman Kopylov"
+   },
+   "method_value": {
+    "side": "blue",
+    "method": "DEC",
+    "prob": 0.172,
+    "market": 0.1,
+    "odds": 750.0,
+    "name": "Roman Kopylov"
+   },
+   "distance": 0.373
   },
   {
    "order": 2,
@@ -437,7 +496,59 @@
      "weight": 0.2,
      "score": 0.062357913832199546
     }
-   ]
+   ],
+   "methods": [
+    {
+     "side": "red",
+     "method": "KO",
+     "prob": 0.181,
+     "odds": 380.0,
+     "market": 0.175
+    },
+    {
+     "side": "red",
+     "method": "SUB",
+     "prob": 0.051,
+     "odds": 2000.0,
+     "market": 0.04
+    },
+    {
+     "side": "red",
+     "method": "DEC",
+     "prob": 0.203,
+     "odds": 140.0,
+     "market": 0.35
+    },
+    {
+     "side": "blue",
+     "method": "KO",
+     "prob": 0.141,
+     "odds": 1200.0,
+     "market": 0.065
+    },
+    {
+     "side": "blue",
+     "method": "SUB",
+     "prob": 0.15,
+     "odds": 550.0,
+     "market": 0.129
+    },
+    {
+     "side": "blue",
+     "method": "DEC",
+     "prob": 0.274,
+     "odds": 250.0,
+     "market": 0.24
+    }
+   ],
+   "method_pick": {
+    "side": "blue",
+    "method": "DEC",
+    "prob": 0.274,
+    "name": "Yaroslav Amosov"
+   },
+   "method_value": null,
+   "distance": 0.477
   },
   {
    "order": 3,
@@ -649,7 +760,66 @@
      "weight": 0.25,
      "score": 0.0
     }
-   ]
+   ],
+   "methods": [
+    {
+     "side": "red",
+     "method": "KO",
+     "prob": 0.261,
+     "odds": 185.0,
+     "market": 0.288
+    },
+    {
+     "side": "red",
+     "method": "SUB",
+     "prob": 0.044,
+     "odds": 2000.0,
+     "market": 0.039
+    },
+    {
+     "side": "red",
+     "method": "DEC",
+     "prob": 0.248,
+     "odds": 330.0,
+     "market": 0.191
+    },
+    {
+     "side": "blue",
+     "method": "KO",
+     "prob": 0.112,
+     "odds": 500.0,
+     "market": 0.137
+    },
+    {
+     "side": "blue",
+     "method": "SUB",
+     "prob": 0.12,
+     "odds": 400.0,
+     "market": 0.164
+    },
+    {
+     "side": "blue",
+     "method": "DEC",
+     "prob": 0.215,
+     "odds": 350.0,
+     "market": 0.182
+    }
+   ],
+   "method_pick": {
+    "side": "red",
+    "method": "KO",
+    "prob": 0.261,
+    "name": "Luke Riley"
+   },
+   "method_value": {
+    "side": "red",
+    "method": "DEC",
+    "prob": 0.248,
+    "market": 0.191,
+    "odds": 330.0,
+    "name": "Luke Riley"
+   },
+   "distance": 0.463
   },
   {
    "order": 4,
@@ -861,7 +1031,59 @@
      "weight": 0.25,
      "score": 0.038172706193897676
     }
-   ]
+   ],
+   "methods": [
+    {
+     "side": "red",
+     "method": "KO",
+     "prob": 0.162,
+     "odds": 215.0,
+     "market": 0.267
+    },
+    {
+     "side": "red",
+     "method": "SUB",
+     "prob": 0.033,
+     "odds": 2000.0,
+     "market": 0.04
+    },
+    {
+     "side": "red",
+     "method": "DEC",
+     "prob": 0.152,
+     "odds": 750.0,
+     "market": 0.099
+    },
+    {
+     "side": "blue",
+     "method": "KO",
+     "prob": 0.29,
+     "odds": 110.0,
+     "market": 0.401
+    },
+    {
+     "side": "blue",
+     "method": "SUB",
+     "prob": 0.179,
+     "odds": 800.0,
+     "market": 0.094
+    },
+    {
+     "side": "blue",
+     "method": "DEC",
+     "prob": 0.183,
+     "odds": 750.0,
+     "market": 0.099
+    }
+   ],
+   "method_pick": {
+    "side": "blue",
+    "method": "KO",
+    "prob": 0.29,
+    "name": "Islam Dulatov"
+   },
+   "method_value": null,
+   "distance": 0.335
   },
   {
    "order": 5,
@@ -1073,7 +1295,59 @@
      "weight": 0.25,
      "score": 0.0359602590564726
     }
-   ]
+   ],
+   "methods": [
+    {
+     "side": "red",
+     "method": "KO",
+     "prob": 0.204,
+     "odds": 500.0,
+     "market": 0.138
+    },
+    {
+     "side": "red",
+     "method": "SUB",
+     "prob": 0.07,
+     "odds": 2800.0,
+     "market": 0.029
+    },
+    {
+     "side": "red",
+     "method": "DEC",
+     "prob": 0.287,
+     "odds": 650.0,
+     "market": 0.111
+    },
+    {
+     "side": "blue",
+     "method": "KO",
+     "prob": 0.263,
+     "odds": 100.0,
+     "market": 0.415
+    },
+    {
+     "side": "blue",
+     "method": "SUB",
+     "prob": 0.059,
+     "odds": 1200.0,
+     "market": 0.064
+    },
+    {
+     "side": "blue",
+     "method": "DEC",
+     "prob": 0.117,
+     "odds": 240.0,
+     "market": 0.244
+    }
+   ],
+   "method_pick": {
+    "side": "red",
+    "method": "DEC",
+    "prob": 0.287,
+    "name": "Mairon Santos"
+   },
+   "method_value": null,
+   "distance": 0.404
   },
   {
    "order": 6,
@@ -1151,7 +1425,7 @@
     "odds_open": -192.0,
     "books": 7,
     "model_prob": 0.603,
-    "market_prob": 0.628
+    "market_prob": 0.63
    },
    "blue": {
     "id": "3994033",
@@ -1219,15 +1493,15 @@
      }
     ],
     "sample_minutes": 45.6,
-    "odds": 158.0,
+    "odds": 160.0,
     "odds_open": 160.0,
     "books": 7,
     "model_prob": 0.397,
-    "market_prob": 0.372
+    "market_prob": 0.37
    },
    "pick": "red",
    "confidence": 0.603,
-   "edge": -0.026,
+   "edge": -0.028,
    "underdog": "blue",
    "tag": null,
    "reasons": [
@@ -1285,7 +1559,66 @@
      "weight": 0.25,
      "score": -0.18086487286704073
     }
-   ]
+   ],
+   "methods": [
+    {
+     "side": "red",
+     "method": "KO",
+     "prob": 0.29,
+     "odds": 225.0,
+     "market": 0.252
+    },
+    {
+     "side": "red",
+     "method": "SUB",
+     "prob": 0.134,
+     "odds": 275.0,
+     "market": 0.218
+    },
+    {
+     "side": "red",
+     "method": "DEC",
+     "prob": 0.179,
+     "odds": 450.0,
+     "market": 0.149
+    },
+    {
+     "side": "blue",
+     "method": "KO",
+     "prob": 0.205,
+     "odds": 500.0,
+     "market": 0.136
+    },
+    {
+     "side": "blue",
+     "method": "SUB",
+     "prob": 0.073,
+     "odds": 1200.0,
+     "market": 0.063
+    },
+    {
+     "side": "blue",
+     "method": "DEC",
+     "prob": 0.12,
+     "odds": 350.0,
+     "market": 0.182
+    }
+   ],
+   "method_pick": {
+    "side": "red",
+    "method": "KO",
+    "prob": 0.29,
+    "name": "Magomed Tuchalov"
+   },
+   "method_value": {
+    "side": "blue",
+    "method": "KO",
+    "prob": 0.205,
+    "market": 0.136,
+    "odds": 500.0,
+    "name": "Ion Cutelaba"
+   },
+   "distance": 0.299
   },
   {
    "order": 7,
@@ -1485,7 +1818,59 @@
      "weight": 0.25,
      "score": 0.039806716389816865
     }
-   ]
+   ],
+   "methods": [
+    {
+     "side": "red",
+     "method": "KO",
+     "prob": 0.165,
+     "odds": 225.0,
+     "market": 0.256
+    },
+    {
+     "side": "red",
+     "method": "SUB",
+     "prob": 0.066,
+     "odds": 380.0,
+     "market": 0.173
+    },
+    {
+     "side": "red",
+     "method": "DEC",
+     "prob": 0.122,
+     "odds": 500.0,
+     "market": 0.139
+    },
+    {
+     "side": "blue",
+     "method": "KO",
+     "prob": 0.335,
+     "odds": 240.0,
+     "market": 0.245
+    },
+    {
+     "side": "blue",
+     "method": "SUB",
+     "prob": 0.093,
+     "odds": 1000.0,
+     "market": 0.076
+    },
+    {
+     "side": "blue",
+     "method": "DEC",
+     "prob": 0.219,
+     "odds": 650.0,
+     "market": 0.111
+    }
+   ],
+   "method_pick": {
+    "side": "blue",
+    "method": "KO",
+    "prob": 0.335,
+    "name": "Ivan Gnizditskiy"
+   },
+   "method_value": null,
+   "distance": 0.341
   },
   {
    "order": 8,
@@ -1697,7 +2082,66 @@
      "weight": 0.25,
      "score": 0.013903204388778012
     }
-   ]
+   ],
+   "methods": [
+    {
+     "side": "red",
+     "method": "KO",
+     "prob": 0.146,
+     "odds": 450.0,
+     "market": 0.151
+    },
+    {
+     "side": "red",
+     "method": "SUB",
+     "prob": 0.146,
+     "odds": 330.0,
+     "market": 0.193
+    },
+    {
+     "side": "red",
+     "method": "DEC",
+     "prob": 0.144,
+     "odds": 185.0,
+     "market": 0.291
+    },
+    {
+     "side": "blue",
+     "method": "KO",
+     "prob": 0.143,
+     "odds": 650.0,
+     "market": 0.11
+    },
+    {
+     "side": "blue",
+     "method": "SUB",
+     "prob": 0.134,
+     "odds": 1600.0,
+     "market": 0.049
+    },
+    {
+     "side": "blue",
+     "method": "DEC",
+     "prob": 0.287,
+     "odds": 300.0,
+     "market": 0.207
+    }
+   ],
+   "method_pick": {
+    "side": "blue",
+    "method": "DEC",
+    "prob": 0.287,
+    "name": "Hecher Sosa"
+   },
+   "method_value": {
+    "side": "blue",
+    "method": "SUB",
+    "prob": 0.134,
+    "market": 0.049,
+    "odds": 1600.0,
+    "name": "Hecher Sosa"
+   },
+   "distance": 0.431
   },
   {
    "order": 9,
@@ -1903,7 +2347,66 @@
      "weight": 0.25,
      "score": 0.014722879457047922
     }
-   ]
+   ],
+   "methods": [
+    {
+     "side": "red",
+     "method": "KO",
+     "prob": 0.219,
+     "odds": 450.0,
+     "market": 0.147
+    },
+    {
+     "side": "red",
+     "method": "SUB",
+     "prob": 0.134,
+     "odds": 500.0,
+     "market": 0.135
+    },
+    {
+     "side": "red",
+     "method": "DEC",
+     "prob": 0.319,
+     "odds": 200.0,
+     "market": 0.269
+    },
+    {
+     "side": "blue",
+     "method": "KO",
+     "prob": 0.096,
+     "odds": 400.0,
+     "market": 0.162
+    },
+    {
+     "side": "blue",
+     "method": "SUB",
+     "prob": 0.126,
+     "odds": 650.0,
+     "market": 0.108
+    },
+    {
+     "side": "blue",
+     "method": "DEC",
+     "prob": 0.106,
+     "odds": 350.0,
+     "market": 0.18
+    }
+   ],
+   "method_pick": {
+    "side": "red",
+    "method": "DEC",
+    "prob": 0.319,
+    "name": "Mateusz R\u0119becki"
+   },
+   "method_value": {
+    "side": "red",
+    "method": "KO",
+    "prob": 0.219,
+    "market": 0.147,
+    "odds": 450.0,
+    "name": "Mateusz R\u0119becki"
+   },
+   "distance": 0.425
   },
   {
    "order": 10,
@@ -2107,7 +2610,59 @@
      "weight": 0.25,
      "score": -0.05068313851352052
     }
-   ]
+   ],
+   "methods": [
+    {
+     "side": "red",
+     "method": "KO",
+     "prob": 0.35,
+     "odds": 150.0,
+     "market": 0.334
+    },
+    {
+     "side": "red",
+     "method": "SUB",
+     "prob": 0.087,
+     "odds": 1600.0,
+     "market": 0.049
+    },
+    {
+     "side": "red",
+     "method": "DEC",
+     "prob": 0.115,
+     "odds": 900.0,
+     "market": 0.083
+    },
+    {
+     "side": "blue",
+     "method": "KO",
+     "prob": 0.263,
+     "odds": 120.0,
+     "market": 0.38
+    },
+    {
+     "side": "blue",
+     "method": "SUB",
+     "prob": 0.045,
+     "odds": 1400.0,
+     "market": 0.056
+    },
+    {
+     "side": "blue",
+     "method": "DEC",
+     "prob": 0.14,
+     "odds": 750.0,
+     "market": 0.098
+    }
+   ],
+   "method_pick": {
+    "side": "red",
+    "method": "KO",
+    "prob": 0.35,
+    "name": "Modestino Rodrigues"
+   },
+   "method_value": null,
+   "distance": 0.255
   },
   {
    "order": 11,
@@ -2319,7 +2874,53 @@
      "weight": 0.25,
      "score": 0.02004283125939743
     }
-   ]
+   ],
+   "methods": [
+    {
+     "side": "red",
+     "method": "KO",
+     "prob": 0.056,
+     "odds": null
+    },
+    {
+     "side": "red",
+     "method": "SUB",
+     "prob": 0.079,
+     "odds": null
+    },
+    {
+     "side": "red",
+     "method": "DEC",
+     "prob": 0.124,
+     "odds": null
+    },
+    {
+     "side": "blue",
+     "method": "KO",
+     "prob": 0.207,
+     "odds": 900.0
+    },
+    {
+     "side": "blue",
+     "method": "SUB",
+     "prob": 0.286,
+     "odds": 250.0
+    },
+    {
+     "side": "blue",
+     "method": "DEC",
+     "prob": 0.248,
+     "odds": 250.0
+    }
+   ],
+   "method_pick": {
+    "side": "blue",
+    "method": "SUB",
+    "prob": 0.286,
+    "name": "Jafel Filho"
+   },
+   "method_value": null,
+   "distance": 0.372
   },
   {
    "order": 12,
@@ -2525,7 +3126,59 @@
      "weight": 0.25,
      "score": -0.058750453655716905
     }
-   ]
+   ],
+   "methods": [
+    {
+     "side": "red",
+     "method": "KO",
+     "prob": 0.205,
+     "odds": 275.0,
+     "market": 0.224
+    },
+    {
+     "side": "red",
+     "method": "SUB",
+     "prob": 0.124,
+     "odds": 1800.0,
+     "market": 0.044
+    },
+    {
+     "side": "red",
+     "method": "DEC",
+     "prob": 0.277,
+     "odds": 200.0,
+     "market": 0.28
+    },
+    {
+     "side": "blue",
+     "method": "KO",
+     "prob": 0.077,
+     "odds": 750.0,
+     "market": 0.099
+    },
+    {
+     "side": "blue",
+     "method": "SUB",
+     "prob": 0.146,
+     "odds": 550.0,
+     "market": 0.129
+    },
+    {
+     "side": "blue",
+     "method": "DEC",
+     "prob": 0.171,
+     "odds": 275.0,
+     "market": 0.224
+    }
+   ],
+   "method_pick": {
+    "side": "red",
+    "method": "DEC",
+    "prob": 0.277,
+    "name": "Pavel Andrusca"
+   },
+   "method_value": null,
+   "distance": 0.448
   },
   {
    "order": 13,
@@ -2737,7 +3390,53 @@
      "weight": 0.25,
      "score": -0.050683138513520576
     }
-   ]
+   ],
+   "methods": [
+    {
+     "side": "red",
+     "method": "KO",
+     "prob": 0.223,
+     "odds": null
+    },
+    {
+     "side": "red",
+     "method": "SUB",
+     "prob": 0.091,
+     "odds": null
+    },
+    {
+     "side": "red",
+     "method": "DEC",
+     "prob": 0.209,
+     "odds": null
+    },
+    {
+     "side": "blue",
+     "method": "KO",
+     "prob": 0.182,
+     "odds": null
+    },
+    {
+     "side": "blue",
+     "method": "SUB",
+     "prob": 0.096,
+     "odds": null
+    },
+    {
+     "side": "blue",
+     "method": "DEC",
+     "prob": 0.199,
+     "odds": null
+    }
+   ],
+   "method_pick": {
+    "side": "red",
+    "method": "KO",
+    "prob": 0.223,
+    "name": "Marco Tulio"
+   },
+   "method_value": null,
+   "distance": 0.408
   },
   {
    "order": 14,
@@ -2942,7 +3641,59 @@
      "weight": 0.25,
      "score": -0.0654060179705685
     }
-   ]
+   ],
+   "methods": [
+    {
+     "side": "red",
+     "method": "KO",
+     "prob": 0.307,
+     "odds": 110.0,
+     "market": 0.402
+    },
+    {
+     "side": "red",
+     "method": "SUB",
+     "prob": 0.061,
+     "odds": 1400.0,
+     "market": 0.056
+    },
+    {
+     "side": "red",
+     "method": "DEC",
+     "prob": 0.281,
+     "odds": 240.0,
+     "market": 0.248
+    },
+    {
+     "side": "blue",
+     "method": "KO",
+     "prob": 0.156,
+     "odds": 380.0,
+     "market": 0.176
+    },
+    {
+     "side": "blue",
+     "method": "SUB",
+     "prob": 0.041,
+     "odds": 3500.0,
+     "market": 0.023
+    },
+    {
+     "side": "blue",
+     "method": "DEC",
+     "prob": 0.154,
+     "odds": 800.0,
+     "market": 0.094
+    }
+   ],
+   "method_pick": {
+    "side": "red",
+    "method": "KO",
+    "prob": 0.307,
+    "name": "Anvarbek Daniyalbekov"
+   },
+   "method_value": null,
+   "distance": 0.435
   }
  ],
  "record": {
@@ -2959,6 +3710,14 @@
    "losses": 0
   },
   "strong": {
+   "wins": 0,
+   "losses": 0
+  },
+  "methods": {
+   "wins": 0,
+   "losses": 0
+  },
+  "method_values": {
    "wins": 0,
    "losses": 0
   }
