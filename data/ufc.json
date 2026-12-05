@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-05T12:59:08.818902+00:00",
+ "updated_at": "2026-12-05T13:00:45.164443+00:00",
  "event": {
   "id": "600062700",
   "name": "UFC Fight Night: Adesanya vs Kopylov",
@@ -86,10 +86,11 @@
       "round": 2
      }
     ],
+    "sample_minutes": 67.8,
     "odds": -170.0,
     "odds_open": -155.0,
     "books": 7,
-    "model_prob": 0.464,
+    "model_prob": 0.451,
     "market_prob": 0.604
    },
    "blue": {
@@ -157,47 +158,48 @@
       "round": 3
      }
     ],
+    "sample_minutes": 63.2,
     "odds": 142.0,
     "odds_open": 130.0,
     "books": 7,
-    "model_prob": 0.536,
+    "model_prob": 0.549,
     "market_prob": 0.396
    },
    "pick": "blue",
-   "confidence": 0.536,
-   "edge": 0.139,
+   "confidence": 0.549,
+   "edge": 0.152,
    "underdog": "blue",
    "tag": "value_underdog",
    "reasons": [
-    "Won 3 of last 5",
-    "1.1 takedowns per 15 min at 50% vs a 70% takedown defense",
+    "Better recent form: won 3 of last 5 (opponent 1 of 5)",
+    "1.2 takedowns per 15 min at 47% vs a 69% takedown defense",
     "Durability: opponent has 3 KO/TKO losses in 30 fights (vs 0 in 21)"
    ],
-   "risk": "Out-lands opponents by -0.8 strikes a minute (opponent -1.8)",
+   "risk": "Strike differential -0.6 a minute vs opponent's -1.3",
    "factors": [
     {
      "key": "striking",
-     "value": 0.967,
+     "value": 0.724,
      "weight": 0.42,
-     "score": 0.4059672524517938
+     "score": 0.3041780325263004
     },
     {
      "key": "accuracy",
-     "value": -0.025,
+     "value": -0.019,
      "weight": 0.35,
-     "score": -0.008839619066375398
+     "score": -0.006549143173942201
     },
     {
      "key": "wrestling",
-     "value": -0.165,
+     "value": -0.168,
      "weight": 1.1,
-     "score": -0.18150000000000005
+     "score": -0.18520917439989326
     },
     {
      "key": "submissions",
-     "value": 0.07,
+     "value": 0.051,
      "weight": 0.35,
-     "score": 0.0245
+     "score": 0.01781714342036096
     },
     {
      "key": "reach",
@@ -225,9 +227,9 @@
     },
     {
      "key": "cardio",
-     "value": -0.18,
+     "value": -0.135,
      "weight": 0.2,
-     "score": -0.036000000000000004
+     "score": -0.026901159394895187
     }
    ]
   },
@@ -302,10 +304,11 @@
       "round": 3
      }
     ],
+    "sample_minutes": 105.0,
     "odds": -142,
     "odds_open": -170.0,
     "books": 1,
-    "model_prob": 0.401,
+    "model_prob": 0.435,
     "market_prob": 0.563
    },
    "blue": {
@@ -373,41 +376,48 @@
       "round": 5
      }
     ],
+    "sample_minutes": 9.4,
     "odds": 120,
     "odds_open": 142.0,
     "books": 1,
-    "model_prob": 0.599,
+    "model_prob": 0.565,
     "market_prob": 0.437
    },
    "pick": "blue",
-   "confidence": 0.599,
-   "edge": 0.163,
+   "confidence": 0.565,
+   "edge": 0.128,
    "underdog": "blue",
    "tag": "value_underdog",
    "reasons": [
-    "Submission threat: 3.2 attempts per 15 min",
-    "Won 4 of last 5",
-    "Lands 57% of strikes into a 52% defense"
+    "4.5 takedowns per 15 min at 43% vs a 71% takedown defense",
+    "Better recent form: won 4 of last 5 (opponent 3 of 5)",
+    "Submission threat: 1.4 attempts per 15 min"
    ],
-   "risk": "Out-lands opponents by +2.4 strikes a minute (opponent +1.3)",
+   "risk": "Strike differential +2.0 a minute vs opponent's +0.4",
    "factors": [
     {
      "key": "striking",
-     "value": 1.12,
+     "value": 1.604,
      "weight": 0.42,
-     "score": 0.47057777777777793
+     "score": 0.6
     },
     {
      "key": "accuracy",
-     "value": -0.42,
+     "value": 0.106,
      "weight": 0.35,
-     "score": -0.14711857423152364
+     "score": 0.037221100094470105
+    },
+    {
+     "key": "wrestling",
+     "value": -0.466,
+     "weight": 1.1,
+     "score": -0.5123667534443669
     },
     {
      "key": "submissions",
-     "value": -1.425,
+     "value": -0.502,
      "weight": 0.35,
-     "score": -0.49874999999999997
+     "score": -0.17585285714285712
     },
     {
      "key": "form",
@@ -423,9 +433,9 @@
     },
     {
      "key": "cardio",
-     "value": 0.547,
+     "value": 0.312,
      "weight": 0.2,
-     "score": 0.10933333333333335
+     "score": 0.062357913832199546
     }
    ]
   },
@@ -500,10 +510,11 @@
       "round": 1
      }
     ],
+    "sample_minutes": 23.6,
     "odds": -125.0,
     "odds_open": -148.0,
     "books": 7,
-    "model_prob": 0.818,
+    "model_prob": 0.553,
     "market_prob": 0.532
    },
    "blue": {
@@ -571,41 +582,48 @@
       "round": 3
      }
     ],
+    "sample_minutes": 51.3,
     "odds": 105.0,
     "odds_open": 124.0,
     "books": 7,
-    "model_prob": 0.182,
+    "model_prob": 0.447,
     "market_prob": 0.468
    },
    "pick": "red",
-   "confidence": 0.818,
-   "edge": 0.285,
+   "confidence": 0.553,
+   "edge": 0.02,
    "underdog": "blue",
-   "tag": "value_favorite",
+   "tag": null,
    "reasons": [
-    "Out-lands opponents by +2.8 strikes a minute (opponent +0.0)",
-    "Won 5 of last 5",
-    "Lands 60% of strikes into a 45% defense"
+    "Strike differential +1.5 a minute vs opponent's +0.0",
+    "Better recent form: won 5 of last 5 (opponent 3 of 5)",
+    "Durability: opponent has 1 KO/TKO losses in 14 fights (vs 0 in 14)"
    ],
-   "risk": "Submission threat: 1.2 attempts per 15 min",
+   "risk": "3.1 takedowns per 15 min at 50% vs a 50% takedown defense",
    "factors": [
     {
      "key": "striking",
-     "value": 2.762,
+     "value": 1.488,
      "weight": 0.42,
-     "score": 1.16023914456468
+     "score": 0.6
     },
     {
      "key": "accuracy",
-     "value": 0.607,
+     "value": 0.178,
      "weight": 0.35,
-     "score": 0.2125238888888891
+     "score": 0.06231656384346051
+    },
+    {
+     "key": "wrestling",
+     "value": -0.735,
+     "weight": 1.1,
+     "score": -0.6
     },
     {
      "key": "submissions",
-     "value": -0.585,
+     "value": -0.376,
      "weight": 0.35,
-     "score": -0.20475
+     "score": -0.1317231847600911
     },
     {
      "key": "reach",
@@ -704,10 +722,11 @@
       "round": 3
      }
     ],
+    "sample_minutes": 0.4,
     "odds": 133.0,
     "odds_open": 180.0,
     "books": 7,
-    "model_prob": 0.85,
+    "model_prob": 0.348,
     "market_prob": 0.41
    },
    "blue": {
@@ -775,40 +794,48 @@
       "round": 1
      }
     ],
+    "sample_minutes": 6.8,
     "odds": -162.0,
     "odds_open": -218.0,
     "books": 7,
-    "model_prob": 0.15,
+    "model_prob": 0.652,
     "market_prob": 0.59
    },
-   "pick": "red",
-   "confidence": 0.85,
-   "edge": 0.44,
+   "pick": "blue",
+   "confidence": 0.652,
+   "edge": 0.062,
    "underdog": "red",
-   "tag": "value_underdog",
+   "tag": "value_favorite",
    "reasons": [
-    "Out-lands opponents by +15.7 strikes a minute (opponent +4.5)",
-    "Lands 55% of strikes into a 50% defense"
+    "Strike differential +1.2 a minute vs opponent's +0.3",
+    "1.6 takedowns per 15 min at 54% vs a 64% takedown defense",
+    "Better recent form: won 5 of last 5 (opponent 4 of 5)"
    ],
-   "risk": "Won 5 of last 5",
+   "risk": null,
    "factors": [
     {
      "key": "striking",
-     "value": 11.114,
+     "value": -0.844,
      "weight": 0.42,
-     "score": 4.667839024390244
+     "score": -0.35451670057174645
     },
     {
      "key": "accuracy",
-     "value": 2.728,
+     "value": -0.006,
      "weight": 0.35,
-     "score": 0.954625
+     "score": -0.002224758560140483
+    },
+    {
+     "key": "wrestling",
+     "value": -0.17,
+     "weight": 1.1,
+     "score": -0.18694173731867444
     },
     {
      "key": "submissions",
-     "value": 0.0,
+     "value": 0.059,
      "weight": 0.35,
-     "score": 0.0
+     "score": 0.02048580626280363
     },
     {
      "key": "reach",
@@ -907,10 +934,11 @@
       "round": 3
      }
     ],
+    "sample_minutes": 46.9,
     "odds": 250.0,
     "odds_open": 245.0,
     "books": 7,
-    "model_prob": 0.15,
+    "model_prob": 0.561,
     "market_prob": 0.276
    },
    "blue": {
@@ -978,41 +1006,48 @@
       "round": 1
      }
     ],
+    "sample_minutes": 0.3,
     "odds": -300.0,
     "odds_open": -305.0,
     "books": 7,
-    "model_prob": 0.85,
+    "model_prob": 0.439,
     "market_prob": 0.724
    },
-   "pick": "blue",
-   "confidence": 0.85,
-   "edge": 0.126,
+   "pick": "red",
+   "confidence": 0.561,
+   "edge": 0.285,
    "underdog": "red",
-   "tag": "value_favorite",
+   "tag": "value_underdog",
    "reasons": [
-    "Out-lands opponents by +9.5 strikes a minute (opponent +1.1)",
-    "Lands 100% of strikes into a 66% defense",
-    "Durability: opponent has 1 KO/TKO losses in 19 fights (vs 0 in 14)"
+    "Strike differential +0.8 a minute vs opponent's +0.1",
+    "Lands 53% of strikes into a 56% defense",
+    "2-inch reach advantage"
    ],
-   "risk": "2-inch reach advantage",
+   "risk": "1.4 takedowns per 15 min at 38% vs a 68% takedown defense",
    "factors": [
     {
      "key": "striking",
-     "value": -8.381,
+     "value": 0.623,
      "weight": 0.42,
-     "score": -3.5201020277481327
+     "score": 0.26180775839377635
     },
     {
      "key": "accuracy",
-     "value": -3.443,
+     "value": 0.604,
      "weight": 0.35,
-     "score": -1.204918032786885
+     "score": 0.21149104279735476
+    },
+    {
+     "key": "wrestling",
+     "value": -0.152,
+     "weight": 1.1,
+     "score": -0.16758795180932823
     },
     {
      "key": "submissions",
-     "value": 0.0,
+     "value": -0.172,
      "weight": 0.35,
-     "score": 0.0
+     "score": -0.060048451110767474
     },
     {
      "key": "reach",
@@ -1111,10 +1146,11 @@
       "round": 1
      }
     ],
+    "sample_minutes": 15.0,
     "odds": -190.0,
     "odds_open": -192.0,
     "books": 7,
-    "model_prob": 0.655,
+    "model_prob": 0.603,
     "market_prob": 0.628
    },
    "blue": {
@@ -1182,41 +1218,48 @@
       "round": 3
      }
     ],
+    "sample_minutes": 45.6,
     "odds": 158.0,
     "odds_open": 160.0,
     "books": 7,
-    "model_prob": 0.345,
+    "model_prob": 0.397,
     "market_prob": 0.372
    },
    "pick": "red",
-   "confidence": 0.655,
-   "edge": 0.027,
+   "confidence": 0.603,
+   "edge": -0.026,
    "underdog": "blue",
    "tag": null,
    "reasons": [
-    "Won 5 of last 5",
-    "Lands 52% of strikes into a 43% defense",
-    "Submission threat: 1.0 attempts per 15 min"
+    "Better recent form: won 5 of last 5 (opponent 3 of 5)",
+    "Lands 48% of strikes into a 47% defense",
+    "Durability: opponent has 4 KO/TKO losses in 33 fights (vs 0 in 7)"
    ],
-   "risk": "Out-lands opponents by +0.7 strikes a minute (opponent -0.3)",
+   "risk": "Strike differential +0.5 a minute vs opponent's -0.1",
    "factors": [
     {
      "key": "striking",
-     "value": -1.003,
+     "value": -0.625,
      "weight": 0.42,
-     "score": -0.4214112490869246
+     "score": -0.2627053804628623
     },
     {
      "key": "accuracy",
-     "value": 1.22,
+     "value": 0.574,
      "weight": 0.35,
-     "score": 0.4270427031405783
+     "score": 0.2007548198240641
+    },
+    {
+     "key": "wrestling",
+     "value": 0.007,
+     "weight": 1.1,
+     "score": 0.008105022880306912
     },
     {
      "key": "submissions",
-     "value": 0.365,
+     "value": 0.187,
      "weight": 0.35,
-     "score": 0.12775
+     "score": 0.06547865853658535
     },
     {
      "key": "reach",
@@ -1315,10 +1358,11 @@
       "round": 3
      }
     ],
+    "sample_minutes": 17.8,
     "odds": -150.0,
     "odds_open": -110.0,
     "books": 7,
-    "model_prob": 0.459,
+    "model_prob": 0.352,
     "market_prob": 0.574
    },
    "blue": {
@@ -1386,22 +1430,49 @@
       "round": 1
      }
     ],
+    "sample_minutes": 0,
     "odds": 125.0,
     "odds_open": -110.0,
     "books": 7,
-    "model_prob": 0.541,
+    "model_prob": 0.648,
     "market_prob": 0.426
    },
    "pick": "blue",
-   "confidence": 0.541,
-   "edge": 0.116,
+   "confidence": 0.648,
+   "edge": 0.222,
    "underdog": "blue",
    "tag": "value_underdog",
    "reasons": [
-    "Won 5 of last 5"
+    "Strike differential +0.0 a minute vs opponent's -0.7",
+    "Better recent form: won 5 of last 5 (opponent 4 of 5)",
+    "Lands 46% of strikes into a 50% defense"
    ],
-   "risk": null,
+   "risk": "Submission threat: 1.1 attempts per 15 min",
    "factors": [
+    {
+     "key": "striking",
+     "value": -0.717,
+     "weight": 0.42,
+     "score": -0.3010122065727698
+    },
+    {
+     "key": "accuracy",
+     "value": -0.573,
+     "weight": 0.35,
+     "score": -0.20053814657878224
+    },
+    {
+     "key": "wrestling",
+     "value": -0.173,
+     "weight": 1.1,
+     "score": -0.1902747795414462
+    },
+    {
+     "key": "submissions",
+     "value": 0.28,
+     "weight": 0.35,
+     "score": 0.09806481481481481
+    },
     {
      "key": "form",
      "value": -0.458,
@@ -1487,10 +1558,11 @@
       "round": 2
      }
     ],
+    "sample_minutes": 13.1,
     "odds": -205,
     "odds_open": -148.0,
     "books": 1,
-    "model_prob": 0.479,
+    "model_prob": 0.436,
     "market_prob": 0.645
    },
    "blue": {
@@ -1558,47 +1630,48 @@
       "round": 1
      }
     ],
+    "sample_minutes": 30.0,
     "odds": 170,
     "odds_open": 124.0,
     "books": 1,
-    "model_prob": 0.521,
+    "model_prob": 0.564,
     "market_prob": 0.355
    },
    "pick": "blue",
-   "confidence": 0.521,
-   "edge": 0.166,
+   "confidence": 0.564,
+   "edge": 0.208,
    "underdog": "blue",
    "tag": "value_underdog",
    "reasons": [
-    "Lands 59% of strikes into a 46% defense",
-    "Out-lands opponents by +2.0 strikes a minute (opponent +1.6)",
+    "Strike differential +1.2 a minute vs opponent's +0.6",
+    "Lands 54% of strikes into a 51% defense",
     "3-inch reach advantage"
    ],
-   "risk": "Submission threat: 3.4 attempts per 15 min",
+   "risk": "Submission threat: 1.7 attempts per 15 min",
    "factors": [
     {
      "key": "striking",
-     "value": -0.425,
+     "value": -0.583,
      "weight": 0.42,
-     "score": -0.17829453621346894
+     "score": -0.24468986176424298
     },
     {
      "key": "accuracy",
-     "value": -0.617,
+     "value": -0.388,
      "weight": 0.35,
-     "score": -0.2161245284201292
+     "score": -0.1356774032209294
     },
     {
      "key": "wrestling",
-     "value": -0.067,
+     "value": -0.045,
      "weight": 1.1,
-     "score": -0.07371692307692299
+     "score": -0.04998442018605247
     },
     {
      "key": "submissions",
-     "value": 1.215,
+     "value": 0.43,
      "weight": 0.35,
-     "score": 0.42525
+     "score": 0.1504312688821752
     },
     {
      "key": "reach",
@@ -1697,10 +1770,11 @@
       "round": 3
      }
     ],
+    "sample_minutes": 64.4,
     "odds": -142,
     "odds_open": -148.0,
     "books": 1,
-    "model_prob": 0.789,
+    "model_prob": 0.672,
     "market_prob": 0.563
    },
    "blue": {
@@ -1768,47 +1842,48 @@
       "round": 1
      }
     ],
+    "sample_minutes": 51.9,
     "odds": 120,
     "odds_open": 124.0,
     "books": 1,
-    "model_prob": 0.211,
+    "model_prob": 0.328,
     "market_prob": 0.437
    },
    "pick": "red",
-   "confidence": 0.789,
-   "edge": 0.225,
+   "confidence": 0.672,
+   "edge": 0.108,
    "underdog": "blue",
    "tag": "value_favorite",
    "reasons": [
-    "Out-lands opponents by +1.1 strikes a minute (opponent -0.9)",
-    "3.0 takedowns per 15 min at 50% vs a 67% takedown defense",
-    "Lands 55% of strikes into a 50% defense"
+    "Strike differential +0.8 a minute vs opponent's -0.7",
+    "2.7 takedowns per 15 min at 47% vs a 66% takedown defense",
+    "Lands 53% of strikes into a 51% defense"
    ],
    "risk": "6-inch reach advantage",
    "factors": [
     {
      "key": "striking",
-     "value": 2.002,
+     "value": 1.489,
      "weight": 0.42,
-     "score": 0.8408142499708553
+     "score": 0.6
     },
     {
      "key": "accuracy",
-     "value": 0.415,
+     "value": 0.308,
      "weight": 0.35,
-     "score": 0.14526189819416369
+     "score": 0.10783297561810627
     },
     {
      "key": "wrestling",
-     "value": 0.456,
+     "value": 0.345,
      "weight": 1.1,
-     "score": 0.5017107333333333
+     "score": 0.379802552813013
     },
     {
      "key": "submissions",
-     "value": 0.21,
+     "value": 0.15,
      "weight": 0.35,
-     "score": 0.0735
+     "score": 0.052478175322492396
     },
     {
      "key": "reach",
@@ -1901,10 +1976,11 @@
       "round": 2
      }
     ],
+    "sample_minutes": 0.2,
     "odds": 100,
     "odds_open": 120.0,
     "books": 1,
-    "model_prob": 0.85,
+    "model_prob": 0.551,
     "market_prob": 0.478
    },
    "blue": {
@@ -1972,40 +2048,46 @@
       "round": 3
      }
     ],
+    "sample_minutes": 4.6,
     "odds": -120,
     "odds_open": -142.0,
     "books": 1,
-    "model_prob": 0.15,
+    "model_prob": 0.449,
     "market_prob": 0.522
    },
    "pick": "red",
-   "confidence": 0.85,
-   "edge": 0.372,
+   "confidence": 0.551,
+   "edge": 0.073,
    "underdog": "red",
    "tag": "value_underdog",
    "reasons": [
-    "Out-lands opponents by +32.0 strikes a minute (opponent -0.9)",
-    "Lands 42% of strikes into a 56% defense"
+    "Strike differential +0.3 a minute vs opponent's -0.2"
    ],
    "risk": "More experience: 14 pro fights vs 9",
    "factors": [
     {
      "key": "striking",
-     "value": 32.87,
+     "value": 0.48,
      "weight": 0.42,
-     "score": 13.805399999999999
+     "score": 0.20139613619898564
     },
     {
      "key": "accuracy",
-     "value": 1.853,
+     "value": 0.05,
      "weight": 0.35,
-     "score": 0.6484939999999999
+     "score": 0.017613548418256575
+    },
+    {
+     "key": "wrestling",
+     "value": 0.034,
+     "weight": 1.1,
+     "score": 0.03730808983337355
     },
     {
      "key": "submissions",
-     "value": 0.0,
+     "value": 0.044,
      "weight": 0.35,
-     "score": 0.0
+     "score": 0.015495451984222813
     },
     {
      "key": "age",
@@ -2098,10 +2180,11 @@
       "round": 3
      }
     ],
+    "sample_minutes": 57.4,
     "odds": 118.0,
     "odds_open": null,
     "books": 7,
-    "model_prob": 0.15,
+    "model_prob": 0.259,
     "market_prob": 0.441
    },
    "blue": {
@@ -2169,47 +2252,48 @@
       "round": 1
      }
     ],
+    "sample_minutes": 42.6,
     "odds": -139.0,
     "odds_open": -148.0,
     "books": 7,
-    "model_prob": 0.85,
+    "model_prob": 0.741,
     "market_prob": 0.559
    },
    "pick": "blue",
-   "confidence": 0.85,
-   "edge": 0.291,
+   "confidence": 0.741,
+   "edge": 0.182,
    "underdog": "red",
    "tag": "value_favorite",
    "reasons": [
-    "Out-lands opponents by +0.1 strikes a minute (opponent -2.6)",
-    "Won 3 of last 5",
-    "Submission threat: 1.8 attempts per 15 min"
+    "Strike differential +0.1 a minute vs opponent's -1.9",
+    "Better recent form: won 3 of last 5 (opponent 1 of 5)",
+    "Submission threat: 1.4 attempts per 15 min"
    ],
-   "risk": "1.9 takedowns per 15 min at 24% vs a 45% takedown defense",
+   "risk": "1.8 takedowns per 15 min at 28% vs a 51% takedown defense",
    "factors": [
     {
      "key": "striking",
-     "value": -2.709,
+     "value": -2.002,
      "weight": 0.42,
-     "score": -1.1379487784129307
+     "score": -0.6
     },
     {
      "key": "accuracy",
-     "value": -0.399,
+     "value": -0.257,
      "weight": 0.35,
-     "score": -0.13972598684210538
+     "score": -0.0899239813689876
     },
     {
      "key": "wrestling",
-     "value": 0.142,
+     "value": 0.088,
      "weight": 1.1,
-     "score": 0.1558824
+     "score": 0.09666632159534294
     },
     {
      "key": "submissions",
-     "value": -0.755,
+     "value": -0.522,
      "weight": 0.35,
-     "score": -0.26425
+     "score": -0.18260471514310953
     },
     {
      "key": "reach",
@@ -2308,10 +2392,11 @@
       "round": 2
      }
     ],
+    "sample_minutes": 15.0,
     "odds": -135.0,
     "odds_open": -130.0,
     "books": 7,
-    "model_prob": 0.677,
+    "model_prob": 0.606,
     "market_prob": 0.549
    },
    "blue": {
@@ -2379,41 +2464,48 @@
       "round": 3
      }
     ],
+    "sample_minutes": 2.3,
     "odds": 112.0,
     "odds_open": 110.0,
     "books": 7,
-    "model_prob": 0.323,
+    "model_prob": 0.394,
     "market_prob": 0.451
    },
    "pick": "red",
-   "confidence": 0.677,
-   "edge": 0.128,
+   "confidence": 0.606,
+   "edge": 0.057,
    "underdog": "blue",
    "tag": "value_favorite",
    "reasons": [
-    "Out-lands opponents by +1.5 strikes a minute (opponent +0.0)",
-    "Won 5 of last 5",
-    "Submission threat: 1.0 attempts per 15 min"
+    "Better recent form: won 5 of last 5 (opponent 4 of 5)",
+    "Strike differential +0.6 a minute vs opponent's +0.0",
+    "2.5 takedowns per 15 min at 31% vs a 63% takedown defense"
    ],
    "risk": "5-inch reach advantage",
    "factors": [
     {
      "key": "striking",
-     "value": 1.463,
+     "value": 0.627,
      "weight": 0.42,
-     "score": 0.6145697841726618
+     "score": 0.26339688356937785
     },
     {
      "key": "accuracy",
-     "value": -0.192,
+     "value": 0.232,
      "weight": 0.35,
-     "score": -0.06727732558139543
+     "score": 0.08128060642402757
+    },
+    {
+     "key": "wrestling",
+     "value": 0.118,
+     "weight": 1.1,
+     "score": 0.12935327537292945
     },
     {
      "key": "submissions",
-     "value": 0.5,
+     "value": 0.133,
      "weight": 0.35,
-     "score": 0.175
+     "score": 0.04652466367713002
     },
     {
      "key": "reach",
@@ -2506,10 +2598,11 @@
       "round": 2
      }
     ],
+    "sample_minutes": 42.3,
     "odds": null,
     "odds_open": null,
     "books": 0,
-    "model_prob": 0.56,
+    "model_prob": 0.523,
     "market_prob": null
    },
    "blue": {
@@ -2577,47 +2670,48 @@
       "round": 2
      }
     ],
+    "sample_minutes": 69.8,
     "odds": null,
     "odds_open": null,
     "books": 0,
-    "model_prob": 0.44,
+    "model_prob": 0.477,
     "market_prob": null
    },
    "pick": "red",
-   "confidence": 0.56,
+   "confidence": 0.523,
    "edge": null,
    "underdog": null,
    "tag": null,
    "reasons": [
-    "Out-lands opponents by +2.8 strikes a minute (opponent +0.7)",
-    "Lands 58% of strikes into a 49% defense",
+    "Strike differential +1.9 a minute vs opponent's +0.5",
+    "Lands 54% of strikes into a 50% defense",
     "2-inch reach advantage"
    ],
-   "risk": "1.7 takedowns per 15 min at 43% vs a 0% takedown defense",
+   "risk": "1.6 takedowns per 15 min at 42% vs a 21% takedown defense",
    "factors": [
     {
      "key": "striking",
-     "value": 2.113,
+     "value": 1.369,
      "weight": 0.42,
-     "score": 0.8872733013040494
+     "score": 0.5748246451042452
     },
     {
      "key": "accuracy",
-     "value": 0.509,
+     "value": 0.303,
      "weight": 0.35,
-     "score": 0.1781257437096791
+     "score": 0.10616898818841781
     },
     {
      "key": "wrestling",
-     "value": -0.523,
+     "value": -0.314,
      "weight": 1.1,
-     "score": -0.57497968
+     "score": -0.34555911892911856
     },
     {
      "key": "submissions",
-     "value": -0.295,
+     "value": -0.218,
      "weight": 0.35,
-     "score": -0.10325
+     "score": -0.07612542854282923
     },
     {
      "key": "reach",
@@ -2716,10 +2810,11 @@
       "round": 1
      }
     ],
+    "sample_minutes": 0,
     "odds": -290.0,
     "odds_open": -225.0,
     "books": 7,
-    "model_prob": 0.617,
+    "model_prob": 0.649,
     "market_prob": 0.714
    },
    "blue": {
@@ -2787,22 +2882,48 @@
       "round": 1
      }
     ],
+    "sample_minutes": 56.7,
     "odds": 235.0,
     "odds_open": 185.0,
     "books": 7,
-    "model_prob": 0.383,
+    "model_prob": 0.351,
     "market_prob": 0.286
    },
    "pick": "red",
-   "confidence": 0.617,
-   "edge": -0.097,
+   "confidence": 0.649,
+   "edge": -0.064,
    "underdog": "blue",
    "tag": null,
    "reasons": [
-    "Won 5 of last 5"
+    "Better recent form: won 5 of last 5 (opponent 2 of 5)",
+    "Strike differential +0.0 a minute vs opponent's -0.8"
    ],
    "risk": "2-inch reach advantage",
    "factors": [
+    {
+     "key": "striking",
+     "value": 0.752,
+     "weight": 0.42,
+     "score": 0.3160333096688595
+    },
+    {
+     "key": "accuracy",
+     "value": 0.025,
+     "weight": 0.35,
+     "score": 0.008800493951357458
+    },
+    {
+     "key": "wrestling",
+     "value": -0.037,
+     "weight": 1.1,
+     "score": -0.040560769248939955
+    },
+    {
+     "key": "submissions",
+     "value": 0.089,
+     "weight": 0.35,
+     "score": 0.03104823989569752
+    },
     {
      "key": "reach",
      "value": -0.667,
@@ -2813,7 +2934,7 @@
      "key": "form",
      "value": 1.378,
      "weight": 0.45,
-     "score": 0.6202949042937376
+     "score": 0.6
     },
     {
      "key": "experience",
