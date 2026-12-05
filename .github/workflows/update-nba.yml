@@ -37,17 +37,11 @@ jobs:
       - name: Update NBA games, starters, game logs and lines
         run: python scripts/update_nba.py
 
-      - name: TEMP test UFC data job
-        continue-on-error: true
-        env:
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-        run: python scripts/update_ufc.py
-
       - name: Save fresh NBA data
         run: |
           git config user.name "rallopicks-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/nba.json data/nba-boxscores.json data/ufc.json data/ufc-history.json || true
+          git add data/nba.json data/nba-boxscores.json
           git diff --cached --quiet && exit 0
           git commit -m "Auto-update NBA data"
           for i in 1 2 3; do

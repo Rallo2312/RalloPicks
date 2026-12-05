@@ -13,9 +13,12 @@
   const TAGS = {
     value_underdog: ['🐶 Value underdog', 'dog', 'The model gives the underdog a better chance than the odds do.'],
     value_favorite: ['✓ Value favorite', 'fav', 'The model is even more confident in the favorite than the odds are.'],
-    fade_risk: ['⚠ Odds disagree', 'risk', 'The odds strongly favor the other fighter. Lower confidence.']
+    fade_risk: ['⚠ Odds disagree', 'risk', 'The odds strongly favor the other fighter. Lower confidence.'],
+    limited_data: ['📉 Limited UFC data', 'thin', 'One fighter has under 10 minutes of recent UFC fight time, so the model leans on averages. No value call.']
   };
 
+  // KO/TKO -> KO, Submission -> SUB, any decision -> DEC
+  const shortMethod = m => !m ? '' : /ko/i.test(m) ? 'KO' : /sub/i.test(m) ? 'SUB' : /dec|unanim|split|major/i.test(m) ? 'DEC' : m.split(' ')[0].slice(0, 4).toUpperCase();
   function ageOn(dob, day) {
     if (!dob) return null;
     return Math.floor((Date.parse(day) - Date.parse(dob)) / (365.25 * 864e5));
@@ -57,7 +60,7 @@
       return '<tr><td class="' + (win === 'r' ? 'up' : '') + '">' + esc(f(x) ?? '—') + '</td><th>' + esc(label) + '</th><td class="' + (win === 'b' ? 'up' : '') + '">' + esc(f(y) ?? '—') + '</td></tr>';
     }).join('');
     const last = f => (f.last5 || []).map(h => '<i class="ufl-res ' + esc(h.result) + '" title="' + esc((h.result || '').toUpperCase() + ' vs ' + h.opponent + ' · ' + h.method + (h.method_detail ? ' (' + h.method_detail + ')' : '') + ' · R' + h.round + ' · ' + (h.date || '')) + '">' +
-      esc((h.result || '?')[0].toUpperCase()) + '<small>' + esc((h.method || '').replace('Decision - ', '').replace(/ ?- ?/g, ' ').split(' ')[0]) + '</small></i>').join('') || '<small>No UFC history</small>';
+      esc((h.result || '?')[0].toUpperCase()) + '<small>' + esc(shortMethod(h.method)) + '</small></i>').join('') || '<small>No UFC history</small>';
     return '<div class="ufl-tape"><table><thead><tr><th>' + esc(r.name) + '</th><th></th><th>' + esc(b.name) + '</th></tr></thead><tbody>' + rows + '</tbody></table>' +
       '<div class="ufl-last"><div><span>Last 5</span>' + last(r) + '</div><div><span>Last 5</span>' + last(b) + '</div></div></div>';
   }
@@ -70,7 +73,7 @@
     const result = !winner ? '' : ['draw', 'nc'].includes(winner) ? '<b class="ufl-result">' + esc(winner.toUpperCase()) + '</b>'
       : '<b class="ufl-result ' + (winner === pickF.name ? 'hit' : 'miss') + '">' + (winner === pickF.name ? '✓ ' : '✗ ') + esc(winner) + ' won</b>';
     return '<article class="ufl-fight' + (f.tag === 'value_underdog' ? ' is-dog' : '') + '">' +
-      '<div class="ufl-meta"><span>' + (f.order === 1 ? 'Main event' : esc(f.segment)) + ' · ' + esc(f.weight_class || '') + (f.title ? ' · 🏆 Title' : '') + (f.five_rounds ? ' · 5 rds' : '') + '</span>' +
+      '<div class="ufl-meta"><span>' + (f.order === 1 ? 'Main event' : esc(f.segment)) + ' · ' + esc(f.weight_class || '') + (f.five_rounds ? ' · 5 rds' : '') + '</span>' +
         (result || (tag ? '<b class="ufl-tag ' + tag[1] + '" title="' + esc(tag[2]) + '">' + tag[0] + '</b>' : '')) + '</div>' +
       fighterRow(f.red, 'red', f) + fighterRow(f.blue, 'blue', f) +
       '<div class="ufl-bar" title="Rallo model win chance"><i style="width:' + Math.round(f.red.model_prob * 100) + '%"></i>' +
@@ -111,7 +114,8 @@
     const fights = data.fights || [];
     const dogs = fights.filter(f => f.tag === 'value_underdog').length;
     const list = fights.filter(f => filter === 'all' || (filter === 'dogs' && f.tag === 'value_underdog') || (filter === 'main' && f.order <= 5) || (filter === 'prelims' && f.order > 5));
-    const day = new Date(data.event.date + 'T12:00:00').toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
+    const when = new Date(data.event.date.length > 10 ? data.event.date : data.event.date + 'T12:00:00');
+    const day = when.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' }) + (data.event.date.length > 10 ? ' · ' + when.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '');
     const mins = Math.round((Date.now() - Date.parse(data.updated_at)) / 60000);
     host.innerHTML =
       '<section class="ufl-hero"><small>🥊 UFC FIGHT LAB</small><h2>' + esc(data.event.name) + '</h2>' +

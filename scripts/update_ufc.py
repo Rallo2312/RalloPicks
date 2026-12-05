@@ -385,6 +385,7 @@ def factors(a, b, day, five_rounds):
 LEAGUE = {"slpm": 3.5, "sapm": 3.5, "str_acc": 0.46, "str_def": 0.55,
           "td_avg": 1.4, "td_acc": 0.38, "td_def": 0.64, "sub_avg": 0.5}
 SHRINK_MIN = 20
+THIN_MINUTES = 10        # under this much recent UFC fight time, no value call
 FACTOR_CAP = 0.6          # no single factor can swing the score by more than this
 PROB_RANGE = (0.2, 0.8)   # MMA is volatile: never claim more than 80%
 
@@ -506,7 +507,10 @@ def main():
         reasons = [f["why_red" if pick == "red" else "why_blue"] for f in ranked if sign * f["score"] > 0.04][:3]
         risk = next((f["why_blue" if pick == "red" else "why_red"] for f in reversed(ranked) if sign * f["score"] < -0.04), None)
         tag = None
-        if market_pick is not None:
+        thin = min(red.get("recent_minutes") or 0, blue.get("recent_minutes") or 0) < THIN_MINUTES
+        if thin:
+            tag = "limited_data"     # the model can't judge a fighter it has barely seen: no value call
+        elif market_pick is not None:
             if pick == underdog and edge >= 0.05:
                 tag = "value_underdog"
             elif pick != underdog and edge >= 0.05:
@@ -516,7 +520,7 @@ def main():
         opens = {k: (lines.get(fighters[s["id"]]["id"]) or {}).get("open") for k, s in zip(("red", "blue"), fight["sides"])}
         out_fights.append({
             "order": order, "comp": fight["id"], "segment": "Main card" if fight["main_card"] else "Prelims",
-            "weight_class": fight["weight_class"], "title": fight["five_rounds"] and order > 1, "five_rounds": fight["five_rounds"],
+            "weight_class": fight["weight_class"],  "five_rounds": fight["five_rounds"],
             "red": public_fighter(red, line_red, books_red, p_red, market_red, opens["red"]),
             "blue": public_fighter(blue, line_blue, books_blue, 1 - p_red, None if market_red is None else 1 - market_red, opens["blue"]),
             "pick": pick, "confidence": round(p_pick, 3), "edge": None if edge is None else round(edge, 3),
