@@ -1,0 +1,144 @@
+/* RalloPicks UFC Fight Lab: winner picks from a stats-only model, compared
+   with the betting odds so value underdogs stand out. Data: data/ufc.json
+   (scripts/update_ufc.py). Replaces the old static UFC board. */
+(function () {
+  'use strict';
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const pct = v => v == null ? '—' : Math.round(v * 100) + '%';
+  const odds = v => v == null ? '—' : (v > 0 ? '+' : '') + Math.round(v);
+  const initials = n => esc((n || '').split(' ').map(s => s[0]).join('').slice(0, 2));
+  let data = null, filter = 'all';
+  const open = new Set();
+
+  const TAGS = {
+    value_underdog: ['🐶 Value underdog', 'dog', 'The model gives the underdog a better chance than the odds do.'],
+    value_favorite: ['✓ Value favorite', 'fav', 'The model is even more confident in the favorite than the odds are.'],
+    fade_risk: ['⚠ Odds disagree', 'risk', 'The odds strongly favor the other fighter. Lower confidence.']
+  };
+
+  function ageOn(dob, day) {
+    if (!dob) return null;
+    return Math.floor((Date.parse(day) - Date.parse(dob)) / (365.25 * 864e5));
+  }
+  const fmtHeight = h => h ? Math.floor(h / 12) + "' " + Math.round(h % 12) + '"' : '—';
+
+  function fighterRow(f, side, fight) {
+    const isPick = fight.pick === side, isDog = fight.underdog === side;
+    const rec = f.record ? f.record.w + '-' + f.record.l + (f.record.d ? '-' + f.record.d : '') : '';
+    const st = f.streak > 1 ? '<span class="ufl-streak w">W' + f.streak + '</span>' : f.streak < -1 ? '<span class="ufl-streak l">L' + -f.streak + '</span>' : '';
+    return '<div class="ufl-fighter' + (isPick ? ' pick' : '') + '">' +
+      '<span class="rpp-face">' + (f.headshot ? '<img src="' + esc(f.headshot) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '<b>' + initials(f.name) + '</b></span>' +
+      '<div class="ufl-name"><b>' + esc(f.name) + (isPick ? ' <i class="ufl-pickmark">PICK</i>' : '') + '</b>' +
+        '<small>' + esc(rec) + ' ' + st + (isDog ? ' <span class="ufl-dog">underdog</span>' : '') + '</small></div>' +
+      '<div class="ufl-num"><span>Odds</span><b>' + odds(f.odds) + '</b><small>' + pct(f.market_prob) + '</small></div>' +
+      '<div class="ufl-num ufl-model"><span>Rallo</span><b>' + pct(f.model_prob) + '</b></div>' +
+    '</div>';
+  }
+
+  function tape(fight) {
+    const r = fight.red, b = fight.blue, day = data.event.date;
+    const rows = [
+      ['Strikes landed / min', r.slpm, b.slpm, 1, v => v?.toFixed(2)],
+      ['Strike accuracy', r.str_acc, b.str_acc, 1, pct],
+      ['Strikes absorbed / min', r.sapm, b.sapm, -1, v => v?.toFixed(2)],
+      ['Strike defense', r.str_def, b.str_def, 1, pct],
+      ['Takedowns / 15 min', r.td_avg, b.td_avg, 1, v => v?.toFixed(2)],
+      ['Takedown accuracy', r.td_acc, b.td_acc, 1, pct],
+      ['Takedown defense', r.td_def, b.td_def, 1, pct],
+      ['Submission attempts / 15', r.sub_avg, b.sub_avg, 1, v => v?.toFixed(1)],
+      ['Reach', r.reach, b.reach, 1, v => v ? v + '"' : '—'],
+      ['Height', r.height, b.height, 0, fmtHeight],
+      ['Age', ageOn(r.dob, day), ageOn(b.dob, day), -1, v => v ?? '—'],
+      ['Stance', r.stance, b.stance, 0, v => v || '—']
+    ].map(([label, x, y, better, f]) => {
+      const win = better && x != null && y != null && x !== y ? ((x - y) * better > 0 ? 'r' : 'b') : '';
+      return '<tr><td class="' + (win === 'r' ? 'up' : '') + '">' + esc(f(x) ?? '—') + '</td><th>' + esc(label) + '</th><td class="' + (win === 'b' ? 'up' : '') + '">' + esc(f(y) ?? '—') + '</td></tr>';
+    }).join('');
+    const last = f => (f.last5 || []).map(h => '<i class="ufl-res ' + esc(h.result) + '" title="' + esc((h.result || '').toUpperCase() + ' vs ' + h.opponent + ' · ' + h.method + (h.method_detail ? ' (' + h.method_detail + ')' : '') + ' · R' + h.round + ' · ' + (h.date || '')) + '">' +
+      esc((h.result || '?')[0].toUpperCase()) + '<small>' + esc((h.method || '').replace('Decision - ', '').replace(/ ?- ?/g, ' ').split(' ')[0]) + '</small></i>').join('') || '<small>No UFC history</small>';
+    return '<div class="ufl-tape"><table><thead><tr><th>' + esc(r.name) + '</th><th></th><th>' + esc(b.name) + '</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<div class="ufl-last"><div><span>Last 5</span>' + last(r) + '</div><div><span>Last 5</span>' + last(b) + '</div></div></div>';
+  }
+
+  function fightHtml(f) {
+    const tag = TAGS[f.tag], pickF = f[f.pick];
+    const edge = f.edge == null ? '' : '<span class="ufl-edge ' + (f.edge >= 0 ? 'up' : 'down') + '">' + (f.edge >= 0 ? '+' : '') + Math.round(f.edge * 100) + ' pts vs odds</span>';
+    const conf = f.confidence >= 0.65 ? 'Strong' : f.confidence >= 0.56 ? 'Lean' : 'Toss-up';
+    const isOpen = open.has(f.order);
+    return '<article class="ufl-fight' + (f.tag === 'value_underdog' ? ' is-dog' : '') + '">' +
+      '<div class="ufl-meta"><span>' + (f.order === 1 ? 'Main event' : esc(f.segment)) + ' · ' + esc(f.weight_class || '') + (f.title ? ' · 🏆 Title' : '') + (f.five_rounds ? ' · 5 rds' : '') + '</span>' +
+        (tag ? '<b class="ufl-tag ' + tag[1] + '" title="' + esc(tag[2]) + '">' + tag[0] + '</b>' : '') + '</div>' +
+      fighterRow(f.red, 'red', f) + fighterRow(f.blue, 'blue', f) +
+      '<div class="ufl-bar" title="Rallo model win chance"><i style="width:' + Math.round(f.red.model_prob * 100) + '%"></i>' +
+        (f.red.market_prob != null ? '<u style="left:' + Math.round(f.red.market_prob * 100) + '%" title="Odds: ' + pct(f.red.market_prob) + '"></u>' : '') + '</div>' +
+      '<div class="ufl-pick"><span>RALLO PICK</span><b>' + esc(pickF.name) + '</b><em>' + pct(f.confidence) + ' · ' + conf + '</em>' + edge + '</div>' +
+      (f.reasons?.length ? '<ul class="ufl-why">' + f.reasons.map(r => '<li>' + esc(r) + '</li>').join('') + '</ul>' : '') +
+      (f.risk ? '<p class="ufl-risk"><b>Risk:</b> ' + esc(f.risk) + '</p>' : '') +
+      '<button class="ufl-more" data-tape="' + f.order + '">' + (isOpen ? 'Hide tale of the tape ▲' : 'Tale of the tape ▼') + '</button>' +
+      (isOpen ? tape(f) : '') +
+    '</article>';
+  }
+
+  function recordHtml() {
+    const r = data.record || {}, cell = (label, x, hint) => {
+      const n = x ? x.wins + x.losses : 0;
+      return '<div title="' + esc(hint) + '"><span>' + label + '</span><b>' + (n ? x.wins + '-' + x.losses : '—') + '</b><small>' + (n ? Math.round(x.wins / n * 100) + '% hit' : 'starts after this card') + '</small></div>';
+    };
+    return '<div class="ufl-record">' +
+      cell('Rallo picks', r.all, 'Every model pick, settled after each event.') +
+      cell('Value underdogs', r.value_underdogs, 'Underdogs the model liked more than the odds did.') +
+      cell('Strong picks (65%+)', r.strong, 'Model picks at 65% or higher.') +
+      cell('Odds favorites', r.market_favorites, 'How the betting favorite did in the same fights, for comparison.') + '</div>';
+  }
+
+  function resultsHtml() {
+    const ev = (data.recent_results || [])[0]; if (!ev) return '';
+    const rows = ev.fights.filter(f => f.winner).map(f => {
+      const hit = f.pick === f.winner, push = ['draw', 'nc'].includes(f.winner);
+      return '<li class="' + (push ? '' : hit ? 'hit' : 'miss') + '"><b>' + (push ? '–' : hit ? '✓' : '✗') + '</b> ' + esc(f.red) + ' vs ' + esc(f.blue) +
+        '<small>Pick: ' + esc(f.pick) + (f.tag === 'value_underdog' ? ' 🐶' : '') + ' · Winner: ' + esc(push ? f.winner.toUpperCase() : f.winner) + '</small></li>';
+    }).join('');
+    return '<section class="ufl-results"><h3>Last card: ' + esc(ev.name) + '</h3><ul>' + rows + '</ul></section>';
+  }
+
+  function render() {
+    const host = document.getElementById('uflRoot'); if (!host) return;
+    if (!data) { host.innerHTML = '<div class="rpp-empty">Loading the next UFC card…</div>'; return; }
+    const fights = data.fights || [];
+    const dogs = fights.filter(f => f.tag === 'value_underdog').length;
+    const list = fights.filter(f => filter === 'all' || (filter === 'dogs' && f.tag === 'value_underdog') || (filter === 'main' && f.order <= 5) || (filter === 'prelims' && f.order > 5));
+    const day = new Date(data.event.date + 'T12:00:00').toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
+    const mins = Math.round((Date.now() - Date.parse(data.updated_at)) / 60000);
+    host.innerHTML =
+      '<section class="ufl-hero"><small>🥊 UFC FIGHT LAB</small><h2>' + esc(data.event.name) + '</h2>' +
+        '<p>' + esc(day) + (data.event.location ? ' · ' + esc(data.event.location) : '') + ' · ' + fights.length + ' fights' +
+        (Number.isFinite(mins) ? ' · Updated ' + (mins < 60 ? mins + ' min' : Math.round(mins / 60) + ' hr') + ' ago' : '') + '</p>' +
+        '<p class="ufl-how">Rallo picks winners from <b>fighter stats only</b>: striking and takedown numbers against this opponent, recent form, KO losses, reach, age and experience. The odds are added afterwards. When the model rates an underdog higher than the odds do, it’s flagged <b class="ufl-tag dog">🐶 Value underdog</b>.</p></section>' +
+      recordHtml() +
+      '<div class="ufl-filters">' + [['all', 'All fights'], ['dogs', '🐶 Value underdogs (' + dogs + ')'], ['main', 'Main card'], ['prelims', 'Prelims']].map(([k, l]) =>
+        '<button data-ufl-filter="' + k + '" class="' + (filter === k ? 'on' : '') + '">' + l + '</button>').join('') + '</div>' +
+      (!data.odds_source ? '<p class="ufl-note">Odds aren’t posted for this card yet, so picks show without the odds comparison.</p>' : '') +
+      '<div class="ufl-grid">' + (list.length ? list.map(fightHtml).join('') : '<div class="rpp-empty">No fights match this filter.</div>') + '</div>' +
+      resultsHtml() +
+      (data.next_events?.length ? '<p class="ufl-note">Next up: ' + data.next_events.map(e => esc(e.name) + ' (' + esc(new Date(e.date + 'T12:00:00').toLocaleDateString([], { month: 'short', day: 'numeric' })) + ')').join(' · ') + '</p>' : '') +
+      '<p class="rpp-foot">Win chances come from Rallo’s stats model, not the sportsbook. Odds show the consensus moneyline' + (data.odds_source ? ' (' + esc(data.odds_source) + ')' : '') + ' with the vig removed. Research only, not betting advice.</p>';
+  }
+
+  function mount() {
+    const board = document.querySelector('#ufcResearchLayout .board');
+    if (!board || document.getElementById('uflRoot')) return;
+    board.innerHTML = '<div id="uflRoot"></div>';
+    board.addEventListener('click', e => {
+      const fb = e.target.closest('[data-ufl-filter]'); if (fb) { filter = fb.dataset.uflFilter; return render(); }
+      const tb = e.target.closest('[data-tape]'); if (tb) { const n = Number(tb.dataset.tape); open.has(n) ? open.delete(n) : open.add(n); render(); }
+    });
+    render();
+    fetch('data/ufc.json?d=' + Date.now(), { cache: 'no-store' })
+      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(d => { data = d; render(); })
+      .catch(() => { const host = document.getElementById('uflRoot'); if (host) host.innerHTML = '<div class="rpp-empty">The UFC card isn’t available right now. Check back soon.</div>'; });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
+  window.RalloUfc = { render: () => render() };
+})();
