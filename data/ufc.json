@@ -1,0 +1,2847 @@
+{
+ "updated_at": "2026-12-05T12:59:08.818902+00:00",
+ "event": {
+  "id": "600062700",
+  "name": "UFC Fight Night: Adesanya vs Kopylov",
+  "date": "2026-12-05T15:00Z",
+  "location": "ANB Arena, Riyadh, Saudi Arabia"
+ },
+ "next_events": [
+  {
+   "name": "UFC 335: Oliveira vs. Lopes",
+   "date": "2026-12-12",
+   "location": "T-Mobile Arena, Las Vegas, USA"
+  }
+ ],
+ "odds_source": "DraftKings + The Odds API",
+ "fights": [
+  {
+   "order": 1,
+   "segment": "Main card",
+   "weight_class": "Middleweight",
+   "title": false,
+   "five_rounds": true,
+   "red": {
+    "id": "4285679",
+    "name": "Israel Adesanya",
+    "nickname": "The Last Stylebender",
+    "record": {
+     "w": 24,
+     "l": 6,
+     "d": 0
+    },
+    "height": 76,
+    "reach": 80.0,
+    "stance": "Switch",
+    "dob": null,
+    "flag": "https://a.espncdn.com/i/teamlogos/countries/500/ngr.png",
+    "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/4285679.png",
+    "slpm": 4.03,
+    "str_acc": 0.52,
+    "sapm": 4.82,
+    "str_def": 0.491,
+    "td_avg": 0.05,
+    "td_acc": 0.091,
+    "td_def": 0.7,
+    "sub_avg": 0.14,
+    "ko_wins": 16,
+    "sub_wins": 0,
+    "ko_losses": 3,
+    "sub_losses": 1,
+    "streak": -4,
+    "last5": [
+     {
+      "result": "loss",
+      "opponent": "Joe Pyfer",
+      "date": "2026-03-29",
+      "method": "KO/TKO",
+      "round": 2
+     },
+     {
+      "result": "loss",
+      "opponent": "Nassourdine Imavov",
+      "date": "2025-02-01",
+      "method": "KO/TKO",
+      "round": 2
+     },
+     {
+      "result": "loss",
+      "opponent": "Dricus Du Plessis",
+      "date": "2024-08-18",
+      "method": "Submission",
+      "round": 4
+     },
+     {
+      "result": "loss",
+      "opponent": "Sean Strickland",
+      "date": "2023-09-10",
+      "method": "Decision - Unanimous",
+      "round": 5
+     },
+     {
+      "result": "win",
+      "opponent": "Alex Pereira",
+      "date": "2023-04-09",
+      "method": "KO/TKO",
+      "round": 2
+     }
+    ],
+    "odds": -170.0,
+    "odds_open": -155.0,
+    "books": 7,
+    "model_prob": 0.464,
+    "market_prob": 0.604
+   },
+   "blue": {
+    "id": "4300149",
+    "name": "Roman Kopylov",
+    "nickname": "",
+    "record": {
+     "w": 16,
+     "l": 5,
+     "d": 0
+    },
+    "height": 72,
+    "reach": 75.0,
+    "stance": "Southpaw",
+    "dob": "1992-04-05",
+    "flag": "https://a.espncdn.com/i/teamlogos/countries/500/rus.png",
+    "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/4300149.png",
+    "slpm": 4.57,
+    "str_acc": 0.526,
+    "sapm": 6.33,
+    "str_def": 0.489,
+    "td_avg": 1.1,
+    "td_acc": 0.5,
+    "td_def": 1.0,
+    "sub_avg": 0.0,
+    "ko_wins": 13,
+    "sub_wins": 0,
+    "ko_losses": 0,
+    "sub_losses": 2,
+    "streak": 2,
+    "last5": [
+     {
+      "result": "win",
+      "opponent": "Ateba Gautier",
+      "date": "2026-10-04",
+      "method": "KO/TKO",
+      "round": 1
+     },
+     {
+      "result": "win",
+      "opponent": "Marco Tulio",
+      "date": "2026-05-09",
+      "method": "Decision - Unanimous",
+      "round": 3
+     },
+     {
+      "result": "loss",
+      "opponent": "Gregory Rodrigues",
+      "date": "2025-11-16",
+      "method": "Decision - Unanimous",
+      "round": 3
+     },
+     {
+      "result": "loss",
+      "opponent": "Paulo Costa",
+      "date": "2025-07-20",
+      "method": "Decision - Unanimous",
+      "round": 3
+     },
+     {
+      "result": "win",
+      "opponent": "Chris Curtis",
+      "date": "2025-01-12",
+      "method": "KO/TKO",
+      "round": 3
+     }
+    ],
+    "odds": 142.0,
+    "odds_open": 130.0,
+    "books": 7,
+    "model_prob": 0.536,
+    "market_prob": 0.396
+   },
+   "pick": "blue",
+   "confidence": 0.536,
+   "edge": 0.139,
+   "underdog": "blue",
+   "tag": "value_underdog",
+   "reasons": [
+    "Won 3 of last 5",
+    "1.1 takedowns per 15 min at 50% vs a 70% takedown defense",
+    "Durability: opponent has 3 KO/TKO losses in 30 fights (vs 0 in 21)"
+   ],
+   "risk": "Out-lands opponents by -0.8 strikes a minute (opponent -1.8)",
+   "factors": [
+    {
+     "key": "striking",
+     "value": 0.967,
+     "weight": 0.42,
+     "score": 0.4059672524517938
+    },
+    {
+     "key": "accuracy",
+     "value": -0.025,
+     "weight": 0.35,
+     "score": -0.008839619066375398
+    },
+    {
+     "key": "wrestling",
+     "value": -0.165,
+     "weight": 1.1,
+     "score": -0.18150000000000005
+    },
+    {
+     "key": "submissions",
+     "value": 0.07,
+     "weight": 0.35,
+     "score": 0.0245
+    },
+    {
+     "key": "reach",
+     "value": 1.667,
+     "weight": 0.12,
+     "score": 0.2
+    },
+    {
+     "key": "form",
+     "value": -1.077,
+     "weight": 0.45,
+     "score": -0.484518962535076
+    },
+    {
+     "key": "durability",
+     "value": -0.3,
+     "weight": 0.35,
+     "score": -0.10500000000000001
+    },
+    {
+     "key": "experience",
+     "value": 0.171,
+     "weight": 0.25,
+     "score": 0.042868093890853776
+    },
+    {
+     "key": "cardio",
+     "value": -0.18,
+     "weight": 0.2,
+     "score": -0.036000000000000004
+    }
+   ]
+  },
+  {
+   "order": 2,
+   "segment": "Main card",
+   "weight_class": "Welterweight",
+   "title": true,
+   "five_rounds": true,
+   "red": {
+    "id": "4738092",
+    "name": "Ian Machado Garry",
+    "nickname": "The Future",
+    "record": {
+     "w": 17,
+     "l": 2,
+     "d": 0
+    },
+    "height": 75,
+    "reach": 74.5,
+    "stance": "Orthodox",
+    "dob": null,
+    "flag": "https://a.espncdn.com/i/teamlogos/countries/500/irl.png",
+    "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/4738092.png",
+    "slpm": 4.29,
+    "str_acc": 0.588,
+    "sapm": 1.9,
+    "str_def": 0.523,
+    "td_avg": 0.8,
+    "td_acc": 0.312,
+    "td_def": 0.719,
+    "sub_avg": 0.32,
+    "ko_wins": 7,
+    "sub_wins": 1,
+    "ko_losses": 0,
+    "sub_losses": 0,
+    "streak": -1,
+    "last5": [
+     {
+      "result": "loss",
+      "opponent": "Islam Makhachev",
+      "date": "2026-08-16",
+      "method": "Decision - Unanimous",
+      "round": 5
+     },
+     {
+      "result": "win",
+      "opponent": "Belal Muhammad",
+      "date": "2025-11-22",
+      "method": "Decision - Unanimous",
+      "round": 3
+     },
+     {
+      "result": "win",
+      "opponent": "Carlos Prates",
+      "date": "2025-04-27",
+      "method": "Decision - Unanimous",
+      "round": 5
+     },
+     {
+      "result": "loss",
+      "opponent": "Shavkat Rakhmonov",
+      "date": "2024-12-08",
+      "method": "Decision - Unanimous",
+      "round": 5
+     },
+     {
+      "result": "win",
+      "opponent": "Michael Page",
+      "date": "2024-06-30",
+      "method": "Decision - Unanimous",
+      "round": 3
+     }
+    ],
+    "odds": -142,
+    "odds_open": -170.0,
+    "books": 1,
+    "model_prob": 0.401,
+    "market_prob": 0.563
+   },
+   "blue": {
+    "id": "4275020",
+    "name": "Yaroslav Amosov",
+    "nickname": "",
+    "record": {
+     "w": 30,
+     "l": 1,
+     "d": 0
+    },
+    "height": 72,
+    "reach": 75.0,
+    "stance": "Orthodox",
+    "dob": "1993-09-09",
+    "flag": "https://a.espncdn.com/i/teamlogos/countries/500/ukr.png",
+    "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/4275020.png",
+    "slpm": 2.65,
+    "str_acc": 0.574,
+    "sapm": 1.38,
+    "str_def": 0.606,
+    "td_avg": 11.11,
+    "td_acc": 0.538,
+    "td_def": null,
+    "sub_avg": 3.17,
+    "ko_wins": 9,
+    "sub_wins": 13,
+    "ko_losses": 1,
+    "sub_losses": 0,
+    "streak": 3,
+    "last5": [
+     {
+      "result": "win",
+      "opponent": "Joel \u00c1lvarez",
+      "date": "2026-05-09",
+      "method": "Submission",
+      "round": 2
+     },
+     {
+      "result": "win",
+      "opponent": "Neil Magny",
+      "date": "2025-12-14",
+      "method": "Submission",
+      "round": 1
+     },
+     {
+      "result": "win",
+      "opponent": "Curtis Millender",
+      "date": "2025-03-14",
+      "method": "Submission (Anaconda Choke)",
+      "round": 1
+     },
+     {
+      "result": "loss",
+      "opponent": "Jason Jackson",
+      "date": "2023-11-18",
+      "method": "KO/TKO",
+      "round": 3
+     },
+     {
+      "result": "win",
+      "opponent": "Logan Storley",
+      "date": "2023-02-25",
+      "method": "Decision - Unanimous",
+      "round": 5
+     }
+    ],
+    "odds": 120,
+    "odds_open": 142.0,
+    "books": 1,
+    "model_prob": 0.599,
+    "market_prob": 0.437
+   },
+   "pick": "blue",
+   "confidence": 0.599,
+   "edge": 0.163,
+   "underdog": "blue",
+   "tag": "value_underdog",
+   "reasons": [
+    "Submission threat: 3.2 attempts per 15 min",
+    "Won 4 of last 5",
+    "Lands 57% of strikes into a 52% defense"
+   ],
+   "risk": "Out-lands opponents by +2.4 strikes a minute (opponent +1.3)",
+   "factors": [
+    {
+     "key": "striking",
+     "value": 1.12,
+     "weight": 0.42,
+     "score": 0.47057777777777793
+    },
+    {
+     "key": "accuracy",
+     "value": -0.42,
+     "weight": 0.35,
+     "score": -0.14711857423152364
+    },
+    {
+     "key": "submissions",
+     "value": -1.425,
+     "weight": 0.35,
+     "score": -0.49874999999999997
+    },
+    {
+     "key": "form",
+     "value": -0.619,
+     "weight": 0.45,
+     "score": -0.27834068060525635
+    },
+    {
+     "key": "experience",
+     "value": -0.235,
+     "weight": 0.25,
+     "score": -0.05875045365571696
+    },
+    {
+     "key": "cardio",
+     "value": 0.547,
+     "weight": 0.2,
+     "score": 0.10933333333333335
+    }
+   ]
+  },
+  {
+   "order": 3,
+   "segment": "Main card",
+   "weight_class": "Featherweight",
+   "title": false,
+   "five_rounds": false,
+   "red": {
+    "id": "5146696",
+    "name": "Luke Riley",
+    "nickname": "",
+    "record": {
+     "w": 14,
+     "l": 0,
+     "d": 0
+    },
+    "height": 69,
+    "reach": 69.0,
+    "stance": "Orthodox",
+    "dob": null,
+    "flag": "https://a.espncdn.com/i/teamlogos/countries/500/eng.png",
+    "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/5146696.png",
+    "slpm": 6.67,
+    "str_acc": 0.605,
+    "sapm": 3.86,
+    "str_def": 0.611,
+    "td_avg": 0.0,
+    "td_acc": null,
+    "td_def": 0.375,
+    "sub_avg": 0.0,
+    "ko_wins": 10,
+    "sub_wins": 0,
+    "ko_losses": 0,
+    "sub_losses": 0,
+    "streak": 5,
+    "last5": [
+     {
+      "result": "win",
+      "opponent": "Kai Kamaka III",
+      "date": "2026-07-11",
+      "method": "KO/TKO",
+      "round": 1
+     },
+     {
+      "result": "win",
+      "opponent": "Michael Aswell",
+      "date": "2026-03-21",
+      "method": "Decision - Unanimous",
+      "round": 3
+     },
+     {
+      "result": "win",
+      "opponent": "Bogdan Grad",
+      "date": "2025-11-22",
+      "method": "KO/TKO",
+      "round": 2
+     },
+     {
+      "result": "win",
+      "opponent": "Tariel Abbasov",
+      "date": "2025-03-15",
+      "method": "TKO (Knees and Punches)",
+      "round": 2
+     },
+     {
+      "result": "win",
+      "opponent": "Alexandre Junior",
+      "date": "2024-09-21",
+      "method": "KO/TKO",
+      "round": 1
+     }
+    ],
+    "odds": -125.0,
+    "odds_open": -148.0,
+    "books": 7,
+    "model_prob": 0.818,
+    "market_prob": 0.532
+   },
+   "blue": {
+    "id": "5109762",
+    "name": "Gabriel Santos",
+    "nickname": "Mosquitinho",
+    "record": {
+     "w": 12,
+     "l": 2,
+     "d": 0
+    },
+    "height": 69,
+    "reach": 70.0,
+    "stance": "Orthodox",
+    "dob": null,
+    "flag": "https://a.espncdn.com/i/teamlogos/countries/500/bra.png",
+    "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/5109762.png",
+    "slpm": 4.35,
+    "str_acc": 0.693,
+    "sapm": 4.31,
+    "str_def": 0.454,
+    "td_avg": 3.8,
+    "td_acc": 0.542,
+    "td_def": 0.875,
+    "sub_avg": 1.17,
+    "ko_wins": 3,
+    "sub_wins": 5,
+    "ko_losses": 1,
+    "sub_losses": 0,
+    "streak": 2,
+    "last5": [
+     {
+      "result": "win",
+      "opponent": "Jack Jenkins",
+      "date": "2025-02-09",
+      "method": "Submission",
+      "round": 3
+     },
+     {
+      "result": "win",
+      "opponent": "Yizha",
+      "date": "2024-09-07",
+      "method": "Decision - Unanimous",
+      "round": 3
+     },
+     {
+      "result": "loss",
+      "opponent": "David Onama",
+      "date": "2023-06-24",
+      "method": "KO/TKO",
+      "round": 2
+     },
+     {
+      "result": "loss",
+      "opponent": "Lerone Murphy",
+      "date": "2023-03-18",
+      "method": "Decision - Split",
+      "round": 3
+     },
+     {
+      "result": "win",
+      "opponent": "Jose Delano",
+      "date": "2023-01-29",
+      "method": "KO/TKO",
+      "round": 3
+     }
+    ],
+    "odds": 105.0,
+    "odds_open": 124.0,
+    "books": 7,
+    "model_prob": 0.182,
+    "market_prob": 0.468
+   },
+   "pick": "red",
+   "confidence": 0.818,
+   "edge": 0.285,
+   "underdog": "blue",
+   "tag": "value_favorite",
+   "reasons": [
+    "Out-lands opponents by +2.8 strikes a minute (opponent +0.0)",
+    "Won 5 of last 5",
+    "Lands 60% of strikes into a 45% defense"
+   ],
+   "risk": "Submission threat: 1.2 attempts per 15 min",
+   "factors": [
+    {
+     "key": "striking",
+     "value": 2.762,
+     "weight": 0.42,
+     "score": 1.16023914456468
+    },
+    {
+     "key": "accuracy",
+     "value": 0.607,
+     "weight": 0.35,
+     "score": 0.2125238888888891
+    },
+    {
+     "key": "submissions",
+     "value": -0.585,
+     "weight": 0.35,
+     "score": -0.20475
+    },
+    {
+     "key": "reach",
+     "value": -0.333,
+     "weight": 0.12,
+     "score": -0.039999999999999994
+    },
+    {
+     "key": "form",
+     "value": 0.666,
+     "weight": 0.45,
+     "score": 0.2995057538794006
+    },
+    {
+     "key": "durability",
+     "value": 0.214,
+     "weight": 0.35,
+     "score": 0.075
+    },
+    {
+     "key": "experience",
+     "value": 0.0,
+     "weight": 0.25,
+     "score": 0.0
+    }
+   ]
+  },
+  {
+   "order": 4,
+   "segment": "Main card",
+   "weight_class": "Welterweight",
+   "title": false,
+   "five_rounds": false,
+   "red": {
+    "id": "4867651",
+    "name": "Levan Chokheli",
+    "nickname": "",
+    "record": {
+     "w": 15,
+     "l": 3,
+     "d": 0
+    },
+    "height": 72,
+    "reach": 73.0,
+    "stance": "Orthodox",
+    "dob": "1996-02-10",
+    "flag": "https://a.espncdn.com/i/teamlogos/countries/500/geo.png",
+    "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/4867651.png",
+    "slpm": 15.65,
+    "str_acc": 0.545,
+    "sapm": 0.0,
+    "str_def": 1.0,
+    "td_avg": 0.0,
+    "td_acc": null,
+    "td_def": null,
+    "sub_avg": 0.0,
+    "ko_wins": 12,
+    "sub_wins": 0,
+    "ko_losses": 1,
+    "sub_losses": 1,
+    "streak": 2,
+    "last5": [
+     {
+      "result": "win",
+      "opponent": "Leon Shahbazyan",
+      "date": "2026-06-20",
+      "method": "KO/TKO",
+      "round": 1
+     },
+     {
+      "result": "win",
+      "opponent": "Alexandre Goncalves",
+      "date": "2025-05-24",
+      "method": "KO/TKO",
+      "round": 2
+     },
+     {
+      "result": "loss",
+      "opponent": "Lorenz Larkin",
+      "date": "2024-09-08",
+      "method": "KO/TKO",
+      "round": 1
+     },
+     {
+      "result": "win",
+      "opponent": "Sabah Homasi",
+      "date": "2023-09-23",
+      "method": "KO/TKO",
+      "round": 1
+     },
+     {
+      "result": "win",
+      "opponent": "Michael Lombardo",
+      "date": "2023-04-22",
+      "method": "Decision - Unanimous",
+      "round": 3
+     }
+    ],
+    "odds": 133.0,
+    "odds_open": 180.0,
+    "books": 7,
+    "model_prob": 0.85,
+    "market_prob": 0.41
+   },
+   "blue": {
+    "id": "5212748",
+    "name": "Islam Dulatov",
+    "nickname": "The Ripper",
+    "record": {
+     "w": 12,
+     "l": 1,
+     "d": 0
+    },
+    "height": 75,
+    "reach": 75.0,
+    "stance": "Orthodox",
+    "dob": "1998-02-08",
+    "flag": "https://a.espncdn.com/i/teamlogos/countries/500/ger.png",
+    "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/5212748.png",
+    "slpm": 8.78,
+    "str_acc": 0.561,
+    "sapm": 4.24,
+    "str_def": 0.5,
+    "td_avg": 2.2,
+    "td_acc": 1.0,
+    "td_def": 1.0,
+    "sub_avg": 0.0,
+    "ko_wins": 8,
+    "sub_wins": 4,
+    "ko_losses": 0,
+    "sub_losses": 0,
+    "streak": 5,
+    "last5": [
+     {
+      "result": "win",
+      "opponent": "Adam Fugitt",
+      "date": "2025-07-19",
+      "method": "KO/TKO",
+      "round": 1
+     },
+     {
+      "result": "win",
+      "opponent": "Vanilto Antunes",
+      "date": "2024-10-09",
+      "method": "KO/TKO",
+      "round": 1
+     },
+     {
+      "result": "win",
+      "opponent": "Ioannis Palaiologos",
+      "date": "2024-02-10",
+      "method": "KO/TKO",
+      "round": 1
+     },
+     {
+      "result": "win",
+      "opponent": "Will Chope",
+      "date": "2023-10-07",
+      "method": "KO/TKO",
+      "round": 1
+     },
+     {
+      "result": "win",
+      "opponent": "Patrick Spirk",
+      "date": "2023-03-11",
+      "method": "Submission (Arm Triangle)",
+      "round": 1
+     }
+    ],
+    "odds": -162.0,
+    "odds_open": -218.0,
+    "books": 7,
+    "model_prob": 0.15,
+    "market_prob": 0.59
+   },
+   "pick": "red",
+   "confidence": 0.85,
+   "edge": 0.44,
+   "underdog": "red",
+   "tag": "value_underdog",
+   "reasons": [
+    "Out-lands opponents by +15.7 strikes a minute (opponent +4.5)",
+    "Lands 55% of strikes into a 50% defense"
+   ],
+   "risk": "Won 5 of last 5",
+   "factors": [
+    {
+     "key": "striking",
+     "value": 11.114,
+     "weight": 0.42,
+     "score": 4.667839024390244
+    },
+    {
+     "key": "accuracy",
+     "value": 2.728,
+     "weight": 0.35,
+     "score": 0.954625
+    },
+    {
+     "key": "submissions",
+     "value": 0.0,
+     "weight": 0.35,
+     "score": 0.0
+    },
+    {
+     "key": "reach",
+     "value": -0.667,
+     "weight": 0.12,
+     "score": -0.07999999999999999
+    },
+    {
+     "key": "form",
+     "value": -0.364,
+     "weight": 0.45,
+     "score": -0.16372981212073903
+    },
+    {
+     "key": "durability",
+     "value": -0.167,
+     "weight": 0.35,
+     "score": -0.05833333333333333
+    },
+    {
+     "key": "experience",
+     "value": 0.153,
+     "weight": 0.25,
+     "score": 0.038172706193897676
+    }
+   ]
+  },
+  {
+   "order": 5,
+   "segment": "Main card",
+   "weight_class": "Lightweight",
+   "title": false,
+   "five_rounds": false,
+   "red": {
+    "id": "4914573",
+    "name": "Mairon Santos",
+    "nickname": "The Legend",
+    "record": {
+     "w": 18,
+     "l": 1,
+     "d": 0
+    },
+    "height": 67,
+    "reach": 72.0,
+    "stance": "Orthodox",
+    "dob": "2000-10-06",
+    "flag": "https://a.espncdn.com/i/teamlogos/countries/500/bra.png",
+    "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/4914573.png",
+    "slpm": 3.33,
+    "str_acc": 0.564,
+    "sapm": 2.24,
+    "str_def": 0.656,
+    "td_avg": 0.0,
+    "td_acc": 0.0,
+    "td_def": 0.692,
+    "sub_avg": 0.0,
+    "ko_wins": 9,
+    "sub_wins": 0,
+    "ko_losses": 1,
+    "sub_losses": 0,
+    "streak": 5,
+    "last5": [
+     {
+      "result": "win",
+      "opponent": "Muhammad Naimov",
+      "date": "2025-12-06",
+      "method": "KO/TKO",
+      "round": 3
+     },
+     {
+      "result": "win",
+      "opponent": "Sodiq Yusuff",
+      "date": "2025-05-17",
+      "method": "Decision - Unanimous",
+      "round": 3
+     },
+     {
+      "result": "win",
+      "opponent": "Francis Marshall",
+      "date": "2025-03-09",
+      "method": "Decision - Split",
+      "round": 3
+     },
+     {
+      "result": "win",
+      "opponent": "Kaan Ofli",
+      "date": "2024-08-25",
+      "method": "KO/TKO",
+      "round": 2
+     },
+     {
+      "result": "win",
+      "opponent": "Guillermo Torres",
+      "date": "2024-08-21",
+      "method": "Decision - Unanimous",
+      "round": 3
+     }
+    ],
+    "odds": 250.0,
+    "odds_open": 245.0,
+    "books": 7,
+    "model_prob": 0.15,
+    "market_prob": 0.276
+   },
+   "blue": {
+    "id": "5210077",
+    "name": "Akbar Abdullaev",
+    "nickname": "",
+    "record": {
+     "w": 14,
+     "l": 0,
+     "d": 0
+    },
+    "height": 69,
+    "reach": 70.0,
+    "stance": "Orthodox",
+    "dob": null,
+    "flag": "https://a.espncdn.com/i/teamlogos/countries/500/kgz.png",
+    "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/5210077.png",
+    "slpm": 9.47,
+    "str_acc": 1.0,
+    "sapm": 0.0,
+    "str_def": 1.0,
+    "td_avg": 0.0,
+    "td_acc": null,
+    "td_def": null,
+    "sub_avg": 0.0,
+    "ko_wins": 13,
+    "sub_wins": 1,
+    "ko_losses": 0,
+    "sub_losses": 0,
+    "streak": 5,
+    "last5": [
+     {
+      "result": "win",
+      "opponent": "Ednilson Santos",
+      "date": "2026-09-15",
+      "method": "KO/TKO",
+      "round": 1
+     },
+     {
+      "result": "win",
+      "opponent": "Ibragim Dauev",
+      "date": "2025-09-05",
+      "method": "KO/TKO",
+      "round": 3
+     },
+     {
+      "result": "win",
+      "opponent": "Kai Tang",
+      "date": "2025-01-11",
+      "method": "TKO (Ground and Pound)",
+      "round": 5
+     },
+     {
+      "result": "win",
+      "opponent": "Halil Amir",
+      "date": "2024-05-04",
+      "method": "KO/TKO",
+      "round": 2
+     },
+     {
+      "result": "win",
+      "opponent": "Aaron Ca\u00f1arte",
+      "date": "2023-07-15",
+      "method": "KO/TKO",
+      "round": 1
+     }
+    ],
+    "odds": -300.0,
+    "odds_open": -305.0,
+    "books": 7,
+    "model_prob": 0.85,
+    "market_prob": 0.724
+   },
+   "pick": "blue",
+   "confidence": 0.85,
+   "edge": 0.126,
+   "underdog": "red",
+   "tag": "value_favorite",
+   "reasons": [
+    "Out-lands opponents by +9.5 strikes a minute (opponent +1.1)",
+    "Lands 100% of strikes into a 66% defense",
+    "Durability: opponent has 1 KO/TKO losses in 19 fights (vs 0 in 14)"
+   ],
+   "risk": "2-inch reach advantage",
+   "factors": [
+    {
+     "key": "striking",
+     "value": -8.381,
+     "weight": 0.42,
+     "score": -3.5201020277481327
+    },
+    {
+     "key": "accuracy",
+     "value": -3.443,
+     "weight": 0.35,
+     "score": -1.204918032786885
+    },
+    {
+     "key": "submissions",
+     "value": 0.0,
+     "weight": 0.35,
+     "score": 0.0
+    },
+    {
+     "key": "reach",
+     "value": 0.667,
+     "weight": 0.12,
+     "score": 0.07999999999999999
+    },
+    {
+     "key": "form",
+     "value": 0.0,
+     "weight": 0.45,
+     "score": 0.0
+    },
+    {
+     "key": "durability",
+     "value": -0.158,
+     "weight": 0.35,
+     "score": -0.055263157894736833
+    },
+    {
+     "key": "experience",
+     "value": 0.144,
+     "weight": 0.25,
+     "score": 0.0359602590564726
+    }
+   ]
+  },
+  {
+   "order": 6,
+   "segment": "Main card",
+   "weight_class": "Light Heavyweight",
+   "title": false,
+   "five_rounds": false,
+   "red": {
+    "id": "5360467",
+    "name": "Magomed Tuchalov",
+    "nickname": "Tiger",
+    "record": {
+     "w": 7,
+     "l": 0,
+     "d": 0
+    },
+    "height": 77,
+    "reach": 78.0,
+    "stance": "Orthodox",
+    "dob": null,
+    "flag": "https://a.espncdn.com/i/teamlogos/countries/500/rus.png",
+    "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/5360467.png",
+    "slpm": 2.33,
+    "str_acc": 0.518,
+    "sapm": 2.6,
+    "str_def": 0.669,
+    "td_avg": 8.0,
+    "td_acc": 0.571,
+    "td_def": null,
+    "sub_avg": 1.0,
+    "ko_wins": 5,
+    "sub_wins": 1,
+    "ko_losses": 0,
+    "sub_losses": 0,
+    "streak": 5,
+    "last5": [
+     {
+      "result": "win",
+      "opponent": "Brendson Ribeiro",
+      "date": "2026-07-25",
+      "method": "Decision - Unanimous",
+      "round": 3
+     },
+     {
+      "result": "win",
+      "opponent": "Caio Machado",
+      "date": "2026-03-28",
+      "method": "KO/TKO",
+      "round": 1
+     },
+     {
+      "result": "win",
+      "opponent": "Siyaku Dumiso",
+      "date": "2026-01-31",
+      "method": "KO/TKO",
+      "round": 2
+     },
+     {
+      "result": "win",
+      "opponent": "Khabib Gaziev",
+      "date": "2025-09-10",
+      "method": "KO/TKO",
+      "round": 2
+     },
+     {
+      "result": "win",
+      "opponent": "Tursunbek Sodikov",
+      "date": "2025-06-13",
+      "method": "Submission (Rear Naked Choke)",
+      "round": 1
+     }
+    ],
+    "odds": -190.0,
+    "odds_open": -192.0,
+    "books": 7,
+    "model_prob": 0.655,
+    "market_prob": 0.628
+   },
+   "blue": {
+    "id": "3994033",
+    "name": "Ion Cutelaba",
+    "nickname": "The Hulk",
+    "record": {
+     "w": 20,
+     "l": 12,
+     "d": 1
+    },
+    "height": 73,
+    "reach": 75.0,
+    "stance": "Southpaw",
+    "dob": null,
+    "flag": "https://a.espncdn.com/i/teamlogos/countries/500/mda.png",
+    "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/3994033.png",
+    "slpm": 4.13,
+    "str_acc": 0.524,
+    "sapm": 3.4,
+    "str_def": 0.43,
+    "td_avg": 4.02,
+    "td_acc": 0.511,
+    "td_def": 0.75,
+    "sub_avg": 0.27,
+    "ko_wins": 13,
+    "sub_wins": 4,
+    "ko_losses": 4,
+    "sub_losses": 4,
+    "streak": -1,
+    "last5": [
+     {
+      "result": "loss",
+      "opponent": "Navajo Stirling",
+      "date": "2026-06-21",
+      "method": "KO/TKO",
+      "round": 2
+     },
+     {
+      "result": "win",
+      "opponent": "Oumar Sy",
+      "date": "2026-03-15",
+      "method": "Submission",
+      "round": 1
+     },
+     {
+      "result": "loss",
+      "opponent": "Modestas Bukauskas",
+      "date": "2025-05-11",
+      "method": "Decision - Split",
+      "round": 3
+     },
+     {
+      "result": "win",
+      "opponent": "Ibo Aslan",
+      "date": "2025-02-22",
+      "method": "Submission",
+      "round": 1
+     },
+     {
+      "result": "win",
+      "opponent": "Ivan Erslan",
+      "date": "2024-09-28",
+      "method": "Decision - Split",
+      "round": 3
+     }
+    ],
+    "odds": 158.0,
+    "odds_open": 160.0,
+    "books": 7,
+    "model_prob": 0.345,
+    "market_prob": 0.372
+   },
+   "pick": "red",
+   "confidence": 0.655,
+   "edge": 0.027,
+   "underdog": "blue",
+   "tag": null,
+   "reasons": [
+    "Won 5 of last 5",
+    "Lands 52% of strikes into a 43% defense",
+    "Submission threat: 1.0 attempts per 15 min"
+   ],
+   "risk": "Out-lands opponents by +0.7 strikes a minute (opponent -0.3)",
+   "factors": [
+    {
+     "key": "striking",
+     "value": -1.003,
+     "weight": 0.42,
+     "score": -0.4214112490869246
+    },
+    {
+     "key": "accuracy",
+     "value": 1.22,
+     "weight": 0.35,
+     "score": 0.4270427031405783
+    },
+    {
+     "key": "submissions",
+     "value": 0.365,
+     "weight": 0.35,
+     "score": 0.12775
+    },
+    {
+     "key": "reach",
+     "value": 1.0,
+     "weight": 0.12,
+     "score": 0.12
+    },
+    {
+     "key": "form",
+     "value": 0.982,
+     "weight": 0.45,
+     "score": 0.44207049272599536
+    },
+    {
+     "key": "durability",
+     "value": 0.364,
+     "weight": 0.35,
+     "score": 0.12727272727272726
+    },
+    {
+     "key": "experience",
+     "value": -0.723,
+     "weight": 0.25,
+     "score": -0.18086487286704073
+    }
+   ]
+  },
+  {
+   "order": 7,
+   "segment": "Prelims",
+   "weight_class": "Light Heavyweight",
+   "title": false,
+   "five_rounds": false,
+   "red": {
+    "id": "5206516",
+    "name": "Uran Satybaldiev",
+    "nickname": "Gorilla",
+    "record": {
+     "w": 9,
+     "l": 1,
+     "d": 0
+    },
+    "height": 76,
+    "reach": 79.0,
+    "stance": "Orthodox",
+    "dob": "1994-10-08",
+    "flag": "https://a.espncdn.com/i/teamlogos/countries/500/kgz.png",
+    "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/5206516.png",
+    "slpm": 2.14,
+    "str_acc": 0.293,
+    "sapm": 3.66,
+    "str_def": 0.449,
+    "td_avg": 0.0,
+    "td_acc": 0.0,
+    "td_def": 0.5,
+    "sub_avg": 1.69,
+    "ko_wins": 5,
+    "sub_wins": 2,
+    "ko_losses": 0,
+    "sub_losses": 0,
+    "streak": 1,
+    "last5": [
+     {
+      "result": "win",
+      "opponent": "Diyar Nurgozhay",
+      "date": "2025-08-23",
+      "method": "Submission",
+      "round": 1
+     },
+     {
+      "result": "loss",
+      "opponent": "Martin Buday",
+      "date": "2025-04-05",
+      "method": "Decision - Unanimous",
+      "round": 3
+     },
+     {
+      "result": "win",
+      "opponent": "Leon Soares De Deus",
+      "date": "2025-03-06",
+      "method": "Submission (Kimura)",
+      "round": 3
+     },
+     {
+      "result": "win",
+      "opponent": "Bruno Assis",
+      "date": "2024-03-09",
+      "method": "KO/TKO",
+      "round": 4
+     },
+     {
+      "result": "win",
+      "opponent": "Gabriel Thimoteo",
+      "date": "2023-08-19",
+      "method": "Decision - Unanimous",
+      "round": 3
+     }
+    ],
+    "odds": -150.0,
+    "odds_open": -110.0,
+    "books": 7,
+    "model_prob": 0.459,
+    "market_prob": 0.574
+   },
+   "blue": {
+    "id": "5292007",
+    "name": "Ivan Gnizditskiy",
+    "nickname": "Samurai",
+    "record": {
+     "w": 7,
+     "l": 0,
+     "d": 0
+    },
+    "height": 73,
+    "reach": null,
+    "stance": "--",
+    "dob": "1996-10-05",
+    "flag": "https://a.espncdn.com/i/teamlogos/countries/500/rus.png",
+    "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/5292007.png",
+    "slpm": null,
+    "str_acc": null,
+    "sapm": null,
+    "str_def": null,
+    "td_avg": null,
+    "td_acc": null,
+    "td_def": null,
+    "sub_avg": null,
+    "ko_wins": 6,
+    "sub_wins": 1,
+    "ko_losses": 0,
+    "sub_losses": 0,
+    "streak": 5,
+    "last5": [
+     {
+      "result": "win",
+      "opponent": "Tursunbek Sodikov",
+      "date": "2026-03-28",
+      "method": "TKO (Punches)",
+      "round": 1
+     },
+     {
+      "result": "win",
+      "opponent": "Khurshidbek Bozarboev",
+      "date": "2025-05-30",
+      "method": "TKO (Punches)",
+      "round": 1
+     },
+     {
+      "result": "win",
+      "opponent": "Kevin Church",
+      "date": "2025-03-07",
+      "method": "TKO (Punches)",
+      "round": 1
+     },
+     {
+      "result": "win",
+      "opponent": "Liu Ce",
+      "date": "2024-10-12",
+      "method": "TKO (Punches)",
+      "round": 2
+     },
+     {
+      "result": "win",
+      "opponent": "Andrey Stolnik",
+      "date": "2024-02-24",
+      "method": "Submission (Rear Naked Choke)",
+      "round": 1
+     }
+    ],
+    "odds": 125.0,
+    "odds_open": -110.0,
+    "books": 7,
+    "model_prob": 0.541,
+    "market_prob": 0.426
+   },
+   "pick": "blue",
+   "confidence": 0.541,
+   "edge": 0.116,
+   "underdog": "blue",
+   "tag": "value_underdog",
+   "reasons": [
+    "Won 5 of last 5"
+   ],
+   "risk": null,
+   "factors": [
+    {
+     "key": "form",
+     "value": -0.458,
+     "weight": 0.45,
+     "score": -0.2061782819298195
+    },
+    {
+     "key": "experience",
+     "value": 0.159,
+     "weight": 0.25,
+     "score": 0.039806716389816865
+    }
+   ]
+  },
+  {
+   "order": 8,
+   "segment": "Prelims",
+   "weight_class": "Bantamweight",
+   "title": false,
+   "five_rounds": false,
+   "red": {
+    "id": "4905308",
+    "name": "Abdul Hussein",
+    "nickname": "ABBA",
+    "record": {
+     "w": 16,
+     "l": 2,
+     "d": 0
+    },
+    "height": 65,
+    "reach": 67.0,
+    "stance": "Orthodox",
+    "dob": "1997-02-08",
+    "flag": "https://a.espncdn.com/i/teamlogos/countries/500/fin.png",
+    "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/4905308.png",
+    "slpm": 4.96,
+    "str_acc": 0.684,
+    "sapm": 3.35,
+    "str_def": 0.457,
+    "td_avg": 1.14,
+    "td_acc": 0.5,
+    "td_def": 0.667,
+    "sub_avg": 3.43,
+    "ko_wins": 5,
+    "sub_wins": 10,
+    "ko_losses": 0,
+    "sub_losses": 1,
+    "streak": 5,
+    "last5": [
+     {
+      "result": "win",
+      "opponent": "Cody Gibson",
+      "date": "2026-07-25",
+      "method": "Submission",
+      "round": 3
+     },
+     {
+      "result": "win",
+      "opponent": "Tyson Nam",
+      "date": "2025-12-26",
+      "method": "KO/TKO",
+      "round": 1
+     },
+     {
+      "result": "win",
+      "opponent": "Gift Walker",
+      "date": "2025-10-22",
+      "method": "Submission (Rear Naked Choke)",
+      "round": 1
+     },
+     {
+      "result": "win",
+      "opponent": "Sami Yahia",
+      "date": "2025-06-12",
+      "method": "KO/TKO",
+      "round": 1
+     },
+     {
+      "result": "win",
+      "opponent": "Eduardo Mora",
+      "date": "2025-02-22",
+      "method": "Submission (Bulldog Choke)",
+      "round": 2
+     }
+    ],
+    "odds": -205,
+    "odds_open": -148.0,
+    "books": 1,
+    "model_prob": 0.479,
+    "market_prob": 0.645
+   },
+   "blue": {
+    "id": "5236383",
+    "name": "Hecher Sosa",
+    "nickname": "Guanche Warrior",
+    "record": {
+     "w": 15,
+     "l": 1,
+     "d": 0
+    },
+    "height": 68,
+    "reach": 70.0,
+    "stance": "Orthodox",
+    "dob": null,
+    "flag": "https://a.espncdn.com/i/teamlogos/countries/500/esp.png",
+    "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/5236383.png",
+    "slpm": 4.53,
+    "str_acc": 0.593,
+    "sapm": 2.5,
+    "str_def": 0.619,
+    "td_avg": 2.0,
+    "td_acc": 0.364,
+    "td_def": 0.692,
+    "sub_avg": 1.0,
+    "ko_wins": 6,
+    "sub_wins": 3,
+    "ko_losses": 1,
+    "sub_losses": 0,
+    "streak": 5,
+    "last5": [
+     {
+      "result": "win",
+      "opponent": "Luan Lacerda",
+      "date": "2026-03-14",
+      "method": "Decision - Unanimous",
+      "round": 3
+     },
+     {
+      "result": "win",
+      "opponent": "Mackson Lee",
+      "date": "2025-09-17",
+      "method": "Decision - Unanimous",
+      "round": 3
+     },
+     {
+      "result": "win",
+      "opponent": "Yaman Mjahed",
+      "date": "2025-06-07",
+      "method": "KO/TKO",
+      "round": 1
+     },
+     {
+      "result": "win",
+      "opponent": "Thiago Henrique",
+      "date": "2025-03-29",
+      "method": "TKO (Retirement)",
+      "round": 3
+     },
+     {
+      "result": "win",
+      "opponent": "Roger Blanque",
+      "date": "2024-11-30",
+      "method": "KO/TKO",
+      "round": 1
+     }
+    ],
+    "odds": 170,
+    "odds_open": 124.0,
+    "books": 1,
+    "model_prob": 0.521,
+    "market_prob": 0.355
+   },
+   "pick": "blue",
+   "confidence": 0.521,
+   "edge": 0.166,
+   "underdog": "blue",
+   "tag": "value_underdog",
+   "reasons": [
+    "Lands 59% of strikes into a 46% defense",
+    "Out-lands opponents by +2.0 strikes a minute (opponent +1.6)",
+    "3-inch reach advantage"
+   ],
+   "risk": "Submission threat: 3.4 attempts per 15 min",
+   "factors": [
+    {
+     "key": "striking",
+     "value": -0.425,
+     "weight": 0.42,
+     "score": -0.17829453621346894
+    },
+    {
+     "key": "accuracy",
+     "value": -0.617,
+     "weight": 0.35,
+     "score": -0.2161245284201292
+    },
+    {
+     "key": "wrestling",
+     "value": -0.067,
+     "weight": 1.1,
+     "score": -0.07371692307692299
+    },
+    {
+     "key": "submissions",
+     "value": 1.215,
+     "weight": 0.35,
+     "score": 0.42525
+    },
+    {
+     "key": "reach",
+     "value": -1.0,
+     "weight": 0.12,
+     "score": -0.12
+    },
+    {
+     "key": "form",
+     "value": 0.0,
+     "weight": 0.45,
+     "score": 0.0
+    },
+    {
+     "key": "durability",
+     "value": 0.188,
+     "weight": 0.35,
+     "score": 0.06562499999999999
+    },
+    {
+     "key": "experience",
+     "value": 0.056,
+     "weight": 0.25,
+     "score": 0.013903204388778012
+    }
+   ]
+  },
+  {
+   "order": 9,
+   "segment": "Prelims",
+   "weight_class": "Lightweight",
+   "title": false,
+   "five_rounds": false,
+   "red": {
+    "id": "4689965",
+    "name": "Mateusz R\u0119becki",
+    "nickname": "",
+    "record": {
+     "w": 21,
+     "l": 5,
+     "d": 0
+    },
+    "height": 67,
+    "reach": 66.0,
+    "stance": "Southpaw",
+    "dob": "1992-03-11",
+    "flag": "https://a.espncdn.com/i/teamlogos/countries/500/pol.png",
+    "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/4689965.png",
+    "slpm": 5.28,
+    "str_acc": 0.552,
+    "sapm": 4.22,
+    "str_def": 0.55,
+    "td_avg": 3.05,
+    "td_acc": 0.5,
+    "td_def": 0.667,
+    "sub_avg": 0.42,
+    "ko_wins": 10,
+    "sub_wins": 7,
+    "ko_losses": 2,
+    "sub_losses": 1,
+    "streak": 1,
+    "last5": [
+     {
+      "result": "win",
+      "opponent": "Kyle Prepolec",
+      "date": "2026-08-01",
+      "method": "KO/TKO",
+      "round": 1
+     },
+     {
+      "result": "loss",
+      "opponent": "Grant Dawson",
+      "date": "2026-05-09",
+      "method": "Submission",
+      "round": 3
+     },
+     {
+      "result": "loss",
+      "opponent": "Ludovit Klein",
+      "date": "2025-10-25",
+      "method": "Decision - Majority",
+      "round": 3
+     },
+     {
+      "result": "loss",
+      "opponent": "Chris Duncan",
+      "date": "2025-08-03",
+      "method": "Decision - Unanimous",
+      "round": 3
+     },
+     {
+      "result": "win",
+      "opponent": "Myktybek Orolbai",
+      "date": "2024-10-26",
+      "method": "Decision - Split",
+      "round": 3
+     }
+    ],
+    "odds": -142,
+    "odds_open": -148.0,
+    "books": 1,
+    "model_prob": 0.789,
+    "market_prob": 0.563
+   },
+   "blue": {
+    "id": "5110006",
+    "name": "Elves Brener",
+    "nickname": "",
+    "record": {
+     "w": 17,
+     "l": 6,
+     "d": 0
+    },
+    "height": 70,
+    "reach": 72.5,
+    "stance": "Orthodox",
+    "dob": null,
+    "flag": "https://a.espncdn.com/i/teamlogos/countries/500/bra.png",
+    "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/5110006.png",
+    "slpm": 4.82,
+    "str_acc": 0.526,
+    "sapm": 5.77,
+    "str_def": 0.496,
+    "td_avg": 0.94,
+    "td_acc": 0.167,
+    "td_def": 0.667,
+    "sub_avg": 0.0,
+    "ko_wins": 4,
+    "sub_wins": 11,
+    "ko_losses": 1,
+    "sub_losses": 0,
+    "streak": 1,
+    "last5": [
+     {
+      "result": "win",
+      "opponent": "Josiah Harrell",
+      "date": "2026-09-26",
+      "method": "KO/TKO",
+      "round": 1
+     },
+     {
+      "result": "loss",
+      "opponent": "Esteban Ribovics",
+      "date": "2025-08-03",
+      "method": "Decision - Unanimous",
+      "round": 3
+     },
+     {
+      "result": "loss",
+      "opponent": "Joel \u00c1lvarez",
+      "date": "2024-08-03",
+      "method": "KO/TKO",
+      "round": 3
+     },
+     {
+      "result": "loss",
+      "opponent": "Myktybek Orolbai",
+      "date": "2024-05-05",
+      "method": "Decision - Unanimous",
+      "round": 3
+     },
+     {
+      "result": "win",
+      "opponent": "Kaynan Kruschewsky",
+      "date": "2023-11-05",
+      "method": "KO/TKO",
+      "round": 1
+     }
+    ],
+    "odds": 120,
+    "odds_open": 124.0,
+    "books": 1,
+    "model_prob": 0.211,
+    "market_prob": 0.437
+   },
+   "pick": "red",
+   "confidence": 0.789,
+   "edge": 0.225,
+   "underdog": "blue",
+   "tag": "value_favorite",
+   "reasons": [
+    "Out-lands opponents by +1.1 strikes a minute (opponent -0.9)",
+    "3.0 takedowns per 15 min at 50% vs a 67% takedown defense",
+    "Lands 55% of strikes into a 50% defense"
+   ],
+   "risk": "6-inch reach advantage",
+   "factors": [
+    {
+     "key": "striking",
+     "value": 2.002,
+     "weight": 0.42,
+     "score": 0.8408142499708553
+    },
+    {
+     "key": "accuracy",
+     "value": 0.415,
+     "weight": 0.35,
+     "score": 0.14526189819416369
+    },
+    {
+     "key": "wrestling",
+     "value": 0.456,
+     "weight": 1.1,
+     "score": 0.5017107333333333
+    },
+    {
+     "key": "submissions",
+     "value": 0.21,
+     "weight": 0.35,
+     "score": 0.0735
+    },
+    {
+     "key": "reach",
+     "value": -2.167,
+     "weight": 0.12,
+     "score": -0.25999999999999995
+    },
+    {
+     "key": "form",
+     "value": 0.0,
+     "weight": 0.45,
+     "score": 0.0
+    },
+    {
+     "key": "experience",
+     "value": 0.059,
+     "weight": 0.25,
+     "score": 0.014722879457047922
+    }
+   ]
+  },
+  {
+   "order": 10,
+   "segment": "Prelims",
+   "weight_class": "Middleweight",
+   "title": false,
+   "five_rounds": false,
+   "red": {
+    "id": "5364355",
+    "name": "Modestino Rodrigues",
+    "nickname": "",
+    "record": {
+     "w": 8,
+     "l": 1,
+     "d": 0
+    },
+    "height": 75,
+    "reach": 77.0,
+    "stance": "Orthodox",
+    "dob": "2003-09-10",
+    "flag": "https://a.espncdn.com/i/teamlogos/countries/500/bra.png",
+    "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/5364355.png",
+    "slpm": 32.0,
+    "str_acc": 0.421,
+    "sapm": 0.0,
+    "str_def": 1.0,
+    "td_avg": 0.0,
+    "td_acc": null,
+    "td_def": null,
+    "sub_avg": 0.0,
+    "ko_wins": 8,
+    "sub_wins": 0,
+    "ko_losses": 1,
+    "sub_losses": 0,
+    "streak": 5,
+    "last5": [
+     {
+      "result": "win",
+      "opponent": "Brandon Holmes",
+      "date": "2026-09-01",
+      "method": "KO/TKO",
+      "round": 1
+     },
+     {
+      "result": "win",
+      "opponent": "Virgilio Ailton",
+      "date": "2025-06-28",
+      "method": "KO/TKO",
+      "round": 2
+     },
+     {
+      "result": "win",
+      "opponent": "Uilton Correa",
+      "date": "2025-04-05",
+      "method": "KO/TKO",
+      "round": 1
+     },
+     {
+      "result": "win",
+      "opponent": "Alvaro Luiz",
+      "date": "2024-09-28",
+      "method": "KO/TKO",
+      "round": 1
+     },
+     {
+      "result": "win",
+      "opponent": "Nathan Oliveira",
+      "date": "2024-07-20",
+      "method": "KO/TKO",
+      "round": 2
+     }
+    ],
+    "odds": 100,
+    "odds_open": 120.0,
+    "books": 1,
+    "model_prob": 0.85,
+    "market_prob": 0.478
+   },
+   "blue": {
+    "id": "5013686",
+    "name": "Matthieu Letho Duclos",
+    "nickname": "",
+    "record": {
+     "w": 11,
+     "l": 3,
+     "d": 0
+    },
+    "height": 75,
+    "reach": 77.0,
+    "stance": "Orthodox",
+    "dob": "1995-04-04",
+    "flag": "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+    "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/5013686.png",
+    "slpm": 3.93,
+    "str_acc": 0.412,
+    "sapm": 4.8,
+    "str_def": 0.56,
+    "td_avg": 0.0,
+    "td_acc": null,
+    "td_def": null,
+    "sub_avg": 0.0,
+    "ko_wins": 9,
+    "sub_wins": 0,
+    "ko_losses": 2,
+    "sub_losses": 1,
+    "streak": 5,
+    "last5": [
+     {
+      "result": "win",
+      "opponent": "Luis Felipe Dias",
+      "date": "2026-09-05",
+      "method": "KO/TKO",
+      "round": 1
+     },
+     {
+      "result": "win",
+      "opponent": "Ilian Bouafia",
+      "date": "2026-04-11",
+      "method": "TKO (Injury)",
+      "round": 1
+     },
+     {
+      "result": "win",
+      "opponent": "Moacir Rocha",
+      "date": "2025-11-07",
+      "method": "KO/TKO",
+      "round": 2
+     },
+     {
+      "result": "win",
+      "opponent": "Thiago Hayne",
+      "date": "2025-04-25",
+      "method": "KO/TKO",
+      "round": 2
+     },
+     {
+      "result": "win",
+      "opponent": "Daichi Mikami",
+      "date": "2025-01-10",
+      "method": "Decision - Unanimous",
+      "round": 3
+     }
+    ],
+    "odds": -120,
+    "odds_open": -142.0,
+    "books": 1,
+    "model_prob": 0.15,
+    "market_prob": 0.522
+   },
+   "pick": "red",
+   "confidence": 0.85,
+   "edge": 0.372,
+   "underdog": "red",
+   "tag": "value_underdog",
+   "reasons": [
+    "Out-lands opponents by +32.0 strikes a minute (opponent -0.9)",
+    "Lands 42% of strikes into a 56% defense"
+   ],
+   "risk": "More experience: 14 pro fights vs 9",
+   "factors": [
+    {
+     "key": "striking",
+     "value": 32.87,
+     "weight": 0.42,
+     "score": 13.805399999999999
+    },
+    {
+     "key": "accuracy",
+     "value": 1.853,
+     "weight": 0.35,
+     "score": 0.6484939999999999
+    },
+    {
+     "key": "submissions",
+     "value": 0.0,
+     "weight": 0.35,
+     "score": 0.0
+    },
+    {
+     "key": "age",
+     "value": 0.105,
+     "weight": 0.35,
+     "score": 0.03690451745379876
+    },
+    {
+     "key": "form",
+     "value": 0.0,
+     "weight": 0.45,
+     "score": 0.0
+    },
+    {
+     "key": "experience",
+     "value": -0.203,
+     "weight": 0.25,
+     "score": -0.05068313851352052
+    }
+   ]
+  },
+  {
+   "order": 11,
+   "segment": "Prelims",
+   "weight_class": "Flyweight",
+   "title": false,
+   "five_rounds": false,
+   "red": {
+    "id": "3895544",
+    "name": "Bruno Silva",
+    "nickname": "Bulldog",
+    "record": {
+     "w": 15,
+     "l": 9,
+     "d": 2
+    },
+    "height": 64,
+    "reach": 65.0,
+    "stance": "Orthodox",
+    "dob": null,
+    "flag": "https://a.espncdn.com/i/teamlogos/countries/500/bra.png",
+    "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/3895544.png",
+    "slpm": 3.95,
+    "str_acc": 0.558,
+    "sapm": 6.55,
+    "str_def": 0.462,
+    "td_avg": 1.94,
+    "td_acc": 0.242,
+    "td_def": 0.9,
+    "sub_avg": 0.24,
+    "ko_wins": 6,
+    "sub_wins": 5,
+    "ko_losses": 3,
+    "sub_losses": 2,
+    "streak": -2,
+    "last5": [
+     {
+      "result": "loss",
+      "opponent": "\u00c9dgar Ch\u00e1irez",
+      "date": "2026-06-06",
+      "method": "Submission",
+      "round": 1
+     },
+     {
+      "result": "loss",
+      "opponent": "Charles Johnson",
+      "date": "2026-03-15",
+      "method": "Decision - Split",
+      "round": 3
+     },
+     {
+      "result": "win",
+      "opponent": "HyunSung Park",
+      "date": "2025-10-18",
+      "method": "Submission",
+      "round": 3
+     },
+     {
+      "result": "loss",
+      "opponent": "Joshua Van",
+      "date": "2025-06-08",
+      "method": "KO/TKO",
+      "round": 3
+     },
+     {
+      "result": "loss",
+      "opponent": "Manel Kape",
+      "date": "2024-12-15",
+      "method": "KO/TKO",
+      "round": 3
+     }
+    ],
+    "odds": 118.0,
+    "odds_open": null,
+    "books": 7,
+    "model_prob": 0.15,
+    "market_prob": 0.441
+   },
+   "blue": {
+    "id": "3896934",
+    "name": "Jafel Filho",
+    "nickname": "Pastor",
+    "record": {
+     "w": 17,
+     "l": 5,
+     "d": 0
+    },
+    "height": 67,
+    "reach": 68.5,
+    "stance": "Orthodox",
+    "dob": "1993-05-05",
+    "flag": "https://a.espncdn.com/i/teamlogos/countries/500/bra.png",
+    "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/3896934.png",
+    "slpm": 1.78,
+    "str_acc": 0.559,
+    "sapm": 1.67,
+    "str_def": 0.533,
+    "td_avg": 2.4,
+    "td_acc": 0.478,
+    "td_def": 0.455,
+    "sub_avg": 1.75,
+    "ko_wins": 5,
+    "sub_wins": 11,
+    "ko_losses": 0,
+    "sub_losses": 2,
+    "streak": -1,
+    "last5": [
+     {
+      "result": "loss",
+      "opponent": "Cody Durden",
+      "date": "2026-04-25",
+      "method": "Decision - Unanimous",
+      "round": 3
+     },
+     {
+      "result": "win",
+      "opponent": "Clayton Carpenter",
+      "date": "2025-10-11",
+      "method": "Submission",
+      "round": 1
+     },
+     {
+      "result": "loss",
+      "opponent": "Allan Nascimento",
+      "date": "2025-05-31",
+      "method": "Decision - Unanimous",
+      "round": 3
+     },
+     {
+      "result": "win",
+      "opponent": "Ode' Osbourne",
+      "date": "2024-03-16",
+      "method": "Submission",
+      "round": 1
+     },
+     {
+      "result": "win",
+      "opponent": "Daniel Barez",
+      "date": "2023-07-22",
+      "method": "Submission",
+      "round": 1
+     }
+    ],
+    "odds": -139.0,
+    "odds_open": -148.0,
+    "books": 7,
+    "model_prob": 0.85,
+    "market_prob": 0.559
+   },
+   "pick": "blue",
+   "confidence": 0.85,
+   "edge": 0.291,
+   "underdog": "red",
+   "tag": "value_favorite",
+   "reasons": [
+    "Out-lands opponents by +0.1 strikes a minute (opponent -2.6)",
+    "Won 3 of last 5",
+    "Submission threat: 1.8 attempts per 15 min"
+   ],
+   "risk": "1.9 takedowns per 15 min at 24% vs a 45% takedown defense",
+   "factors": [
+    {
+     "key": "striking",
+     "value": -2.709,
+     "weight": 0.42,
+     "score": -1.1379487784129307
+    },
+    {
+     "key": "accuracy",
+     "value": -0.399,
+     "weight": 0.35,
+     "score": -0.13972598684210538
+    },
+    {
+     "key": "wrestling",
+     "value": 0.142,
+     "weight": 1.1,
+     "score": 0.1558824
+    },
+    {
+     "key": "submissions",
+     "value": -0.755,
+     "weight": 0.35,
+     "score": -0.26425
+    },
+    {
+     "key": "reach",
+     "value": -1.167,
+     "weight": 0.12,
+     "score": -0.14
+    },
+    {
+     "key": "form",
+     "value": -0.654,
+     "weight": 0.45,
+     "score": -0.2941996951532656
+    },
+    {
+     "key": "durability",
+     "value": -0.346,
+     "weight": 0.35,
+     "score": -0.12115384615384614
+    },
+    {
+     "key": "experience",
+     "value": 0.08,
+     "weight": 0.25,
+     "score": 0.02004283125939743
+    }
+   ]
+  },
+  {
+   "order": 12,
+   "segment": "Prelims",
+   "weight_class": "Bantamweight",
+   "title": false,
+   "five_rounds": false,
+   "red": {
+    "id": "5445620",
+    "name": "Pavel Andrusca",
+    "nickname": "",
+    "record": {
+     "w": 9,
+     "l": 0,
+     "d": 0
+    },
+    "height": 68,
+    "reach": 66.0,
+    "stance": "Orthodox",
+    "dob": "2002-08-05",
+    "flag": "https://a.espncdn.com/i/teamlogos/countries/500/mda.png",
+    "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/5445620.png",
+    "slpm": 3.33,
+    "str_acc": 0.527,
+    "sapm": 1.87,
+    "str_def": 0.674,
+    "td_avg": 4.0,
+    "td_acc": 0.211,
+    "td_def": null,
+    "sub_avg": 1.0,
+    "ko_wins": 6,
+    "sub_wins": 1,
+    "ko_losses": 0,
+    "sub_losses": 0,
+    "streak": 5,
+    "last5": [
+     {
+      "result": "win",
+      "opponent": "Nathaniel Wood",
+      "date": "2026-09-05",
+      "method": "Decision - Unanimous",
+      "round": 3
+     },
+     {
+      "result": "win",
+      "opponent": "Gexipengchu",
+      "date": "2026-07-23",
+      "method": "KO/TKO",
+      "round": 1
+     },
+     {
+      "result": "win",
+      "opponent": "Daermisi Zhawupasi",
+      "date": "2025-11-15",
+      "method": "KO/TKO",
+      "round": 1
+     },
+     {
+      "result": "win",
+      "opponent": "Thyago Silva",
+      "date": "2025-05-10",
+      "method": "Submission (Rear Naked Choke)",
+      "round": 1
+     },
+     {
+      "result": "win",
+      "opponent": "Eriquis Camilo Soares",
+      "date": "2025-02-22",
+      "method": "KO/TKO",
+      "round": 2
+     }
+    ],
+    "odds": -135.0,
+    "odds_open": -130.0,
+    "books": 7,
+    "model_prob": 0.677,
+    "market_prob": 0.549
+   },
+   "blue": {
+    "id": "5345640",
+    "name": "Mehemmedeli Osmanli",
+    "nickname": "The Ineffable",
+    "record": {
+     "w": 13,
+     "l": 2,
+     "d": 0
+    },
+    "height": 69,
+    "reach": 71.0,
+    "stance": "Southpaw",
+    "dob": "2004-05-08",
+    "flag": "https://a.espncdn.com/i/teamlogos/countries/500/aze.png",
+    "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/5345640.png",
+    "slpm": 2.59,
+    "str_acc": 0.868,
+    "sapm": 2.59,
+    "str_def": 0.5,
+    "td_avg": 0.0,
+    "td_acc": null,
+    "td_def": 0.5,
+    "sub_avg": 0.0,
+    "ko_wins": 2,
+    "sub_wins": 9,
+    "ko_losses": 0,
+    "sub_losses": 1,
+    "streak": -1,
+    "last5": [
+     {
+      "result": "loss",
+      "opponent": "Ilimbek Akylbek Uulu",
+      "date": "2026-09-27",
+      "method": "DQ",
+      "round": 1
+     },
+     {
+      "result": "win",
+      "opponent": "Christian Strong",
+      "date": "2026-08-25",
+      "method": "Submission (Buggy Choke)",
+      "round": 2
+     },
+     {
+      "result": "win",
+      "opponent": "Bakhtovar Yunusov",
+      "date": "2025-11-15",
+      "method": "Submission (Guillotine)",
+      "round": 2
+     },
+     {
+      "result": "win",
+      "opponent": "Ali Yousefi",
+      "date": "2025-09-13",
+      "method": "Decision - Unanimous",
+      "round": 3
+     },
+     {
+      "result": "win",
+      "opponent": "Faeez Jacobs",
+      "date": "2025-07-24",
+      "method": "Decision - Unanimous",
+      "round": 3
+     }
+    ],
+    "odds": 112.0,
+    "odds_open": 110.0,
+    "books": 7,
+    "model_prob": 0.323,
+    "market_prob": 0.451
+   },
+   "pick": "red",
+   "confidence": 0.677,
+   "edge": 0.128,
+   "underdog": "blue",
+   "tag": "value_favorite",
+   "reasons": [
+    "Out-lands opponents by +1.5 strikes a minute (opponent +0.0)",
+    "Won 5 of last 5",
+    "Submission threat: 1.0 attempts per 15 min"
+   ],
+   "risk": "5-inch reach advantage",
+   "factors": [
+    {
+     "key": "striking",
+     "value": 1.463,
+     "weight": 0.42,
+     "score": 0.6145697841726618
+    },
+    {
+     "key": "accuracy",
+     "value": -0.192,
+     "weight": 0.35,
+     "score": -0.06727732558139543
+    },
+    {
+     "key": "submissions",
+     "value": 0.5,
+     "weight": 0.35,
+     "score": 0.175
+    },
+    {
+     "key": "reach",
+     "value": -1.667,
+     "weight": 0.12,
+     "score": -0.2
+    },
+    {
+     "key": "form",
+     "value": 0.619,
+     "weight": 0.45,
+     "score": 0.2783406806052563
+    },
+    {
+     "key": "experience",
+     "value": -0.235,
+     "weight": 0.25,
+     "score": -0.058750453655716905
+    }
+   ]
+  },
+  {
+   "order": 13,
+   "segment": "Prelims",
+   "weight_class": "Middleweight",
+   "title": false,
+   "five_rounds": false,
+   "red": {
+    "id": "5138111",
+    "name": "Marco Tulio",
+    "nickname": "Matuto",
+    "record": {
+     "w": 14,
+     "l": 3,
+     "d": 0
+    },
+    "height": 72,
+    "reach": 74.5,
+    "stance": "Orthodox",
+    "dob": null,
+    "flag": "https://a.espncdn.com/i/teamlogos/countries/500/bra.png",
+    "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/5138111.png",
+    "slpm": 6.02,
+    "str_acc": 0.578,
+    "sapm": 3.24,
+    "str_def": 0.58,
+    "td_avg": 1.05,
+    "td_acc": 0.267,
+    "td_def": 0.0,
+    "sub_avg": 0.26,
+    "ko_wins": 10,
+    "sub_wins": 1,
+    "ko_losses": 2,
+    "sub_losses": 0,
+    "streak": -2,
+    "last5": [
+     {
+      "result": "loss",
+      "opponent": "Roman Kopylov",
+      "date": "2026-05-09",
+      "method": "Decision - Unanimous",
+      "round": 3
+     },
+     {
+      "result": "loss",
+      "opponent": "Christian Leroy Duncan",
+      "date": "2025-11-09",
+      "method": "KO/TKO",
+      "round": 2
+     },
+     {
+      "result": "win",
+      "opponent": "Tresean Gore",
+      "date": "2025-04-12",
+      "method": "KO/TKO",
+      "round": 2
+     },
+     {
+      "result": "win",
+      "opponent": "Ihor Potieria",
+      "date": "2025-01-11",
+      "method": "KO/TKO",
+      "round": 1
+     },
+     {
+      "result": "win",
+      "opponent": "Matthieu Letho Duclos",
+      "date": "2024-08-28",
+      "method": "KO/TKO",
+      "round": 2
+     }
+    ],
+    "odds": null,
+    "odds_open": null,
+    "books": 0,
+    "model_prob": 0.56,
+    "market_prob": null
+   },
+   "blue": {
+    "id": "4275043",
+    "name": "JunYong Park",
+    "nickname": "The Iron Turtle",
+    "record": {
+     "w": 19,
+     "l": 7,
+     "d": 0
+    },
+    "height": 70,
+    "reach": 73.0,
+    "stance": "Orthodox",
+    "dob": null,
+    "flag": "https://a.espncdn.com/i/teamlogos/countries/500/sko.png",
+    "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/4275043.png",
+    "slpm": 4.64,
+    "str_acc": 0.58,
+    "sapm": 3.97,
+    "str_def": 0.49,
+    "td_avg": 1.69,
+    "td_acc": 0.429,
+    "td_def": 0.28,
+    "sub_avg": 0.85,
+    "ko_wins": 5,
+    "sub_wins": 6,
+    "ko_losses": 1,
+    "sub_losses": 2,
+    "streak": -1,
+    "last5": [
+     {
+      "result": "loss",
+      "opponent": "Ikram Aliskerov",
+      "date": "2025-10-25",
+      "method": "Decision - Unanimous",
+      "round": 3
+     },
+     {
+      "result": "win",
+      "opponent": "Ismail Naurdiev",
+      "date": "2025-06-21",
+      "method": "Decision - Unanimous",
+      "round": 3
+     },
+     {
+      "result": "win",
+      "opponent": "Brad Tavares",
+      "date": "2024-10-12",
+      "method": "Decision - Split",
+      "round": 3
+     },
+     {
+      "result": "loss",
+      "opponent": "Andre Muniz",
+      "date": "2023-12-10",
+      "method": "Decision - Split",
+      "round": 3
+     },
+     {
+      "result": "win",
+      "opponent": "Albert Duraev",
+      "date": "2023-07-16",
+      "method": "Submission",
+      "round": 2
+     }
+    ],
+    "odds": null,
+    "odds_open": null,
+    "books": 0,
+    "model_prob": 0.44,
+    "market_prob": null
+   },
+   "pick": "red",
+   "confidence": 0.56,
+   "edge": null,
+   "underdog": null,
+   "tag": null,
+   "reasons": [
+    "Out-lands opponents by +2.8 strikes a minute (opponent +0.7)",
+    "Lands 58% of strikes into a 49% defense",
+    "2-inch reach advantage"
+   ],
+   "risk": "1.7 takedowns per 15 min at 43% vs a 0% takedown defense",
+   "factors": [
+    {
+     "key": "striking",
+     "value": 2.113,
+     "weight": 0.42,
+     "score": 0.8872733013040494
+    },
+    {
+     "key": "accuracy",
+     "value": 0.509,
+     "weight": 0.35,
+     "score": 0.1781257437096791
+    },
+    {
+     "key": "wrestling",
+     "value": -0.523,
+     "weight": 1.1,
+     "score": -0.57497968
+    },
+    {
+     "key": "submissions",
+     "value": -0.295,
+     "weight": 0.35,
+     "score": -0.10325
+    },
+    {
+     "key": "reach",
+     "value": 0.5,
+     "weight": 0.12,
+     "score": 0.06
+    },
+    {
+     "key": "form",
+     "value": -0.156,
+     "weight": 0.45,
+     "score": -0.07040234017115789
+    },
+    {
+     "key": "durability",
+     "value": -0.238,
+     "weight": 0.35,
+     "score": -0.0831447963800905
+    },
+    {
+     "key": "experience",
+     "value": -0.203,
+     "weight": 0.25,
+     "score": -0.050683138513520576
+    }
+   ]
+  },
+  {
+   "order": 14,
+   "segment": "Prelims",
+   "weight_class": "Middleweight",
+   "title": false,
+   "five_rounds": false,
+   "red": {
+    "id": "5212599",
+    "name": "Anvarbek Daniyalbekov",
+    "nickname": "",
+    "record": {
+     "w": 14,
+     "l": 1,
+     "d": 0
+    },
+    "height": 71,
+    "reach": 73.0,
+    "stance": "--",
+    "dob": null,
+    "flag": "https://a.espncdn.com/i/teamlogos/countries/500/rus.png",
+    "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/5212599.png",
+    "slpm": null,
+    "str_acc": null,
+    "sapm": null,
+    "str_def": null,
+    "td_avg": null,
+    "td_acc": null,
+    "td_def": null,
+    "sub_avg": null,
+    "ko_wins": 12,
+    "sub_wins": 0,
+    "ko_losses": 0,
+    "sub_losses": 0,
+    "streak": 5,
+    "last5": [
+     {
+      "result": "win",
+      "opponent": "Shamil Tsakuev",
+      "date": "2023-12-15",
+      "method": "KO/TKO",
+      "round": 2
+     },
+     {
+      "result": "win",
+      "opponent": "Evgeny Belov",
+      "date": "2023-10-14",
+      "method": "KO/TKO",
+      "round": 1
+     },
+     {
+      "result": "win",
+      "opponent": "Yakub Kediev",
+      "date": "2023-05-25",
+      "method": "KO/TKO",
+      "round": 1
+     },
+     {
+      "result": "win",
+      "opponent": "Andrey Pulyaev",
+      "date": "2023-03-17",
+      "method": "KO/TKO",
+      "round": 1
+     },
+     {
+      "result": "win",
+      "opponent": "Bekten Zheenbekov",
+      "date": "2022-12-27",
+      "method": "KO/TKO",
+      "round": 1
+     }
+    ],
+    "odds": -290.0,
+    "odds_open": -225.0,
+    "books": 7,
+    "model_prob": 0.617,
+    "market_prob": 0.714
+   },
+   "blue": {
+    "id": "4341572",
+    "name": "Robert Bryczek",
+    "nickname": "",
+    "record": {
+     "w": 18,
+     "l": 8,
+     "d": 0
+    },
+    "height": 72,
+    "reach": 75.0,
+    "stance": "Orthodox",
+    "dob": "1990-04-07",
+    "flag": "https://a.espncdn.com/i/teamlogos/countries/500/pol.png",
+    "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/4341572.png",
+    "slpm": 2.72,
+    "str_acc": 0.46,
+    "sapm": 3.74,
+    "str_def": 0.542,
+    "td_avg": 0.26,
+    "td_acc": 1.0,
+    "td_def": 0.793,
+    "sub_avg": 0.26,
+    "ko_wins": 12,
+    "sub_wins": 1,
+    "ko_losses": 1,
+    "sub_losses": 1,
+    "streak": -2,
+    "last5": [
+     {
+      "result": "loss",
+      "opponent": "Rodolfo Vieira",
+      "date": "2026-09-26",
+      "method": "Decision - Unanimous",
+      "round": 3
+     },
+     {
+      "result": "loss",
+      "opponent": "Cam Rowston",
+      "date": "2026-05-02",
+      "method": "Decision - Unanimous",
+      "round": 3
+     },
+     {
+      "result": "win",
+      "opponent": "Brad Tavares",
+      "date": "2025-09-06",
+      "method": "KO/TKO",
+      "round": 3
+     },
+     {
+      "result": "loss",
+      "opponent": "Ihor Potieria",
+      "date": "2024-02-11",
+      "method": "Decision - Unanimous",
+      "round": 3
+     },
+     {
+      "result": "win",
+      "opponent": "Samuel Kristofic",
+      "date": "2023-07-28",
+      "method": "TKO (Punches)",
+      "round": 1
+     }
+    ],
+    "odds": 235.0,
+    "odds_open": 185.0,
+    "books": 7,
+    "model_prob": 0.383,
+    "market_prob": 0.286
+   },
+   "pick": "red",
+   "confidence": 0.617,
+   "edge": -0.097,
+   "underdog": "blue",
+   "tag": null,
+   "reasons": [
+    "Won 5 of last 5"
+   ],
+   "risk": "2-inch reach advantage",
+   "factors": [
+    {
+     "key": "reach",
+     "value": -0.667,
+     "weight": 0.12,
+     "score": -0.07999999999999999
+    },
+    {
+     "key": "form",
+     "value": 1.378,
+     "weight": 0.45,
+     "score": 0.6202949042937376
+    },
+    {
+     "key": "experience",
+     "value": -0.262,
+     "weight": 0.25,
+     "score": -0.0654060179705685
+    }
+   ]
+  }
+ ],
+ "record": {
+  "all": {
+   "wins": 0,
+   "losses": 0
+  },
+  "value_underdogs": {
+   "wins": 0,
+   "losses": 0
+  },
+  "market_favorites": {
+   "wins": 0,
+   "losses": 0
+  },
+  "strong": {
+   "wins": 0,
+   "losses": 0
+  }
+ },
+ "results": {},
+ "recent_results": []
+}
