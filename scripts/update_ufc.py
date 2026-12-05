@@ -324,8 +324,8 @@ def factors(a, b, day, five_rounds):
     if ok(a["slpm"], a["sapm"], b["slpm"], b["sapm"]):
         da, db = a["slpm"] - a["sapm"], b["slpm"] - b["sapm"]
         add("striking", da - db, 0.42,
-            f"Out-lands opponents by {da:+.1f} strikes a minute (opponent {db:+.1f})",
-            f"Out-lands opponents by {db:+.1f} strikes a minute (opponent {da:+.1f})")
+            f"Strike differential {da:+.1f} a minute vs opponent's {db:+.1f}",
+            f"Strike differential {db:+.1f} a minute vs opponent's {da:+.1f}")
     if ok(a["str_acc"], b["str_def"], b["str_acc"], a["str_def"]):
         # How often each lands against this specific defense.
         land_a = a["str_acc"] * (1 - b["str_def"])
@@ -358,7 +358,8 @@ def factors(a, b, day, five_rounds):
     wa = sum(1 for f in a["history"][:5] if f["result"] == "win")
     wb = sum(1 for f in b["history"][:5] if f["result"] == "win")
     na, nb = min(5, len(a["history"])), min(5, len(b["history"]))
-    add("form", fa - fb, 0.45, f"Won {wa} of last {na}", f"Won {wb} of last {nb}")
+    add("form", fa - fb, 0.45, f"Better recent form: won {wa} of last {na} (opponent {wb} of {nb})",
+        f"Better recent form: won {wb} of last {nb} (opponent {wa} of {na})")
     def fights(f):
         r = f.get("record") or {}
         return (r.get("w") or 0) + (r.get("l") or 0) + (r.get("d") or 0)
@@ -378,14 +379,35 @@ def factors(a, b, day, five_rounds):
     return out
 
 
+# UFC-wide averages. A fighter's rates are blended toward these until there is
+# enough cage time to trust them (SHRINK_MIN minutes counts as half the weight),
+# so one 40-second knockout can't read as "32 strikes a minute, 100% defense".
+LEAGUE = {"slpm": 3.5, "sapm": 3.5, "str_acc": 0.46, "str_def": 0.55,
+          "td_avg": 1.4, "td_acc": 0.38, "td_def": 0.64, "sub_avg": 0.5}
+SHRINK_MIN = 20
+FACTOR_CAP = 0.6          # no single factor can swing the score by more than this
+PROB_RANGE = (0.2, 0.8)   # MMA is volatile: never claim more than 80%
+
+
+def shrunk(f):
+    mins = f.get("recent_minutes") or 0
+    w = mins / (mins + SHRINK_MIN)
+    out = dict(f)
+    for key, avg in LEAGUE.items():
+        out[key] = avg if f.get(key) is None else w * f[key] + (1 - w) * avg
+    return out
+
+
 def model(a, b, day, five_rounds):
-    fs = factors(a, b, day, five_rounds)
-    z = sum(f["score"] for f in fs)
-    # Thin records (debuts) make stats noisy: pull toward 50/50.
+    fs = factors(shrunk(a), shrunk(b), day, five_rounds)
+    for f in fs:
+        f["score"] = max(-FACTOR_CAP, min(FACTOR_CAP, f["score"]))
+    z = 0.8 * sum(f["score"] for f in fs)
+    # Thin records (debuts) make even shrunk stats noisy: pull toward 50/50.
     sample = min(len(a["history"]), len(b["history"]))
-    z *= min(1.0, 0.45 + 0.11 * sample)
+    z *= min(1.0, 0.5 + 0.1 * sample)
     p = 1 / (1 + math.exp(-z))
-    return min(0.85, max(0.15, p)), fs
+    return min(PROB_RANGE[1], max(PROB_RANGE[0], p)), fs
 
 
 def implied(american):
@@ -485,9 +507,9 @@ def main():
         risk = next((f["why_blue" if pick == "red" else "why_red"] for f in reversed(ranked) if sign * f["score"] < -0.04), None)
         tag = None
         if market_pick is not None:
-            if pick == underdog and edge >= 0.04:
+            if pick == underdog and edge >= 0.05:
                 tag = "value_underdog"
-            elif pick != underdog and edge >= 0.04:
+            elif pick != underdog and edge >= 0.05:
                 tag = "value_favorite"
             elif edge <= -0.12:
                 tag = "fade_risk"
@@ -556,6 +578,7 @@ def public_fighter(f, line, books, model_prob, market_prob, opening=None):
         "td_avg": rnd(f.get("td_avg"), 2), "td_acc": rnd(f.get("td_acc"), 3), "td_def": rnd(f.get("td_def"), 3), "sub_avg": rnd(f.get("sub_avg"), 2),
         "ko_wins": f.get("ko_wins"), "sub_wins": f.get("sub_wins"), "ko_losses": f.get("ko_losses"), "sub_losses": f.get("sub_losses"),
         "streak": streak(f.get("history", [])), "last5": f.get("history", [])[:5],
+        "sample_minutes": f.get("recent_minutes"),
         "odds": line, "odds_open": opening, "books": books, "model_prob": round(model_prob, 3),
         "market_prob": None if market_prob is None else round(market_prob, 3),
     }
