@@ -82,3 +82,8 @@ html body:not(#sb-x) #uflRoot .ufl-more { margin-top: 10px; background: transpar
   .ufl-fighter { grid-template-columns: auto minmax(0, 1fr) 50px 50px; gap: 8px; }
   .ufl-name b { font-size: 14px; }
 }
+.ufl-open { font-size: 10px !important; }
+.ufl-thin { font-size: 10px; font-weight: 700; color: var(--sb-muted, #8b93a1); border: 1px dashed var(--sb-border-strong, #343a47); border-radius: 4px; padding: 0 4px; }
+.ufl-result { font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--sb-surface-3, #232833); }
+.ufl-result.hit { color: var(--sb-accent, #22d36b); }
+.ufl-result.miss { color: var(--sb-red, #ff5c5c); }

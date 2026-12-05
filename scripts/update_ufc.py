@@ -515,7 +515,7 @@ def main():
                 tag = "fade_risk"
         opens = {k: (lines.get(fighters[s["id"]]["id"]) or {}).get("open") for k, s in zip(("red", "blue"), fight["sides"])}
         out_fights.append({
-            "order": order, "segment": "Main card" if fight["main_card"] else "Prelims",
+            "order": order, "comp": fight["id"], "segment": "Main card" if fight["main_card"] else "Prelims",
             "weight_class": fight["weight_class"], "title": fight["five_rounds"] and order > 1, "five_rounds": fight["five_rounds"],
             "red": public_fighter(red, line_red, books_red, p_red, market_red, opens["red"]),
             "blue": public_fighter(blue, line_blue, books_blue, 1 - p_red, None if market_red is None else 1 - market_red, opens["blue"]),

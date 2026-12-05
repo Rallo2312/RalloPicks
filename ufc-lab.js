@@ -29,8 +29,10 @@
     return '<div class="ufl-fighter' + (isPick ? ' pick' : '') + '">' +
       '<span class="rpp-face">' + (f.headshot ? '<img src="' + esc(f.headshot) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '<b>' + initials(f.name) + '</b></span>' +
       '<div class="ufl-name"><b>' + esc(f.name) + (isPick ? ' <i class="ufl-pickmark">PICK</i>' : '') + '</b>' +
-        '<small>' + esc(rec) + ' ' + st + (isDog ? ' <span class="ufl-dog">underdog</span>' : '') + '</small></div>' +
-      '<div class="ufl-num"><span>Odds</span><b>' + odds(f.odds) + '</b><small>' + pct(f.market_prob) + '</small></div>' +
+        '<small>' + esc(rec) + ' ' + st + (isDog ? ' <span class="ufl-dog">underdog</span>' : '') +
+        (f.sample_minutes != null && f.sample_minutes < 15 ? ' <span class="ufl-thin" title="Under 15 minutes of recent UFC fight time, so stats are blended toward UFC averages">small sample</span>' : '') + '</small></div>' +
+      '<div class="ufl-num"><span>Odds</span><b>' + odds(f.odds) + '</b><small>' + pct(f.market_prob) + '</small>' +
+        (f.odds_open != null && f.odds != null && Math.round(f.odds_open) !== Math.round(f.odds) ? '<small class="ufl-open" title="Opening line">opened ' + odds(f.odds_open) + '</small>' : '') + '</div>' +
       '<div class="ufl-num ufl-model"><span>Rallo</span><b>' + pct(f.model_prob) + '</b></div>' +
     '</div>';
   }
@@ -64,10 +66,12 @@
     const tag = TAGS[f.tag], pickF = f[f.pick];
     const edge = f.edge == null ? '' : '<span class="ufl-edge ' + (f.edge >= 0 ? 'up' : 'down') + '">' + (f.edge >= 0 ? '+' : '') + Math.round(f.edge * 100) + ' pts vs odds</span>';
     const conf = f.confidence >= 0.65 ? 'Strong' : f.confidence >= 0.56 ? 'Lean' : 'Toss-up';
-    const isOpen = open.has(f.order);
+    const isOpen = open.has(f.order), winner = (data.results || {})[f.comp];
+    const result = !winner ? '' : ['draw', 'nc'].includes(winner) ? '<b class="ufl-result">' + esc(winner.toUpperCase()) + '</b>'
+      : '<b class="ufl-result ' + (winner === pickF.name ? 'hit' : 'miss') + '">' + (winner === pickF.name ? '✓ ' : '✗ ') + esc(winner) + ' won</b>';
     return '<article class="ufl-fight' + (f.tag === 'value_underdog' ? ' is-dog' : '') + '">' +
       '<div class="ufl-meta"><span>' + (f.order === 1 ? 'Main event' : esc(f.segment)) + ' · ' + esc(f.weight_class || '') + (f.title ? ' · 🏆 Title' : '') + (f.five_rounds ? ' · 5 rds' : '') + '</span>' +
-        (tag ? '<b class="ufl-tag ' + tag[1] + '" title="' + esc(tag[2]) + '">' + tag[0] + '</b>' : '') + '</div>' +
+        (result || (tag ? '<b class="ufl-tag ' + tag[1] + '" title="' + esc(tag[2]) + '">' + tag[0] + '</b>' : '')) + '</div>' +
       fighterRow(f.red, 'red', f) + fighterRow(f.blue, 'blue', f) +
       '<div class="ufl-bar" title="Rallo model win chance"><i style="width:' + Math.round(f.red.model_prob * 100) + '%"></i>' +
         (f.red.market_prob != null ? '<u style="left:' + Math.round(f.red.market_prob * 100) + '%" title="Odds: ' + pct(f.red.market_prob) + '"></u>' : '') + '</div>' +
