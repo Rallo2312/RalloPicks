@@ -1,14 +1,16 @@
 """Build data/ufc.json: the next UFC card with a stats-based winner model.
 
 The model never looks at the odds. It scores each matchup from career stats
-(UFCStats.com), physical edges and recent form, turns that into a win
+(ESPN), physical edges and recent form, turns that into a win
 probability, and only then compares it with the betting market. Fights where
 the model likes the underdog more than the odds do are flagged as value
 underdogs.
 
 Sources (public, no key unless noted):
-- UFCStats.com: upcoming card, fighter career stats, fight history, results.
-- The Odds API (ODDS_API_KEY, optional) or ESPN's scoreboard: moneylines.
+- ESPN MMA APIs: the card, fighter bios and records, career striking and
+  takedown rates, and each recent fight (result, length, both fighters'
+  stats) for strikes absorbed, defense and form.
+- The Odds API (ODDS_API_KEY, optional) or ESPN/DraftKings: moneylines.
 
 data/ufc-history.json keeps every pick the model made and, once an event is
 over, who won, so the site can show the model's real track record.
@@ -28,8 +30,6 @@ from pathlib import Path
 
 OUT = Path("data/ufc.json")
 HISTORY = Path("data/ufc-history.json")
-UFCSTATS = "http://ufcstats.com"
-ESPN_SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard"
 ODDS_API = "https://api.the-odds-api.com/v4/sports/mma_mixed_martial_arts/odds/"
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36",
@@ -94,85 +94,178 @@ def inches(value):
     return num(value)
 
 
-# ---------------------------------------------------------------- UFCStats parsing
-def parse_upcoming(page):
-    """[(event_url, name, date, location)] from the upcoming events page."""
+# ---------------------------------------------------------------- ESPN
+SITE = "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard"
+CORE = "https://sports.core.api.espn.com/v2/sports/mma"
+WEB = "https://site.web.api.espn.com/apis/common/v3/sports/mma/athletes/"
+RECENT = 5                      # fights used for recent form and defense numbers
+_cache = {}
+
+
+def core(url):
+    """GET an ESPN JSON url (core $refs come back as http)."""
+    url = url.replace("http://", "https://")
+    if url not in _cache:
+        try:
+            _cache[url] = fetch(url, as_json=True)
+        except (urllib.error.URLError, TimeoutError, ValueError):
+            _cache[url] = {}
+    return _cache[url]
+
+
+def stat_map(obj):
+    out = {}
+    for cat in ((obj.get("splits") or {}).get("categories") or []):
+        for st in cat.get("stats", []):
+            out[st.get("name")] = st.get("value")
+    return out
+
+
+def card_events(today):
+    board = fetch(SITE, {"dates": f"{today - dt.timedelta(days=1):%Y%m%d}-{today + dt.timedelta(days=28):%Y%m%d}"}, as_json=True)
     events = []
-    for row in re.findall(r"<tr[^>]*b-statistics__table-row[^>]*>(.*?)</tr>", page, re.S):
-        link = re.search(r'href="(http[^"]+/event-details/[^"]+)"[^>]*>(.*?)</a>', row, re.S)
-        date = re.search(r'b-statistics__date[^>]*>(.*?)</span>', row, re.S)
-        if not link or not date:
+    for ev in board.get("events", []):
+        comps = ev.get("competitions", [])
+        if not comps:
             continue
-        cells = re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)
-        events.append((link.group(1).strip(), text(link.group(2)), parse_date(text(date.group(1))),
-                       text(cells[-1]) if len(cells) > 1 else ""))
+        done = all((c.get("status") or {}).get("type", {}).get("completed") for c in comps)
+        venue = (ev.get("venues") or [{}])[0]
+        addr = venue.get("address") or {}
+        events.append({"id": ev["id"], "name": ev.get("name"), "date": ev.get("date"), "done": done, "comps": comps,
+                       "location": ", ".join(x for x in (venue.get("fullName"), addr.get("city"), addr.get("country")) if x)})
     return events
 
 
-def parse_event(page):
-    """Fights on an event page, in card order (main event first)."""
+def card_fights(event):
+    """Fights in card order: main event first. Main card = the latest start time."""
+    comps = event["comps"]
+    latest = max(c.get("date") or "" for c in comps)
+    rounds = lambda c: ((c.get("format") or {}).get("regulation") or {}).get("periods") or 3
+    ordered = sorted(comps, key=lambda c: (c.get("date") or "", rounds(c), comps.index(c)), reverse=True)
     fights = []
-    for row in re.findall(r"<tr[^>]*b-fight-details__table-row[^>]*js-fight-details-click[^>]*>(.*?)</tr>", page, re.S):
-        fighters = re.findall(r'href="(http[^"]+/fighter-details/([^"]+))"[^>]*>(.*?)</a>', row, re.S)
-        if len(fighters) < 2:
+    for c in ordered:
+        sides = sorted(c.get("competitors", []), key=lambda x: x.get("order") or 9)
+        if len(sides) < 2:
             continue
-        cells = re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)
-        weight = ""
-        for cell in cells:
-            t = text(cell)
-            if re.search(r"weight|catch", t, re.I):
-                weight = t
-                break
-        results = re.findall(r'b-flag__text">\s*([a-z]+)\s*<', row)
         fights.append({
-            "red": {"id": fighters[0][1].strip(), "url": fighters[0][0].strip(), "name": text(fighters[0][2])},
-            "blue": {"id": fighters[1][1].strip(), "url": fighters[1][0].strip(), "name": text(fighters[1][2])},
-            "weight_class": weight,
-            "title": "belt.png" in row,
-            "result": results[0] if results else None,   # "win" on the first fighter when completed
-            "method": next((text(c) for c in cells[7:8]), "") if len(cells) > 7 else "",
+            "id": c.get("id"), "weight_class": (c.get("type") or {}).get("abbreviation") or "",
+            "five_rounds": rounds(c) >= 5, "main_card": (c.get("date") or "") == latest,
+            "state": ((c.get("status") or {}).get("type") or {}).get("state"),
+            "sides": [{"id": str(x.get("id")), "name": (x.get("athlete") or {}).get("displayName"),
+                       "flag": ((x.get("athlete") or {}).get("flag") or {}).get("href"),
+                       "record_summary": next((r.get("summary") for r in x.get("records") or [] if r.get("type") == "total"), None),
+                       "winner": x.get("winner")} for x in sides],
         })
     return fights
 
 
-def parse_fighter(page):
-    info = {}
-    for label, value in re.findall(r'b-list__box-item-title[^>]*>\s*([^<]+?)\s*</i>(.*?)</li>', page, re.S):
-        info[label.strip().rstrip(":").lower()] = text(value)
-    record = re.search(r"b-content__title-record[^>]*>\s*Record:\s*([\d]+)-([\d]+)-([\d]+)", page)
-    nickname = re.search(r'b-content__Nickname[^>]*>(.*?)</p>', page, re.S)
-    dob = parse_date(info.get("dob"))
-    history = []
-    for row in re.findall(r"<tr[^>]*b-fight-details__table-row__hover[^>]*>(.*?)</tr>", page, re.S):
-        result = re.search(r'b-flag__text">\s*([a-z]+)\s*<', row)
-        cells = re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)
-        if not result or len(cells) < 9 or result.group(1) == "next":
-            continue
-        names = [text(n) for n in re.findall(r"<a[^>]*>(.*?)</a>", cells[1], re.S)]
-        date = re.search(r"([A-Z][a-z]{2}\.? \d{1,2}, \d{4})", text(cells[6]))
-        method_lines = [text(p) for p in re.findall(r"<p[^>]*>(.*?)</p>", cells[7], re.S)]
-        history.append({
-            "result": result.group(1),                       # win / loss / draw / nc
-            "opponent": names[1] if len(names) > 1 else "",
-            "event": text(re.findall(r"<a[^>]*>(.*?)</a>", cells[6], re.S)[0]) if re.search(r"<a", cells[6]) else "",
-            "date": parse_date(date.group(1)).isoformat() if date and parse_date(date.group(1)) else None,
-            "method": method_lines[0] if method_lines else "",
-            "method_detail": method_lines[1] if len(method_lines) > 1 else "",
-            "round": int(num(text(cells[8])) or 0),
-        })
+def fight_minutes(status):
+    period, clock = status.get("period") or 0, status.get("clock") or 0
+    return (period - 1) * 5 + clock / 60 if period else None
+
+
+def past_fight(entry, athlete_id):
+    """One finished fight from the eventlog: result, method, minutes and both sides' stats."""
+    comp = core(entry["competition"]["$ref"])
+    if not comp:
+        return None
+    status = core(comp["status"]["$ref"]) if isinstance(comp.get("status"), dict) and comp["status"].get("$ref") else comp.get("status") or {}
+    if not ((status.get("type") or {}).get("completed")):
+        return None
+    me = next((c for c in comp.get("competitors", []) if str(c.get("id")) == athlete_id), None)
+    opp = next((c for c in comp.get("competitors", []) if str(c.get("id")) != athlete_id), None)
+    if not me or not opp:
+        return None
+    def stats(c):
+        ref = (c.get("statistics") or {}).get("$ref")
+        return stat_map(core(ref)) if ref else {}
+    opp_ath = core(opp["athlete"]["$ref"]) if (opp.get("athlete") or {}).get("$ref") else {}
+    result_info = status.get("result") or {}
+    method = result_info.get("displayName") or result_info.get("name") or result_info.get("shortDisplayName") or ""
+    winner = "win" if me.get("winner") else "loss" if opp.get("winner") else "draw"
     return {
-        "nickname": text(nickname.group(1)) if nickname else "",
-        "record": {"w": int(record.group(1)), "l": int(record.group(2)), "d": int(record.group(3))} if record else None,
-        "height": inches(info.get("height")),
-        "reach": inches(info.get("reach")),
-        "stance": info.get("stance") or "",
-        "dob": dob.isoformat() if dob else None,
-        "slpm": num(info.get("slpm")), "str_acc": pct(info.get("str. acc.")),
-        "sapm": num(info.get("sapm")), "str_def": pct(info.get("str. def")),
-        "td_avg": num(info.get("td avg.")), "td_acc": pct(info.get("td acc.")),
-        "td_def": pct(info.get("td def.")), "sub_avg": num(info.get("sub. avg.")),
-        "history": history,
+        "result": winner, "opponent": opp_ath.get("displayName") or "", "date": (comp.get("date") or "")[:10],
+        "method": method, "round": status.get("period") or 0, "minutes": fight_minutes(status),
+        "me": stats(me), "opp": stats(opp),
     }
+
+
+def athlete(entry):
+    aid = entry["id"]
+    bio = (core(WEB + aid).get("athlete")) or {}
+    career = stat_map(core(f"{CORE}/athletes/{aid}/statistics"))
+    records = (core(f"{CORE}/athletes/{aid}/records").get("items") or [{}])[0]
+    rec = {s.get("name"): s.get("value") for s in records.get("stats", [])}
+    log = core(f"{CORE}/athletes/{aid}/eventlog")
+    played = [i for i in ((log.get("events") or {}).get("items") or []) if i.get("played")]
+    history = []
+    for item in played:
+        if len(history) >= RECENT:
+            break
+        fight = past_fight(item, aid)
+        if fight:
+            history.append(fight)
+    history.sort(key=lambda f: f["date"], reverse=True)
+
+    # Rates over recent fights that have stats (absorbed strikes and defense need the opponent's numbers).
+    with_stats = [f for f in history if f["minutes"] and f["me"]]
+    mins = sum(f["minutes"] for f in with_stats)
+    def total(side, *names):
+        return sum(next((f[side].get(n) for n in names if f[side].get(n) is not None), 0) or 0 for f in with_stats)
+    sl, sa = total("me", "sigStrikesLanded"), total("me", "sigStrikesAttempted")
+    osl, osa = total("opp", "sigStrikesLanded"), total("opp", "sigStrikesAttempted")
+    tdl, tda = total("me", "takedownsLanded", "takeDownsLanded"), total("me", "takedownsAttempted", "takeDownsAttempted")
+    otdl, otda = total("opp", "takedownsLanded", "takeDownsLanded"), total("opp", "takedownsAttempted", "takeDownsAttempted")
+    kd = total("me", "knockDowns")
+    p100 = lambda v: v / 100 if v is not None else None
+    height = inches(bio.get("displayHeight"))
+    dob = None
+    if bio.get("displayDOB"):
+        try:
+            dob = dt.datetime.strptime(bio["displayDOB"], "%m/%d/%Y").date().isoformat()
+        except ValueError:
+            pass
+    return {
+        **entry,
+        "nickname": bio.get("nickname") or "",
+        "headshot": (bio.get("headshot") or {}).get("href"),
+        "record": {"w": int(rec.get("wins") or 0), "l": int(rec.get("losses") or 0), "d": int(rec.get("draws") or 0)} if rec else None,
+        "ko_losses": int(rec.get("tkoLosses") or 0), "sub_losses": int(rec.get("submissionLosses") or 0),
+        "ko_wins": int(rec.get("tkos") or 0), "sub_wins": int(rec.get("submissions") or 0),
+        "height": height, "reach": inches(bio.get("displayReach")), "stance": (bio.get("stance") or {}).get("text") or "",
+        "dob": dob, "weight_class": (bio.get("weightClass") or {}).get("text"),
+        # Career rates from ESPN; absorbed / defense from the recent fights above.
+        "slpm": career.get("strikeLPM") if career.get("strikeLPM") is not None else (sl / mins if mins else None),
+        "str_acc": p100(career.get("strikeAccuracy")) if career.get("strikeAccuracy") is not None else (sl / sa if sa else None),
+        "sapm": osl / mins if mins else None,
+        "str_def": 1 - osl / osa if osa else None,
+        "td_avg": career.get("takedownAvg") if career.get("takedownAvg") is not None else (tdl / mins * 15 if mins else None),
+        "td_acc": p100(career.get("takedownAccuracy")) if career.get("takedownAccuracy") is not None else (tdl / tda if tda else None),
+        "td_def": 1 - otdl / otda if otda >= 2 else None,
+        "sub_avg": career.get("submissionAvg"),
+        "kd_per_fight": kd / len(with_stats) if with_stats else None,
+        "recent_minutes": round(mins, 1),
+        "history": [{k: f[k] for k in ("result", "opponent", "date", "method", "round")} for f in history],
+    }
+
+
+def espn_odds(event_id, comp_id):
+    """DraftKings (or first provider) moneyline: current and opening, keyed by athlete id."""
+    data = core(f"{CORE}/leagues/ufc/events/{event_id}/competitions/{comp_id}/odds")
+    out = {}
+    for item in data.get("items") or []:
+        for side in ("homeAthleteOdds", "awayAthleteOdds"):
+            o = item.get(side) or {}
+            ref = (o.get("athlete") or {}).get("$ref") or ""
+            aid = re.search(r"/athletes/(\d+)", ref)
+            if not aid:
+                continue
+            opening = ((o.get("open") or {}).get("moneyLine") or {}).get("american")
+            out[aid.group(1)] = {"line": o.get("moneyLine"), "open": num(opening) if opening else None,
+                                 "book": (item.get("provider") or {}).get("name")}
+        if out:
+            break
+    return out
 
 
 # ---------------------------------------------------------------- model
@@ -198,7 +291,7 @@ def form(history, n=5):
 
 
 def ko_losses(history, n=4):
-    return sum(1 for f in history[:n] if f["result"] == "loss" and "KO" in f["method"].upper())
+    return sum(1 for f in history[:n] if f["result"] == "loss" and "KO" in (f.get("method") or "").upper())
 
 
 def streak(history):
@@ -266,14 +359,18 @@ def factors(a, b, day, five_rounds):
     wb = sum(1 for f in b["history"][:5] if f["result"] == "win")
     na, nb = min(5, len(a["history"])), min(5, len(b["history"]))
     add("form", fa - fb, 0.45, f"Won {wa} of last {na}", f"Won {wb} of last {nb}")
-    ka, kb = ko_losses(a["history"]), ko_losses(b["history"])
-    if ka or kb:
-        add("durability", (kb - ka) / 2, 0.35,
-            f"Opponent lost {kb} of last 4 by KO/TKO" if kb else "No recent KO losses",
-            f"Opponent lost {ka} of last 4 by KO/TKO" if ka else "No recent KO losses")
-    ea, eb = len(a["history"]), len(b["history"])
-    add("experience", (math.log1p(ea) - math.log1p(eb)) / 2, 0.25,
-        f"More experience: {ea} UFC-tracked fights vs {eb}", f"More experience: {eb} UFC-tracked fights vs {ea}")
+    def fights(f):
+        r = f.get("record") or {}
+        return (r.get("w") or 0) + (r.get("l") or 0) + (r.get("d") or 0)
+    ta, tb = fights(a), fights(b)
+    if ta and tb:
+        ra, rb = a.get("ko_losses", 0) / ta, b.get("ko_losses", 0) / tb
+        if abs(ra - rb) >= 0.05:
+            add("durability", (rb - ra) * 3, 0.35,
+                f"Durability: opponent has {b.get('ko_losses', 0)} KO/TKO losses in {tb} fights (vs {a.get('ko_losses', 0)} in {ta})",
+                f"Durability: opponent has {a.get('ko_losses', 0)} KO/TKO losses in {ta} fights (vs {b.get('ko_losses', 0)} in {tb})")
+        add("experience", (math.log1p(ta) - math.log1p(tb)) / 2, 0.25,
+            f"More experience: {ta} pro fights vs {tb}", f"More experience: {tb} pro fights vs {ta}")
     if five_rounds and ok(a["slpm"], b["slpm"]):
         # Five rounds reward volume and cardio.
         add("cardio", (a["slpm"] - b["slpm"]) / 3, 0.2,
@@ -319,31 +416,6 @@ def odds_from_api():
     return prices, f"{len(prices)} fighters priced"
 
 
-def odds_from_espn():
-    prices, extras = {}, {}
-    try:
-        board = fetch(ESPN_SCOREBOARD, as_json=True)
-    except (urllib.error.URLError, TimeoutError, ValueError) as error:
-        return prices, extras, f"error {type(error).__name__}"
-    for event in board.get("events", []):
-        for comp in event.get("competitions", []):
-            competitors = comp.get("competitors", [])
-            for c in competitors:
-                ath = c.get("athlete") or {}
-                key = normalized(ath.get("displayName") or ath.get("fullName"))
-                if key:
-                    extras[key] = {"espn_id": ath.get("id") or c.get("id"),
-                                   "flag": (ath.get("flag") or {}).get("href"),
-                                   "headshot": (ath.get("headshot") or {}).get("href")}
-            for odds in comp.get("odds") or []:
-                for side, label in (("homeTeamOdds", 0), ("awayTeamOdds", 1)):
-                    line = (odds.get(side) or {}).get("moneyLine")
-                    if line is not None and label < len(competitors):
-                        ath = competitors[label].get("athlete") or {}
-                        prices.setdefault(normalized(ath.get("displayName")), {})[odds.get("provider", {}).get("name", "ESPN")] = line
-    return prices, extras, f"{len(prices)} fighters priced, {len(extras)} fighters found"
-
-
 def best_line(prices, name):
     """Consensus (median) moneyline across books for a fighter."""
     book_prices = prices.get(normalized(name)) or {}
@@ -355,53 +427,51 @@ def best_line(prices, name):
 
 # ---------------------------------------------------------------- main
 def main():
+    from concurrent.futures import ThreadPoolExecutor
+
     now = dt.datetime.now(dt.timezone.utc)
     today = now.date()
-    previous = json.loads(OUT.read_text()) if OUT.exists() else {}
     history = json.loads(HISTORY.read_text()) if HISTORY.exists() else {"events": []}
 
-    upcoming_page = fetch(f"{UFCSTATS}/statistics/events/upcoming")
-    upcoming = parse_upcoming(upcoming_page)
-    if not upcoming:   # show what the page looked like, to fix the parser
-        print(f"Upcoming page: {len(upcoming_page)} chars")
-        rows = re.findall(r"<tr[^>]*>.*?</tr>", upcoming_page, re.S)
-        print(f"{len(rows)} table rows; first rows:")
-        for row in rows[:3]:
-            print(re.sub(r"\s+", " ", row)[:700])
-        if not rows:
-            print(re.sub(r"\s+", " ", upcoming_page)[:1500])
-    upcoming = sorted((e for e in upcoming if e[2] and e[2] >= today - dt.timedelta(days=1)), key=lambda e: e[2])
-    print(f"Upcoming events: {[(e[1], str(e[2])) for e in upcoming[:3]]}")
+    events = card_events(today)
+    print(f"Events: {[(e['name'], e['date'][:10], 'done' if e['done'] else 'upcoming') for e in events]}")
+    # Settle results for any finished event we made picks for.
+    for e in events:
+        if e["done"]:
+            settle(history, e)
+    upcoming = [e for e in events if not e["done"]]
     if not upcoming:
         raise SystemExit("No upcoming UFC event found")
-    event_url, event_name, event_date, location = upcoming[0]
-    fights = parse_event(fetch(event_url))
-    print(f"{event_name} ({event_date}): {len(fights)} fights")
+    event = upcoming[0]
+    fights = card_fights(event)
+    print(f"{event['name']} ({event['date'][:10]}): {len(fights)} fights")
 
     prices, odds_status = odds_from_api()
-    espn_prices, extras, espn_status = odds_from_espn()
-    if not prices:
-        prices = espn_prices
-        odds_source = "ESPN" if espn_prices else None
-    else:
-        odds_source = "The Odds API"
-    print(f"Odds API: {odds_status} | ESPN: {espn_status}")
+    print(f"Odds API: {odds_status}")
 
-    fighters = {}
-    def fighter(entry):
-        if entry["id"] not in fighters:
-            stats = parse_fighter(fetch(entry["url"]))
-            fighters[entry["id"]] = {**entry, **stats, **extras.get(normalized(entry["name"]), {})}
-            time.sleep(0.3)
-        return fighters[entry["id"]]
+    entries = {side["id"]: side for f in fights for side in f["sides"]}
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        fighters = dict(zip(entries, pool.map(athlete, entries.values())))
+        espn_lines = dict(zip([f["id"] for f in fights], pool.map(lambda f: espn_odds(event["id"], f["id"]), fights)))
+    sample = next(iter(fighters.values()))
+    print(f"Fetched {len(fighters)} fighters ({len(_cache)} requests). Sample: {sample['name']} slpm={sample['slpm']} sapm={sample['sapm']} "
+          f"str_def={sample['str_def']} td_def={sample['td_def']} history={sample['history'][:2]}")
 
-    out_fights = []
-    for order, fight in enumerate(fights):
-        red, blue = fighter(fight["red"]), fighter(fight["blue"])
-        five = order == 0 or fight["title"]
-        p_red, fs = model(red, blue, event_date, five)
+    out_fights, sources = [], set()
+    event_day = dt.date.fromisoformat(event["date"][:10])
+    for order, fight in enumerate(fights, 1):
+        red, blue = fighters[fight["sides"][0]["id"]], fighters[fight["sides"][1]["id"]]
+        p_red, fs = model(red, blue, event_day, fight["five_rounds"])
+        lines = espn_lines.get(fight["id"]) or {}
         line_red, books_red = best_line(prices, red["name"])
         line_blue, books_blue = best_line(prices, blue["name"])
+        if line_red is not None and line_blue is not None:
+            sources.add("The Odds API")
+        else:
+            line_red, line_blue = (lines.get(red["id"]) or {}).get("line"), (lines.get(blue["id"]) or {}).get("line")
+            books_red = books_blue = 1 if line_red is not None else 0
+            if line_red is not None:
+                sources.add((lines.get(red["id"]) or {}).get("book") or "ESPN")
         ir, ib = implied(line_red), implied(line_blue)
         market_red = ir / (ir + ib) if ir and ib else None      # vig removed
         pick = "red" if p_red >= 0.5 else "blue"
@@ -409,7 +479,6 @@ def main():
         market_pick = None if market_red is None else (market_red if pick == "red" else 1 - market_red)
         underdog = None if market_red is None else ("red" if market_red < 0.5 else "blue")
         edge = None if market_pick is None else p_pick - market_pick
-        # Reasons for the pick (largest factors in its favour) and the main risk.
         sign = 1 if pick == "red" else -1
         ranked = sorted(fs, key=lambda f: -sign * f["score"])
         reasons = [f["why_red" if pick == "red" else "why_blue"] for f in ranked if sign * f["score"] > 0.04][:3]
@@ -421,68 +490,79 @@ def main():
             elif pick != underdog and edge >= 0.04:
                 tag = "value_favorite"
             elif edge <= -0.12:
-                tag = "fade_risk"     # model's pick but the market is much more confident in the other side
+                tag = "fade_risk"
+        opens = {k: (lines.get(fighters[s["id"]]["id"]) or {}).get("open") for k, s in zip(("red", "blue"), fight["sides"])}
         out_fights.append({
-            "order": order + 1, "segment": "Main card" if order < 5 else "Prelims",
-            "weight_class": fight["weight_class"], "title": fight["title"], "five_rounds": five,
-            "red": public_fighter(red, line_red, books_red, p_red, None if market_red is None else market_red),
-            "blue": public_fighter(blue, line_blue, books_blue, 1 - p_red, None if market_red is None else 1 - market_red),
+            "order": order, "segment": "Main card" if fight["main_card"] else "Prelims",
+            "weight_class": fight["weight_class"], "title": fight["five_rounds"] and order > 1, "five_rounds": fight["five_rounds"],
+            "red": public_fighter(red, line_red, books_red, p_red, market_red, opens["red"]),
+            "blue": public_fighter(blue, line_blue, books_blue, 1 - p_red, None if market_red is None else 1 - market_red, opens["blue"]),
             "pick": pick, "confidence": round(p_pick, 3), "edge": None if edge is None else round(edge, 3),
             "underdog": underdog, "tag": tag, "reasons": reasons, "risk": risk,
             "factors": [{k: f[k] for k in ("key", "value", "weight", "score")} for f in fs],
-            "result": None,
         })
 
-    # ---- track record: store this card's picks, settle finished events
-    ev = next((e for e in history["events"] if e["url"] == event_url), None)
+    # Store this card's picks; they freeze once the first fight starts.
+    ev = next((e for e in history["events"] if e["id"] == event["id"]), None)
     if ev is None:
-        ev = {"url": event_url, "name": event_name, "date": event_date.isoformat(), "fights": []}
+        ev = {"id": event["id"], "name": event["name"], "date": event["date"][:10], "fights": []}
         history["events"].append(ev)
-    if not any(f.get("result") for f in ev["fights"]):       # picks freeze once results exist
-        ev["fights"] = [{"red": f["red"]["name"], "blue": f["blue"]["name"], "pick": f["red"]["name"] if f["pick"] == "red" else f["blue"]["name"],
-                         "confidence": f["confidence"], "edge": f["edge"], "tag": f["tag"],
+    started = any(f["state"] != "pre" for f in fights)
+    if not started or not ev["fights"]:
+        ev["fights"] = [{"comp": fight["id"], "red": f["red"]["name"], "blue": f["blue"]["name"],
+                         "pick": f[f["pick"]]["name"], "confidence": f["confidence"], "edge": f["edge"], "tag": f["tag"],
                          "market_pick": None if f["red"]["market_prob"] is None else (f["red"]["name"] if f["red"]["market_prob"] >= 0.5 else f["blue"]["name"]),
-                         "winner": None} for f in out_fights]
-    for past in history["events"]:
-        if dt.date.fromisoformat(past["date"]) >= today or all(f.get("winner") for f in past["fights"]):
-            continue
-        try:
-            results = parse_event(fetch(past["url"]))
-        except (urllib.error.URLError, TimeoutError) as error:
-            print(f"Results unavailable for {past['name']}: {error}")
-            continue
-        winners = {}
-        for r in results:
-            if r["result"] == "win":
-                winners[normalized(r["red"]["name"])] = winners[normalized(r["blue"]["name"])] = r["red"]["name"]
-            elif r["result"] in ("draw", "nc"):
-                winners[normalized(r["red"]["name"])] = winners[normalized(r["blue"]["name"])] = r["result"]
-        for f in past["fights"]:
-            f["winner"] = winners.get(normalized(f["red"])) or winners.get(normalized(f["blue"])) or f.get("winner")
+                         "winner": None} for fight, f in zip(fights, out_fights)]
+    settle(history, event)       # settles fights already finished on a card in progress
     history["events"] = sorted(history["events"], key=lambda e: e["date"])[-40:]
-
     record = summarize(history)
     OUT.write_text(json.dumps({
-        "updated_at": now.isoformat(), "event": {"name": event_name, "date": event_date.isoformat(), "location": location, "url": event_url},
-        "next_events": [{"name": e[1], "date": e[2].isoformat(), "location": e[3]} for e in upcoming[1:4]],
-        "odds_source": odds_source, "fights": out_fights, "record": record,
-        "recent_results": [e for e in reversed(history["events"]) if any(f.get("winner") for f in e["fights"])][:3],
+        "updated_at": now.isoformat(),
+        "event": {"id": event["id"], "name": event["name"], "date": event["date"], "location": event["location"]},
+        "next_events": [{"name": e["name"], "date": e["date"][:10], "location": e["location"]} for e in upcoming[1:4]],
+        "odds_source": " + ".join(sorted(sources)) or None, "fights": out_fights, "record": record,
+        "results": {f["comp"]: f["winner"] for f in ev["fights"] if f.get("winner")},
+        "recent_results": [e for e in reversed(history["events"]) if e["id"] != event["id"] and any(f.get("winner") for f in e["fights"])][:3],
     }, indent=1), encoding="utf-8")
     HISTORY.write_text(json.dumps(history, indent=1), encoding="utf-8")
-    print(f"Wrote {OUT}: {len(out_fights)} fights, {sum(1 for f in out_fights if f['tag'] == 'value_underdog')} value underdogs, record {record}")
+    print(f"Wrote {OUT}: {len(out_fights)} fights, {sum(1 for f in out_fights if f['tag'] == 'value_underdog')} value underdogs, "
+          f"odds: {' + '.join(sorted(sources)) or 'none'}, record {record}")
 
 
-def public_fighter(f, line, books, model_prob, market_prob):
+def settle(history, event):
+    """Fill in winners for a card from ESPN's scoreboard competitors."""
+    ev = next((e for e in history["events"] if e["id"] == event["id"]), None)
+    if not ev:
+        return
+    winners = {}
+    for c in event["comps"]:
+        if not ((c.get("status") or {}).get("type") or {}).get("completed"):
+            continue
+        names = [(x.get("athlete") or {}).get("displayName") for x in c.get("competitors", [])]
+        win = next(((x.get("athlete") or {}).get("displayName") for x in c.get("competitors", []) if x.get("winner")), None)
+        winners[c.get("id")] = win or "draw"
+        for n in names:
+            winners[normalized(n)] = win or "draw"
+    for f in ev["fights"]:
+        f["winner"] = winners.get(f.get("comp")) or winners.get(normalized(f["red"])) or f.get("winner")
+
+
+def public_fighter(f, line, books, model_prob, market_prob, opening=None):
     return {
         "id": f["id"], "name": f["name"], "nickname": f.get("nickname"), "record": f.get("record"),
         "height": f.get("height"), "reach": f.get("reach"), "stance": f.get("stance"), "dob": f.get("dob"),
-        "slpm": f.get("slpm"), "str_acc": f.get("str_acc"), "sapm": f.get("sapm"), "str_def": f.get("str_def"),
-        "td_avg": f.get("td_avg"), "td_acc": f.get("td_acc"), "td_def": f.get("td_def"), "sub_avg": f.get("sub_avg"),
+        "flag": f.get("flag"), "headshot": f.get("headshot"),
+        "slpm": rnd(f.get("slpm"), 2), "str_acc": rnd(f.get("str_acc"), 3), "sapm": rnd(f.get("sapm"), 2), "str_def": rnd(f.get("str_def"), 3),
+        "td_avg": rnd(f.get("td_avg"), 2), "td_acc": rnd(f.get("td_acc"), 3), "td_def": rnd(f.get("td_def"), 3), "sub_avg": rnd(f.get("sub_avg"), 2),
+        "ko_wins": f.get("ko_wins"), "sub_wins": f.get("sub_wins"), "ko_losses": f.get("ko_losses"), "sub_losses": f.get("sub_losses"),
         "streak": streak(f.get("history", [])), "last5": f.get("history", [])[:5],
-        "headshot": f.get("headshot"), "flag": f.get("flag"),
-        "odds": line, "books": books, "model_prob": round(model_prob, 3),
+        "odds": line, "odds_open": opening, "books": books, "model_prob": round(model_prob, 3),
         "market_prob": None if market_prob is None else round(market_prob, 3),
     }
+
+
+def rnd(v, d):
+    return None if v is None else round(v, d)
 
 
 def summarize(history):
