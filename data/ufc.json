@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-05T13:00:45.164443+00:00",
+ "updated_at": "2026-12-05T14:07:39.514987+00:00",
  "event": {
   "id": "600062700",
   "name": "UFC Fight Night: Adesanya vs Kopylov",
@@ -17,9 +17,9 @@
  "fights": [
   {
    "order": 1,
+   "comp": "401938020",
    "segment": "Main card",
    "weight_class": "Middleweight",
-   "title": false,
    "five_rounds": true,
    "red": {
     "id": "4285679",
@@ -235,9 +235,9 @@
   },
   {
    "order": 2,
+   "comp": "401933596",
    "segment": "Main card",
    "weight_class": "Welterweight",
-   "title": true,
    "five_rounds": true,
    "red": {
     "id": "4738092",
@@ -387,7 +387,7 @@
    "confidence": 0.565,
    "edge": 0.128,
    "underdog": "blue",
-   "tag": "value_underdog",
+   "tag": "limited_data",
    "reasons": [
     "4.5 takedowns per 15 min at 43% vs a 71% takedown defense",
     "Better recent form: won 4 of last 5 (opponent 3 of 5)",
@@ -441,9 +441,9 @@
   },
   {
    "order": 3,
+   "comp": "401936244",
    "segment": "Main card",
    "weight_class": "Featherweight",
-   "title": false,
    "five_rounds": false,
    "red": {
     "id": "5146696",
@@ -653,9 +653,9 @@
   },
   {
    "order": 4,
+   "comp": "401933598",
    "segment": "Main card",
    "weight_class": "Welterweight",
-   "title": false,
    "five_rounds": false,
    "red": {
     "id": "4867651",
@@ -805,7 +805,7 @@
    "confidence": 0.652,
    "edge": 0.062,
    "underdog": "red",
-   "tag": "value_favorite",
+   "tag": "limited_data",
    "reasons": [
     "Strike differential +1.2 a minute vs opponent's +0.3",
     "1.6 takedowns per 15 min at 54% vs a 64% takedown defense",
@@ -865,9 +865,9 @@
   },
   {
    "order": 5,
+   "comp": "401933599",
    "segment": "Main card",
    "weight_class": "Lightweight",
-   "title": false,
    "five_rounds": false,
    "red": {
     "id": "4914573",
@@ -939,7 +939,7 @@
     "odds_open": 245.0,
     "books": 7,
     "model_prob": 0.561,
-    "market_prob": 0.276
+    "market_prob": 0.275
    },
    "blue": {
     "id": "5210077",
@@ -1007,17 +1007,17 @@
      }
     ],
     "sample_minutes": 0.3,
-    "odds": -300.0,
+    "odds": -305.0,
     "odds_open": -305.0,
     "books": 7,
     "model_prob": 0.439,
-    "market_prob": 0.724
+    "market_prob": 0.725
    },
    "pick": "red",
    "confidence": 0.561,
-   "edge": 0.285,
+   "edge": 0.286,
    "underdog": "red",
-   "tag": "value_underdog",
+   "tag": "limited_data",
    "reasons": [
     "Strike differential +0.8 a minute vs opponent's +0.1",
     "Lands 53% of strikes into a 56% defense",
@@ -1077,9 +1077,9 @@
   },
   {
    "order": 6,
+   "comp": "401933600",
    "segment": "Main card",
    "weight_class": "Light Heavyweight",
-   "title": false,
    "five_rounds": false,
    "red": {
     "id": "5360467",
@@ -1289,9 +1289,9 @@
   },
   {
    "order": 7,
+   "comp": "401933602",
    "segment": "Prelims",
    "weight_class": "Light Heavyweight",
-   "title": false,
    "five_rounds": false,
    "red": {
     "id": "5206516",
@@ -1441,7 +1441,7 @@
    "confidence": 0.648,
    "edge": 0.222,
    "underdog": "blue",
-   "tag": "value_underdog",
+   "tag": "limited_data",
    "reasons": [
     "Strike differential +0.0 a minute vs opponent's -0.7",
     "Better recent form: won 5 of last 5 (opponent 4 of 5)",
@@ -1489,9 +1489,9 @@
   },
   {
    "order": 8,
+   "comp": "401933606",
    "segment": "Prelims",
    "weight_class": "Bantamweight",
-   "title": false,
    "five_rounds": false,
    "red": {
     "id": "4905308",
@@ -1701,9 +1701,9 @@
   },
   {
    "order": 9,
+   "comp": "401936473",
    "segment": "Prelims",
    "weight_class": "Lightweight",
-   "title": false,
    "five_rounds": false,
    "red": {
     "id": "4689965",
@@ -1907,9 +1907,9 @@
   },
   {
    "order": 10,
+   "comp": "401933605",
    "segment": "Prelims",
    "weight_class": "Middleweight",
-   "title": false,
    "five_rounds": false,
    "red": {
     "id": "5364355",
@@ -2059,7 +2059,7 @@
    "confidence": 0.551,
    "edge": 0.073,
    "underdog": "red",
-   "tag": "value_underdog",
+   "tag": "limited_data",
    "reasons": [
     "Strike differential +0.3 a minute vs opponent's -0.2"
    ],
@@ -2111,9 +2111,9 @@
   },
   {
    "order": 11,
+   "comp": "401933601",
    "segment": "Prelims",
    "weight_class": "Flyweight",
-   "title": false,
    "five_rounds": false,
    "red": {
     "id": "3895544",
@@ -2185,7 +2185,7 @@
     "odds_open": null,
     "books": 7,
     "model_prob": 0.259,
-    "market_prob": 0.441
+    "market_prob": 0.44
    },
    "blue": {
     "id": "3896934",
@@ -2253,15 +2253,15 @@
      }
     ],
     "sample_minutes": 42.6,
-    "odds": -139.0,
+    "odds": -140.0,
     "odds_open": -148.0,
     "books": 7,
     "model_prob": 0.741,
-    "market_prob": 0.559
+    "market_prob": 0.56
    },
    "pick": "blue",
    "confidence": 0.741,
-   "edge": 0.182,
+   "edge": 0.181,
    "underdog": "red",
    "tag": "value_favorite",
    "reasons": [
@@ -2323,9 +2323,9 @@
   },
   {
    "order": 12,
+   "comp": "401933604",
    "segment": "Prelims",
    "weight_class": "Bantamweight",
-   "title": false,
    "five_rounds": false,
    "red": {
     "id": "5445620",
@@ -2397,7 +2397,7 @@
     "odds_open": -130.0,
     "books": 7,
     "model_prob": 0.606,
-    "market_prob": 0.549
+    "market_prob": 0.551
    },
    "blue": {
     "id": "5345640",
@@ -2465,17 +2465,17 @@
      }
     ],
     "sample_minutes": 2.3,
-    "odds": 112.0,
+    "odds": 114.0,
     "odds_open": 110.0,
     "books": 7,
     "model_prob": 0.394,
-    "market_prob": 0.451
+    "market_prob": 0.449
    },
    "pick": "red",
    "confidence": 0.606,
-   "edge": 0.057,
+   "edge": 0.055,
    "underdog": "blue",
-   "tag": "value_favorite",
+   "tag": "limited_data",
    "reasons": [
     "Better recent form: won 5 of last 5 (opponent 4 of 5)",
     "Strike differential +0.6 a minute vs opponent's +0.0",
@@ -2529,9 +2529,9 @@
   },
   {
    "order": 13,
+   "comp": "401933603",
    "segment": "Prelims",
    "weight_class": "Middleweight",
-   "title": false,
    "five_rounds": false,
    "red": {
     "id": "5138111",
@@ -2741,9 +2741,9 @@
   },
   {
    "order": 14,
+   "comp": "401937586",
    "segment": "Prelims",
    "weight_class": "Middleweight",
-   "title": false,
    "five_rounds": false,
    "red": {
     "id": "5212599",
@@ -2811,11 +2811,11 @@
      }
     ],
     "sample_minutes": 0,
-    "odds": -290.0,
+    "odds": -285.0,
     "odds_open": -225.0,
     "books": 7,
     "model_prob": 0.649,
-    "market_prob": 0.714
+    "market_prob": 0.71
    },
    "blue": {
     "id": "4341572",
@@ -2883,17 +2883,17 @@
      }
     ],
     "sample_minutes": 56.7,
-    "odds": 235.0,
+    "odds": 230.0,
     "odds_open": 185.0,
     "books": 7,
     "model_prob": 0.351,
-    "market_prob": 0.286
+    "market_prob": 0.29
    },
    "pick": "red",
    "confidence": 0.649,
-   "edge": -0.064,
+   "edge": -0.06,
    "underdog": "blue",
-   "tag": null,
+   "tag": "limited_data",
    "reasons": [
     "Better recent form: won 5 of last 5 (opponent 2 of 5)",
     "Strike differential +0.0 a minute vs opponent's -0.8"
