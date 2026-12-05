@@ -360,7 +360,16 @@ def main():
     previous = json.loads(OUT.read_text()) if OUT.exists() else {}
     history = json.loads(HISTORY.read_text()) if HISTORY.exists() else {"events": []}
 
-    upcoming = parse_upcoming(fetch(f"{UFCSTATS}/statistics/events/upcoming"))
+    upcoming_page = fetch(f"{UFCSTATS}/statistics/events/upcoming")
+    upcoming = parse_upcoming(upcoming_page)
+    if not upcoming:   # show what the page looked like, to fix the parser
+        print(f"Upcoming page: {len(upcoming_page)} chars")
+        rows = re.findall(r"<tr[^>]*>.*?</tr>", upcoming_page, re.S)
+        print(f"{len(rows)} table rows; first rows:")
+        for row in rows[:3]:
+            print(re.sub(r"\s+", " ", row)[:700])
+        if not rows:
+            print(re.sub(r"\s+", " ", upcoming_page)[:1500])
     upcoming = sorted((e for e in upcoming if e[2] and e[2] >= today - dt.timedelta(days=1)), key=lambda e: e[2])
     print(f"Upcoming events: {[(e[1], str(e[2])) for e in upcoming[:3]]}")
     if not upcoming:
