@@ -1,0 +1,49 @@
+name: Update UFC Data
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/update_ufc.py"
+      - ".github/workflows/update-ufc.yml"
+  schedule:
+    # Every 6 hours, so odds and late card changes stay current.
+    - cron: "17 2,8,14,20 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-ufc-data-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout RalloPicks
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Update UFC card, fighter stats, model picks and results
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python scripts/update_ufc.py
+
+      - name: Save fresh UFC data
+        run: |
+          git config user.name "rallopicks-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/ufc.json data/ufc-history.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Auto-update UFC data"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 5
+          done
+          exit 1
