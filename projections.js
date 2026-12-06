@@ -13,7 +13,8 @@
   const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const el = id => document.getElementById(id);
 
-  const ui = { book: 'PrizePicks', stat: 'ALL', game: 'ALL', pos: 'ALL', q: '', sort: 'l10', dir: -1 };
+  const ui = { book: 'PrizePicks', stat: 'ALL', game: 'ALL', pos: 'ALL', q: '', sort: 'rallo', dir: -1, plays: false };
+  const RR = () => window.RalloRead;
   const BOOKS = ['PrizePicks', 'Underdog'], SHORT = { PrizePicks: 'PP', Underdog: 'UD' };
   let leaders = null;
   let rows = [], meta = { updated: null, ready: false, error: null }, rawData = null, gamesByTeam = new Map();
@@ -34,7 +35,7 @@
       .forEach(g => {
         [['home', 'away'], ['away', 'home']].forEach(([me, them]) => {
           const team = g[me]?.abbr || g[me]?.id;
-          if (team && !byTeam.has(team)) byTeam.set(team, { opp: g[them]?.abbr || g[them]?.id, label: g.short_name, date: g.date, home: me === 'home' });
+          if (team && !byTeam.has(team)) byTeam.set(team, { opp: g[them]?.abbr || g[them]?.id, label: g.short_name, date: g.date, home: me === 'home', weather: g.weather || null });
         });
       });
     return byTeam;
@@ -77,7 +78,7 @@
         out.push({
           key: p.id + '|' + stat + (book === 'PrizePicks' ? '' : '|UD'), book, otherLine: p.lines?.[book === 'PrizePicks' ? 'Underdog' : 'PrizePicks']?.[stat] ?? null, ...lineMove(p, book, stat), id: p.id, name: p.name, pos: p.position, team: p.team, headshot: p.headshot,
           opp: game.opp, matchup: game.home ? p.team + ' vs ' + game.opp : p.team + ' @ ' + game.opp,
-          gameLabel: game.label, gameDate: game.date, stat, line: Number(line),
+          gameLabel: game.label, gameDate: game.date, weather: game.weather, stat, line: Number(line), rallo: p.rallo?.[book + '|' + stat] || null,
           avg, diff: avg == null ? null : avg - line,
           l5: hitRate(values, line, 5), l10: hitRate(values, line, 10), l15: hitRate(values, line, 15),
           h2h: hitRate(h2hGames.map(g => valueOf(g, field)), line, 99), streak, games: values.length
@@ -119,12 +120,12 @@
     return '<td class="rpp-heat rpp-' + tone + '" style="--rpp-s:' + strength.toFixed(2) + '" title="' + Math.abs(s) + ' straight ' + (s > 0 ? 'overs' : 'unders') + '">' + (s > 0 ? '' : '−') + Math.abs(s) + '</td>';
   }
   const fmt = (v, d = 1) => v == null ? '—' : (Math.round(v * 10 ** d) / 10 ** d).toString();
-  const sortVal = (r, k) => ({ name: r.name, move: Math.abs(r.move || 0) || null, line: r.line, avg: r.avg, diff: r.diff, l5: r.l5?.pct, l10: r.l10?.pct, l15: r.l15?.pct, h2h: r.h2h?.pct, streak: r.streak }[k]);
+  const sortVal = (r, k) => ({ rallo: r.rallo?.conf, name: r.name, move: Math.abs(r.move || 0) || null, line: r.line, avg: r.avg, diff: r.diff, l5: r.l5?.pct, l10: r.l10?.pct, l15: r.l15?.pct, h2h: r.h2h?.pct, streak: r.streak }[k]);
 
   function filtered() {
     const q = ui.q.trim().toLowerCase();
     return rows.filter(r => r.book === ui.book && (ui.stat === 'ALL' || r.stat === ui.stat) && (ui.game === 'ALL' || r.gameLabel === ui.game) &&
-      (ui.pos === 'ALL' || r.pos === ui.pos) && (!q || (r.name + ' ' + r.team + ' ' + r.opp).toLowerCase().includes(q)))
+      (ui.pos === 'ALL' || r.pos === ui.pos) && (!ui.plays || (r.rallo && r.rallo.conf >= RR().PLAY)) && (!q || (r.name + ' ' + r.team + ' ' + r.opp).toLowerCase().includes(q)))
       .sort((a, b) => {
         const x = sortVal(a, ui.sort), y = sortVal(b, ui.sort);
         if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;
@@ -135,8 +136,8 @@
   function renderTable() {
     const body = el('rppBody'); if (!body) return;
     leaders?.refresh();
-    if (meta.error) { body.innerHTML = '<tr><td colspan="11" class="rpp-empty">' + esc(meta.error) + '</td></tr>'; return; }
-    if (!meta.ready) { body.innerHTML = '<tr><td colspan="11" class="rpp-empty">Loading projections…</td></tr>'; return; }
+    if (meta.error) { body.innerHTML = '<tr><td colspan="12" class="rpp-empty">' + esc(meta.error) + '</td></tr>'; return; }
+    if (!meta.ready) { body.innerHTML = '<tr><td colspan="12" class="rpp-empty">Loading projections…</td></tr>'; return; }
     const list = filtered(), picks = new Map(getPicks().map(p => [p.key, p.side]));
     el('rppCount').textContent = list.length + ' props';
     body.innerHTML = list.length ? list.map(r => {
@@ -144,16 +145,17 @@
       return '<tr>' +
         '<td class="rpp-player" data-key="' + esc(r.key) + '" title="Open player chart"><div class="rpp-player-in">' +
           '<span class="rpp-face">' + (r.headshot ? '<img src="' + esc(r.headshot) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '<b>' + esc(r.name.split(' ').map(s => s[0]).join('').slice(0, 2)) + '</b></span>' +
-          '<div><div class="rpp-name">' + esc(r.name) + ' <span class="rpp-pos">(' + esc(r.pos) + ')</span> <span class="rpp-match">' + esc(r.matchup) + '</span></div>' +
+          '<div><div class="rpp-name">' + esc(r.name) + ' <span class="rpp-pos">(' + esc(r.pos) + ')</span> <span class="rpp-match">' + esc(r.matchup) + '</span>' + (RR()?.wxChip(r.weather) || '') + '</div>' +
           '<div class="rpp-sub">' + esc(fmt(r.line)) + ' ' + esc(r.stat) + otherLineHtml(r) + '</div></div></div></td>' +
         '<td class="rpp-num rpp-line">' + esc(fmt(r.line)) + moveTag(r) + '</td>' +
         '<td class="rpp-num">' + fmt(r.avg) + '</td>' +
         '<td class="rpp-num ' + (r.diff == null ? '' : r.diff > 0 ? 'rpp-pos-diff' : 'rpp-neg-diff') + '">' + (r.diff == null ? '—' : (r.diff > 0 ? '+' : '') + fmt(r.diff)) + '</td>' +
+        (RR() ? RR().cell(r) : '<td></td>') +
         heat(r.l5) + heat(r.l10) + heat(r.l15) + heat(r.h2h) + streakCell(r.streak) +
         '<td class="rpp-pick"><button class="rpp-side' + (side === 'under' ? ' on' : '') + '" data-pick="' + esc(r.key) + '" data-side="under">Under</button>' +
         '<button class="rpp-side' + (side === 'over' ? ' on' : '') + '" data-pick="' + esc(r.key) + '" data-side="over">Over</button></td>' +
       '</tr>';
-    }).join('') : '<tr><td colspan="11" class="rpp-empty">' + (rows.some(r => r.book === ui.book) ? 'No starter props match these filters.' : 'No ' + esc(ui.book) + ' lines posted for this week yet.') + '</td></tr>';
+    }).join('') : '<tr><td colspan="12" class="rpp-empty">' + (rows.some(r => r.book === ui.book) ? 'No starter props match these filters.' : 'No ' + esc(ui.book) + ' lines posted for this week yet.') + '</td></tr>';
     document.querySelectorAll('#' + VIEW_ID + ' th[data-sort]').forEach(th => {
       th.classList.toggle('on', th.dataset.sort === ui.sort);
       th.dataset.dir = th.dataset.sort === ui.sort ? (ui.dir > 0 ? 'asc' : 'desc') : '';
@@ -182,6 +184,7 @@
     el('rppStat').innerHTML = opt('ALL', 'All Stats', ui.stat) + stats.map(s => opt(s, s, ui.stat)).join('');
     el('rppGame').innerHTML = opt('ALL', 'All Games', ui.game) + games.map(g => opt(g, g, ui.game)).join('');
     el('rppUpdated').textContent = meta.updated ? 'Updated ' + ago(meta.updated) : '';
+    const rec = el('rppRecord'); if (rec && RR()) rec.innerHTML = RR().recordHtml(rawData?.prop_record, 'week', rawData?.recent_plays);
   }
   function ago(iso) {
     const m = Math.round((Date.now() - Date.parse(iso)) / 60000);
@@ -200,17 +203,19 @@
         '<aside class="rpp-side-col"><div class="rpp-builder"><div class="rpp-builder-title">Pick Builder <span class="rpp-badge" id="rppPickCount">0</span></div><div id="rppPicks"></div></div></aside>' +
         '<div class="rpp-main">' +
           '<div class="rpp-top"><h2>Projections</h2><span class="rpp-chip">🏈 NFL · Starters only</span><span class="rpp-updated" id="rppUpdated"></span><span class="rpp-count" id="rppCount"></span></div>' +
+          '<div id="rppRecord"></div>' +
           '<div class="rpp-filters">' +
             '<input id="rppSearch" type="search" placeholder="Search for a player or team…" autocomplete="off">' +
             '<select id="rppBook" aria-label="Sportsbook"></select>' +
             '<select id="rppGame" aria-label="Game"></select><select id="rppStat" aria-label="Stat"></select>' +
             '<select id="rppPos" aria-label="Position"><option value="ALL">All Positions</option><option>QB</option><option>RB</option><option>WR</option><option>TE</option></select>' +
+            '<button type="button" class="rpp-plays-btn" id="rppPlays" aria-pressed="false">⭐ Rallo plays</button>' +
           '</div>' +
           '<div class="rpp-table-wrap"><table class="rpp-table"><thead><tr>' +
-            '<th data-sort="name" class="rpp-left">Player</th><th data-sort="line">Line</th><th data-sort="avg">Avg L10</th><th data-sort="diff">Diff</th>' +
+            '<th data-sort="name" class="rpp-left">Player</th><th data-sort="line">Line</th><th data-sort="avg">Avg L10</th><th data-sort="diff">Diff</th><th data-sort="rallo" title="Rallo lean and how likely it is">Rallo</th>' +
             '<th data-sort="l5">L5</th><th data-sort="l10">L10</th><th data-sort="l15">L15</th><th data-sort="h2h">H2H</th><th data-sort="streak">Streak</th><th>Pick</th>' +
           '</tr></thead><tbody id="rppBody"></tbody></table></div>' +
-          '<p class="rpp-foot">Hit rates show how often the player went <b>over</b> this line in their last 5, 10 and 15 games this season. H2H counts games against this week’s opponent (this season and last). Streak is consecutive overs (green) or unders (red). Research only, not betting advice.</p>' +
+          '<p class="rpp-foot">Hit rates show how often the player went <b>over</b> this line in their last 5, 10 and 15 games this season. H2H counts games against this week’s opponent (this season and last). Streak is consecutive overs (green) or unders (red). <b>Rallo</b> is our lean for the posted line, from recent form in games with a real role, the matchup against this position, the game total and spread, weather and injured teammates. ⭐ marks plays rated 58%+. Research only, not betting advice.</p>' +
         '</div>' +
       '</div>';
     home.parentNode.insertBefore(view, home);
@@ -241,6 +246,7 @@
     el('rppBook').addEventListener('change', e => { ui.book = e.target.value; ui.stat = 'ALL'; renderFilters(); renderTable(); });
     el('rppStat').addEventListener('change', e => { ui.stat = e.target.value; renderTable(); });
     el('rppPos').addEventListener('change', e => { ui.pos = e.target.value; renderTable(); });
+    el('rppPlays').addEventListener('click', e => { ui.plays = !ui.plays; e.currentTarget.classList.toggle('on', ui.plays); e.currentTarget.setAttribute('aria-pressed', ui.plays); renderTable(); });
 
     // The page has several older nav routers (one grabs clicks on desktop in the
     // capture phase), so this listens on window, which runs before all of them.
@@ -367,7 +373,7 @@
     if (!p || !window.RalloPlayerChart) return null;
     const g = gamesByTeam.get(p.team);
     const oppTeam = g ? (rawData.teams || []).find(t => t.abbr === g.opp || t.id === g.opp) : null;
-    return { player: p, season: rawData.season, opponent: g?.opp, oppDefRank: oppTeam?.defense_rank || null, oppDef: oppTeam ? { pass: oppTeam.pass_def_rank, rush: oppTeam.rush_def_rank, passPg: oppTeam.pass_yds_allowed_pg, rushPg: oppTeam.rush_yds_allowed_pg, overall: oppTeam.defense_rank } : null, matchup: g ? (g.home ? p.team + ' vs ' + g.opp : p.team + ' @ ' + g.opp) : p.team, gameDate: g?.date, stat, book, game: gameInfo(p.team, g?.opp) };
+    return { player: p, season: rawData.season, opponent: g?.opp, oppDefRank: oppTeam?.defense_rank || null, oppDef: oppTeam ? { pass: oppTeam.pass_def_rank, rush: oppTeam.rush_def_rank, passPg: oppTeam.pass_yds_allowed_pg, rushPg: oppTeam.rush_yds_allowed_pg, overall: oppTeam.defense_rank } : null, matchup: g ? (g.home ? p.team + ' vs ' + g.opp : p.team + ' @ ' + g.opp) : p.team, gameDate: g?.date, stat, book, game: gameInfo(p.team, g?.opp), weather: g?.weather || null, oppDvp: oppTeam?.dvp?.[p.position] || null, dvpLeague: rawData.dvp_league?.[p.position] || null };
   }
   function openDrawer(id, stat, book) {
     const ctx = chartContext(id, stat, book); if (!ctx) return;

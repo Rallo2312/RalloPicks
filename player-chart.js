@@ -187,8 +187,23 @@
       return '<span class="pc-team">' + logo(sport, m[1]) + esc(m[1]) + '</span> <span class="pc-vs">' + m[2] + '</span> <span class="pc-team">' + logo(sport, m[3]) + esc(m[3]) + '</span>';
     }
     // Opponent's run / pass defense for the selected tab. Rank 1 = fewest yards allowed.
+    // What this defense allows to the player's position for the selected stat (NFL).
+    const DVP_FIELD = { pass_yards: ['pass_yards', 'pass yds'], pass_tds: ['pass_tds', 'pass TDs'], rush_yards: ['rush_yards', 'rush yds'],
+      rec_yards: ['rec_yards', 'rec yds'], receptions: ['receptions', 'catches'], rush_rec: ['rush_yards', 'rush yds'], tds: ['rush_tds', 'rush TDs'] };
+    function dvpCell() {
+      const f = DVP_FIELD[st.key], d = ctx.oppDvp && f && ctx.oppDvp[f[0]];
+      if (!d || !d.rank) return '';
+      const tone = d.rank <= 11 ? 'tough' : d.rank > 21 ? 'soft' : 'avg';
+      const lg = ctx.dvpLeague && ctx.dvpLeague[f[0]];
+      return '<div class="pc-def ' + tone + '"><span>vs ' + esc(p.position) + '</span><b>#' + d.rank + '<small> of 32</small></b>' +
+        '<small>' + esc(d.pg) + ' ' + f[1] + '/g allowed' + (lg != null ? ' (avg ' + esc(lg) + ')' : '') + '</small></div>';
+    }
+    function wxCell() {
+      const w = window.RalloRead && window.RalloRead.wxText(ctx.weather);
+      return w ? '<div class="pc-def pc-wx ' + w.tone + '"><span>Weather</span><b>' + esc(w.big) + '</b><small>' + esc(w.small) + '</small></div>' : '';
+    }
     function defenseStrip() {
-      const d = ctx.oppDef || {}, cfg = DEF[sport], game = gameCard();
+      const d = ctx.oppDef || {}, cfg = DEF[sport], game = gameCard() + dvpCell() + wxCell();
       if (!cfg || !ctx.opponent) return game ? '<div class="pc-defs">' + game + '</div>' : '';
       const of = d.of || cfg.of;
       const cells = (cfg.focus[st.key] || cfg.fallback).map(kind => {
@@ -204,6 +219,11 @@
         (d.overall ? '<small>Points allowed #' + d.overall + '</small>' : '') + '</div>' + cells + game + '</div>';
     }
 
+    // Rallo's lean for the posted line of the selected market and book.
+    function ralloBox(meta, posted) {
+      const b = lineBook(meta.market), x = b && p.rallo && p.rallo[b + '|' + meta.market];
+      return x && posted != null && window.RalloRead ? window.RalloRead.box(x, posted) : '';
+    }
     // PP / UD buttons when both books post this market (line shopping).
     function bookSwitch(market) {
       const pp = books.PrizePicks[market], ud = books.Underdog[market];
@@ -307,7 +327,7 @@
           '</div>' +
           '<div class="pc-tabs">' + keys.map(k => '<button data-stat="' + k + '"' + (k === st.key ? ' class="on"' : '') + '>' + esc(STATS[k].tab) +
             (lines[STATS[k].market] != null ? '<span>' + esc(lines[STATS[k].market]) + '</span>' : '') + '</button>').join('') + '</div>' +
-          '<div class="pc-title"><h4>' + esc(meta.label) + '</h4><span class="pc-src">' + (posted != null ? esc(lineBook(meta.market)) + ' line ' + esc(posted) + moveHtml(meta.market) : st.key === 'tds' ? 'Over 0.5 = scored at least one TD' : 'No posted line · using L10 average') + '</span></div>' + defenseStrip() + boostHtml() +
+          '<div class="pc-title"><h4>' + esc(meta.label) + '</h4><span class="pc-src">' + (posted != null ? esc(lineBook(meta.market)) + ' line ' + esc(posted) + moveHtml(meta.market) : st.key === 'tds' ? 'Over 0.5 = scored at least one TD' : 'No posted line · using L10 average') + '</span></div>' + ralloBox(meta, posted) + defenseStrip() + boostHtml() +
           '<div class="pc-controls">' +
             '<div class="pc-line"><button data-step="-1" aria-label="Lower line">−</button><input id="pcLine" inputmode="decimal" value="' + st.line + '" aria-label="Line"><button data-step="1" aria-label="Raise line">+</button></div>' +
             bookSwitch(meta.market) +

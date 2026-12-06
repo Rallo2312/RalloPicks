@@ -72,14 +72,14 @@ def defense_vs_position(weekly_rows):
         n = len(weeks[team]) or 1
         teams[team] = {"games": n}
         for pos in POSITIONS:
-            teams[team][pos] = {f: {"pg": round(by_pos.get(pos, {}).get(f, 0.0) / n, 2)} for f in DVP_FIELDS}
+            teams[team][pos] = {f: {"pg": round(by_pos.get(pos, {}).get(f, 0.0) / n, 1)} for f in DVP_FIELDS}
 
     league = {}
     for pos in POSITIONS:
         league[pos] = {}
         for f in DVP_FIELDS:
             vals = [t[pos][f]["pg"] for t in teams.values()]
-            league[pos][f] = round(sum(vals) / len(vals), 2) if vals else 0.0
+            league[pos][f] = round(sum(vals) / len(vals), 1) if vals else 0.0
             for i, (_, t) in enumerate(sorted(teams.items(), key=lambda kv: kv[1][pos][f]["pg"]), 1):
                 t[pos][f]["rank"] = i
     return {"teams": teams, "league": league}

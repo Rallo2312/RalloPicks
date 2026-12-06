@@ -10,8 +10,11 @@
   function item(r, rank, kind) {
     const pct = kind === 'under' ? 100 - r.l10.pct : r.l10?.pct;
     const l5 = r.l5 ? (kind === 'under' ? 100 - r.l5.pct : r.l5.pct) : null;
+    const x = r.rallo;
+    if (kind === 'rallo') kind = x.lean;
     const main = kind === 'moves'
       ? '<b class="rlb-big ' + (r.move > 0 ? 'up' : 'down') + '">' + (r.move > 0 ? '▲' : '▼') + Math.abs(r.move) + '</b><small>from ' + esc(r.open) + '</small>'
+      : x && arguments[2] === 'rallo' ? '<b class="rlb-big">' + Math.round(x.conf * 100) + '%</b><small>proj ' + esc(x.proj) + '</small>'
       : '<b class="rlb-big">' + pct + '%</b><small>L10 ' + (kind === 'under' ? 'unders' : 'overs') + (l5 != null ? ' · L5 ' + l5 + '%' : '') + '</small>';
     return '<button class="rlb-item" data-lb="' + esc(r.key) + '"><span class="rlb-rank">' + rank + '</span>' +
       '<span class="rpp-face">' + (r.headshot ? '<img src="' + esc(r.headshot) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '<b>' + esc((r.name || '').split(' ').map(s => s[0]).join('').slice(0, 2)) + '</b></span>' +
@@ -41,6 +44,7 @@
       const once = list => { const seen = new Set(); return list.filter(r => { const k = r.id + '|' + r.stat; if (seen.has(k)) return false; seen.add(k); return true; }); };
       const overs = once(rated.slice().sort((a, b) => b.l10.pct - a.l10.pct || tie(a, b))).slice(0, TOP);
       const unders = once(rated.slice().sort((a, b) => a.l10.pct - b.l10.pct || -tie(a, b))).slice(0, TOP);
+      const plays = once(all.filter(r => r.rallo && r.rallo.conf >= 0.58).sort((a, b) => b.rallo.conf - a.rallo.conf)).slice(0, TOP);
       const moves = all.filter(r => r.move).sort((a, b) => Math.abs(b.move) - Math.abs(a.move)).slice(0, TOP);
       const col = (title, hint, list, kind, empty) => '<section class="rlb-col"><h3>' + title + '</h3><p>' + hint + '</p>' +
         (list.length ? list.map((r, i) => item(r, i + 1, kind)).join('') : '<div class="rpp-empty">' + empty + '</div>') + '</section>';
@@ -48,6 +52,7 @@
         '<div class="rlb-books">' + [['ALL', 'Both books'], ['PrizePicks', 'PrizePicks'], ['Underdog', 'Underdog']].map(([v, l]) =>
           '<button data-lbbook="' + v + '" class="' + (state.book === v ? 'on' : '') + '">' + l + '</button>').join('') + '</div>' +
         '<div class="rlb-grid">' +
+          col('⭐ Rallo plays', 'Our strongest leans for the posted line (58%+).', plays, 'rallo', 'No 58%+ leans right now.') +
           col('🔥 Best overs', 'Highest over rate in the last 10 games (5+ games played).', overs, 'over', 'No props with enough games yet.') +
           col('🧊 Best unders', 'Lowest over rate in the last 10 games.', unders, 'under', 'No props with enough games yet.') +
           col('📈 Line moves', 'Biggest change since the line opened.', moves, 'moves', 'No line has moved yet. Moves show up after the next data update.') +

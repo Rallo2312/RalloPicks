@@ -148,7 +148,7 @@ html body:not(#sb-x) .rlb-mode button.on { background: var(--sb-accent, #22d36b)
 .rlb-books { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
 html body:not(#sb-x) .rlb-books button { background: var(--sb-surface-2, #1b1f26) !important; border: 1px solid var(--sb-border, #262b35) !important; color: var(--sb-muted, #8b93a1) !important; border-radius: 999px !important; padding: 6px 12px !important; font-size: 12px !important; font-weight: 700 !important; cursor: pointer; width: auto !important; }
 html body:not(#sb-x) .rlb-books button.on { color: var(--sb-text, #f2f4f7) !important; border-color: var(--sb-text, #f2f4f7) !important; }
-.rlb-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.rlb-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .rlb-col { background: var(--sb-surface, #14171c); border: 1px solid var(--sb-border, #262b35); border-radius: 12px; padding: 12px; min-width: 0; }
 .rlb-col h3 { margin: 0; font-size: 16px; }
 .rlb-col > p { margin: 2px 0 10px; color: var(--sb-muted, #8b93a1); font-size: 12px; }
@@ -165,4 +165,5 @@ html body:not(#sb-x) .rlb-item:hover { background: var(--sb-surface-2, #1b1f26) 
 .rlb-big.up { color: var(--sb-accent, #22d36b); }
 .rlb-big.down { color: var(--sb-red, #ff5c5c); }
 .rlb-val small { color: var(--sb-muted, #8b93a1); font-size: 10px; white-space: nowrap; }
-@media (max-width: 1100px) { .rlb-grid { grid-template-columns: 1fr; } }
+@media (max-width: 1600px) { .rlb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .rlb-grid { grid-template-columns: 1fr; } }

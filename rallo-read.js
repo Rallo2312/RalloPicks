@@ -1,0 +1,79 @@
+// Shared bits for Rallo's prop leans (NFL + NBA): the table cell, the
+// season-record strip and the weather chip.
+(function () {
+  'use strict';
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const PLAY = 0.58;
+  const pct = c => Math.round(c * 100) + '%';
+
+  // Table cell: "O 62%" + projection, green for over, red for under; ⭐ for plays.
+  function cell(r) {
+    const x = r && r.rallo;
+    if (!x) return '<td class="rpp-rallo rpp-na" title="Not enough games in this role">—</td>';
+    const play = x.conf >= PLAY;
+    return '<td class="rpp-rallo ' + x.lean + (play ? ' play' : '') + '" title="Rallo projects ' + esc(x.proj) + (x.reasons && x.reasons.length ? ' · ' + esc(x.reasons.join(' · ')) : '') + '">' +
+      '<b>' + (play ? '⭐ ' : '') + (x.lean === 'over' ? 'O' : 'U') + ' ' + pct(x.conf) + '</b><small>proj ' + esc(x.proj) + '</small></td>';
+  }
+
+  // Box inside the player chart for the selected market.
+  function box(x, line) {
+    if (!x) return '';
+    const play = x.conf >= PLAY;
+    return '<div class="rr-box ' + x.lean + '">' +
+      '<div class="rr-main"><span>Rallo read</span><b>' + (x.lean === 'over' ? 'Over' : 'Under') + ' ' + esc(line) + '</b>' +
+      '<small>' + pct(x.conf) + ' likely · projects <b>' + esc(x.proj) + '</b>' + (play ? ' · ⭐ Rallo play' : '') + '</small></div>' +
+      (x.reasons && x.reasons.length ? '<ul>' + x.reasons.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '<ul><li>Recent form and season average, no big matchup or game-script edge.</li></ul>') +
+      '</div>';
+  }
+
+  const wl = r => r && (r.wins + r.losses) ? r.wins + '-' + r.losses + ' <i>' + r.pct + '%</i>' : '—';
+  const tone = r => !r || !(r.wins + r.losses) ? '' : r.pct >= 55 ? ' good' : r.pct < 50 ? ' bad' : '';
+
+  // Season record strip. unit: 'week' (NFL) or 'day' (NBA).
+  function recordHtml(rec, unit, recent) {
+    if (!rec || !rec.all || !(rec.all.wins + rec.all.losses)) {
+      return '<div class="rr-record rr-empty"><b>📈 Rallo record</b><span>Tracking every lean from now on. Results show up here once ' +
+        (unit === 'week' ? 'this week’s games' : 'tonight’s games') + ' are graded.</span></div>';
+    }
+    const last = rec.last ? '<div class="rr-cell' + tone(rec.last) + '"><span>' + (unit === 'week' ? 'Last week' : 'Last night') + '</span><b>' + wl(rec.last) + '</b><small>⭐ plays ' + wl(rec.last.plays) + '</small></div>' : '';
+    const stats = Object.entries(rec.by_stat || {}).filter(([, v]) => v.wins + v.losses >= 5)
+      .sort((a, b) => b[1].pct - a[1].pct).map(([k, v]) => '<span class="rr-chip' + tone(v) + '">' + esc(k) + ' ' + wl(v) + '</span>').join('');
+    const conf = Object.entries(rec.by_conf || {}).map(([k, v]) => '<span class="rr-chip' + tone(v) + '">' + esc(k) + '% ' + wl(v) + '</span>').join('');
+    const plays = (recent || []).slice(0, 12).map(e => '<span class="rr-chip ' + (e.result === 'win' ? 'good' : e.result === 'loss' ? 'bad' : '') + '" title="Actual ' + esc(e.actual) + '">' +
+      (e.result === 'win' ? '✓' : e.result === 'loss' ? '✗' : '–') + ' ' + esc(e.name) + ' ' + (e.lean === 'over' ? 'O' : 'U') + ' ' + esc(e.line) + ' ' + esc(e.stat) + '</span>').join('');
+    return '<div class="rr-record">' +
+      '<div class="rr-cells">' +
+        '<div class="rr-cell' + tone(rec.plays) + '"><span>⭐ Rallo plays (' + Math.round((rec.play_conf || PLAY) * 100) + '%+)</span><b>' + wl(rec.plays) + '</b><small>season</small></div>' +
+        '<div class="rr-cell' + tone(rec.all) + '"><span>Every lean</span><b>' + wl(rec.all) + '</b><small>overs ' + wl(rec.over) + ' · unders ' + wl(rec.under) + '</small></div>' +
+        last +
+      '</div>' +
+      '<details class="rr-more"><summary>Accuracy by stat and confidence</summary>' +
+        (stats ? '<div class="rr-row"><span>By stat</span>' + stats + '</div>' : '') +
+        '<div class="rr-row"><span>By confidence</span>' + conf + '</div>' +
+        (plays ? '<div class="rr-row"><span>' + (unit === 'week' ? 'Last week’s plays' : 'Last night’s plays') + '</span>' + plays + '</div>' : '') +
+        '<p>Breakeven on PrizePicks / Underdog pick’em is about 54–58% per pick depending on the entry, so plays need to stay above that line.</p>' +
+      '</details></div>';
+  }
+
+  // Weather chip for outdoor NFL games.
+  function wxChip(w) {
+    if (!w || w.roof !== 'open') return '';
+    const bits = [];
+    if (w.wind >= 15) bits.push('💨 ' + w.wind + ' mph');
+    if (w.precip >= 50) bits.push((w.snow ? '❄️ ' : '🌧️ ') + w.precip + '%');
+    if (w.temp <= 25) bits.push('🥶 ' + w.temp + '°');
+    if (!bits.length) return '';
+    return ' <span class="rr-wx" title="' + esc(w.text || '') + ' · ' + esc(w.temp) + '°F, wind ' + esc(w.wind) + ' mph, precip ' + esc(w.precip) + '%">' + bits.join(' ') + '</span>';
+  }
+
+  function wxText(w) {
+    if (!w) return null;
+    if (w.roof === 'dome') return { big: 'Dome', small: 'No weather impact', tone: 'avg' };
+    if (w.roof === 'retractable') return { big: 'Roof', small: 'Retractable roof · usually closed in bad weather', tone: 'avg' };
+    if (w.roof !== 'open') return null;
+    const bad = w.wind >= 15 || w.precip >= 60 || w.temp <= 25;
+    return { big: w.temp + '°F · ' + w.wind + ' mph', small: (w.text || '') + (w.precip ? ' · ' + w.precip + '% precip' : ''), tone: bad ? 'tough' : 'avg' };
+  }
+
+  window.RalloRead = { cell, box, recordHtml, wxChip, wxText, PLAY };
+})();
