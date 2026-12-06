@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T23:34:36.984956+00:00",
+  "updated_at": "2026-12-06T23:45:56.309687+00:00",
   "season": 2026,
   "games": [
     {
@@ -250,12 +250,12 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": 1340,
-        "away_moneyline": -5000,
-        "home_spread": 10.5,
-        "spread_price": 108,
-        "total": 71.5,
-        "over_price": -108
+        "home_moneyline": 1640,
+        "away_moneyline": -8800,
+        "home_spread": 8.5,
+        "spread_price": -316,
+        "total": 68.5,
+        "over_price": -107
       },
       "weather": {
         "roof": "retractable",
@@ -288,10 +288,10 @@
         "book": "DraftKings",
         "home_moneyline": null,
         "away_moneyline": null,
-        "home_spread": -38.5,
-        "spread_price": 167,
-        "total": 47.5,
-        "over_price": 117
+        "home_spread": -31.5,
+        "spread_price": 211,
+        "total": 51.5,
+        "over_price": 118
       },
       "weather": {
         "roof": "open",
@@ -329,10 +329,10 @@
         "book": "DraftKings",
         "home_moneyline": null,
         "away_moneyline": null,
-        "home_spread": -23.5,
-        "spread_price": -115,
-        "total": 42.5,
-        "over_price": -130
+        "home_spread": -22.5,
+        "spread_price": -123,
+        "total": 41.5,
+        "over_price": -115
       },
       "weather": {
         "roof": "dome",
@@ -363,12 +363,12 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": -113,
-        "away_moneyline": -116,
+        "home_moneyline": 118,
+        "away_moneyline": -156,
         "home_spread": 1.5,
-        "spread_price": -206,
-        "total": 56.5,
-        "over_price": -103
+        "spread_price": -185,
+        "total": 53.5,
+        "over_price": 102
       },
       "weather": {
         "roof": "open",
@@ -486,7 +486,7 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": 218,
+        "home_moneyline": 219,
         "away_moneyline": -266,
         "home_spread": 6.0,
         "spread_price": -110,
@@ -815,11 +815,11 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": -190,
-        "away_moneyline": 160,
+        "home_moneyline": -192,
+        "away_moneyline": 161,
         "home_spread": -3.5,
         "spread_price": -110,
-        "total": 41.5,
+        "total": 42.5,
         "over_price": -109
       }
     },
@@ -847,12 +847,12 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": -319,
-        "away_moneyline": 258,
+        "home_moneyline": -320,
+        "away_moneyline": 259,
         "home_spread": -7.0,
         "spread_price": -110,
-        "total": 42.5,
-        "over_price": -104
+        "total": 41.5,
+        "over_price": -115
       }
     },
     {
@@ -2444,15 +2444,15 @@
   ],
   "prizepicks_feed": {
     "status": "available",
-    "updated_at": "2026-12-06T23:34:36.984956+00:00",
-    "projection_count": 1277,
+    "updated_at": "2026-12-06T23:45:56.309687+00:00",
+    "projection_count": 1279,
     "matched_players": 22,
     "line_count": 59
   },
   "underdog_feed": {
     "status": "available",
     "source": "v1/over_under_lines",
-    "line_count": 650,
+    "line_count": 649,
     "matched_lines": 73
   },
   "depth_chart": {
@@ -2502,6 +2502,7 @@
     },
     "play_conf": 0.58
   },
+  "td_calibration": [],
   "recent_plays": [],
   "dvp_league": {
     "QB": {
@@ -8327,7 +8328,8 @@
         "game_log": []
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": null
     },
     {
       "id": "00-0039917",
@@ -8808,7 +8810,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.135,
+        "fair": 639,
+        "exp": 0.12,
+        "share": 0.147,
+        "reasons": [
+          "15% of team carries \u00b7 1 TDs in 9 games",
+          "Tough TD matchup: CLE allows 0.00 QB TDs a game (avg 0.20)"
+        ]
+      }
     },
     {
       "id": "00-0033119",
@@ -9458,7 +9470,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.133,
+        "fair": 654,
+        "exp": 0.12,
+        "share": 0.113,
+        "reasons": [
+          "11% of team carries \u00b7 0 TDs in 3 games",
+          "Tough TD matchup: TB allows 0.00 QB TDs a game (avg 0.20)"
+        ]
+      }
     },
     {
       "id": "00-0034857",
@@ -10164,7 +10186,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.397,
+        "fair": 152,
+        "exp": 0.55,
+        "share": 0.161,
+        "reasons": [
+          "16% of team carries \u00b7 11 TDs in 11 games",
+          "Team expected to score 27.5"
+        ]
+      }
     },
     {
       "id": "00-0039150",
@@ -10870,7 +10902,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.082,
+        "fair": 1125,
+        "exp": 0.05,
+        "share": 0.037,
+        "reasons": [
+          "4% of team carries \u00b7 1 TDs in 11 games",
+          "Tough TD matchup: MIN allows 0.10 QB TDs a game (avg 0.20)"
+        ]
+      }
     },
     {
       "id": "00-0039918",
@@ -11575,7 +11617,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.234,
+        "fair": 327,
+        "exp": 0.26,
+        "share": 0.132,
+        "reasons": [
+          "13% of team carries \u00b7 2 TDs in 9 games",
+          "Team expected to score 29.5"
+        ]
+      }
     },
     {
       "id": "00-0036442",
@@ -12075,7 +12127,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.19,
+        "fair": 427,
+        "exp": 0.2,
+        "share": 0.136,
+        "reasons": [
+          "14% of team carries \u00b7 4 TDs in 12 games",
+          "Tough TD matchup: KC allows 0.00 QB TDs a game (avg 0.20)"
+        ]
+      }
     },
     {
       "id": "00-0040668",
@@ -12442,7 +12504,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.318,
+        "fair": 214,
+        "exp": 0.4,
+        "share": 0.323,
+        "reasons": [
+          "32% of team carries \u00b7 0 TDs in 2 games"
+        ]
+      }
     },
     {
       "id": "00-0033077",
@@ -13368,6 +13439,16 @@
             "Weather: 16 mph wind"
           ]
         }
+      },
+      "td": {
+        "prob": 0.151,
+        "fair": 560,
+        "exp": 0.14,
+        "share": 0.113,
+        "reasons": [
+          "11% of team carries \u00b7 3 TDs in 12 games",
+          "Tough TD matchup: SEA allows 0.10 QB TDs a game (avg 0.20)"
+        ]
       }
     },
     {
@@ -14102,7 +14183,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.225,
+        "fair": 345,
+        "exp": 0.25,
+        "share": 0.159,
+        "reasons": [
+          "16% of team carries \u00b7 2 TDs in 11 games"
+        ]
+      }
     },
     {
       "id": "00-0033106",
@@ -14854,7 +14944,18 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.226,
+        "fair": 342,
+        "exp": 0.25,
+        "share": 0.112,
+        "reasons": [
+          "11% of team carries \u00b7 1 TDs in 12 games",
+          "Soft TD matchup: TEN allows 0.50 QB TDs a game (avg 0.20)",
+          "Team expected to score 32.0"
+        ]
+      }
     },
     {
       "id": "00-0036264",
@@ -15550,7 +15651,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.106,
+        "fair": 845,
+        "exp": 0.08,
+        "share": 0.037,
+        "reasons": [
+          "4% of team carries \u00b7 2 TDs in 12 games",
+          "Tough TD matchup: BUF allows 0.00 QB TDs a game (avg 0.20)"
+        ]
+      }
     },
     {
       "id": "00-0039163",
@@ -16364,6 +16475,16 @@
             "Weather: 16 mph wind, rain 94%"
           ]
         }
+      },
+      "td": {
+        "prob": 0.13,
+        "fair": 672,
+        "exp": 0.11,
+        "share": 0.125,
+        "reasons": [
+          "13% of team carries \u00b7 1 TDs in 11 games",
+          "Tough TD matchup: PIT allows 0.00 QB TDs a game (avg 0.20)"
+        ]
       }
     },
     {
@@ -16526,7 +16647,8 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": null
     },
     {
       "id": "00-0036971",
@@ -17308,7 +17430,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.151,
+        "fair": 561,
+        "exp": 0.14,
+        "share": 0.11,
+        "reasons": [
+          "11% of team carries \u00b7 2 TDs in 12 games",
+          "Tough TD matchup: PIT allows 0.00 QB TDs a game (avg 0.20)"
+        ]
+      }
     },
     {
       "id": "00-0033873",
@@ -17977,7 +18109,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.147,
+        "fair": 581,
+        "exp": 0.14,
+        "share": 0.094,
+        "reasons": [
+          "9% of team carries \u00b7 1 TDs in 12 games"
+        ]
+      }
     },
     {
       "id": "00-0026498",
@@ -18730,7 +18871,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.078,
+        "fair": 1176,
+        "exp": 0.05,
+        "share": 0.047,
+        "reasons": [
+          "5% of team carries \u00b7 0 TDs in 12 games"
+        ]
+      }
     },
     {
       "id": "00-0036355",
@@ -19435,7 +19585,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.228,
+        "fair": 338,
+        "exp": 0.25,
+        "share": 0.165,
+        "reasons": [
+          "16% of team carries \u00b7 2 TDs in 11 games"
+        ]
+      }
     },
     {
       "id": "00-0041562",
@@ -19558,7 +19717,16 @@
         "game_log": []
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.338,
+        "fair": 196,
+        "exp": 0.44,
+        "share": 0.222,
+        "reasons": [
+          "22% of team carries \u00b7 1 TDs in 3 games"
+        ]
+      }
     },
     {
       "id": "00-0040014",
@@ -19662,7 +19830,17 @@
         "game_log": []
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.206,
+        "fair": 386,
+        "exp": 0.22,
+        "share": 0.075,
+        "reasons": [
+          "7% of team carries \u00b7 1 TDs in 3 games",
+          "Tough TD matchup: DEN allows 0.10 QB TDs a game (avg 0.20)"
+        ]
+      }
     },
     {
       "id": "00-0029604",
@@ -20219,7 +20397,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.153,
+        "fair": 552,
+        "exp": 0.15,
+        "share": 0.114,
+        "reasons": [
+          "11% of team carries \u00b7 0 TDs in 3 games"
+        ]
+      }
     },
     {
       "id": "00-0038476",
@@ -20352,7 +20539,18 @@
         "game_log": []
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.143,
+        "fair": 597,
+        "exp": 0.13,
+        "share": 0.109,
+        "reasons": [
+          "11% of team carries \u00b7 0 TDs in 2 games",
+          "Tough TD matchup: BUF allows 0.00 QB TDs a game (avg 0.20)",
+          "Team expected to score 26.0"
+        ]
+      }
     },
     {
       "id": "00-0040743",
@@ -20918,7 +21116,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.225,
+        "fair": 343,
+        "exp": 0.25,
+        "share": 0.199,
+        "reasons": [
+          "20% of team carries \u00b7 2 TDs in 11 games"
+        ]
+      }
     },
     {
       "id": "00-0039923",
@@ -21410,7 +21617,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.125,
+        "fair": 697,
+        "exp": 0.11,
+        "share": 0.155,
+        "reasons": [
+          "16% of team carries \u00b7 0 TDs in 6 games",
+          "Tough TD matchup: SEA allows 0.10 QB TDs a game (avg 0.20)"
+        ]
+      }
     },
     {
       "id": "00-0030565",
@@ -22107,7 +22324,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.079,
+        "fair": 1168,
+        "exp": 0.05,
+        "share": 0.067,
+        "reasons": [
+          "7% of team carries \u00b7 0 TDs in 11 games",
+          "Tough TD matchup: DEN allows 0.10 QB TDs a game (avg 0.20)"
+        ]
+      }
     },
     {
       "id": "00-0039398",
@@ -22333,7 +22560,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.337,
+        "fair": 196,
+        "exp": 0.44,
+        "share": 0.246,
+        "reasons": [
+          "25% of team carries \u00b7 1 TDs in 3 games"
+        ]
+      }
     },
     {
       "id": "00-0034771",
@@ -22442,7 +22678,7 @@
           "Rush Yards": 5.5
         },
         "Underdog": {
-          "Pass Yards": 163.5,
+          "Pass Yards": 159.5,
           "Pass TDs": 0.5,
           "Rush Yards": 5.5,
           "Pass Attempts": 26.5
@@ -22644,6 +22880,10 @@
           [
             "2026-12-06T21:16+00:00",
             163.5
+          ],
+          [
+            "2026-12-06T23:45+00:00",
+            159.5
           ]
         ],
         "Underdog|Pass TDs": [
@@ -22677,7 +22917,8 @@
           ]
         ]
       },
-      "rallo": {}
+      "rallo": {},
+      "td": null
     },
     {
       "id": "00-0034869",
@@ -23532,6 +23773,16 @@
             "Weather: 16 mph wind"
           ]
         }
+      },
+      "td": {
+        "prob": 0.118,
+        "fair": 749,
+        "exp": 0.1,
+        "share": 0.067,
+        "reasons": [
+          "7% of team carries \u00b7 0 TDs in 7 games",
+          "Team expected to score 29.2"
+        ]
       }
     },
     {
@@ -24054,7 +24305,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.189,
+        "fair": 428,
+        "exp": 0.2,
+        "share": 0.124,
+        "reasons": [
+          "12% of team carries \u00b7 2 TDs in 11 games"
+        ]
+      }
     },
     {
       "id": "00-0034855",
@@ -24749,7 +25009,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.199,
+        "fair": 401,
+        "exp": 0.21,
+        "share": 0.117,
+        "reasons": [
+          "12% of team carries \u00b7 2 TDs in 9 games"
+        ]
+      }
     },
     {
       "id": "00-0040676",
@@ -25501,7 +25770,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.294,
+        "fair": 240,
+        "exp": 0.36,
+        "share": 0.16,
+        "reasons": [
+          "16% of team carries \u00b7 5 TDs in 12 games"
+        ]
+      }
     },
     {
       "id": "00-0039910",
@@ -25945,7 +26223,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.297,
+        "fair": 236,
+        "exp": 0.36,
+        "share": 0.212,
+        "reasons": [
+          "21% of team carries \u00b7 2 TDs in 9 games",
+          "Soft TD matchup: HOU allows 0.40 QB TDs a game (avg 0.20)"
+        ]
+      }
     },
     {
       "id": "00-0037263",
@@ -26723,7 +27011,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.409,
+        "fair": 145,
+        "exp": 0.57,
+        "share": 0.28,
+        "reasons": [
+          "28% of team touches \u00b7 4 TDs in 12 games"
+        ]
+      }
     },
     {
       "id": "00-0038542",
@@ -27475,7 +27772,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.455,
+        "fair": 120,
+        "exp": 0.68,
+        "share": 0.465,
+        "reasons": [
+          "47% of team touches \u00b7 8 TDs in 12 games",
+          "Tough TD matchup: CLE allows 0.70 RB TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0032764",
@@ -28228,7 +28535,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.54,
+        "fair": -117,
+        "exp": 0.89,
+        "share": 0.372,
+        "reasons": [
+          "37% of team touches \u00b7 12 TDs in 12 games",
+          "Tough TD matchup: TB allows 0.70 RB TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0037248",
@@ -28962,7 +29279,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.597,
+        "fair": -148,
+        "exp": 1.07,
+        "share": 0.436,
+        "reasons": [
+          "44% of team touches \u00b7 11 TDs in 11 games",
+          "Team expected to score 27.5"
+        ]
+      }
     },
     {
       "id": "00-0036555",
@@ -29640,7 +29967,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.554,
+        "fair": -124,
+        "exp": 0.93,
+        "share": 0.488,
+        "reasons": [
+          "49% of team touches \u00b7 14 TDs in 11 games",
+          "Tough TD matchup: MIN allows 0.60 RB TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0036275",
@@ -30374,7 +30711,18 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.622,
+        "fair": -165,
+        "exp": 1.16,
+        "share": 0.321,
+        "reasons": [
+          "32% of team touches \u00b7 12 TDs in 12 games",
+          "Soft TD matchup: MIA allows 1.10 RB TDs a game (avg 0.90)",
+          "Team expected to score 29.5"
+        ]
+      }
     },
     {
       "id": "00-0038597",
@@ -31126,7 +31474,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.315,
+        "fair": 218,
+        "exp": 0.39,
+        "share": 0.28,
+        "reasons": [
+          "28% of team touches \u00b7 3 TDs in 12 games",
+          "Tough TD matchup: KC allows 0.60 RB TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0040784",
@@ -31775,7 +32133,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.477,
+        "fair": 109,
+        "exp": 0.73,
+        "share": 0.306,
+        "reasons": [
+          "31% of team touches \u00b7 4 TDs in 10 games",
+          "Soft TD matchup: ATL allows 1.30 RB TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0036997",
@@ -32646,6 +33014,15 @@
             "Weather: 16 mph wind"
           ]
         }
+      },
+      "td": {
+        "prob": 0.534,
+        "fair": -115,
+        "exp": 0.88,
+        "share": 0.39,
+        "reasons": [
+          "39% of team touches \u00b7 15 TDs in 12 games"
+        ]
       }
     },
     {
@@ -32826,7 +33203,17 @@
         "game_log": []
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.588,
+        "fair": -143,
+        "exp": 1.04,
+        "share": 0.365,
+        "reasons": [
+          "36% of team touches \u00b7 6 TDs in 6 games",
+          "Soft TD matchup: MIA allows 1.10 RB TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0039139",
@@ -33578,7 +33965,18 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.7,
+        "fair": -233,
+        "exp": 1.83,
+        "share": 0.464,
+        "reasons": [
+          "46% of team touches \u00b7 19 TDs in 12 games",
+          "Soft TD matchup: TEN allows 1.10 RB TDs a game (avg 0.90)",
+          "Team expected to score 32.0"
+        ]
+      }
     },
     {
       "id": "00-0035700",
@@ -34122,7 +34520,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.587,
+        "fair": -142,
+        "exp": 1.04,
+        "share": 0.409,
+        "reasons": [
+          "41% of team touches \u00b7 3 TDs in 3 games"
+        ]
+      }
     },
     {
       "id": "00-0035685",
@@ -34915,6 +35322,15 @@
             "Weather: 16 mph wind, rain 94%"
           ]
         }
+      },
+      "td": {
+        "prob": 0.385,
+        "fair": 160,
+        "exp": 0.53,
+        "share": 0.309,
+        "reasons": [
+          "31% of team touches \u00b7 3 TDs in 6 games"
+        ]
       }
     },
     {
@@ -35668,7 +36084,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.504,
+        "fair": -102,
+        "exp": 0.8,
+        "share": 0.382,
+        "reasons": [
+          "38% of team touches \u00b7 10 TDs in 12 games"
+        ]
+      }
     },
     {
       "id": "00-0040719",
@@ -36347,7 +36772,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.482,
+        "fair": 107,
+        "exp": 0.74,
+        "share": 0.33,
+        "reasons": [
+          "33% of team touches \u00b7 8 TDs in 10 games"
+        ]
+      }
     },
     {
       "id": "00-0038134",
@@ -37043,7 +37477,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.602,
+        "fair": -152,
+        "exp": 1.09,
+        "share": 0.437,
+        "reasons": [
+          "44% of team touches \u00b7 12 TDs in 9 games",
+          "Tough TD matchup: CIN allows 0.70 RB TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0039738",
@@ -37796,7 +38240,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.41,
+        "fair": 144,
+        "exp": 0.58,
+        "share": 0.355,
+        "reasons": [
+          "35% of team touches \u00b7 4 TDs in 6 games",
+          "Tough TD matchup: SF allows 0.40 RB TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0040666",
@@ -38324,7 +38778,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.531,
+        "fair": -113,
+        "exp": 0.87,
+        "share": 0.358,
+        "reasons": [
+          "36% of team touches \u00b7 5 TDs in 10 games",
+          "Soft TD matchup: LV allows 1.20 RB TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0040122",
@@ -39077,7 +39541,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.488,
+        "fair": 105,
+        "exp": 0.75,
+        "share": 0.298,
+        "reasons": [
+          "30% of team touches \u00b7 5 TDs in 12 games",
+          "Soft TD matchup: LAC allows 1.40 RB TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0040198",
@@ -39782,7 +40256,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.519,
+        "fair": -108,
+        "exp": 0.84,
+        "share": 0.409,
+        "reasons": [
+          "41% of team touches \u00b7 4 TDs in 9 games"
+        ]
+      }
     },
     {
       "id": "00-0037525",
@@ -40412,7 +40895,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.469,
+        "fair": 113,
+        "exp": 0.71,
+        "share": 0.28,
+        "reasons": [
+          "28% of team touches \u00b7 2 TDs in 6 games",
+          "Soft TD matchup: CAR allows 1.70 RB TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0036875",
@@ -41072,7 +41565,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.522,
+        "fair": -109,
+        "exp": 0.84,
+        "share": 0.298,
+        "reasons": [
+          "30% of team touches \u00b7 8 TDs in 11 games",
+          "Team expected to score 26.0"
+        ]
+      }
     },
     {
       "id": "00-0036973",
@@ -41739,7 +42242,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.336,
+        "fair": 198,
+        "exp": 0.43,
+        "share": 0.274,
+        "reasons": [
+          "27% of team touches \u00b7 0 TDs in 6 games",
+          "Soft TD matchup: CAR allows 1.70 RB TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0040715",
@@ -42183,7 +42696,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.372,
+        "fair": 168,
+        "exp": 0.5,
+        "share": 0.329,
+        "reasons": [
+          "33% of team touches \u00b7 4 TDs in 9 games"
+        ]
+      }
     },
     {
       "id": "00-0038120",
@@ -42813,7 +43335,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.392,
+        "fair": 155,
+        "exp": 0.54,
+        "share": 0.345,
+        "reasons": [
+          "34% of team touches \u00b7 2 TDs in 7 games"
+        ]
+      }
     },
     {
       "id": "00-0034844",
@@ -43492,7 +44023,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.556,
+        "fair": -125,
+        "exp": 0.94,
+        "share": 0.373,
+        "reasons": [
+          "37% of team touches \u00b7 2 TDs in 4 games"
+        ]
+      }
     },
     {
       "id": "00-0037228",
@@ -44338,6 +44878,15 @@
             "Weather: 16 mph wind, rain 94%"
           ]
         }
+      },
+      "td": {
+        "prob": 0.357,
+        "fair": 180,
+        "exp": 0.47,
+        "share": 0.354,
+        "reasons": [
+          "35% of team touches \u00b7 3 TDs in 11 games"
+        ]
       }
     },
     {
@@ -45062,6 +45611,17 @@
             "Weather: 16 mph wind"
           ]
         }
+      },
+      "td": {
+        "prob": 0.509,
+        "fair": -104,
+        "exp": 0.81,
+        "share": 0.337,
+        "reasons": [
+          "34% of team touches \u00b7 0 TDs in 4 games",
+          "Soft TD matchup: DAL allows 1.30 RB TDs a game (avg 0.90)",
+          "Team expected to score 29.2"
+        ]
       }
     },
     {
@@ -45827,7 +46387,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.498,
+        "fair": 101,
+        "exp": 0.78,
+        "share": 0.341,
+        "reasons": [
+          "34% of team touches \u00b7 16 TDs in 12 games",
+          "Tough TD matchup: LA allows 0.30 RB TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0039361",
@@ -46383,7 +46953,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.614,
+        "fair": -159,
+        "exp": 1.13,
+        "share": 0.434,
+        "reasons": [
+          "43% of team touches \u00b7 12 TDs in 12 games"
+        ]
+      }
     },
     {
       "id": "00-0035261",
@@ -47135,7 +47714,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.555,
+        "fair": -125,
+        "exp": 0.94,
+        "share": 0.45,
+        "reasons": [
+          "45% of team touches \u00b7 7 TDs in 12 games"
+        ]
+      }
     },
     {
       "id": "00-0040242",
@@ -47821,7 +48409,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.461,
+        "fair": 117,
+        "exp": 0.69,
+        "share": 0.285,
+        "reasons": [
+          "28% of team touches \u00b7 6 TDs in 8 games"
+        ]
+      }
     },
     {
       "id": "00-0041368",
@@ -47947,7 +48544,17 @@
         "game_log": []
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.172,
+        "fair": 483,
+        "exp": 0.17,
+        "share": 0.079,
+        "reasons": [
+          "8% of team touches \u00b7 0 TDs in 3 games",
+          "Soft TD matchup: PHI allows 1.20 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0041070",
@@ -48076,7 +48683,8 @@
         "game_log": []
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": null
     },
     {
       "id": "00-0036646",
@@ -48536,7 +49144,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.185,
+        "fair": 440,
+        "exp": 0.19,
+        "share": 0.059,
+        "reasons": [
+          "6% of team touches \u00b7 1 TDs in 7 games",
+          "Soft TD matchup: PHI allows 1.20 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0037238",
@@ -49148,7 +49766,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.189,
+        "fair": 430,
+        "exp": 0.2,
+        "share": 0.133,
+        "reasons": [
+          "13% of team touches \u00b7 2 TDs in 12 games"
+        ]
+      }
     },
     {
       "id": "00-0037741",
@@ -49807,7 +50434,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.147,
+        "fair": 582,
+        "exp": 0.14,
+        "share": 0.064,
+        "reasons": [
+          "6% of team touches \u00b7 2 TDs in 10 games"
+        ]
+      }
     },
     {
       "id": "00-0035208",
@@ -50456,7 +51092,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.073,
+        "fair": 1265,
+        "exp": 0.04,
+        "share": 0.041,
+        "reasons": [
+          "4% of team touches \u00b7 0 TDs in 7 games"
+        ]
+      }
     },
     {
       "id": "00-0040870",
@@ -50617,7 +51262,16 @@
         "game_log": []
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.118,
+        "fair": 749,
+        "exp": 0.1,
+        "share": 0.068,
+        "reasons": [
+          "7% of team touches \u00b7 0 TDs in 6 games"
+        ]
+      }
     },
     {
       "id": "00-0036550",
@@ -51258,7 +51912,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.158,
+        "fair": 533,
+        "exp": 0.15,
+        "share": 0.056,
+        "reasons": [
+          "6% of team touches \u00b7 2 TDs in 11 games"
+        ]
+      }
     },
     {
       "id": "00-0039064",
@@ -51992,7 +52655,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.305,
+        "fair": 228,
+        "exp": 0.38,
+        "share": 0.144,
+        "reasons": [
+          "14% of team touches \u00b7 3 TDs in 9 games"
+        ]
+      }
     },
     {
       "id": "00-0034827",
@@ -52688,7 +53360,18 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.371,
+        "fair": 169,
+        "exp": 0.5,
+        "share": 0.099,
+        "reasons": [
+          "10% of team touches \u00b7 4 TDs in 8 games",
+          "Soft TD matchup: NE allows 1.40 WR TDs a game (avg 0.90)",
+          "Team expected to score 27.5"
+        ]
+      }
     },
     {
       "id": "00-0039901",
@@ -53282,7 +53965,18 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.219,
+        "fair": 357,
+        "exp": 0.24,
+        "share": 0.046,
+        "reasons": [
+          "5% of team touches \u00b7 3 TDs in 11 games",
+          "Soft TD matchup: NE allows 1.40 WR TDs a game (avg 0.90)",
+          "Team expected to score 27.5"
+        ]
+      }
     },
     {
       "id": "00-0037261",
@@ -53988,7 +54682,18 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.208,
+        "fair": 381,
+        "exp": 0.22,
+        "share": 0.086,
+        "reasons": [
+          "9% of team touches \u00b7 1 TDs in 11 games",
+          "Soft TD matchup: NE allows 1.40 WR TDs a game (avg 0.90)",
+          "Team expected to score 27.5"
+        ]
+      }
     },
     {
       "id": "00-0039491",
@@ -54535,7 +55240,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.207,
+        "fair": 382,
+        "exp": 0.22,
+        "share": 0.095,
+        "reasons": [
+          "10% of team touches \u00b7 4 TDs in 10 games",
+          "Tough TD matchup: MIN allows 0.50 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0037614",
@@ -55128,7 +55843,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.093,
+        "fair": 980,
+        "exp": 0.07,
+        "share": 0.033,
+        "reasons": [
+          "3% of team touches \u00b7 1 TDs in 10 games",
+          "Tough TD matchup: MIN allows 0.50 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0040124",
@@ -55862,7 +56587,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.215,
+        "fair": 366,
+        "exp": 0.23,
+        "share": 0.118,
+        "reasons": [
+          "12% of team touches \u00b7 4 TDs in 11 games",
+          "Tough TD matchup: MIN allows 0.50 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0032464",
@@ -56568,7 +57303,18 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.148,
+        "fair": 575,
+        "exp": 0.14,
+        "share": 0.067,
+        "reasons": [
+          "7% of team touches \u00b7 1 TDs in 12 games",
+          "Tough TD matchup: MIA allows 0.70 WR TDs a game (avg 0.90)",
+          "Team expected to score 29.5"
+        ]
+      }
     },
     {
       "id": "00-0040735",
@@ -57263,7 +58009,18 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.264,
+        "fair": 279,
+        "exp": 0.31,
+        "share": 0.107,
+        "reasons": [
+          "11% of team touches \u00b7 4 TDs in 12 games",
+          "Tough TD matchup: MIA allows 0.70 WR TDs a game (avg 0.90)",
+          "Team expected to score 29.5"
+        ]
+      }
     },
     {
       "id": "00-0039919",
@@ -57885,7 +58642,18 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.268,
+        "fair": 273,
+        "exp": 0.32,
+        "share": 0.088,
+        "reasons": [
+          "9% of team touches \u00b7 5 TDs in 12 games",
+          "Tough TD matchup: MIA allows 0.70 WR TDs a game (avg 0.90)",
+          "Team expected to score 29.5"
+        ]
+      }
     },
     {
       "id": "00-0038619",
@@ -58429,7 +59197,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.091,
+        "fair": 1000,
+        "exp": 0.06,
+        "share": 0.049,
+        "reasons": [
+          "5% of team touches \u00b7 0 TDs in 4 games",
+          "Tough TD matchup: KC allows 0.20 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0036900",
@@ -59153,7 +59931,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.309,
+        "fair": 224,
+        "exp": 0.38,
+        "share": 0.186,
+        "reasons": [
+          "19% of team touches \u00b7 7 TDs in 11 games",
+          "Tough TD matchup: KC allows 0.20 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0036410",
@@ -59812,7 +60600,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.262,
+        "fair": 282,
+        "exp": 0.31,
+        "share": 0.11,
+        "reasons": [
+          "11% of team touches \u00b7 7 TDs in 10 games",
+          "Tough TD matchup: KC allows 0.20 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0041037",
@@ -60067,7 +60865,16 @@
         "game_log": []
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.226,
+        "fair": 343,
+        "exp": 0.25,
+        "share": 0.086,
+        "reasons": [
+          "9% of team touches \u00b7 3 TDs in 11 games"
+        ]
+      }
     },
     {
       "id": "00-0036407",
@@ -60800,7 +61607,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.172,
+        "fair": 482,
+        "exp": 0.17,
+        "share": 0.058,
+        "reasons": [
+          "6% of team touches \u00b7 2 TDs in 11 games"
+        ]
+      }
     },
     {
       "id": "00-0041547",
@@ -61074,7 +61890,16 @@
         "game_log": []
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.245,
+        "fair": 309,
+        "exp": 0.28,
+        "share": 0.109,
+        "reasons": [
+          "11% of team touches \u00b7 3 TDs in 11 games"
+        ]
+      }
     },
     {
       "id": "00-0036358",
@@ -61791,6 +62616,16 @@
             "Weather: 16 mph wind"
           ]
         }
+      },
+      "td": {
+        "prob": 0.287,
+        "fair": 248,
+        "exp": 0.35,
+        "share": 0.162,
+        "reasons": [
+          "16% of team touches \u00b7 9 TDs in 12 games",
+          "Tough TD matchup: SEA allows 0.50 WR TDs a game (avg 0.90)"
+        ]
       }
     },
     {
@@ -62605,6 +63440,16 @@
             "Weather: 16 mph wind"
           ]
         }
+      },
+      "td": {
+        "prob": 0.231,
+        "fair": 333,
+        "exp": 0.26,
+        "share": 0.126,
+        "reasons": [
+          "13% of team touches \u00b7 6 TDs in 11 games",
+          "Tough TD matchup: SEA allows 0.50 WR TDs a game (avg 0.90)"
+        ]
       }
     },
     {
@@ -63375,6 +64220,16 @@
             "Weather: 16 mph wind"
           ]
         }
+      },
+      "td": {
+        "prob": 0.141,
+        "fair": 611,
+        "exp": 0.13,
+        "share": 0.06,
+        "reasons": [
+          "6% of team touches \u00b7 3 TDs in 11 games",
+          "Tough TD matchup: SEA allows 0.50 WR TDs a game (avg 0.90)"
+        ]
       }
     },
     {
@@ -64109,7 +64964,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.178,
+        "fair": 463,
+        "exp": 0.18,
+        "share": 0.081,
+        "reasons": [
+          "8% of team touches \u00b7 2 TDs in 11 games",
+          "Tough TD matchup: MIA allows 0.70 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0036613",
@@ -64815,7 +65680,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.205,
+        "fair": 387,
+        "exp": 0.22,
+        "share": 0.104,
+        "reasons": [
+          "10% of team touches \u00b7 2 TDs in 10 games",
+          "Tough TD matchup: MIA allows 0.70 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0040134",
@@ -65361,7 +66236,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.197,
+        "fair": 407,
+        "exp": 0.21,
+        "share": 0.061,
+        "reasons": [
+          "6% of team touches \u00b7 2 TDs in 7 games",
+          "Tough TD matchup: MIA allows 0.70 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0036963",
@@ -66113,7 +66998,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.416,
+        "fair": 141,
+        "exp": 0.59,
+        "share": 0.122,
+        "reasons": [
+          "12% of team touches \u00b7 8 TDs in 12 games",
+          "Team expected to score 32.0"
+        ]
+      }
     },
     {
       "id": "00-0040669",
@@ -66762,7 +67657,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.166,
+        "fair": 501,
+        "exp": 0.16,
+        "share": 0.037,
+        "reasons": [
+          "4% of team touches \u00b7 2 TDs in 11 games",
+          "Team expected to score 32.0"
+        ]
+      }
     },
     {
       "id": "00-0037240",
@@ -67514,7 +68419,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.329,
+        "fair": 204,
+        "exp": 0.42,
+        "share": 0.081,
+        "reasons": [
+          "8% of team touches \u00b7 6 TDs in 12 games",
+          "Team expected to score 32.0"
+        ]
+      }
     },
     {
       "id": "00-0038124",
@@ -68070,7 +68985,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.393,
+        "fair": 154,
+        "exp": 0.54,
+        "share": 0.114,
+        "reasons": [
+          "11% of team touches \u00b7 9 TDs in 12 games"
+        ]
+      }
     },
     {
       "id": "00-0040667",
@@ -68738,7 +69662,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.358,
+        "fair": 179,
+        "exp": 0.47,
+        "share": 0.151,
+        "reasons": [
+          "15% of team touches \u00b7 6 TDs in 12 games"
+        ]
+      }
     },
     {
       "id": "00-0040009",
@@ -69255,7 +70188,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.175,
+        "fair": 470,
+        "exp": 0.18,
+        "share": 0.072,
+        "reasons": [
+          "7% of team touches \u00b7 1 TDs in 7 games"
+        ]
+      }
     },
     {
       "id": "00-0039849",
@@ -69819,6 +70761,16 @@
             "Weather: 16 mph wind, rain 94%"
           ]
         }
+      },
+      "td": {
+        "prob": 0.144,
+        "fair": 595,
+        "exp": 0.13,
+        "share": 0.048,
+        "reasons": [
+          "5% of team touches \u00b7 1 TDs in 2 games",
+          "Tough TD matchup: PIT allows 0.50 WR TDs a game (avg 0.90)"
+        ]
       }
     },
     {
@@ -70017,7 +70969,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Receiving Yards": 57.5,
+          "Receiving Yards": 56.5,
           "Fantasy Score": 12.0
         },
         "Underdog": {
@@ -70478,6 +71430,10 @@
           [
             "2026-12-06T23:34+00:00",
             57.5
+          ],
+          [
+            "2026-12-06T23:45+00:00",
+            56.5
           ]
         ],
         "PrizePicks|Fantasy Score": [
@@ -70519,11 +71475,11 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 58.9,
-          "prob": 0.462,
+          "proj": 58.7,
+          "prob": 0.468,
           "lean": "under",
-          "conf": 0.538,
-          "edge": 1.4,
+          "conf": 0.532,
+          "edge": 2.2,
           "reasons": [
             "Weather: 16 mph wind, rain 94%"
           ]
@@ -70548,6 +71504,16 @@
             "Weather: 16 mph wind, rain 94%"
           ]
         }
+      },
+      "td": {
+        "prob": 0.232,
+        "fair": 331,
+        "exp": 0.26,
+        "share": 0.111,
+        "reasons": [
+          "11% of team touches \u00b7 6 TDs in 9 games",
+          "Tough TD matchup: PIT allows 0.50 WR TDs a game (avg 0.90)"
+        ]
       }
     },
     {
@@ -71333,6 +72299,16 @@
             "Weather: 16 mph wind, rain 94%"
           ]
         }
+      },
+      "td": {
+        "prob": 0.162,
+        "fair": 517,
+        "exp": 0.16,
+        "share": 0.084,
+        "reasons": [
+          "8% of team touches \u00b7 3 TDs in 10 games",
+          "Tough TD matchup: PIT allows 0.50 WR TDs a game (avg 0.90)"
+        ]
       }
     },
     {
@@ -71861,7 +72837,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.066,
+        "fair": 1425,
+        "exp": 0.03,
+        "share": 0.024,
+        "reasons": [
+          "2% of team touches \u00b7 0 TDs in 7 games",
+          "Soft TD matchup: PHI allows 1.20 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0041132",
@@ -72098,7 +73084,17 @@
         "game_log": []
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.081,
+        "fair": 1135,
+        "exp": 0.05,
+        "share": 0.032,
+        "reasons": [
+          "3% of team touches \u00b7 0 TDs in 3 games",
+          "Soft TD matchup: PHI allows 1.20 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0032951",
@@ -72543,7 +73539,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.116,
+        "fair": 763,
+        "exp": 0.1,
+        "share": 0.037,
+        "reasons": [
+          "4% of team touches \u00b7 1 TDs in 12 games",
+          "Soft TD matchup: PHI allows 1.20 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0039893",
@@ -73212,7 +74218,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.146,
+        "fair": 586,
+        "exp": 0.14,
+        "share": 0.042,
+        "reasons": [
+          "4% of team touches \u00b7 3 TDs in 11 games",
+          "Tough TD matchup: PIT allows 0.50 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0034960",
@@ -73966,7 +74982,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.184,
+        "fair": 444,
+        "exp": 0.19,
+        "share": 0.118,
+        "reasons": [
+          "12% of team touches \u00b7 2 TDs in 12 games",
+          "Tough TD matchup: PIT allows 0.50 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0038606",
@@ -74673,7 +75699,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.279,
+        "fair": 258,
+        "exp": 0.33,
+        "share": 0.129,
+        "reasons": [
+          "13% of team touches \u00b7 6 TDs in 10 games",
+          "Tough TD matchup: PIT allows 0.50 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0038997",
@@ -75417,7 +76453,8 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": null
     },
     {
       "id": "00-0039067",
@@ -75861,7 +76898,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.21,
+        "fair": 376,
+        "exp": 0.23,
+        "share": 0.089,
+        "reasons": [
+          "9% of team touches \u00b7 2 TDs in 9 games"
+        ]
+      }
     },
     {
       "id": "00-0039894",
@@ -76530,7 +77576,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.173,
+        "fair": 478,
+        "exp": 0.17,
+        "share": 0.064,
+        "reasons": [
+          "6% of team touches \u00b7 2 TDs in 12 games"
+        ]
+      }
     },
     {
       "id": "00-0041399",
@@ -76615,7 +77670,8 @@
         "game_log": []
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": null
     },
     {
       "id": "00-0040590",
@@ -77153,7 +78209,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.132,
+        "fair": 656,
+        "exp": 0.12,
+        "share": 0.047,
+        "reasons": [
+          "5% of team touches \u00b7 1 TDs in 9 games",
+          "Soft TD matchup: SF allows 1.10 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0038359",
@@ -77764,7 +78830,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.048,
+        "fair": 1992,
+        "exp": 0.01,
+        "share": 0.007,
+        "reasons": [
+          "1% of team touches \u00b7 0 TDs in 2 games",
+          "Soft TD matchup: SF allows 1.10 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0039915",
@@ -78431,7 +79507,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.357,
+        "fair": 180,
+        "exp": 0.47,
+        "share": 0.102,
+        "reasons": [
+          "10% of team touches \u00b7 3 TDs in 7 games",
+          "Soft TD matchup: LV allows 1.20 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0038544",
@@ -79052,7 +80138,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.157,
+        "fair": 537,
+        "exp": 0.15,
+        "share": 0.056,
+        "reasons": [
+          "6% of team touches \u00b7 1 TDs in 11 games",
+          "Soft TD matchup: LV allows 1.20 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0040727",
@@ -79757,7 +80853,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.125,
+        "fair": 697,
+        "exp": 0.11,
+        "share": 0.076,
+        "reasons": [
+          "8% of team touches \u00b7 0 TDs in 11 games",
+          "Soft TD matchup: LV allows 1.20 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0040729",
@@ -80312,7 +81418,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.289,
+        "fair": 246,
+        "exp": 0.35,
+        "share": 0.069,
+        "reasons": [
+          "7% of team touches \u00b7 2 TDs in 5 games",
+          "Soft TD matchup: LAC allows 1.30 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0037291",
@@ -81008,7 +82124,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.17,
+        "fair": 487,
+        "exp": 0.17,
+        "share": 0.067,
+        "reasons": [
+          "7% of team touches \u00b7 1 TDs in 9 games",
+          "Soft TD matchup: LAC allows 1.30 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0038563",
@@ -81761,7 +82887,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.273,
+        "fair": 266,
+        "exp": 0.33,
+        "share": 0.082,
+        "reasons": [
+          "8% of team touches \u00b7 4 TDs in 12 games",
+          "Soft TD matchup: LAC allows 1.30 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0041523",
@@ -81960,7 +83096,17 @@
         "game_log": []
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.26,
+        "fair": 285,
+        "exp": 0.3,
+        "share": 0.125,
+        "reasons": [
+          "12% of team touches \u00b7 2 TDs in 8 games",
+          "Tough TD matchup: DEN allows 0.60 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0041525",
@@ -82197,7 +83343,17 @@
         "game_log": []
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.1,
+        "fair": 901,
+        "exp": 0.08,
+        "share": 0.063,
+        "reasons": [
+          "6% of team touches \u00b7 0 TDs in 10 games",
+          "Tough TD matchup: DEN allows 0.60 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0041529",
@@ -82424,7 +83580,17 @@
         "game_log": []
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.181,
+        "fair": 452,
+        "exp": 0.19,
+        "share": 0.059,
+        "reasons": [
+          "6% of team touches \u00b7 2 TDs in 10 games",
+          "Tough TD matchup: DEN allows 0.60 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0038994",
@@ -82998,7 +84164,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.214,
+        "fair": 367,
+        "exp": 0.23,
+        "share": 0.103,
+        "reasons": [
+          "10% of team touches \u00b7 1 TDs in 7 games",
+          "Tough TD matchup: CAR allows 0.70 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0036322",
@@ -83713,7 +84889,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.339,
+        "fair": 195,
+        "exp": 0.44,
+        "share": 0.172,
+        "reasons": [
+          "17% of team touches \u00b7 4 TDs in 9 games",
+          "Tough TD matchup: CAR allows 0.70 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0040154",
@@ -84231,7 +85417,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.108,
+        "fair": 829,
+        "exp": 0.09,
+        "share": 0.064,
+        "reasons": [
+          "6% of team touches \u00b7 0 TDs in 6 games",
+          "Tough TD matchup: CAR allows 0.70 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0038621",
@@ -84947,7 +86143,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.26,
+        "fair": 285,
+        "exp": 0.3,
+        "share": 0.077,
+        "reasons": [
+          "8% of team touches \u00b7 4 TDs in 11 games",
+          "Team expected to score 26.0"
+        ]
+      }
     },
     {
       "id": "00-0033555",
@@ -85531,7 +86737,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.26,
+        "fair": 285,
+        "exp": 0.3,
+        "share": 0.083,
+        "reasons": [
+          "8% of team touches \u00b7 2 TDs in 7 games",
+          "Team expected to score 26.0"
+        ]
+      }
     },
     {
       "id": "00-0037239",
@@ -86265,7 +87481,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.198,
+        "fair": 404,
+        "exp": 0.21,
+        "share": 0.139,
+        "reasons": [
+          "14% of team touches \u00b7 2 TDs in 12 games",
+          "Tough TD matchup: CAR allows 0.70 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0039424",
@@ -86803,7 +88029,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.22,
+        "fair": 355,
+        "exp": 0.24,
+        "share": 0.079,
+        "reasons": [
+          "8% of team touches \u00b7 5 TDs in 12 games",
+          "Tough TD matchup: CAR allows 0.70 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0041029",
@@ -86954,7 +88190,17 @@
         "game_log": []
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.129,
+        "fair": 673,
+        "exp": 0.11,
+        "share": 0.09,
+        "reasons": [
+          "9% of team touches \u00b7 0 TDs in 4 games",
+          "Tough TD matchup: CAR allows 0.70 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0036309",
@@ -87662,7 +88908,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.082,
+        "fair": 1122,
+        "exp": 0.05,
+        "share": 0.064,
+        "reasons": [
+          "6% of team touches \u00b7 0 TDs in 12 games",
+          "Tough TD matchup: SEA allows 0.50 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0041042",
@@ -87948,7 +89204,17 @@
         "game_log": []
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.13,
+        "fair": 672,
+        "exp": 0.11,
+        "share": 0.081,
+        "reasons": [
+          "8% of team touches \u00b7 2 TDs in 12 games",
+          "Tough TD matchup: SEA allows 0.50 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0039337",
@@ -88348,7 +89614,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.173,
+        "fair": 479,
+        "exp": 0.17,
+        "share": 0.123,
+        "reasons": [
+          "12% of team touches \u00b7 3 TDs in 12 games",
+          "Tough TD matchup: SEA allows 0.50 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0039890",
@@ -88997,7 +90273,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.186,
+        "fair": 439,
+        "exp": 0.19,
+        "share": 0.093,
+        "reasons": [
+          "9% of team touches \u00b7 2 TDs in 8 games",
+          "Tough TD matchup: DEN allows 0.60 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0037740",
@@ -89451,7 +90737,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.208,
+        "fair": 381,
+        "exp": 0.22,
+        "share": 0.122,
+        "reasons": [
+          "12% of team touches \u00b7 3 TDs in 11 games",
+          "Tough TD matchup: DEN allows 0.60 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0040024",
@@ -89888,7 +91184,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.297,
+        "fair": 237,
+        "exp": 0.36,
+        "share": 0.073,
+        "reasons": [
+          "7% of team touches \u00b7 4 TDs in 9 games",
+          "Soft TD matchup: ARI allows 1.10 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0036912",
@@ -90538,7 +91844,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.441,
+        "fair": 127,
+        "exp": 0.64,
+        "share": 0.199,
+        "reasons": [
+          "20% of team touches \u00b7 4 TDs in 6 games",
+          "Soft TD matchup: ARI allows 1.10 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0040867",
@@ -90805,7 +92121,17 @@
         "game_log": []
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.237,
+        "fair": 323,
+        "exp": 0.27,
+        "share": 0.105,
+        "reasons": [
+          "11% of team touches \u00b7 2 TDs in 11 games",
+          "Soft TD matchup: ARI allows 1.10 WR TDs a game (avg 0.90)"
+        ]
+      }
     },
     {
       "id": "00-0035640",
@@ -91560,6 +92886,15 @@
             "Weather: 16 mph wind, rain 94%"
           ]
         }
+      },
+      "td": {
+        "prob": 0.197,
+        "fair": 408,
+        "exp": 0.21,
+        "share": 0.094,
+        "reasons": [
+          "9% of team touches \u00b7 3 TDs in 11 games"
+        ]
       }
     },
     {
@@ -91878,6 +93213,15 @@
             "Weather: 16 mph wind, rain 94%"
           ]
         }
+      },
+      "td": {
+        "prob": 0.147,
+        "fair": 580,
+        "exp": 0.14,
+        "share": 0.09,
+        "reasons": [
+          "9% of team touches \u00b7 1 TDs in 9 games"
+        ]
       }
     },
     {
@@ -92475,7 +93819,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.091,
+        "fair": 996,
+        "exp": 0.07,
+        "share": 0.057,
+        "reasons": [
+          "6% of team touches \u00b7 0 TDs in 4 games"
+        ]
+      }
     },
     {
       "id": "00-0033908",
@@ -93275,6 +94628,17 @@
             "Weather: 16 mph wind"
           ]
         }
+      },
+      "td": {
+        "prob": 0.298,
+        "fair": 235,
+        "exp": 0.37,
+        "share": 0.049,
+        "reasons": [
+          "5% of team touches \u00b7 4 TDs in 11 games",
+          "Soft TD matchup: DAL allows 1.40 WR TDs a game (avg 0.90)",
+          "Team expected to score 29.2"
+        ]
       }
     },
     {
@@ -94113,6 +95477,17 @@
             "Weather: 16 mph wind"
           ]
         }
+      },
+      "td": {
+        "prob": 0.596,
+        "fair": -147,
+        "exp": 1.07,
+        "share": 0.162,
+        "reasons": [
+          "16% of team touches \u00b7 11 TDs in 11 games",
+          "Soft TD matchup: DAL allows 1.40 WR TDs a game (avg 0.90)",
+          "Team expected to score 29.2"
+        ]
       }
     },
     {
@@ -94940,6 +96315,17 @@
             "Weather: 16 mph wind"
           ]
         }
+      },
+      "td": {
+        "prob": 0.212,
+        "fair": 372,
+        "exp": 0.23,
+        "share": 0.067,
+        "reasons": [
+          "7% of team touches \u00b7 1 TDs in 8 games",
+          "Soft TD matchup: DAL allows 1.40 WR TDs a game (avg 0.90)",
+          "Team expected to score 29.2"
+        ]
       }
     },
     {
@@ -95581,7 +96967,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.304,
+        "fair": 229,
+        "exp": 0.38,
+        "share": 0.126,
+        "reasons": [
+          "13% of team touches \u00b7 5 TDs in 8 games"
+        ]
+      }
     },
     {
       "id": "00-0030279",
@@ -96346,7 +97741,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.185,
+        "fair": 440,
+        "exp": 0.19,
+        "share": 0.079,
+        "reasons": [
+          "8% of team touches \u00b7 1 TDs in 4 games"
+        ]
+      }
     },
     {
       "id": "00-0031408",
@@ -96802,7 +98206,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.25,
+        "fair": 300,
+        "exp": 0.29,
+        "share": 0.107,
+        "reasons": [
+          "11% of team touches \u00b7 3 TDs in 8 games"
+        ]
+      }
     },
     {
       "id": "00-0033921",
@@ -97319,7 +98732,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.102,
+        "fair": 877,
+        "exp": 0.08,
+        "share": 0.064,
+        "reasons": [
+          "6% of team touches \u00b7 0 TDs in 12 games"
+        ]
+      }
     },
     {
       "id": "00-0040129",
@@ -98033,7 +99455,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.286,
+        "fair": 250,
+        "exp": 0.35,
+        "share": 0.12,
+        "reasons": [
+          "12% of team touches \u00b7 4 TDs in 10 games"
+        ]
+      }
     },
     {
       "id": "00-0041048",
@@ -98278,7 +99709,16 @@
         "game_log": []
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.191,
+        "fair": 424,
+        "exp": 0.2,
+        "share": 0.052,
+        "reasons": [
+          "5% of team touches \u00b7 3 TDs in 11 games"
+        ]
+      }
     },
     {
       "id": "00-0034837",
@@ -98675,7 +100115,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.161,
+        "fair": 523,
+        "exp": 0.16,
+        "share": 0.05,
+        "reasons": [
+          "5% of team touches \u00b7 1 TDs in 6 games"
+        ]
+      }
     },
     {
       "id": "00-0041438",
@@ -98911,7 +100360,16 @@
         "game_log": []
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.279,
+        "fair": 259,
+        "exp": 0.33,
+        "share": 0.111,
+        "reasons": [
+          "11% of team touches \u00b7 3 TDs in 10 games"
+        ]
+      }
     },
     {
       "id": "00-0040170",
@@ -99635,7 +101093,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.209,
+        "fair": 379,
+        "exp": 0.22,
+        "share": 0.064,
+        "reasons": [
+          "6% of team touches \u00b7 3 TDs in 12 games"
+        ]
+      }
     },
     {
       "id": "00-0041040",
@@ -99891,7 +101358,16 @@
         "game_log": []
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.183,
+        "fair": 447,
+        "exp": 0.19,
+        "share": 0.084,
+        "reasons": [
+          "8% of team touches \u00b7 2 TDs in 11 games"
+        ]
+      }
     },
     {
       "id": "00-0031588",
@@ -100634,7 +102110,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.312,
+        "fair": 221,
+        "exp": 0.39,
+        "share": 0.102,
+        "reasons": [
+          "10% of team touches \u00b7 6 TDs in 11 games"
+        ]
+      }
     },
     {
       "id": "00-0037742",
@@ -101106,7 +102591,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.166,
+        "fair": 504,
+        "exp": 0.16,
+        "share": 0.051,
+        "reasons": [
+          "5% of team touches \u00b7 2 TDs in 9 games"
+        ]
+      }
     },
     {
       "id": "00-0037744",
@@ -101884,7 +103378,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.357,
+        "fair": 180,
+        "exp": 0.47,
+        "share": 0.154,
+        "reasons": [
+          "15% of team touches \u00b7 6 TDs in 12 games",
+          "Tough TD matchup: PHI allows 0.30 TE TDs a game (avg 0.40)"
+        ]
+      }
     },
     {
       "id": "00-0036970",
@@ -102636,7 +104140,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.239,
+        "fair": 319,
+        "exp": 0.27,
+        "share": 0.075,
+        "reasons": [
+          "7% of team touches \u00b7 4 TDs in 12 games",
+          "Soft TD matchup: CLE allows 0.70 TE TDs a game (avg 0.40)"
+        ]
+      }
     },
     {
       "id": "00-0034753",
@@ -103389,7 +104903,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.164,
+        "fair": 510,
+        "exp": 0.16,
+        "share": 0.074,
+        "reasons": [
+          "7% of team touches \u00b7 1 TDs in 12 games",
+          "Soft TD matchup: TB allows 0.50 TE TDs a game (avg 0.40)"
+        ]
+      }
     },
     {
       "id": "00-0038933",
@@ -103964,7 +105488,18 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.15,
+        "fair": 567,
+        "exp": 0.14,
+        "share": 0.058,
+        "reasons": [
+          "6% of team touches \u00b7 2 TDs in 10 games",
+          "Tough TD matchup: NE allows 0.20 TE TDs a game (avg 0.40)",
+          "Team expected to score 27.5"
+        ]
+      }
     },
     {
       "id": "00-0037005",
@@ -104642,7 +106177,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.153,
+        "fair": 552,
+        "exp": 0.15,
+        "share": 0.05,
+        "reasons": [
+          "5% of team touches \u00b7 3 TDs in 11 games",
+          "Tough TD matchup: MIN allows 0.30 TE TDs a game (avg 0.40)"
+        ]
+      }
     },
     {
       "id": "00-0040126",
@@ -105348,7 +106893,18 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.293,
+        "fair": 241,
+        "exp": 0.36,
+        "share": 0.094,
+        "reasons": [
+          "9% of team touches \u00b7 3 TDs in 10 games",
+          "Soft TD matchup: MIA allows 0.50 TE TDs a game (avg 0.40)",
+          "Team expected to score 29.5"
+        ]
+      }
     },
     {
       "id": "00-0034829",
@@ -105941,7 +107497,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.246,
+        "fair": 307,
+        "exp": 0.28,
+        "share": 0.05,
+        "reasons": [
+          "5% of team touches \u00b7 5 TDs in 9 games",
+          "Soft TD matchup: KC allows 0.50 TE TDs a game (avg 0.40)"
+        ]
+      }
     },
     {
       "id": "00-0040663",
@@ -106654,7 +108220,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.273,
+        "fair": 267,
+        "exp": 0.32,
+        "share": 0.114,
+        "reasons": [
+          "11% of team touches \u00b7 4 TDs in 12 games"
+        ]
+      }
     },
     {
       "id": "00-0038041",
@@ -107331,7 +108906,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.182,
+        "fair": 450,
+        "exp": 0.19,
+        "share": 0.052,
+        "reasons": [
+          "5% of team touches \u00b7 3 TDs in 7 games",
+          "Tough TD matchup: SEA allows 0.30 TE TDs a game (avg 0.40)"
+        ]
+      }
     },
     {
       "id": "00-0033881",
@@ -108037,7 +109622,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.151,
+        "fair": 561,
+        "exp": 0.14,
+        "share": 0.06,
+        "reasons": [
+          "6% of team touches \u00b7 1 TDs in 11 games",
+          "Soft TD matchup: MIA allows 0.50 TE TDs a game (avg 0.40)"
+        ]
+      }
     },
     {
       "id": "00-0039065",
@@ -108565,7 +110160,18 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.312,
+        "fair": 220,
+        "exp": 0.39,
+        "share": 0.079,
+        "reasons": [
+          "8% of team touches \u00b7 4 TDs in 12 games",
+          "Soft TD matchup: TEN allows 0.60 TE TDs a game (avg 0.40)",
+          "Team expected to score 32.0"
+        ]
+      }
     },
     {
       "id": "00-0038996",
@@ -109065,7 +110671,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.181,
+        "fair": 453,
+        "exp": 0.18,
+        "share": 0.08,
+        "reasons": [
+          "8% of team touches \u00b7 3 TDs in 12 games",
+          "Tough TD matchup: BUF allows 0.10 TE TDs a game (avg 0.40)"
+        ]
+      }
     },
     {
       "id": "00-0034383",
@@ -109880,6 +111496,15 @@
             "Weather: 16 mph wind, rain 94%"
           ]
         }
+      },
+      "td": {
+        "prob": 0.141,
+        "fair": 607,
+        "exp": 0.13,
+        "share": 0.06,
+        "reasons": [
+          "6% of team touches \u00b7 2 TDs in 11 games"
+        ]
       }
     },
     {
@@ -110595,7 +112220,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.216,
+        "fair": 363,
+        "exp": 0.24,
+        "share": 0.113,
+        "reasons": [
+          "11% of team touches \u00b7 3 TDs in 10 games",
+          "Tough TD matchup: PHI allows 0.30 TE TDs a game (avg 0.40)"
+        ]
+      }
     },
     {
       "id": "00-0038935",
@@ -111210,7 +112845,16 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.151,
+        "fair": 560,
+        "exp": 0.14,
+        "share": 0.052,
+        "reasons": [
+          "5% of team touches \u00b7 2 TDs in 11 games"
+        ]
+      }
     },
     {
       "id": "00-0030506",
@@ -111963,7 +113607,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.244,
+        "fair": 309,
+        "exp": 0.28,
+        "share": 0.098,
+        "reasons": [
+          "10% of team touches \u00b7 5 TDs in 11 games",
+          "Tough TD matchup: CIN allows 0.20 TE TDs a game (avg 0.40)"
+        ]
+      }
     },
     {
       "id": "00-0033110",
@@ -112501,7 +114155,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.139,
+        "fair": 620,
+        "exp": 0.13,
+        "share": 0.053,
+        "reasons": [
+          "5% of team touches \u00b7 2 TDs in 10 games",
+          "Tough TD matchup: SF allows 0.30 TE TDs a game (avg 0.40)"
+        ]
+      }
     },
     {
       "id": "00-0038046",
@@ -113103,7 +114767,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.085,
+        "fair": 1080,
+        "exp": 0.06,
+        "share": 0.036,
+        "reasons": [
+          "4% of team touches \u00b7 0 TDs in 10 games",
+          "Soft TD matchup: LV allows 0.80 TE TDs a game (avg 0.40)"
+        ]
+      }
     },
     {
       "id": "00-0037252",
@@ -113594,7 +115268,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.217,
+        "fair": 361,
+        "exp": 0.24,
+        "share": 0.084,
+        "reasons": [
+          "8% of team touches \u00b7 1 TDs in 10 games",
+          "Soft TD matchup: DEN allows 0.70 TE TDs a game (avg 0.40)"
+        ]
+      }
     },
     {
       "id": "00-0035229",
@@ -114253,7 +115937,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.38,
+        "fair": 163,
+        "exp": 0.52,
+        "share": 0.102,
+        "reasons": [
+          "10% of team touches \u00b7 4 TDs in 9 games",
+          "Soft TD matchup: CAR allows 0.50 TE TDs a game (avg 0.40)"
+        ]
+      }
     },
     {
       "id": "00-0033090",
@@ -114997,7 +116691,18 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.165,
+        "fair": 507,
+        "exp": 0.16,
+        "share": 0.07,
+        "reasons": [
+          "7% of team touches \u00b7 2 TDs in 10 games",
+          "Tough TD matchup: BUF allows 0.10 TE TDs a game (avg 0.40)",
+          "Team expected to score 26.0"
+        ]
+      }
     },
     {
       "id": "00-0036040",
@@ -115740,7 +117445,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.207,
+        "fair": 382,
+        "exp": 0.22,
+        "share": 0.042,
+        "reasons": [
+          "4% of team touches \u00b7 4 TDs in 11 games",
+          "Soft TD matchup: CAR allows 0.50 TE TDs a game (avg 0.40)"
+        ]
+      }
     },
     {
       "id": "00-0037838",
@@ -116364,7 +118079,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.26,
+        "fair": 284,
+        "exp": 0.3,
+        "share": 0.106,
+        "reasons": [
+          "11% of team touches \u00b7 8 TDs in 12 games",
+          "Tough TD matchup: SEA allows 0.30 TE TDs a game (avg 0.40)"
+        ]
+      }
     },
     {
       "id": "00-0040736",
@@ -116948,7 +118673,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.203,
+        "fair": 393,
+        "exp": 0.22,
+        "share": 0.052,
+        "reasons": [
+          "5% of team touches \u00b7 2 TDs in 9 games",
+          "Soft TD matchup: DEN allows 0.70 TE TDs a game (avg 0.40)"
+        ]
+      }
     },
     {
       "id": "00-0034351",
@@ -117588,7 +119323,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.293,
+        "fair": 242,
+        "exp": 0.36,
+        "share": 0.089,
+        "reasons": [
+          "9% of team touches \u00b7 2 TDs in 7 games",
+          "Soft TD matchup: ARI allows 1.00 TE TDs a game (avg 0.40)"
+        ]
+      }
     },
     {
       "id": "00-0036894",
@@ -118347,6 +120092,16 @@
             "Weather: 16 mph wind, rain 94%"
           ]
         }
+      },
+      "td": {
+        "prob": 0.212,
+        "fair": 371,
+        "exp": 0.23,
+        "share": 0.062,
+        "reasons": [
+          "6% of team touches \u00b7 6 TDs in 11 games",
+          "Tough TD matchup: HOU allows 0.10 TE TDs a game (avg 0.40)"
+        ]
       }
     },
     {
@@ -119174,6 +120929,17 @@
             "Weather: 16 mph wind"
           ]
         }
+      },
+      "td": {
+        "prob": 0.237,
+        "fair": 322,
+        "exp": 0.27,
+        "share": 0.086,
+        "reasons": [
+          "9% of team touches \u00b7 3 TDs in 11 games",
+          "Tough TD matchup: DAL allows 0.30 TE TDs a game (avg 0.40)",
+          "Team expected to score 29.2"
+        ]
       }
     },
     {
@@ -119771,7 +121537,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.272,
+        "fair": 268,
+        "exp": 0.32,
+        "share": 0.094,
+        "reasons": [
+          "9% of team touches \u00b7 9 TDs in 12 games",
+          "Tough TD matchup: LA allows 0.10 TE TDs a game (avg 0.40)"
+        ]
+      }
     },
     {
       "id": "00-0038129",
@@ -120448,7 +122224,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.128,
+        "fair": 683,
+        "exp": 0.11,
+        "share": 0.068,
+        "reasons": [
+          "7% of team touches \u00b7 0 TDs in 11 games",
+          "Soft TD matchup: BAL allows 0.70 TE TDs a game (avg 0.40)"
+        ]
+      }
     },
     {
       "id": "00-0040584",
@@ -121153,7 +122939,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.116,
+        "fair": 760,
+        "exp": 0.1,
+        "share": 0.056,
+        "reasons": [
+          "6% of team touches \u00b7 0 TDs in 11 games",
+          "Soft TD matchup: DET allows 0.90 TE TDs a game (avg 0.40)"
+        ]
+      }
     },
     {
       "id": "00-0037809",
@@ -121877,7 +123673,17 @@
         ]
       },
       "line_moves": {},
-      "rallo": {}
+      "rallo": {},
+      "td": {
+        "prob": 0.114,
+        "fair": 774,
+        "exp": 0.09,
+        "share": 0.095,
+        "reasons": [
+          "10% of team touches \u00b7 0 TDs in 10 games",
+          "Tough TD matchup: HOU allows 0.10 TE TDs a game (avg 0.40)"
+        ]
+      }
     }
   ]
 }
