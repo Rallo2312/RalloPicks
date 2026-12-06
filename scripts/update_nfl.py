@@ -655,6 +655,7 @@ for game in games:
         if abbr and abbr not in next_game:
             next_game[abbr] = (game, side == "home", (game.get(other) or {}).get("abbr"))
 
+usage = nfl_model.team_usage(weekly_rows)
 now_iso = now.isoformat()
 history_path = Path("data/nfl-prop-history.json")
 prop_history = json.loads(history_path.read_text()) if history_path.exists() else {"props": {}}
@@ -667,6 +668,16 @@ for player in players:
     ctx = {"pos": player["position"], "opp": opp, "home": home, "odds": game.get("odds"),
            "weather": game.get("weather"), "dvp": dvp["teams"], "league": dvp["league"]}
     player["rallo"] = {}
+    player["td"] = nfl_model.td_projection(player, usage, ctx)
+    if player["td"] and game.get("date"):
+        snapshot.append({
+            "key": f"{season}-W{game['week']}|{player['id']}|Anytime TD|Rallo", "kind": "td",
+            "week": f"{season}-W{int(game['week']):02d}", "week_no": int(game["week"]),
+            "game_start": dt.datetime.fromisoformat(game["date"].replace("Z", "+00:00")).isoformat(),
+            "id": player["id"], "name": player["name"], "team": player["team"], "opp": opp,
+            "stat": "Anytime TD", "book": "Rallo", "line": 0.5, "lean": "over",
+            "prob": player["td"]["prob"], "conf": player["td"]["prob"],
+        })
     for book, lines in player["lines"].items():
         for market, line in lines.items():
             res = nfl_model.project(player, market, number(line), ctx)
@@ -698,6 +709,8 @@ def prop_actual(entry):
             return "dnp"
         return None
     game = {field: number(row.get(col)) for field, col in nfl_model.DVP_FIELDS.items()}
+    if entry["stat"] == "Anytime TD":
+        return game["rush_tds"] + game["rec_tds"]
     return round(nfl_model.market_value(game, entry["stat"]), 1)
 
 
@@ -709,7 +722,7 @@ prop_record = nfl_model.summarize_props(prop_history)
 last_label = (prop_record.get("last") or {}).get("label")
 recent_plays = sorted(
     (e for e in prop_history["props"].values()
-     if e.get("week") == last_label and e.get("result") in ("win", "loss", "push") and e.get("conf", 0) >= nfl_model.PLAY_CONF),
+     if e.get("week") == last_label and e.get("kind") != "td" and e.get("result") in ("win", "loss", "push") and e.get("conf", 0) >= nfl_model.PLAY_CONF),
     key=lambda e: -e["conf"])[:40]
 print(f"Rallo props: {len(snapshot)} leans this run; record {prop_record['all']} plays {prop_record['plays']}")
 
@@ -725,6 +738,7 @@ OUT.write_text(json.dumps({
     "underdog_feed": underdog_feed,
     "depth_chart": depth_status,
     "prop_record": prop_record,
+    "td_calibration": nfl_model.td_calibration(prop_history),
     "recent_plays": [{k: e.get(k) for k in ("name", "team", "opp", "stat", "book", "line", "lean", "conf", "proj", "actual", "result")}
                      for e in recent_plays],
     "dvp_league": dvp["league"],

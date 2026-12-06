@@ -250,6 +250,10 @@ def implied_team_total(odds, home):
     """Points the market expects this team to score, from total and spread."""
     if not odds or odds.get("total") is None or odds.get("home_spread") is None:
         return None, None
+    # Live in-game lines (e.g. a 71.5 total in the 3rd quarter) aren't pregame
+    # expectations: ignore anything outside a normal NFL range.
+    if not 30 <= num(odds["total"]) <= 62 or abs(num(odds["home_spread"])) > 20:
+        return None, None
     spread = num(odds["home_spread"]) * (1 if home else -1)   # negative = favorite
     return (num(odds["total"]) - spread) / 2, spread
 
@@ -429,7 +433,7 @@ def _wl(entries):
 
 
 def summarize_props(history, group_key="week"):
-    graded = [e for e in history.get("props", {}).values() if e.get("result") in ("win", "loss")]
+    graded = [e for e in history.get("props", {}).values() if e.get("result") in ("win", "loss") and e.get("kind") != "td"]
     plays = [e for e in graded if e.get("conf", 0) >= PLAY_CONF]
     groups = sorted({e.get(group_key) for e in graded if e.get(group_key) is not None})
     out = {
@@ -449,4 +453,103 @@ def summarize_props(history, group_key="week"):
         last = groups[-1]
         out["last"] = {"label": last, **_wl([e for e in graded if e.get(group_key) == last]),
                        "plays": _wl([e for e in plays if e.get(group_key) == last])}
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Anytime TD
+# ---------------------------------------------------------------------------
+TDS_PER_POINT = 0.11          # ~2.5 offensive TDs on a 22.5-point team
+
+
+def team_usage(weekly_rows):
+    """Per team and week: carries, targets and rushing + receiving TDs."""
+    out = {}
+    for row in weekly_rows:
+        if row.get("season_type") not in {"REG", "Regular", None, ""}:
+            continue
+        team, week = row.get("team"), row.get("week")
+        if not team or not week:
+            continue
+        w = out.setdefault(team, {}).setdefault(int(num(week)), {"carries": 0.0, "targets": 0.0, "tds": 0.0})
+        w["carries"] += num(row.get("carries"))
+        w["targets"] += num(row.get("targets"))
+        w["tds"] += num(row.get("rushing_tds")) + num(row.get("receiving_tds"))
+    return out
+
+
+def fair_odds(p):
+    p = min(max(p, 0.01), 0.99)
+    return round(-100 * p / (1 - p)) if p >= 0.5 else round(100 * (1 - p) / p)
+
+
+def td_projection(player, usage, ctx):
+    """Chance the player scores a rushing or receiving TD in the next game.
+
+    expected TDs = team TDs (from implied points) x player's share x matchup.
+    Share blends his share of team touches (recent games weighted) with his
+    share of team TDs, shrunk toward the touch share.
+    """
+    pos, team = ctx.get("pos"), player.get("team")
+    logs = [g for g in sorted(player.get("recent") or [], key=lambda g: g["week"], reverse=True)
+            if g.get("team", team) == team and role_game(g, pos)]
+    weeks = usage.get(team) or {}
+    logs = [g for g in logs if g["week"] in weeks]
+    if len(logs) < 2:
+        return None
+    qb = pos == "QB"
+    tgt_w = 0.0 if qb else 0.75      # a target is worth a bit less than a carry near the goal line
+
+    def opp_share(games):
+        mine = sum(num(g.get("rush_attempts")) + tgt_w * num(g.get("targets")) for g in games)
+        team_tot = sum(weeks[g["week"]]["carries"] + tgt_w * weeks[g["week"]]["targets"] for g in games)
+        return mine / team_tot if team_tot else 0.0
+
+    share_opp = 0.6 * opp_share(logs[:5]) + 0.4 * opp_share(logs)
+    my_tds = sum(num(g.get("rush_tds")) + (0 if qb else num(g.get("rec_tds"))) for g in logs)
+    team_tds = sum(weeks[g["week"]]["tds"] for g in logs)
+    td_share = (my_tds + 3 * share_opp) / (team_tds + 3)
+    share = 0.5 * share_opp + 0.5 * td_share
+    if qb:
+        share *= 0.8          # QB carries include kneels and scrambles
+
+    team_pts, _ = implied_team_total(ctx.get("odds"), ctx.get("home"))
+    team_pts = team_pts or LEAGUE_TEAM_POINTS
+    lam = team_pts * TDS_PER_POINT * share
+    reasons = []
+
+    dvp_team = (ctx.get("dvp") or {}).get(ctx.get("opp")) or {}
+    league = (ctx.get("league") or {}).get(pos) or {}
+    fields = ("rush_tds",) if qb else ("rush_tds", "rec_tds")
+    allowed = sum((dvp_team.get(pos) or {}).get(f, {}).get("pg", 0) for f in fields)
+    lg = sum(league.get(f, 0) for f in fields)
+    if dvp_team and lg > 0:
+        weight = min(1.0, dvp_team.get("games", 0) / 10) * 0.5
+        mf = max(0.8, min(1.25, 1 + (allowed / lg - 1) * weight))
+        lam *= mf
+        if mf >= 1.1 or mf <= 0.9:
+            reasons.append(f"{'Soft' if mf > 1 else 'Tough'} TD matchup: {ctx['opp']} allows {allowed:.2f} {pos} TDs a game (avg {lg:.2f})")
+
+    wf, why = weather_factor(ctx.get("weather"), ("rec_tds",) if not qb else ("rush_tds",))
+    if why and not qb:
+        lam *= 0.5 + 0.5 * wf      # weather mostly hits the passing half
+    if team_pts >= 26:
+        reasons.append(f"Team expected to score {team_pts:.1f}")
+    reasons.insert(0, f"{share_opp * 100:.0f}% of team {'carries' if qb else 'touches'} · {my_tds:g} TDs in {len(logs)} games")
+
+    p = 1 - math.exp(-lam)
+    p = 0.25 + (p - 0.25) * 0.85     # backtest (weeks 5-12): extremes ran a little hot
+    p = min(p, 0.70)                  # no anytime TD is a lock; books top out near -230
+    return {"prob": round(p, 3), "fair": fair_odds(p), "exp": round(lam, 2), "share": round(share_opp, 3), "reasons": reasons[:3]}
+
+
+def td_calibration(history):
+    """How often players scored, grouped by the chance Rallo gave them."""
+    graded = [e for e in history.get("props", {}).values() if e.get("kind") == "td" and e.get("result") in ("win", "loss")]
+    out = []
+    for lo, hi, label in ((0, .2, "Under 20%"), (.2, .35, "20-35%"), (.35, .5, "35-50%"), (.5, 1.01, "50%+")):
+        b = [e for e in graded if lo <= e["prob"] < hi]
+        if b:
+            out.append({"label": label, "n": len(b), "said": round(sum(e["prob"] for e in b) / len(b) * 100, 1),
+                        "scored": round(sum(1 for e in b if e["result"] == "win") / len(b) * 100, 1)})
     return out

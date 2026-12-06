@@ -6,14 +6,16 @@ on:
     branches: [main]
     paths:
       - "scripts/update_nba.py"
+      - "scripts/nba_model.py"
+      - "scripts/nfl_model.py"
       - "scripts/underdog.py"
       - "scripts/line_history.py"
       - ".github/workflows/update-nba.yml"
   schedule:
-    # Every 2 hours from late morning to past midnight Eastern, so starters
-    # and lines stay current through the slate.
-    - cron: "40 15,17,19,21,23 * * *"
-    - cron: "40 1,3 * * *"
+    # Hourly from late morning to past midnight Eastern, so starters, lines
+    # and Rallo leans stay current through the slate.
+    - cron: "40 15-23 * * *"
+    - cron: "40 0-3 * * *"
 
 permissions:
   contents: write

@@ -328,24 +328,36 @@
   }
   function tdRows() {
     if (!rawData) return [];
-    const teams = rawData.teams || [], soon = Date.now() + 8 * 864e5, best = new Map();
+    const teams = rawData.teams || [], soon = Date.now() + 8 * 864e5, best = new Map(), all = [];
+    // Rallo TD % when the data has it; otherwise the older relative score.
+    const val = r => r.p.td ? r.p.td.prob * 100 : r.score;
     (rawData.players || []).filter(p => rawData.depth_chart?.status !== 'available' || p.starter).forEach(p => {
       const game = gamesByTeam.get(p.team);
       if (!game || Date.parse(game.date) > soon) return;
       const t = tdScore(p, game, teams);
       const row = { p, game, ...t };
+      all.push(row);
       const cur = best.get(p.team);
-      if (!cur || row.score > cur.score) best.set(p.team, row);
+      if (!cur || val(row) > val(cur)) best.set(p.team, row);
     });
-    return [...best.values()].sort((a, b) => b.score - a.score);
+    return (tdUi.all ? all.filter(r => r.p.td) : [...best.values()]).sort((a, b) => val(b) - val(a)).slice(0, 60);
+  }
+  const tdUi = { all: false };
+  const fairOdds = v => v == null ? '—' : (v > 0 ? '+' : '') + v;
+  function tdCalibration() {
+    const c = rawData?.td_calibration || [];
+    if (!c.length) return '<span>Tracking starts this week: we’ll show how often players scored at each Rallo TD % once games are graded.</span>';
+    return '<span>How Rallo TD % has held up:</span>' + c.map(b => '<span class="rr-chip">' + esc(b.label) + ': said ' + b.said + '% · scored ' + b.scored + '% <i>(' + b.n + ')</i></span>').join('');
   }
   function mountTdBoard() {
     const view = el('nflResearchView'); if (!view || el('rpTdBoard')) return;
     const board = document.createElement('div');
     board.id = 'rpTdBoard';
-    board.innerHTML = '<div class="rpp-top"><h2>Anytime TD</h2><span class="rpp-chip">🏈 Best TD pick on each team</span><span class="rpp-updated" id="rptdUpdated"></span></div>' +
-      '<div class="rpp-table-wrap"><table class="rpp-table rptd-table"><thead><tr><th>#</th><th class="rpp-left">Player</th><th>Game</th><th>TD games L10</th><th>Season TDs</th><th>Touches / game</th><th>Opp D rank</th><th>TD score</th></tr></thead><tbody id="rptdBody"><tr><td colspan="8" class="rpp-empty">Loading…</td></tr></tbody></table></div>' +
-      '<p class="rpp-foot">One player per team: the starter with the highest TD score for his team’s next game. The score weighs touches (carries + targets), how often he scored in his last 10 games, his season TD rate and the opponent’s defense rank (32 = allows the most points). It is a relative research score, not a probability. Tap a player to see his TD history.</p>';
+    board.innerHTML = '<div class="rpp-top"><h2>Anytime TD</h2><div class="rlb-mode"><button data-td-mode="best" class="on">Best on each team</button><button data-td-mode="all">All players</button></div><span class="rpp-updated" id="rptdUpdated"></span></div>' +
+      '<div class="rr-row rptd-cal" id="rptdCal"></div>' +
+      '<div class="rpp-table-wrap"><table class="rpp-table rptd-table"><thead><tr><th>#</th><th class="rpp-left">Player</th><th>Game</th><th title="Rallo’s chance he scores a rushing or receiving TD">Rallo TD %</th><th title="Odds that match Rallo’s chance. A book paying more than this is value.">Fair odds</th><th>TD games L10</th><th>Season TDs</th><th>Touches / game</th></tr></thead><tbody id="rptdBody"><tr><td colspan="8" class="rpp-empty">Loading…</td></tr></tbody></table></div>' +
+      '<p class="rpp-foot"><b>Rallo TD %</b> = the chance he scores a rushing or receiving TD in his next game. It starts from how many TDs his team should score (from the game total and spread), times his share of the team’s carries and targets (recent games count more) and of its TDs, adjusted for what this defense allows to his position. <b>Fair odds</b> are the odds that match that chance: if your book pays more (e.g. +200 when fair is +150), it’s a value bet. Tested on weeks 5–12: players we’d rate around 40% scored 38% of the time. Tap a player to see his TD history.</p>';
+    board.addEventListener('click', e => { const b = e.target.closest('[data-td-mode]'); if (!b) return; tdUi.all = b.dataset.tdMode === 'all'; board.querySelectorAll('[data-td-mode]').forEach(x => x.classList.toggle('on', x === b)); renderTdBoard(); });
     view.prepend(board);
     board.addEventListener('click', e => { const r = e.target.closest('[data-td-player]'); if (r) openDrawer(r.dataset.tdPlayer, 'tds'); });
   }
@@ -353,7 +365,8 @@
     const body = el('rptdBody'); if (!body) return;
     if (!meta.ready) { load().then(renderTdBoard); return; }
     const rows = tdRows();
-    el('rptdUpdated').textContent = rows.length + ' teams';
+    el('rptdUpdated').textContent = rows.length + (tdUi.all ? ' players' : ' teams');
+    el('rptdCal').innerHTML = tdCalibration();
     const when = d => new Date(d).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' });
     body.innerHTML = rows.length ? rows.map((r, i) => {
       const p = r.p, rate = r.recentGames ? r.tdGames / r.recentGames : 0;
@@ -363,11 +376,12 @@
         '<td class="rpp-player"><div class="rpp-player-in"><span class="rpp-face">' + (p.headshot ? '<img src="' + esc(p.headshot) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '<b>' + esc(p.name.split(' ').map(x => x[0]).join('').slice(0, 2)) + '</b></span>' +
           '<div><div class="rpp-name">' + esc(p.name) + ' <span class="rpp-pos">(' + esc(p.position) + ')</span></div><div class="rpp-sub">' + esc(p.team) + '</div></div></div></td>' +
         '<td><div class="rpp-name">' + esc(r.game.home ? p.team + ' vs ' + r.game.opp : p.team + ' @ ' + r.game.opp) + '</div><div class="rpp-sub">' + esc(when(r.game.date)) + '</div></td>' +
+        (p.td ? '<td title="' + esc((p.td.reasons || []).join(' · ')) + '"><div class="rptd-score"><b>' + Math.round(p.td.prob * 100) + '%</b><i style="width:' + Math.round(p.td.prob * 100) + '%"></i></div></td>' +
+          '<td class="rpp-num rptd-fair">' + fairOdds(p.td.fair) + '</td>'
+          : '<td><div class="rptd-score"><b>' + Math.round(r.score) + '</b><i style="width:' + Math.round(r.score) + '%"></i></div><small class="rpp-sub">score</small></td><td class="rpp-num">—</td>') +
         '<td class="rpp-heat rpp-' + tone + '" style="--rpp-s:' + Math.min(1, Math.abs(rate - .35) / .5).toFixed(2) + '">' + r.tdGames + ' / ' + r.recentGames + '</td>' +
         '<td class="rpp-num">' + r.seasonTds + ' <span class="rpp-sub">in ' + r.games + 'g</span></td>' +
         '<td class="rpp-num">' + (Math.round(r.touches * 10) / 10) + '</td>' +
-        '<td class="rpp-num">' + (r.defRank ? '#' + r.defRank : '—') + '</td>' +
-        '<td><div class="rptd-score"><b>' + Math.round(r.score) + '</b><i style="width:' + Math.round(r.score) + '%"></i></div></td>' +
       '</tr>';
     }).join('') : '<tr><td colspan="8" class="rpp-empty">No upcoming NFL games found in the data.</td></tr>';
   }

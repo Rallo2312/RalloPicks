@@ -72,3 +72,17 @@ def test_history_freezes_at_kickoff_and_grades():
     h2 = {"props": {"d": {**base, "line": 4.5}}}
     m.settle_props(h2, lambda e: "dnp", "2026-12-08T10:00:00+00:00")
     assert h2["props"]["d"]["result"] == "void"
+
+
+def test_live_odds_ignored_and_td_projection():
+    assert m.implied_team_total({"total": 71.5, "home_spread": 10.5}, True) == (None, None)
+    assert m.implied_team_total({"total": 44.5, "home_spread": -3.5}, True)[0] == 24.0
+    usage = {"T": {w: {"carries": 25.0, "targets": 32.0, "tds": 3.0} for w in range(1, 9)}}
+    rb = {"team": "T", "recent": [{"week": w, "team": "T", "rush_attempts": 18, "targets": 4, "rush_tds": 1 if w % 2 else 0,
+                                    "rec_tds": 0, "snap_pct": 70} for w in range(1, 9)]}
+    wr3 = {"team": "T", "recent": [{"week": w, "team": "T", "rush_attempts": 0, "targets": 3, "rush_tds": 0,
+                                     "rec_tds": 0, "snap_pct": 60} for w in range(1, 9)]}
+    ctx = {"pos": "RB", "opp": "X", "home": True, "odds": None, "dvp": {}, "league": {}}
+    hi = m.td_projection(rb, usage, ctx)["prob"]
+    lo = m.td_projection(wr3, usage, {**ctx, "pos": "WR"})["prob"]
+    assert 0.35 < hi <= 0.70 and lo < 0.15 and m.fair_odds(0.5) == -100

@@ -386,3 +386,10 @@ html body:not(#sb-x) .legal-links a {
 }
 html body:not(#sb-x) .legal-links button:hover,
 html body:not(#sb-x) .legal-links a:hover { color: var(--sb-text) !important; }
+
+/* The sport sub-menu (Projections / Player Lab / ...) scrolls under the sticky
+   header instead of painting over it. */
+html body:not(#sb-x) .app-main-nav { z-index: 20 !important; }
+@media (max-width: 760px) {
+  html body:not(#sb-x) .topbar { background-color: rgba(11, 13, 16, .985) !important; }
+}

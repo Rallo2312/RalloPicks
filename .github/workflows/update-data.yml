@@ -7,6 +7,7 @@ on:
     paths:
       - "scripts/update_arsenals.py"
       - "scripts/update_nfl.py"
+      - "scripts/nfl_model.py"
       - "scripts/underdog.py"
       - "scripts/line_history.py"
       - "scripts/update_hr_odds.py"
@@ -14,6 +15,11 @@ on:
       - ".github/workflows/update-data.yml"
   schedule:
     - cron: "15 13,17,21 * * *"
+    # NFL game days: hourly so lines, weather and Rallo leans stay fresh up to
+    # kickoff (times in UTC; 9am-8pm ET Sunday, evenings for MNF and TNF).
+    - cron: "45 14-23 * * 0"
+    - cron: "45 0,1 * * 1"
+    - cron: "45 21,22,23 * * 1,4"
 
 permissions:
   contents: write
