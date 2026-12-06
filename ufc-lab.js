@@ -40,6 +40,21 @@
     '</div>';
   }
 
+  // Judges' scorecards from recent decisions, e.g. "W vs Smith · Split · 29-28, 28-29, 29-28".
+  function cards(f) {
+    const list = (f.last5 || []).filter(h => h.cards?.length);
+    if (!list.length) return '';
+    return '<span>Judges’ cards</span>' + list.map(h => '<p class="' + esc(h.result) + '"><b>' + esc((h.result || '?')[0].toUpperCase()) + '</b> vs ' + esc(h.opponent) +
+      ' · ' + esc(/split/i.test(h.method) ? 'Split' : /major/i.test(h.method) ? 'Majority' : 'Unanimous') + '<small>' + h.cards.map(esc).join(' · ') + '</small></p>').join('');
+  }
+  // Flags the stats don't show: late changes, catchweights, layoffs, division moves, close decisions.
+  const NOTE_ICON = { late: '⚠️', catchweight: '⚖️', layoff: '⏳', turnaround: '⚡', division: '↕️', close: '🎯' };
+  function notesHtml(f) {
+    const items = [...(f.notes || []).map(n => [n, '']), ...['red', 'blue'].flatMap(side => (f[side].notes || []).map(n => [n, f[side].name.split(' ').slice(-1)[0] + ': ']))];
+    if (!items.length) return '';
+    return '<div class="ufl-notes">' + items.map(([n, who]) => '<span class="ufl-note ' + esc(n.kind) + '">' + (NOTE_ICON[n.kind] || '•') + ' ' + esc(who + n.text) + '</span>').join('') + '</div>';
+  }
+
   function tape(fight) {
     const r = fight.red, b = fight.blue, day = data.event.date;
     const rows = [
@@ -59,10 +74,11 @@
       const win = better && x != null && y != null && x !== y ? ((x - y) * better > 0 ? 'r' : 'b') : '';
       return '<tr><td class="' + (win === 'r' ? 'up' : '') + '">' + esc(f(x) ?? '—') + '</td><th>' + esc(label) + '</th><td class="' + (win === 'b' ? 'up' : '') + '">' + esc(f(y) ?? '—') + '</td></tr>';
     }).join('');
-    const last = f => (f.last5 || []).map(h => '<i class="ufl-res ' + esc(h.result) + '" title="' + esc((h.result || '').toUpperCase() + ' vs ' + h.opponent + ' · ' + h.method + (h.method_detail ? ' (' + h.method_detail + ')' : '') + ' · R' + h.round + ' · ' + (h.date || '')) + '">' +
+    const last = f => (f.last5 || []).map(h => '<i class="ufl-res ' + esc(h.result) + '" title="' + esc((h.result || '').toUpperCase() + ' vs ' + h.opponent + ' · ' + h.method + (h.cards?.length ? ' (' + h.cards.join(', ') + ')' : '') + ' · R' + h.round + ' · ' + (h.date || '') + (h.wc ? ' · ' + h.wc : '')) + '">' +
       esc((h.result || '?')[0].toUpperCase()) + '<small>' + esc(shortMethod(h.method)) + '</small></i>').join('') || '<small>No UFC history</small>';
     return '<div class="ufl-tape"><table><thead><tr><th>' + esc(r.name) + '</th><th></th><th>' + esc(b.name) + '</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-      '<div class="ufl-last"><div><span>Last 5</span>' + last(r) + '</div><div><span>Last 5</span>' + last(b) + '</div></div></div>';
+      '<div class="ufl-last"><div><span>Last 5</span>' + last(r) + '</div><div><span>Last 5</span>' + last(b) + '</div></div>' +
+      '<div class="ufl-last ufl-cards"><div>' + cards(r) + '</div><div>' + cards(b) + '</div></div></div>';
   }
 
   function fightHtml(f) {
@@ -81,6 +97,7 @@
       '<div class="ufl-pick"><span>RALLO PICK</span><b>' + esc(pickF.name) + '</b><em>' + pct(f.confidence) + ' · ' + conf + '</em>' + edge + '</div>' +
       (f.reasons?.length ? '<ul class="ufl-why">' + f.reasons.map(r => '<li>' + esc(r) + '</li>').join('') + '</ul>' : '') +
       (f.risk ? '<p class="ufl-risk"><b>Risk:</b> ' + esc(f.risk) + '</p>' : '') +
+      notesHtml(f) +
       methodHtml(f) +
       '<button class="ufl-more" data-tape="' + f.order + '">' + (isOpen ? 'Hide tale of the tape ▲' : 'Tale of the tape ▼') + '</button>' +
       (isOpen ? tape(f) : '') +

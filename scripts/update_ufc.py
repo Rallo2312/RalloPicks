@@ -164,9 +164,6 @@ def fight_minutes(status):
     return (period - 1) * 5 + clock / 60 if period else None
 
 
-_PROBED = False
-
-
 def past_fight(entry, athlete_id):
     """One finished fight from the eventlog: result, method, minutes and both sides' stats."""
     comp = core(entry["competition"]["$ref"])
@@ -186,31 +183,33 @@ def past_fight(entry, athlete_id):
     result_info = status.get("result") or {}
     method = result_info.get("displayName") or result_info.get("name") or result_info.get("shortDisplayName") or ""
     winner = "win" if me.get("winner") else "loss" if opp.get("winner") else "draw"
-    global _PROBED  # TEMP probe: what ESPN has for a decision (judges' cards, weight class)
-    if "ecision" in method and not _PROBED:
-        _PROBED = True
-        import json as _j
-        print("PROBE comp keys", sorted(comp.keys()))
-        print("PROBE comp type", _j.dumps(comp.get("type"))[:300], "format", _j.dumps(comp.get("format"))[:200])
-        print("PROBE competitor keys", sorted(me.keys()))
-        print("PROBE status", _j.dumps(status)[:600])
-        for k in ("linescores", "scores", "score"):
-            v = me.get(k)
-            if isinstance(v, dict) and v.get("$ref"):
-                print("PROBE", k, _j.dumps(core(v["$ref"]))[:1500])
-            elif v is not None:
-                print("PROBE", k, _j.dumps(v)[:800])
-        for k in ("judges", "officials", "notes", "details"):
-            v = comp.get(k)
-            if isinstance(v, dict) and v.get("$ref"):
-                print("PROBE", k, _j.dumps(core(v["$ref"]))[:1500])
-            elif v is not None:
-                print("PROBE", k, _j.dumps(v)[:800])
     return {
         "result": winner, "opponent": opp_ath.get("displayName") or "", "date": (comp.get("date") or "")[:10],
         "method": method, "round": status.get("period") or 0, "minutes": fight_minutes(status),
+        "wc": (comp.get("type") or {}).get("text") or "",
+        "cards": judge_cards(me, opp) if "ecision" in method else [],
         "me": stats(me), "opp": stats(opp),
     }
+
+
+def judge_cards(me, opp):
+    """Each judge's score for a decision, from this fighter's side: ["29-28", "28-29", "29-28"]."""
+    def by_judge(c):
+        ref = (c.get("linescores") or {}).get("$ref")
+        items = (core(ref).get("items") or []) if ref else (c.get("linescores") or {}).get("items") or []
+        out = {}
+        for item in items:
+            for j in item.get("linescores") or []:
+                key = ((j.get("official") or {}).get("$ref") or "").split("/officials/")[-1].split("?")[0] or str(j.get("order"))
+                out[key] = (j.get("order") or 0, j.get("value"))
+        return out
+    mine, theirs = by_judge(me), by_judge(opp)
+    cards = []
+    for key, (order, v) in sorted(mine.items(), key=lambda kv: kv[1][0]):
+        o = theirs.get(key, (0, None))[1]
+        if v is not None and o is not None:
+            cards.append(f"{int(v)}-{int(o)}")
+    return cards
 
 
 def athlete(entry):
@@ -268,7 +267,7 @@ def athlete(entry):
         "sub_avg": career.get("submissionAvg"),
         "kd_per_fight": kd / len(with_stats) if with_stats else None,
         "recent_minutes": round(mins, 1),
-        "history": [{k: f[k] for k in ("result", "opponent", "date", "method", "round")} for f in history],
+        "history": [{k: f.get(k) for k in ("result", "opponent", "date", "method", "round", "wc", "cards")} for f in history],
     }
 
 
@@ -577,6 +576,13 @@ def main():
 
     out_fights, sources = [], set()
     event_day = dt.date.fromisoformat(event["date"][:10])
+    # When each fight first showed up on this card (for late-change flags).
+    seen = history.setdefault("seen", {}).setdefault(event["id"], {"first": now.isoformat(), "fights": {}})
+    for fight in fights:
+        seen["fights"].setdefault(fight["id"], now.isoformat())
+    for fight in fights:
+        for side in fight["sides"]:
+            fighters[side["id"]]["notes"] = fighter_notes(fighters[side["id"]], fight["weight_class"], event_day)
     for order, fight in enumerate(fights, 1):
         red, blue = fighters[fight["sides"][0]["id"]], fighters[fight["sides"][1]["id"]]
         p_red, fs = model(red, blue, event_day, fight["five_rounds"])
@@ -619,7 +625,7 @@ def main():
             "red": public_fighter(red, line_red, books_red, p_red, market_red, opens["red"]),
             "blue": public_fighter(blue, line_blue, books_blue, 1 - p_red, None if market_red is None else 1 - market_red, opens["blue"]),
             "pick": pick, "confidence": round(p_pick, 3), "edge": None if edge is None else round(edge, 3),
-            "underdog": underdog, "tag": tag, "reasons": reasons, "risk": risk,
+            "underdog": underdog, "tag": tag, "reasons": reasons, "risk": risk, "notes": fight_notes(fight, seen, event_day),
             "factors": [{k: f[k] for k in ("key", "value", "weight", "score")} for f in fs],
             **method_block(red, blue, p_red, fight["weight_class"], lines, thin),
         })
@@ -638,6 +644,8 @@ def main():
                          "winner": None, "method": None} for fight, f in zip(fights, out_fights)]
     settle(history, event)       # settles fights already finished on a card in progress
     history["events"] = sorted(history["events"], key=lambda e: e["date"])[-40:]
+    keep = {e["id"] for e in history["events"]} | {e["id"] for e in upcoming}
+    history["seen"] = {k: v for k, v in history.get("seen", {}).items() if k in keep}
     record = summarize(history)
     OUT.write_text(json.dumps({
         "updated_at": now.isoformat(),
@@ -674,6 +682,49 @@ def settle(history, event):
             f["method"] = method_key(result.get("displayName") or result.get("name") or "")
 
 
+# ---------------------------------------------------------------- late changes and notes
+DIVISIONS = ["Strawweight", "Flyweight", "Bantamweight", "Featherweight", "Lightweight", "Welterweight",
+             "Middleweight", "Light Heavyweight", "Heavyweight"]
+
+
+def division_index(wc):
+    wc = (wc or "").replace("Women's ", "").replace("Womens ", "").strip()
+    return DIVISIONS.index(wc) if wc in DIVISIONS else None
+
+
+def fighter_notes(f, fight_wc, event_day):
+    """Short flags for things the stats don't show: layoff, turnaround, division move, close decisions."""
+    notes, hist = [], f.get("history") or []
+    last = next((h for h in hist if h.get("date")), None)
+    if last:
+        days = (event_day - dt.date.fromisoformat(last["date"])).days
+        if days >= 365:
+            notes.append({"kind": "layoff", "text": f"{round(days / 30.4)}-month layoff"})
+        elif 0 < days <= 49:
+            notes.append({"kind": "turnaround", "text": f"Quick turnaround: fought {round(days / 7)} weeks ago"})
+        now_i, then_i = division_index(fight_wc), division_index(last.get("wc"))
+        if now_i is not None and then_i is not None and now_i != then_i:
+            notes.append({"kind": "division", "text": ("Moving up" if now_i > then_i else "Moving down") + f" from {last['wc']}"})
+    splits = [h for h in hist if "split" in (h.get("method") or "").lower()]
+    if splits:
+        won = sum(1 for h in splits if h["result"] == "win")
+        notes.append({"kind": "close", "text": f"Split decisions in last 5: won {won}, lost {len(splits) - won}"})
+    return notes
+
+
+def fight_notes(fight, seen, event_day):
+    """Catchweight bouts and fights added to the card late (after we first saw the card)."""
+    notes = []
+    if "catch" in (fight.get("weight_class") or "").lower():
+        notes.append({"kind": "catchweight", "text": "Catchweight bout (often a missed weight or short-notice change)"})
+    first_card, first_fight = seen.get("first"), (seen.get("fights") or {}).get(fight["id"])
+    if first_card and first_fight and first_fight[:10] > first_card[:10]:
+        days_out = (event_day - dt.date.fromisoformat(first_fight[:10])).days
+        if days_out <= 21:
+            notes.append({"kind": "late", "text": f"Late change: added {days_out} days before the card"})
+    return notes
+
+
 def public_fighter(f, line, books, model_prob, market_prob, opening=None):
     return {
         "id": f["id"], "name": f["name"], "nickname": f.get("nickname"), "record": f.get("record"),
@@ -682,7 +733,7 @@ def public_fighter(f, line, books, model_prob, market_prob, opening=None):
         "slpm": rnd(f.get("slpm"), 2), "str_acc": rnd(f.get("str_acc"), 3), "sapm": rnd(f.get("sapm"), 2), "str_def": rnd(f.get("str_def"), 3),
         "td_avg": rnd(f.get("td_avg"), 2), "td_acc": rnd(f.get("td_acc"), 3), "td_def": rnd(f.get("td_def"), 3), "sub_avg": rnd(f.get("sub_avg"), 2),
         "ko_wins": f.get("ko_wins"), "sub_wins": f.get("sub_wins"), "ko_losses": f.get("ko_losses"), "sub_losses": f.get("sub_losses"),
-        "streak": streak(f.get("history", [])), "last5": f.get("history", [])[:5],
+        "streak": streak(f.get("history", [])), "last5": f.get("history", [])[:5], "notes": f.get("notes") or [],
         "sample_minutes": f.get("recent_minutes"),
         "odds": line, "odds_open": opening, "books": books, "model_prob": round(model_prob, 3),
         "market_prob": None if market_prob is None else round(market_prob, 3),
