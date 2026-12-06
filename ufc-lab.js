@@ -25,6 +25,38 @@
   }
   const fmtHeight = h => h ? Math.floor(h / 12) + "' " + Math.round(h % 12) + '"' : '—';
 
+  // ---------- my picks (saved on this device, shared list with NFL/NBA) ----------
+  const PICKS_KEY = 'rallopicks_pick_builder_v1';
+  const getPicks = () => { try { return JSON.parse(localStorage.getItem(PICKS_KEY) || '[]'); } catch (e) { return []; } };
+  const setPicks = l => localStorage.setItem(PICKS_KEY, JSON.stringify(l));
+  function savePick(comp, side) {
+    const f = (data.fights || []).find(x => x.comp === comp); if (!f) return;
+    const list = getPicks(), key = 'UFC|' + comp, i = list.findIndex(p => p.key === key);
+    const name = f[side].name;
+    if (i >= 0 && list[i].name === name) list.splice(i, 1);
+    else {
+      const pick = { key, gid: data.event.id, sport: 'UFC', side, name, matchup: f.red.name + ' vs ' + f.blue.name, line: f[side].odds, event: data.event.name, gameDate: data.event.date };
+      if (i >= 0) list[i] = pick; else list.push(pick);
+    }
+    setPicks(list); render();
+  }
+  function winnerOf(comp) {
+    const now = (data.results || {})[comp];
+    if (now) return now;
+    for (const ev of data.recent_results || []) { const f = (ev.fights || []).find(x => x.comp === comp); if (f && f.winner) return f.winner; }
+    return null;
+  }
+  function myPicksHtml() {
+    const mine = getPicks().filter(p => p.sport === 'UFC');
+    if (!mine.length) return '';
+    const graded = mine.map(p => { const w = winnerOf(p.key.slice(4)); return { ...p, res: !w ? null : ['draw', 'nc'].includes(w) ? 'push' : w === p.name ? 'win' : 'loss' }; });
+    const w = graded.filter(p => p.res === 'win').length, l = graded.filter(p => p.res === 'loss').length;
+    return '<section class="ufl-mine"><h3>⭐ My picks' + (w + l ? ' <small>' + w + '-' + l + '</small>' : '') + '</h3><div>' +
+      graded.map(p => '<span class="ufl-minepick ' + (p.res || '') + '">' + (p.res === 'win' ? '✓ ' : p.res === 'loss' ? '✗ ' : '') + esc(p.name) +
+        (p.line != null ? ' <small>' + odds(p.line) + '</small>' : '') + '<button data-ufc-unsave="' + esc(p.key) + '" aria-label="Remove">✕</button></span>').join('') +
+      '</div></section>';
+  }
+
   function fighterRow(f, side, fight) {
     const isPick = fight.pick === side, isDog = fight.underdog === side;
     const rec = f.record ? f.record.w + '-' + f.record.l + (f.record.d ? '-' + f.record.d : '') : '';
@@ -99,9 +131,16 @@
       (f.risk ? '<p class="ufl-risk"><b>Risk:</b> ' + esc(f.risk) + '</p>' : '') +
       notesHtml(f) +
       methodHtml(f) +
+      saveRow(f) +
       '<button class="ufl-more" data-tape="' + f.order + '">' + (isOpen ? 'Hide tale of the tape ▲' : 'Tale of the tape ▼') + '</button>' +
       (isOpen ? tape(f) : '') +
     '</article>';
+  }
+
+  function saveRow(f) {
+    const saved = getPicks().find(p => p.key === 'UFC|' + f.comp);
+    return '<div class="ufl-save"><span>My pick</span>' + ['red', 'blue'].map(side => '<button data-ufc-save="' + esc(f.comp) + '" data-side="' + side + '" class="' + (saved && saved.name === f[side].name ? 'on' : '') + '">' +
+      (saved && saved.name === f[side].name ? '⭐ ' : '☆ ') + esc(f[side].name.split(' ').slice(-1)[0]) + '</button>').join('') + '</div>';
   }
 
   // Method of victory: six outcomes (each fighter by KO/TKO, submission or decision).
@@ -165,7 +204,7 @@
         '<p>' + esc(day) + (data.event.location ? ' · ' + esc(data.event.location) : '') + ' · ' + fights.length + ' fights' +
         (Number.isFinite(mins) ? ' · Updated ' + (mins < 60 ? mins + ' min' : Math.round(mins / 60) + ' hr') + ' ago' : '') + '</p>' +
         '<p class="ufl-how">Rallo picks winners from <b>fighter stats only</b>: striking and takedown numbers against this opponent, recent form, KO losses, reach, age and experience. The odds are added afterwards. When the model rates an underdog higher than the odds do, it’s flagged <b class="ufl-tag dog">🐶 Value underdog</b>.</p></section>' +
-      recordHtml() +
+      recordHtml() + myPicksHtml() +
       '<div class="ufl-filters">' + [['all', 'All fights'], ['dogs', '🐶 Value underdogs (' + dogs + ')'], ['method', '💎 Method value (' + mvals + ')'], ['main', 'Main card'], ['prelims', 'Prelims']].map(([k, l]) =>
         '<button data-ufl-filter="' + k + '" class="' + (filter === k ? 'on' : '') + '">' + l + '</button>').join('') + '</div>' +
       (!data.odds_source ? '<p class="ufl-note">Odds aren’t posted for this card yet, so picks show without the odds comparison.</p>' : '') +
@@ -181,6 +220,8 @@
     board.innerHTML = '<div id="uflRoot"></div>';
     board.addEventListener('click', e => {
       const fb = e.target.closest('[data-ufl-filter]'); if (fb) { filter = fb.dataset.uflFilter; return render(); }
+      const sv = e.target.closest('[data-ufc-save]'); if (sv) return savePick(sv.dataset.ufcSave, sv.dataset.side);
+      const us = e.target.closest('[data-ufc-unsave]'); if (us) { setPicks(getPicks().filter(p => p.key !== us.dataset.ufcUnsave)); return render(); }
       const tb = e.target.closest('[data-tape]'); if (tb) { const n = Number(tb.dataset.tape); open.has(n) ? open.delete(n) : open.add(n); render(); }
     });
     render();

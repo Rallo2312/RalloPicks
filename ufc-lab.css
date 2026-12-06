@@ -126,3 +126,17 @@ html body:not(#sb-x) #uflRoot .ufl-more { margin-top: 10px; background: transpar
 #ufcResearchLayout .ufl-cards p.loss b { color: #ff8a8a; }
 #ufcResearchLayout .ufl-cards p small { display: block; margin-left: 16px; color: var(--sb-muted, #8b93a1); font-variant-numeric: tabular-nums; }
 #ufcResearchLayout .ufl-last.ufl-cards { align-items: start; }
+/* my picks */
+#ufcResearchLayout .ufl-save { display: flex; align-items: center; gap: 6px; margin: 10px 0 2px; flex-wrap: wrap; }
+#ufcResearchLayout .ufl-save > span { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--sb-muted, #8b93a1); margin-right: 2px; }
+#ufcResearchLayout .ufl-save button { padding: 5px 10px; border-radius: 999px; border: 1px solid var(--sb-border, #262b35); background: var(--sb-surface-2, #1b1f26); color: var(--sb-text, #e8eaed); font-weight: 700; font-size: 12.5px; cursor: pointer; }
+#ufcResearchLayout .ufl-save button.on { border-color: rgba(250, 204, 21, .6); background: rgba(250, 204, 21, .14); color: #fde68a; }
+#ufcResearchLayout .ufl-mine { margin: 0 0 12px; padding: 10px 12px; border: 1px solid var(--sb-border, #262b35); border-radius: 12px; background: var(--sb-surface, #14171c); }
+#ufcResearchLayout .ufl-mine h3 { margin: 0 0 8px; font-size: 14px; }
+#ufcResearchLayout .ufl-mine h3 small { color: var(--sb-muted, #8b93a1); margin-left: 6px; }
+#ufcResearchLayout .ufl-mine > div { display: flex; flex-wrap: wrap; gap: 6px; }
+#ufcResearchLayout .ufl-minepick { display: inline-flex; align-items: center; gap: 5px; padding: 4px 6px 4px 10px; border-radius: 999px; background: var(--sb-surface-2, #1b1f26); border: 1px solid var(--sb-border, #262b35); font-weight: 700; font-size: 12.5px; }
+#ufcResearchLayout .ufl-minepick small { color: var(--sb-muted, #8b93a1); }
+#ufcResearchLayout .ufl-minepick.win { border-color: rgba(34, 211, 107, .55); color: #9af0bd; }
+#ufcResearchLayout .ufl-minepick.loss { border-color: rgba(255, 92, 92, .5); color: #ffb0b0; }
+#ufcResearchLayout .ufl-minepick button { border: 0; background: none; color: var(--sb-muted, #8b93a1); cursor: pointer; font-size: 12px; padding: 0 4px; }

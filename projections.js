@@ -35,7 +35,7 @@
       .forEach(g => {
         [['home', 'away'], ['away', 'home']].forEach(([me, them]) => {
           const team = g[me]?.abbr || g[me]?.id;
-          if (team && !byTeam.has(team)) byTeam.set(team, { opp: g[them]?.abbr || g[them]?.id, label: g.short_name, date: g.date, home: me === 'home', weather: g.weather || null });
+          if (team && !byTeam.has(team)) byTeam.set(team, { opp: g[them]?.abbr || g[them]?.id, label: g.short_name, date: g.date, home: me === 'home', weather: g.weather || null, week: g.week });
         });
       });
     return byTeam;
@@ -78,7 +78,7 @@
         out.push({
           key: p.id + '|' + stat + (book === 'PrizePicks' ? '' : '|UD'), book, otherLine: p.lines?.[book === 'PrizePicks' ? 'Underdog' : 'PrizePicks']?.[stat] ?? null, ...lineMove(p, book, stat), id: p.id, name: p.name, pos: p.position, team: p.team, headshot: p.headshot,
           opp: game.opp, matchup: game.home ? p.team + ' vs ' + game.opp : p.team + ' @ ' + game.opp,
-          gameLabel: game.label, gameDate: game.date, weather: game.weather, stat, line: Number(line), rallo: p.rallo?.[book + '|' + stat] || null,
+          gameLabel: game.label, gameDate: game.date, weather: game.weather, week: game.week, gid: 'W' + game.week, stat, line: Number(line), rallo: p.rallo?.[book + '|' + stat] || null,
           avg, diff: avg == null ? null : avg - line,
           l5: hitRate(values, line, 5), l10: hitRate(values, line, 10), l15: hitRate(values, line, 15),
           h2h: hitRate(h2hGames.map(g => valueOf(g, field)), line, 99), streak, games: values.length
@@ -91,13 +91,30 @@
   // ---------- pick builder ----------
   const getPicks = () => { try { return JSON.parse(localStorage.getItem(PICKS_KEY) || '[]'); } catch (e) { return []; } };
   const setPicks = list => { localStorage.setItem(PICKS_KEY, JSON.stringify(list)); renderPicks(); renderTable(); };
-  function togglePick(key, side) {
-    const r = rows.find(x => x.key === key); if (!r) return;
-    const list = getPicks(), i = list.findIndex(x => x.key === key);
+  function togglePick(key, side, gid) {
+    const r = rows.find(x => x.key === key && (!gid || x.gid === gid));
+    const list = getPicks(), i = list.findIndex(x => x.key === key && (x.gid || '') === (gid || r?.gid || ''));
     if (i >= 0 && list[i].side === side) list.splice(i, 1);
     else if (i >= 0) list[i].side = side;
-    else list.push({ key, side, name: r.name, stat: r.stat, line: r.line, matchup: r.matchup, sport: 'NFL', book: r.book });
+    else if (r) list.push({ key, gid: r.gid, side, name: r.name, stat: r.stat, line: r.line, matchup: r.matchup, sport: 'NFL', book: r.book, pid: r.id, week: r.week, gameDate: r.gameDate });
     setPicks(list);
+  }
+  // Grade saved picks from the box scores once the week's stats are in.
+  function gradePicks(data) {
+    const RRx = RR(); if (!RRx) return;
+    let changed = false;
+    const list = getPicks().map(p => {
+      if (p.sport !== 'NFL' || p.result || !p.week || !p.pid) return p;
+      const pl = (data.players || []).find(x => String(x.id) === String(p.pid)); if (!pl) return p;
+      const log = (pl.recent || []).find(g => g.week === p.week);
+      const field = STAT_FIELDS[p.stat];
+      let out = p;
+      if (log && field) out = RRx.grade(p, valueOf(log, field));
+      else if ((pl.recent || []).some(g => g.week > p.week)) out = RRx.grade(p, 'void');
+      if (out !== p) changed = true;
+      return out;
+    });
+    if (changed) localStorage.setItem(PICKS_KEY, JSON.stringify(list));
   }
 
   // ---------- rendering ----------
@@ -138,10 +155,10 @@
     leaders?.refresh();
     if (meta.error) { body.innerHTML = '<tr><td colspan="12" class="rpp-empty">' + esc(meta.error) + '</td></tr>'; return; }
     if (!meta.ready) { body.innerHTML = '<tr><td colspan="12" class="rpp-empty">Loading projections…</td></tr>'; return; }
-    const list = filtered(), picks = new Map(getPicks().map(p => [p.key, p.side]));
+    const list = filtered(), picks = new Map(getPicks().map(p => [p.key + '@' + (p.gid || ''), p.side]));
     el('rppCount').textContent = list.length + ' props';
     body.innerHTML = list.length ? list.map(r => {
-      const side = picks.get(r.key);
+      const side = picks.get(r.key + '@' + r.gid);
       return '<tr>' +
         '<td class="rpp-player" data-key="' + esc(r.key) + '" title="Open player chart"><div class="rpp-player-in">' +
           '<span class="rpp-face">' + (r.headshot ? '<img src="' + esc(r.headshot) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '<b>' + esc(r.name.split(' ').map(s => s[0]).join('').slice(0, 2)) + '</b></span>' +
@@ -152,8 +169,8 @@
         '<td class="rpp-num ' + (r.diff == null ? '' : r.diff > 0 ? 'rpp-pos-diff' : 'rpp-neg-diff') + '">' + (r.diff == null ? '—' : (r.diff > 0 ? '+' : '') + fmt(r.diff)) + '</td>' +
         (RR() ? RR().cell(r) : '<td></td>') +
         heat(r.l5) + heat(r.l10) + heat(r.l15) + heat(r.h2h) + streakCell(r.streak) +
-        '<td class="rpp-pick"><button class="rpp-side' + (side === 'under' ? ' on' : '') + '" data-pick="' + esc(r.key) + '" data-side="under">Under</button>' +
-        '<button class="rpp-side' + (side === 'over' ? ' on' : '') + '" data-pick="' + esc(r.key) + '" data-side="over">Over</button></td>' +
+        '<td class="rpp-pick"><button class="rpp-side' + (side === 'under' ? ' on' : '') + '" data-pick="' + esc(r.key) + '" data-gid="' + esc(r.gid) + '" data-side="under">Under</button>' +
+        '<button class="rpp-side' + (side === 'over' ? ' on' : '') + '" data-pick="' + esc(r.key) + '" data-gid="' + esc(r.gid) + '" data-side="over">Over</button></td>' +
       '</tr>';
     }).join('') : '<tr><td colspan="12" class="rpp-empty">' + (rows.some(r => r.book === ui.book) ? 'No starter props match these filters.' : 'No ' + esc(ui.book) + ' lines posted for this week yet.') + '</td></tr>';
     document.querySelectorAll('#' + VIEW_ID + ' th[data-sort]').forEach(th => {
@@ -166,12 +183,8 @@
     const host = el('rppPicks'); if (!host) return;
     const list = getPicks().filter(p => p.sport === 'NFL');
     el('rppPickCount').textContent = list.length;
-    host.innerHTML = list.length ? list.map(p =>
-      '<div class="rpp-pickcard"><div class="rpp-pickhead"><b>' + esc(p.name) + '</b><button class="rpp-x" data-remove="' + esc(p.key) + '" aria-label="Remove">✕</button></div>' +
-      '<div class="rpp-sub">' + (p.book ? '<span class="rpp-book">' + esc(SHORT[p.book] || p.book) + '</span> ' : '') + esc(p.stat) + ': <b class="rpp-accent">' + esc(p.line) + '</b> · ' + esc(p.matchup) + '</div>' +
-      '<div class="rpp-ou"><button class="rpp-side' + (p.side === 'under' ? ' on' : '') + '" data-pick="' + esc(p.key) + '" data-side="under">Under</button>' +
-      '<button class="rpp-side' + (p.side === 'over' ? ' on' : '') + '" data-pick="' + esc(p.key) + '" data-side="over">Over</button></div></div>'
-    ).join('') + '<button class="rpp-clear" id="rppClear">Clear picks</button>'
+    host.innerHTML = list.length ? RR().slipSummary(list) + list.map(p => RR().pickCard(p, SHORT)).join('') +
+      (list.some(p => p.result) ? '<button class="rpp-clear" id="rppClearDone">Clear graded picks</button>' : '') + '<button class="rpp-clear" id="rppClear">Clear all</button>'
       : '<div class="rpp-sub rpp-hint">Tap Over or Under on any prop to add it here.</div>';
   }
 
@@ -234,9 +247,10 @@
     mountTdBoard();
 
     view.addEventListener('click', e => {
-      const pick = e.target.closest('[data-pick]'); if (pick) return togglePick(pick.dataset.pick, pick.dataset.side);
+      const pick = e.target.closest('[data-pick]'); if (pick) return togglePick(pick.dataset.pick, pick.dataset.side, pick.dataset.gid);
       const who = e.target.closest('td.rpp-player'); if (who) { const r = rows.find(x => x.key === who.dataset.key); if (r) openDrawer(r.id, r.stat, r.book); return; }
-      const rm = e.target.closest('[data-remove]'); if (rm) return setPicks(getPicks().filter(p => p.key !== rm.dataset.remove));
+      const rm = e.target.closest('[data-remove]'); if (rm) return setPicks(getPicks().filter(p => RR().pickId(p) !== rm.dataset.remove && p.key !== rm.dataset.remove));
+      if (e.target.id === 'rppClearDone') return setPicks(getPicks().filter(p => p.sport !== 'NFL' || !p.result));
       if (e.target.id === 'rppClear') return setPicks(getPicks().filter(p => p.sport !== 'NFL'));
       const th = e.target.closest('th[data-sort]');
       if (th) { const k = th.dataset.sort; ui.dir = ui.sort === k ? -ui.dir : (k === 'name' ? 1 : -1); ui.sort = k; renderTable(); }
@@ -429,7 +443,13 @@
     if (meta.ready || loading) return loading;
     loading = fetch('data/nfl.json?d=' + Date.now(), { cache: 'no-store' })
       .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(data => { rawData = data; gamesByTeam = nextGames(data); rows = buildRows(data); meta = { updated: data.updated_at, ready: true, error: null }; renderFilters(); renderTable(); })
+      .then(data => {
+        const apply = d => { rawData = d; gamesByTeam = nextGames(d); rows = buildRows(d); gradePicks(d); renderPicks(); meta = { updated: d.updated_at, ready: true, error: null }; renderFilters(); renderTable(); };
+        apply(data);
+        window.RalloAlerts?.watch({ sport: 'NFL', url: 'data/nfl.json', initial: data, onData: apply,
+          players: d => d.players || [], lines: p => Object.fromEntries(Object.entries(p.lines || {}).flatMap(([b, ls]) => Object.entries(ls).map(([m, v]) => [b + '|' + m, v]))),
+          onOpen: a => { showProjections(); openDrawer(a.pid, a.stat || undefined, a.book); } });
+      })
       .catch(() => { meta.error = 'NFL projections could not load. Please refresh in a minute.'; renderTable(); })
       .finally(() => { loading = null; });
     return loading;

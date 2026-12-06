@@ -75,5 +75,34 @@
     return { big: w.temp + '°F · ' + w.wind + ' mph', small: (w.text || '') + (w.precip ? ' · ' + w.precip + '% precip' : ''), tone: bad ? 'tough' : 'avg' };
   }
 
-  window.RalloRead = { cell, box, recordHtml, wxChip, wxText, PLAY };
+  // ---------- saved picks (pick builder) ----------
+  // A pick is tied to one game (gid), so the same prop next week/night is a new pick.
+  const pickId = p => p.key + '@' + (p.gid || '');
+  function grade(p, actual) {
+    if (actual === 'void') return { ...p, result: 'void' };
+    if (actual == null) return p;
+    const res = actual === Number(p.line) ? 'push' : (actual > Number(p.line)) === (p.side === 'over') ? 'win' : 'loss';
+    return { ...p, result: res, actual: Math.round(actual * 10) / 10 };
+  }
+  function pickCard(p, short) {
+    const id = esc(pickId(p)), started = p.gameDate && Date.parse(p.gameDate) < Date.now();
+    const head = '<div class="rpp-pickhead"><b>' + esc(p.name) + '</b><button class="rpp-x" data-remove="' + id + '" aria-label="Remove">✕</button></div>' +
+      '<div class="rpp-sub">' + (p.book ? '<span class="rpp-book">' + esc(short[p.book] || p.book) + '</span> ' : '') + esc(p.stat) + ': <b class="rpp-accent">' + esc(p.line) + '</b> · ' + esc(p.matchup) + '</div>';
+    if (p.result) {
+      const txt = { win: '✓ Hit', loss: '✗ Miss', push: '– Push', void: 'Void (did not play)' }[p.result];
+      return '<div class="rpp-pickcard rr-graded ' + p.result + '">' + head + '<div class="rr-pickres"><b>' + txt + '</b><span>' + (p.side === 'over' ? 'Over' : 'Under') + ' ' + esc(p.line) +
+        (p.actual != null ? ' · finished with ' + esc(p.actual) : '') + '</span></div></div>';
+    }
+    if (started) {
+      return '<div class="rpp-pickcard">' + head + '<div class="rr-pickres pending"><b>⏳ ' + (p.side === 'over' ? 'Over' : 'Under') + '</b><span>Game started · result after the box score posts</span></div></div>';
+    }
+    return '<div class="rpp-pickcard">' + head + '<div class="rpp-ou"><button class="rpp-side' + (p.side === 'under' ? ' on' : '') + '" data-pick="' + esc(p.key) + '" data-gid="' + esc(p.gid || '') + '" data-side="under">Under</button>' +
+      '<button class="rpp-side' + (p.side === 'over' ? ' on' : '') + '" data-pick="' + esc(p.key) + '" data-gid="' + esc(p.gid || '') + '" data-side="over">Over</button></div></div>';
+  }
+  function slipSummary(list) {
+    const w = list.filter(p => p.result === 'win').length, l = list.filter(p => p.result === 'loss').length;
+    return w + l ? '<div class="rr-slip-sum">Your graded picks: <b>' + w + '-' + l + '</b> (' + Math.round(w / (w + l) * 100) + '%)</div>' : '';
+  }
+
+  window.RalloRead = { cell, box, recordHtml, wxChip, wxText, PLAY, pickId, grade, pickCard, slipSummary };
 })();
