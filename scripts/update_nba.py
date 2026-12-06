@@ -353,6 +353,73 @@ for p in players.values():
 for p in out_players:
     p["teammates_out"] = [t for t in teammates_out.get(p.get("team"), []) if t["id"] != p["id"]]
 
+# 6b) Rest days, Rallo projections and the graded prop history.
+import nba_model
+
+team_dates = {team: set(dates.values()) for team, dates in team_games.items()}
+rest = nba_model.team_rest(team_dates, today)
+league_def = {k: round(sum(d[k]["pg"] for d in defense.values()) / len(defense), 1) for k in DEF_STATS} if defense else {}
+paces = [d["pace"] for d in defense.values() if d.get("pace")]
+league_pace = sum(paces) / len(paces) if paces else None
+game_for = {}
+for g in games:
+    for side, other in (("home", "away"), ("away", "home")):
+        abbr = (g.get(side) or {}).get("abbr")
+        if abbr:
+            game_for[abbr] = (g, (g.get(other) or {}).get("abbr"))
+for team, (g, opp) in game_for.items():
+    g.setdefault("rest", {})[team] = rest.get(team)
+
+history_path = Path("data/nba-prop-history.json")
+prop_history = json.loads(history_path.read_text()) if history_path.exists() else {"props": {}}
+snapshot = []
+for p in out_players:
+    found = game_for.get(p.get("team"))
+    if not found or not p.get("starter_today"):
+        continue
+    g, opp = found
+    if g.get("state") == "post":
+        continue
+    ctx = {"opp": opp, "defense": defense, "league_def": league_def, "total": g.get("total"),
+           "pace": ((defense.get(p["team"]) or {}).get("pace"), (defense.get(opp) or {}).get("pace")), "league_pace": league_pace,
+           "rest": rest.get(p["team"]), "opp_rest": rest.get(opp)}
+    p["rallo"] = {}
+    for book, lines in (("PrizePicks", p.get("lines") or {}), ("Underdog", p.get("ud_lines") or {})):
+        for market, line in lines.items():
+            res = nba_model.project(p, market, float(line), ctx)
+            if not res:
+                continue
+            p["rallo"][f"{book}|{market}"] = res
+            snapshot.append({
+                "key": f"{today.isoformat()}|{p['id']}|{market}|{book}", "day": today.isoformat(), "g": g["id"],
+                "game_start": dt.datetime.fromisoformat(g["date"].replace("Z", "+00:00")).isoformat(),
+                "id": p["id"], "name": p["name"], "team": p["team"], "opp": opp, "stat": market, "book": book,
+                "line": float(line), "proj": res["proj"], "prob": res["prob"], "lean": res["lean"], "conf": res["conf"],
+            })
+nba_model.record_props(prop_history, snapshot, now.isoformat())
+
+
+def nba_actual(entry):
+    game = cache["games"].get(entry.get("g"))
+    if not game:
+        return None
+    row = next((r for r in game["rows"] if r["pid"] == entry["id"]), None)
+    if row is None:
+        return "dnp"
+    return round(nba_model.value(row, entry["stat"]), 1)
+
+
+nba_model.settle_props(prop_history, nba_actual, now.isoformat())
+season_start_iso = SEASON_START.isoformat()
+prop_history["props"] = {k: v for k, v in prop_history["props"].items() if v.get("day", "") >= season_start_iso}
+history_path.write_text(json.dumps(prop_history, indent=1), encoding="utf-8")
+prop_record = nba_model.summarize_props(prop_history, group_key="day")
+last_day = (prop_record.get("last") or {}).get("label")
+recent_plays = sorted((e for e in prop_history["props"].values()
+                       if e.get("day") == last_day and e.get("result") in ("win", "loss", "push") and e.get("conf", 0) >= nba_model.PLAY_CONF),
+                      key=lambda e: -e["conf"])[:40]
+print(f"Rallo NBA props: {len(snapshot)} leans; record {prop_record['all']} plays {prop_record['plays']}; rest {rest}")
+
 # Line movement for today's slate (history resets each morning, Eastern).
 from line_history import update_line_history
 
@@ -368,7 +435,9 @@ out_players.sort(key=lambda p: (not p["starter_today"], p.get("team") or "", p["
 OUT.write_text(json.dumps({
     "updated_at": now.isoformat(), "date": today.isoformat(), "season": "2026-27",
     "games": games, "defense": defense, "teams_ranked": len(defense), "prizepicks_feed": feed, "underdog_feed": ud_feed, "injury_feed": injury_status,
-    "starters": len(starters), "players": out_players,
+    "starters": len(starters), "league_def": league_def, "prop_record": prop_record,
+    "recent_plays": [{k: e.get(k) for k in ("name", "team", "opp", "stat", "book", "line", "lean", "conf", "proj", "actual", "result")} for e in recent_plays],
+    "players": out_players,
 }, separators=(",", ":")), encoding="utf-8")
 CACHE.write_text(json.dumps(cache, separators=(",", ":")), encoding="utf-8")
 print(f"Wrote {OUT}: {len(games)} games today, {len(starters)} starters, {len(out_players)} players")

@@ -1,0 +1,32 @@
+import datetime as dt
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import nba_model as m  # noqa: E402
+
+
+def logs(n, pts, mins=32):
+    return [{"d": f"2026-11-{i + 1:02d}", "g": str(i), "min": mins, "pts": pts, "reb": 5, "ast": 4} for i in range(n)]
+
+
+def test_rest_and_back_to_back():
+    today = dt.date(2026, 12, 5)
+    rest = m.team_rest({"A": {"2026-12-04", "2026-12-01"}, "B": {"2026-12-01"}, "C": {"2026-12-05"}}, today)
+    assert rest == {"A": 0, "B": 3}
+    assert m.rest_label(0) == "B2B" and m.rest_label(3) == "3 days rest"
+
+
+def test_projection_and_b2b_penalty():
+    p = {"logs": logs(12, 25), "teammates_out": []}
+    fresh = m.project(p, "Points", 20.5, {"rest": 1})
+    tired = m.project(p, "Points", 20.5, {"rest": 0})
+    assert fresh["lean"] == "over" and tired["proj"] < fresh["proj"]
+    assert any("Back-to-back" in r for r in tired["reasons"])
+    assert m.project(p, "Points", 30.5, {})["lean"] == "under"
+
+
+def test_cameos_ignored_and_thin_sample():
+    p = {"logs": logs(8, 24) + [{"d": "2026-10-2%d" % i, "g": "x%d" % i, "min": 4, "pts": 0} for i in range(5)]}
+    assert m.project(p, "Points", 21.5, {})["proj"] > 21.5
+    assert m.project({"logs": logs(2, 30)}, "Points", 20.5, {}) is None

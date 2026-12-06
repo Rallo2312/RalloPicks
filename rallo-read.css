@@ -48,3 +48,6 @@
   .rr-cells { grid-template-columns: 1fr 1fr; }
   .rr-cell b { font-size: 16px; }
 }
+.rr-rest { display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+.rr-rest.b2b { background: rgba(255, 92, 92, .16); color: #ffb0b0; }
+.rr-rest.fresh { background: rgba(34, 211, 107, .14); color: #9af0bd; }

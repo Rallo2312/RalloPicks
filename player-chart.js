@@ -202,8 +202,15 @@
       const w = window.RalloRead && window.RalloRead.wxText(ctx.weather);
       return w ? '<div class="pc-def pc-wx ' + w.tone + '"><span>Weather</span><b>' + esc(w.big) + '</b><small>' + esc(w.small) + '</small></div>' : '';
     }
+    // Rest before tonight for both teams (NBA): back-to-backs cost legs.
+    function restCell() {
+      const r = ctx.rest; if (!r || r.days == null) return '';
+      const word = d => d == null ? '?' : d <= 0 ? 'B2B' : d + 'd rest';
+      const tone = r.days <= 0 && !(r.oppDays <= 0) ? 'tough' : r.oppDays <= 0 && r.days > 0 ? 'soft' : 'avg';
+      return '<div class="pc-def ' + tone + '"><span>Rest</span><b>' + esc(word(r.days)) + '</b><small>' + esc(r.team) + ' ' + esc(word(r.days)) + ' · ' + esc(r.opp) + ' ' + esc(word(r.oppDays)) + '</small></div>';
+    }
     function defenseStrip() {
-      const d = ctx.oppDef || {}, cfg = DEF[sport], game = gameCard() + dvpCell() + wxCell();
+      const d = ctx.oppDef || {}, cfg = DEF[sport], game = gameCard() + dvpCell() + wxCell() + restCell();
       if (!cfg || !ctx.opponent) return game ? '<div class="pc-defs">' + game + '</div>' : '';
       const of = d.of || cfg.of;
       const cells = (cfg.focus[st.key] || cfg.fallback).map(kind => {

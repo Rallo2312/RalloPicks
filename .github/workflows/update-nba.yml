@@ -41,7 +41,7 @@ jobs:
         run: |
           git config user.name "rallopicks-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/nba.json data/nba-boxscores.json
+          git add data/nba.json data/nba-boxscores.json data/nba-prop-history.json
           git diff --cached --quiet && exit 0
           git commit -m "Auto-update NBA data"
           for i in 1 2 3; do
