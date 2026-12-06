@@ -164,6 +164,9 @@ def fight_minutes(status):
     return (period - 1) * 5 + clock / 60 if period else None
 
 
+_PROBED = False
+
+
 def past_fight(entry, athlete_id):
     """One finished fight from the eventlog: result, method, minutes and both sides' stats."""
     comp = core(entry["competition"]["$ref"])
@@ -183,6 +186,26 @@ def past_fight(entry, athlete_id):
     result_info = status.get("result") or {}
     method = result_info.get("displayName") or result_info.get("name") or result_info.get("shortDisplayName") or ""
     winner = "win" if me.get("winner") else "loss" if opp.get("winner") else "draw"
+    global _PROBED  # TEMP probe: what ESPN has for a decision (judges' cards, weight class)
+    if "ecision" in method and not _PROBED:
+        _PROBED = True
+        import json as _j
+        print("PROBE comp keys", sorted(comp.keys()))
+        print("PROBE comp type", _j.dumps(comp.get("type"))[:300], "format", _j.dumps(comp.get("format"))[:200])
+        print("PROBE competitor keys", sorted(me.keys()))
+        print("PROBE status", _j.dumps(status)[:600])
+        for k in ("linescores", "scores", "score"):
+            v = me.get(k)
+            if isinstance(v, dict) and v.get("$ref"):
+                print("PROBE", k, _j.dumps(core(v["$ref"]))[:1500])
+            elif v is not None:
+                print("PROBE", k, _j.dumps(v)[:800])
+        for k in ("judges", "officials", "notes", "details"):
+            v = comp.get(k)
+            if isinstance(v, dict) and v.get("$ref"):
+                print("PROBE", k, _j.dumps(core(v["$ref"]))[:1500])
+            elif v is not None:
+                print("PROBE", k, _j.dumps(v)[:800])
     return {
         "result": winner, "opponent": opp_ath.get("displayName") or "", "date": (comp.get("date") or "")[:10],
         "method": method, "round": status.get("period") or 0, "minutes": fight_minutes(status),
