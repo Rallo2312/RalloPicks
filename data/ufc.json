@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-06T06:00:01.519089+00:00",
+ "updated_at": "2026-12-06T06:02:03.682313+00:00",
  "event": {
   "id": "600061401",
   "name": "UFC 335: Oliveira vs. Lopes",
@@ -49,35 +49,63 @@
       "opponent": "Max Holloway",
       "date": "2026-03-08",
       "method": "Decision - Unanimous",
-      "round": 5
+      "round": 5,
+      "wc": "Lightweight",
+      "cards": [
+       "50-45",
+       "50-45",
+       "50-45"
+      ]
      },
      {
       "result": "win",
       "opponent": "Mateusz Gamrot",
       "date": "2025-10-11",
       "method": "Submission",
-      "round": 2
+      "round": 2,
+      "wc": "Lightweight",
+      "cards": []
      },
      {
       "result": "loss",
       "opponent": "Ilia Topuria",
       "date": "2025-06-29",
       "method": "KO/TKO",
-      "round": 1
+      "round": 1,
+      "wc": "Lightweight",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Michael Chandler",
       "date": "2024-11-17",
       "method": "Decision - Unanimous",
-      "round": 5
+      "round": 5,
+      "wc": "Lightweight",
+      "cards": [
+       "49-46",
+       "49-46",
+       "49-45"
+      ]
      },
      {
       "result": "loss",
       "opponent": "Arman Tsarukyan",
       "date": "2024-04-14",
       "method": "Decision - Split",
-      "round": 3
+      "round": 3,
+      "wc": "Lightweight",
+      "cards": [
+       "28-29",
+       "28-29",
+       "29-28"
+      ]
+     }
+    ],
+    "notes": [
+     {
+      "kind": "close",
+      "text": "Split decisions in last 5: won 0, lost 1"
      }
     ],
     "sample_minutes": 75.2,
@@ -121,35 +149,63 @@
       "opponent": "Steve Garcia",
       "date": "2026-06-15",
       "method": "KO/TKO",
-      "round": 2
+      "round": 2,
+      "wc": "Featherweight",
+      "cards": []
      },
      {
       "result": "loss",
       "opponent": "Alexander Volkanovski",
       "date": "2026-02-01",
       "method": "Decision - Unanimous",
-      "round": 5
+      "round": 5,
+      "wc": "Featherweight",
+      "cards": [
+       "46-49",
+       "46-49",
+       "45-50"
+      ]
      },
      {
       "result": "win",
       "opponent": "Jean Silva",
       "date": "2025-09-13",
       "method": "KO/TKO",
-      "round": 2
+      "round": 2,
+      "wc": "Featherweight",
+      "cards": []
      },
      {
       "result": "loss",
       "opponent": "Alexander Volkanovski",
       "date": "2025-04-13",
       "method": "Decision - Unanimous",
-      "round": 5
+      "round": 5,
+      "wc": "Featherweight",
+      "cards": [
+       "46-49",
+       "46-49",
+       "47-48"
+      ]
      },
      {
       "result": "win",
       "opponent": "Brian Ortega",
       "date": "2024-09-15",
       "method": "Decision - Unanimous",
-      "round": 3
+      "round": 3,
+      "wc": "Featherweight",
+      "cards": [
+       "30-26",
+       "30-27",
+       "30-27"
+      ]
+     }
+    ],
+    "notes": [
+     {
+      "kind": "division",
+      "text": "Moving up from Featherweight"
      }
     ],
     "sample_minutes": 82.5,
@@ -170,6 +226,7 @@
     "Better recent form: won 3 of last 5 (opponent 3 of 5)"
    ],
    "risk": "0.9 takedowns per 15 min at 45% vs a 53% takedown defense",
+   "notes": [],
    "factors": [
     {
      "key": "striking",
@@ -307,37 +364,52 @@
       "opponent": "Ciryl Gane",
       "date": "2026-06-15",
       "method": "KO/TKO",
-      "round": 2
+      "round": 2,
+      "wc": "Heavyweight",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Magomed Ankalaev",
       "date": "2025-10-05",
       "method": "KO/TKO",
-      "round": 1
+      "round": 1,
+      "wc": "Light Heavyweight",
+      "cards": []
      },
      {
       "result": "loss",
       "opponent": "Magomed Ankalaev",
       "date": "2025-03-09",
       "method": "Decision - Unanimous",
-      "round": 5
+      "round": 5,
+      "wc": "Light Heavyweight",
+      "cards": [
+       "46-49",
+       "47-48",
+       "47-48"
+      ]
      },
      {
       "result": "win",
       "opponent": "Khalil Rountree Jr.",
       "date": "2024-10-06",
       "method": "KO/TKO",
-      "round": 4
+      "round": 4,
+      "wc": "Light Heavyweight",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Ji\u0159\u00ed Proch\u00e1zka",
       "date": "2024-06-30",
       "method": "KO/TKO",
-      "round": 2
+      "round": 2,
+      "wc": "Light Heavyweight",
+      "cards": []
      }
     ],
+    "notes": [],
     "sample_minutes": 57.5,
     "odds": 180,
     "odds_open": 114.0,
@@ -379,37 +451,60 @@
       "opponent": "Tallison Teixeira",
       "date": "2026-05-30",
       "method": "KO/TKO",
-      "round": 1
+      "round": 1,
+      "wc": "Heavyweight",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Waldo Cortes Acosta",
       "date": "2025-08-23",
       "method": "Decision - Unanimous",
-      "round": 3
+      "round": 3,
+      "wc": "Heavyweight",
+      "cards": [
+       "30-27",
+       "29-28",
+       "29-28"
+      ]
      },
      {
       "result": "win",
       "opponent": "Jairzinho Rozenstruik",
       "date": "2025-02-01",
       "method": "Decision - Unanimous",
-      "round": 3
+      "round": 3,
+      "wc": "Heavyweight",
+      "cards": [
+       "30-27",
+       "30-27",
+       "30-27"
+      ]
      },
      {
       "result": "loss",
       "opponent": "Alexander Volkov",
       "date": "2024-06-22",
       "method": "Decision - Unanimous",
-      "round": 3
+      "round": 3,
+      "wc": "Heavyweight",
+      "cards": [
+       "27-30",
+       "27-30",
+       "28-29"
+      ]
      },
      {
       "result": "loss",
       "opponent": "Tom Aspinall",
       "date": "2023-11-12",
       "method": "KO/TKO",
-      "round": 1
+      "round": 1,
+      "wc": "Heavyweight",
+      "cards": []
      }
     ],
+    "notes": [],
     "sample_minutes": 46.8,
     "odds": -218,
     "odds_open": -135.0,
@@ -428,6 +523,7 @@
     "More experience: 24 pro fights vs 17"
    ],
    "risk": "Lands 61% of strikes into a 55% defense",
+   "notes": [],
    "factors": [
     {
      "key": "striking",
@@ -565,35 +661,67 @@
       "opponent": "Joseph Morales",
       "date": "2026-09-12",
       "method": "Decision - Split",
-      "round": 3
+      "round": 3,
+      "wc": "Flyweight",
+      "cards": [
+       "30-27",
+       "28-29",
+       "30-27"
+      ]
      },
      {
       "result": "loss",
       "opponent": "Lone'er Kavanagh",
       "date": "2026-03-01",
       "method": "Decision - Unanimous",
-      "round": 5
+      "round": 5,
+      "wc": "Flyweight",
+      "cards": [
+       "46-49",
+       "47-48",
+       "47-48"
+      ]
      },
      {
       "result": "loss",
       "opponent": "Tatsuro Taira",
       "date": "2025-12-07",
       "method": "KO/TKO",
-      "round": 2
+      "round": 2,
+      "wc": "Flyweight",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Steve Erceg",
       "date": "2025-03-29",
       "method": "Decision - Unanimous",
-      "round": 5
+      "round": 5,
+      "wc": "Flyweight",
+      "cards": [
+       "49-46",
+       "49-46",
+       "49-46"
+      ]
      },
      {
       "result": "win",
       "opponent": "Amir Albazi",
       "date": "2024-11-03",
       "method": "Decision - Unanimous",
-      "round": 5
+      "round": 5,
+      "wc": "Flyweight",
+      "cards": [
+       "49-46",
+       "50-45",
+       "50-45"
+      ]
+     }
+    ],
+    "notes": [
+     {
+      "kind": "close",
+      "text": "Split decisions in last 5: won 1, lost 0"
      }
     ],
     "sample_minutes": 97.4,
@@ -637,35 +765,55 @@
       "opponent": "Eduardo Chapolin",
       "date": "2026-08-15",
       "method": "Submission",
-      "round": 3
+      "round": 3,
+      "wc": "Catch Weight",
+      "cards": []
      },
      {
       "result": "loss",
       "opponent": "Asu Almabayev",
       "date": "2026-06-27",
       "method": "Submission",
-      "round": 3
+      "round": 3,
+      "wc": "Flyweight",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Bruno Silva",
       "date": "2026-03-15",
       "method": "Decision - Split",
-      "round": 3
+      "round": 3,
+      "wc": "Flyweight",
+      "cards": [
+       "29-28",
+       "28-29",
+       "30-27"
+      ]
      },
      {
       "result": "loss",
       "opponent": "Alex Perez",
       "date": "2026-01-25",
       "method": "KO/TKO",
-      "round": 1
+      "round": 1,
+      "wc": "Flyweight",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Lone'er Kavanagh",
       "date": "2025-08-23",
       "method": "KO/TKO",
-      "round": 2
+      "round": 2,
+      "wc": "Flyweight",
+      "cards": []
+     }
+    ],
+    "notes": [
+     {
+      "kind": "close",
+      "text": "Split decisions in last 5: won 1, lost 0"
      }
     ],
     "sample_minutes": 53.0,
@@ -686,6 +834,7 @@
     "Lands 49% of strikes into a 52% defense"
    ],
    "risk": null,
+   "notes": [],
    "factors": [
     {
      "key": "striking",
@@ -817,37 +966,48 @@
       "opponent": "Andrey Pulyaev",
       "date": "2026-10-03",
       "method": "KO/TKO",
-      "round": 1
+      "round": 1,
+      "wc": "Middleweight",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Cesar Almeida",
       "date": "2026-07-11",
       "method": "KO/TKO",
-      "round": 1
+      "round": 1,
+      "wc": "Middleweight",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Wes Schultz",
       "date": "2026-02-28",
       "method": "KO/TKO",
-      "round": 1
+      "round": 1,
+      "wc": "Middleweight",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Vitor Costa",
       "date": "2025-10-01",
       "method": "TKO - Doctor's Stoppage",
-      "round": 1
+      "round": 1,
+      "wc": "Middleweight",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Wesley da Silva Marques",
       "date": "2024-12-13",
       "method": "KO/TKO",
-      "round": 1
+      "round": 1,
+      "wc": "",
+      "cards": []
      }
     ],
+    "notes": [],
     "sample_minutes": 10.2,
     "odds": null,
     "odds_open": null,
@@ -889,35 +1049,55 @@
       "opponent": "Yuri Panferov",
       "date": "2025-08-12",
       "method": "Decision - Unanimous",
-      "round": 3
+      "round": 3,
+      "wc": "Middleweight",
+      "cards": [
+       "27-30",
+       "27-30",
+       "27-30"
+      ]
      },
      {
       "result": "win",
       "opponent": "Reese Watkins",
       "date": "2025-01-12",
       "method": "Decision - Unanimous",
-      "round": 3
+      "round": 3,
+      "wc": "",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Aaron Chambers",
       "date": "2024-10-06",
       "method": "KO/TKO",
-      "round": 1
+      "round": 1,
+      "wc": "",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Matias Iba\u00f1ez",
       "date": "2024-07-21",
       "method": "KO/TKO",
-      "round": 1
+      "round": 1,
+      "wc": "Middleweight",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Jimmie Pace Jr.",
       "date": "2023-09-23",
       "method": "Decision - Unanimous",
-      "round": 3
+      "round": 3,
+      "wc": "",
+      "cards": []
+     }
+    ],
+    "notes": [
+     {
+      "kind": "layoff",
+      "text": "16-month layoff"
      }
     ],
     "sample_minutes": 15.0,
@@ -938,6 +1118,7 @@
     "4-inch reach advantage"
    ],
    "risk": null,
+   "notes": [],
    "factors": [
     {
      "key": "striking",
@@ -1075,37 +1256,68 @@
       "opponent": "Charles Jourdain",
       "date": "2026-04-19",
       "method": "Decision - Unanimous",
-      "round": 3
+      "round": 3,
+      "wc": "Bantamweight",
+      "cards": [
+       "28-29",
+       "28-29",
+       "28-29"
+      ]
      },
      {
       "result": "loss",
       "opponent": "Vinicius Oliveira",
       "date": "2025-07-20",
       "method": "Decision - Unanimous",
-      "round": 3
+      "round": 3,
+      "wc": "Bantamweight",
+      "cards": [
+       "28-29",
+       "28-29",
+       "28-29"
+      ]
      },
      {
       "result": "loss",
       "opponent": "Rob Font",
       "date": "2024-10-19",
       "method": "Decision - Unanimous",
-      "round": 3
+      "round": 3,
+      "wc": "Bantamweight",
+      "cards": [
+       "28-29",
+       "28-29",
+       "28-29"
+      ]
      },
      {
       "result": "win",
       "opponent": "Pedro Munhoz",
       "date": "2024-03-10",
       "method": "Decision - Unanimous",
-      "round": 3
+      "round": 3,
+      "wc": "Bantamweight",
+      "cards": [
+       "30-27",
+       "30-27",
+       "30-27"
+      ]
      },
      {
       "result": "win",
       "opponent": "Raoni Barcelos",
       "date": "2023-08-05",
       "method": "Decision - Unanimous",
-      "round": 3
+      "round": 3,
+      "wc": "Bantamweight",
+      "cards": [
+       "30-27",
+       "29-28",
+       "29-28"
+      ]
      }
     ],
+    "notes": [],
     "sample_minutes": 75.0,
     "odds": 220.0,
     "odds_open": 225.0,
@@ -1147,37 +1359,52 @@
       "opponent": "Rafael Estevam",
       "date": "2026-04-05",
       "method": "KO/TKO",
-      "round": 3
+      "round": 3,
+      "wc": "Bantamweight",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Malcolm Wellmaker",
       "date": "2025-11-16",
       "method": "Decision - Unanimous",
-      "round": 3
+      "round": 3,
+      "wc": "Featherweight",
+      "cards": [
+       "30-27",
+       "29-28",
+       "29-28"
+      ]
      },
      {
       "result": "win",
       "opponent": "Billy Brand",
       "date": "2025-11-07",
       "method": "KO (Punch)",
-      "round": 1
+      "round": 1,
+      "wc": "Bantamweight",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Santos Verdinez",
       "date": "2025-01-26",
       "method": "KO (Head Kick)",
-      "round": 1
+      "round": 1,
+      "wc": "Bantamweight",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Brandon Carrillo",
       "date": "2024-10-26",
       "method": "KO/TKO",
-      "round": 3
+      "round": 3,
+      "wc": "Bantamweight",
+      "cards": []
      }
     ],
+    "notes": [],
     "sample_minutes": 26.7,
     "odds": -275.0,
     "odds_open": -278.0,
@@ -1196,6 +1423,7 @@
     "Lands 52% of strikes into a 57% defense"
    ],
    "risk": "3-inch reach advantage",
+   "notes": [],
    "factors": [
     {
      "key": "striking",
@@ -1327,37 +1555,52 @@
       "opponent": "Mitch Ramirez",
       "date": "2026-07-19",
       "method": "Submission",
-      "round": 1
+      "round": 1,
+      "wc": "Lightweight",
+      "cards": []
      },
      {
       "result": "loss",
       "opponent": "Lance Gibson Jr.",
       "date": "2026-03-28",
       "method": "KO/TKO",
-      "round": 1
+      "round": 1,
+      "wc": "Lightweight",
+      "cards": []
      },
      {
       "result": "loss",
       "opponent": "Alexander Hernandez",
       "date": "2025-08-17",
       "method": "KO/TKO",
-      "round": 1
+      "round": 1,
+      "wc": "Lightweight",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Jim Miller",
       "date": "2025-04-13",
       "method": "Decision - Unanimous",
-      "round": 3
+      "round": 3,
+      "wc": "Lightweight",
+      "cards": [
+       "30-27",
+       "29-28",
+       "29-28"
+      ]
      },
      {
       "result": "win",
       "opponent": "Clay Guida",
       "date": "2024-12-07",
       "method": "Submission",
-      "round": 1
+      "round": 1,
+      "wc": "Lightweight",
+      "cards": []
      }
     ],
+    "notes": [],
     "sample_minutes": 28.8,
     "odds": 195.0,
     "odds_open": 185.0,
@@ -1399,35 +1642,55 @@
       "opponent": "Nasrat Haqparast",
       "date": "2026-08-22",
       "method": "Submission",
-      "round": 3
+      "round": 3,
+      "wc": "Lightweight",
+      "cards": []
      },
      {
       "result": "draw",
       "opponent": "MarQuel Mederos",
       "date": "2026-04-11",
       "method": "Draw",
-      "round": 3
+      "round": 3,
+      "wc": "Lightweight",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Ismael Bonfim",
       "date": "2025-11-09",
       "method": "KO/TKO",
-      "round": 2
+      "round": 2,
+      "wc": "Lightweight",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Jai Herbert",
       "date": "2025-03-22",
       "method": "Decision - Split",
-      "round": 3
+      "round": 3,
+      "wc": "Lightweight",
+      "cards": [
+       "29-28",
+       "28-29",
+       "29-28"
+      ]
      },
      {
       "result": "win",
       "opponent": "Rongzhu",
       "date": "2024-09-07",
       "method": "TKO - Doctor's Stoppage",
-      "round": 2
+      "round": 2,
+      "wc": "Lightweight",
+      "cards": []
+     }
+    ],
+    "notes": [
+     {
+      "kind": "close",
+      "text": "Split decisions in last 5: won 1, lost 0"
      }
     ],
     "sample_minutes": 63.7,
@@ -1447,6 +1710,7 @@
     "Durability: opponent has 3 KO/TKO losses in 23 fights (vs 1 in 25)"
    ],
    "risk": "Submission threat: 1.5 attempts per 15 min",
+   "notes": [],
    "factors": [
     {
      "key": "striking",
@@ -1578,35 +1842,75 @@
       "opponent": "Farid Basharat",
       "date": "2025-10-04",
       "method": "Decision - Unanimous",
-      "round": 3
+      "round": 3,
+      "wc": "Bantamweight",
+      "cards": [
+       "28-29",
+       "28-29",
+       "28-29"
+      ]
      },
      {
       "result": "win",
       "opponent": "John Castaneda",
       "date": "2025-04-26",
       "method": "Decision - Split",
-      "round": 3
+      "round": 3,
+      "wc": "Featherweight",
+      "cards": [
+       "29-28",
+       "28-29",
+       "29-28"
+      ]
      },
      {
       "result": "win",
       "opponent": "Quang Le",
       "date": "2024-08-10",
       "method": "Decision - Unanimous",
-      "round": 3
+      "round": 3,
+      "wc": "Bantamweight",
+      "cards": [
+       "29-28",
+       "29-28",
+       "29-28"
+      ]
      },
      {
       "result": "loss",
       "opponent": "Song Yadong",
       "date": "2023-12-10",
       "method": "Decision - Unanimous",
-      "round": 5
+      "round": 5,
+      "wc": "Bantamweight",
+      "cards": [
+       "44-50",
+       "45-50",
+       "45-50"
+      ]
      },
      {
       "result": "win",
       "opponent": "Alatengheili",
       "date": "2023-10-14",
       "method": "Decision - Unanimous",
-      "round": 3
+      "round": 3,
+      "wc": "Bantamweight",
+      "cards": [
+       "30-27",
+       "30-27",
+       "30-27"
+      ]
+     }
+    ],
+    "notes": [
+     {
+      "kind": "layoff",
+      "text": "14-month layoff"
+     },
+     {
+      "kind": "close",
+      "text": "Split decisions in last 5: won 1, lost 0"
      }
     ],
     "sample_minutes": 85.0,
@@ -1650,37 +1954,52 @@
       "opponent": "Aoriqileng",
       "date": "2026-05-30",
       "method": "KO/TKO",
-      "round": 2
+      "round": 2,
+      "wc": "Bantamweight",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Dan Argueta",
       "date": "2024-10-12",
       "method": "Decision - Unanimous",
-      "round": 3
+      "round": 3,
+      "wc": "Bantamweight",
+      "cards": [
+       "30-27",
+       "30-27",
+       "30-27"
+      ]
      },
      {
       "result": "win",
       "opponent": "Billy Brand",
       "date": "2024-08-20",
       "method": "Submission",
-      "round": 1
+      "round": 1,
+      "wc": "Bantamweight",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Paul Loga",
       "date": "2024-03-02",
       "method": "Submission (Rear Naked Choke)",
-      "round": 2
+      "round": 2,
+      "wc": "",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Raja Shippen",
       "date": "2023-08-18",
       "method": "KO (Knee)",
-      "round": 1
+      "round": 1,
+      "wc": "",
+      "cards": []
      }
     ],
+    "notes": [],
     "sample_minutes": 25.3,
     "odds": -325.0,
     "odds_open": -360.0,
@@ -1699,6 +2018,7 @@
     "2.3 takedowns per 15 min at 37% vs a 58% takedown defense"
    ],
    "risk": "More experience: 31 pro fights vs 10",
+   "notes": [],
    "factors": [
     {
      "key": "striking",
@@ -1830,30 +2150,39 @@
       "opponent": "Arlind Berisha",
       "date": "2026-09-08",
       "method": "KO/TKO",
-      "round": 1
+      "round": 1,
+      "wc": "Light Heavyweight",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Jerell Nettles",
       "date": "2025-08-09",
       "method": "KO/TKO",
-      "round": 1
+      "round": 1,
+      "wc": "Light Heavyweight",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Reylan Gracie",
       "date": "2025-03-22",
       "method": "KO/TKO",
-      "round": 1
+      "round": 1,
+      "wc": "Light Heavyweight",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Turner Williams",
       "date": "2023-10-21",
       "method": "KO/TKO",
-      "round": 1
+      "round": 1,
+      "wc": "Light Heavyweight",
+      "cards": []
      }
     ],
+    "notes": [],
     "sample_minutes": 4.7,
     "odds": -355.0,
     "odds_open": -355.0,
@@ -1895,37 +2224,48 @@
       "opponent": "Iwo Baraniewski",
       "date": "2026-06-07",
       "method": "KO/TKO",
-      "round": 1
+      "round": 1,
+      "wc": "Light Heavyweight",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Kevin Christian",
       "date": "2026-05-02",
       "method": "KO/TKO",
-      "round": 1
+      "round": 1,
+      "wc": "Light Heavyweight",
+      "cards": []
      },
      {
       "result": "loss",
       "opponent": "Billy Elekana",
       "date": "2026-02-01",
       "method": "Submission",
-      "round": 2
+      "round": 2,
+      "wc": "Light Heavyweight",
+      "cards": []
      },
      {
       "result": "loss",
       "opponent": "Tuco Tokkos",
       "date": "2025-07-13",
       "method": "Submission",
-      "round": 2
+      "round": 2,
+      "wc": "Light Heavyweight",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Sean Sharaf",
       "date": "2024-10-12",
       "method": "KO/TKO",
-      "round": 2
+      "round": 2,
+      "wc": "Heavyweight",
+      "cards": []
      }
     ],
+    "notes": [],
     "sample_minutes": 29.1,
     "odds": 280.0,
     "odds_open": 280.0,
@@ -1944,6 +2284,7 @@
     "1.7 takedowns per 15 min at 50% vs a 69% takedown defense"
    ],
    "risk": "More experience: 13 pro fights vs 4",
+   "notes": [],
    "factors": [
     {
      "key": "striking",
@@ -2081,35 +2422,71 @@
       "opponent": "Ketlen Vieira",
       "date": "2026-05-16",
       "method": "Decision - Unanimous",
-      "round": 3
+      "round": 3,
+      "wc": "Women's Bantamweight",
+      "cards": [
+       "28-29",
+       "28-29",
+       "28-29"
+      ]
      },
      {
       "result": "win",
       "opponent": "Mayra Bueno Silva",
       "date": "2025-11-08",
       "method": "Decision - Unanimous",
-      "round": 3
+      "round": 3,
+      "wc": "Women's Bantamweight",
+      "cards": [
+       "30-27",
+       "30-27",
+       "29-28"
+      ]
      },
      {
       "result": "win",
       "opponent": "Julia Avila",
       "date": "2025-02-15",
       "method": "Decision - Unanimous",
-      "round": 3
+      "round": 3,
+      "wc": "Women's Bantamweight",
+      "cards": [
+       "30-27",
+       "30-27",
+       "30-27"
+      ]
      },
      {
       "result": "win",
       "opponent": "Nora Cornolle",
       "date": "2024-09-28",
       "method": "Decision - Split",
-      "round": 3
+      "round": 3,
+      "wc": "Women's Bantamweight",
+      "cards": [
+       "28-29",
+       "29-28",
+       "29-28"
+      ]
      },
      {
       "result": "win",
       "opponent": "Josiane Nunes",
       "date": "2024-08-24",
       "method": "Decision - Split",
-      "round": 3
+      "round": 3,
+      "wc": "Women's Bantamweight",
+      "cards": [
+       "30-27",
+       "27-30",
+       "29-28"
+      ]
+     }
+    ],
+    "notes": [
+     {
+      "kind": "close",
+      "text": "Split decisions in last 5: won 2, lost 0"
      }
     ],
     "sample_minutes": 75.0,
@@ -2153,37 +2530,56 @@
       "opponent": "Mayra Bueno Silva",
       "date": "2026-04-25",
       "method": "Decision - Unanimous",
-      "round": 3
+      "round": 3,
+      "wc": "Women's Bantamweight",
+      "cards": [
+       "29-28",
+       "30-27",
+       "29-28"
+      ]
      },
      {
       "result": "win",
       "opponent": "Luana Carolina",
       "date": "2025-09-27",
       "method": "Decision - Unanimous",
-      "round": 3
+      "round": 3,
+      "wc": "Women's Bantamweight",
+      "cards": [
+       "29-26",
+       "30-25",
+       "30-26"
+      ]
      },
      {
       "result": "win",
       "opponent": "Marilia Morais",
       "date": "2024-08-16",
       "method": "Submission",
-      "round": 1
+      "round": 1,
+      "wc": "Women's Featherweight",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Karolina Sobek",
       "date": "2024-06-22",
       "method": "Submission",
-      "round": 1
+      "round": 1,
+      "wc": "Women's Featherweight",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Abigail Montes",
       "date": "2023-08-23",
       "method": "Submission",
-      "round": 2
+      "round": 2,
+      "wc": "",
+      "cards": []
      }
     ],
+    "notes": [],
     "sample_minutes": 30.0,
     "odds": -150.0,
     "odds_open": -142.0,
@@ -2202,6 +2598,7 @@
     "2-inch reach advantage"
    ],
    "risk": "Better recent form: won 5 of last 5 (opponent 4 of 5)",
+   "notes": [],
    "factors": [
     {
      "key": "striking",
@@ -2333,37 +2730,48 @@
       "opponent": "Alexander Chavez",
       "date": "2026-10-06",
       "method": "Submission",
-      "round": 1
+      "round": 1,
+      "wc": "Flyweight",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Yamato Fujita",
       "date": "2026-03-30",
       "method": "KO/TKO",
-      "round": 1
+      "round": 1,
+      "wc": "",
+      "cards": []
      },
      {
       "result": "loss",
       "opponent": "Imanol Rodriguez",
       "date": "2025-10-08",
       "method": "KO/TKO",
-      "round": 1
+      "round": 1,
+      "wc": "Flyweight",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Marc\u00e9u Pasin",
       "date": "2025-03-23",
       "method": "KO/TKO",
-      "round": 2
+      "round": 2,
+      "wc": "",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Matias Jara",
       "date": "2024-09-14",
       "method": "Technical Submission (Kneebar)",
-      "round": 2
+      "round": 2,
+      "wc": "Flyweight",
+      "cards": []
      }
     ],
+    "notes": [],
     "sample_minutes": 5.8,
     "odds": -245.0,
     "odds_open": null,
@@ -2405,37 +2813,48 @@
       "opponent": "Bilal Hasan",
       "date": "2026-08-29",
       "method": "KO/TKO",
-      "round": 2
+      "round": 2,
+      "wc": "Flyweight",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Gonzalo Hanampa",
       "date": "2026-07-22",
       "method": "Decision - Unanimous",
-      "round": 3
+      "round": 3,
+      "wc": "",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Wallafy Fernandes",
       "date": "2025-08-21",
       "method": "TKO (Punches)",
-      "round": 1
+      "round": 1,
+      "wc": "",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "William Rocha",
       "date": "2024-07-21",
       "method": "TKO (Ground and Pound)",
-      "round": 1
+      "round": 1,
+      "wc": "",
+      "cards": []
      },
      {
       "result": "win",
       "opponent": "Adrian Haly",
       "date": "2023-08-26",
       "method": "KO/TKO",
-      "round": 3
+      "round": 3,
+      "wc": "",
+      "cards": []
      }
     ],
+    "notes": [],
     "sample_minutes": 7.5,
     "odds": 200.0,
     "odds_open": null,
@@ -2454,6 +2873,7 @@
     "4-inch reach advantage"
    ],
    "risk": "Lands 48% of strikes into a 52% defense",
+   "notes": [],
    "factors": [
     {
      "key": "striking",
