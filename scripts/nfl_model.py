@@ -1,0 +1,452 @@
+"""NFL prop research: defense vs position, stadium weather, Rallo projections,
+and a graded history of every lean so the site can show how accurate it is.
+
+Pure functions where possible so tests can feed them small fixtures.
+"""
+import json
+import math
+import urllib.request
+
+# ---------------------------------------------------------------------------
+# Stat fields
+# ---------------------------------------------------------------------------
+# Prop market -> game-log field(s). Fantasy Score is left out: PrizePicks and
+# Underdog score it differently from the nflverse PPR number we have.
+MARKETS = {
+    "Pass Yards": ("pass_yards",), "Pass TDs": ("pass_tds",), "Pass Attempts": ("pass_attempts",),
+    "Rush Yards": ("rush_yards",), "Rush TDs": ("rush_tds",), "Rush Attempts": ("rush_attempts",),
+    "Receiving Yards": ("rec_yards",), "Receptions": ("receptions",), "Receiving TDs": ("rec_tds",),
+    "Rush + Rec Yards": ("rush_yards", "rec_yards"),
+}
+COUNT_MARKETS = {"Pass TDs", "Rush TDs", "Receiving TDs"}          # Poisson
+PASSING = {"pass_yards", "pass_attempts", "pass_tds", "rec_yards", "receptions", "rec_tds"}
+RUSHING = {"rush_yards", "rush_attempts", "rush_tds"}
+
+# nflverse weekly columns used for defense vs position
+DVP_FIELDS = {
+    "pass_yards": "passing_yards", "pass_tds": "passing_tds", "pass_attempts": "attempts",
+    "rush_yards": "rushing_yards", "rush_tds": "rushing_tds", "rush_attempts": "carries",
+    "rec_yards": "receiving_yards", "receptions": "receptions", "rec_tds": "receiving_tds",
+}
+POSITIONS = ("QB", "RB", "WR", "TE")
+LEAGUE_TEAM_POINTS = 22.5
+
+
+def num(v, default=0.0):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return default
+
+
+def market_value(game, market):
+    return sum(num(game.get(f)) for f in MARKETS[market])
+
+
+# ---------------------------------------------------------------------------
+# Defense vs position
+# ---------------------------------------------------------------------------
+def defense_vs_position(weekly_rows):
+    """Per defense, what each position group produces against it per game.
+
+    Returns {"teams": {DEF: {POS: {field: {"pg": x, "rank": r}}, "games": n}},
+             "league": {POS: {field: avg_pg}}}
+    Rank 1 = allows the least (toughest), 32 = allows the most (easiest).
+    """
+    totals = {}   # def -> pos -> field -> total
+    weeks = {}    # def -> set(week)
+    for row in weekly_rows:
+        if row.get("season_type") not in {"REG", "Regular", None, ""}:
+            continue
+        team, week = row.get("opponent_team"), row.get("week")
+        pos = row.get("position_group") or row.get("position")
+        if not team or not week or pos not in POSITIONS:
+            continue
+        weeks.setdefault(team, set()).add(week)
+        bucket = totals.setdefault(team, {}).setdefault(pos, {})
+        for field, col in DVP_FIELDS.items():
+            bucket[field] = bucket.get(field, 0.0) + num(row.get(col))
+
+    teams = {}
+    for team, by_pos in totals.items():
+        n = len(weeks[team]) or 1
+        teams[team] = {"games": n}
+        for pos in POSITIONS:
+            teams[team][pos] = {f: {"pg": round(by_pos.get(pos, {}).get(f, 0.0) / n, 2)} for f in DVP_FIELDS}
+
+    league = {}
+    for pos in POSITIONS:
+        league[pos] = {}
+        for f in DVP_FIELDS:
+            vals = [t[pos][f]["pg"] for t in teams.values()]
+            league[pos][f] = round(sum(vals) / len(vals), 2) if vals else 0.0
+            for i, (_, t) in enumerate(sorted(teams.items(), key=lambda kv: kv[1][pos][f]["pg"]), 1):
+                t[pos][f]["rank"] = i
+    return {"teams": teams, "league": league}
+
+
+# ---------------------------------------------------------------------------
+# Weather (National Weather Service, US government, free)
+# ---------------------------------------------------------------------------
+# roof: open | dome | retractable. Retractable roofs are usually closed in bad
+# weather, so they get no weather adjustment.
+STADIUMS = {
+    "ARI": ("State Farm Stadium", 33.5276, -112.2626, "retractable"),
+    "ATL": ("Mercedes-Benz Stadium", 33.7554, -84.4008, "retractable"),
+    "BAL": ("M&T Bank Stadium", 39.2780, -76.6227, "open"),
+    "BUF": ("Highmark Stadium", 42.7738, -78.7870, "open"),
+    "CAR": ("Bank of America Stadium", 35.2258, -80.8528, "open"),
+    "CHI": ("Soldier Field", 41.8623, -87.6167, "open"),
+    "CIN": ("Paycor Stadium", 39.0955, -84.5161, "open"),
+    "CLE": ("Huntington Bank Field", 41.5061, -81.6995, "open"),
+    "DAL": ("AT&T Stadium", 32.7473, -97.0945, "retractable"),
+    "DEN": ("Empower Field at Mile High", 39.7439, -105.0201, "open"),
+    "DET": ("Ford Field", 42.3400, -83.0456, "dome"),
+    "GB": ("Lambeau Field", 44.5013, -88.0622, "open"),
+    "HOU": ("NRG Stadium", 29.6847, -95.4107, "retractable"),
+    "IND": ("Lucas Oil Stadium", 39.7601, -86.1639, "retractable"),
+    "JAX": ("EverBank Stadium", 30.3239, -81.6373, "open"),
+    "KC": ("GEHA Field at Arrowhead Stadium", 39.0489, -94.4839, "open"),
+    "LV": ("Allegiant Stadium", 36.0909, -115.1833, "dome"),
+    "LA": ("SoFi Stadium", 33.9535, -118.3392, "dome"),
+    "LAR": ("SoFi Stadium", 33.9535, -118.3392, "dome"),
+    "LAC": ("SoFi Stadium", 33.9535, -118.3392, "dome"),
+    "MIA": ("Hard Rock Stadium", 25.9580, -80.2389, "open"),
+    "MIN": ("U.S. Bank Stadium", 44.9737, -93.2581, "dome"),
+    "NE": ("Gillette Stadium", 42.0909, -71.2643, "open"),
+    "NO": ("Caesars Superdome", 29.9511, -90.0812, "dome"),
+    "NYG": ("MetLife Stadium", 40.8135, -74.0745, "open"),
+    "NYJ": ("MetLife Stadium", 40.8135, -74.0745, "open"),
+    "PHI": ("Lincoln Financial Field", 39.9008, -75.1675, "open"),
+    "PIT": ("Acrisure Stadium", 40.4468, -80.0158, "open"),
+    "SF": ("Levi's Stadium", 37.4030, -121.9700, "open"),
+    "SEA": ("Lumen Field", 47.5952, -122.3316, "open"),
+    "TB": ("Raymond James Stadium", 27.9759, -82.5033, "open"),
+    "TEN": ("Nissan Stadium", 36.1665, -86.7713, "open"),
+    "WAS": ("Northwest Stadium", 38.9077, -76.8645, "open"),
+}
+UA = {"User-Agent": "RalloPicks/1.0 (+https://rallopicks.com)", "Accept": "application/geo+json"}
+
+
+def _get(url, timeout=20):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def stadium_for(game):
+    """(name, lat, lon, roof) or None for neutral / unknown sites."""
+    home = (game.get("home") or {}).get("abbr")
+    info = STADIUMS.get(home)
+    if not info:
+        return None
+    venue = (game.get("venue") or "").lower()
+    if venue and not any(w in venue for w in info[0].lower().replace("'", " ").split() if len(w) > 3 and w != "stadium" and w != "field"):
+        return None   # international / neutral-site game
+    return info
+
+
+def parse_wind(text):
+    """'10 to 15 mph' -> 15.0 (worst case), '8 mph' -> 8.0."""
+    nums = [num(t) for t in (text or "").replace("mph", "").replace("to", " ").split() if t.replace(".", "").isdigit()]
+    return max(nums) if nums else None
+
+
+def forecast_at(periods, kickoff_iso):
+    """Average the hourly periods covering the first 3 hours after kickoff."""
+    import datetime as dt
+    start = dt.datetime.fromisoformat(kickoff_iso.replace("Z", "+00:00"))
+    end = start + dt.timedelta(hours=3)
+    rows = []
+    for p in periods:
+        t = dt.datetime.fromisoformat(p["startTime"])
+        if start - dt.timedelta(minutes=59) <= t < end:
+            rows.append(p)
+    if not rows:
+        return None
+    winds = [parse_wind(p.get("windSpeed")) for p in rows]
+    winds = [w for w in winds if w is not None]
+    pops = [num((p.get("probabilityOfPrecipitation") or {}).get("value")) for p in rows]
+    temps = [num(p.get("temperature")) for p in rows]
+    text = rows[0].get("shortForecast") or ""
+    return {
+        "temp": round(sum(temps) / len(temps)),
+        "wind": round(max(winds)) if winds else 0,
+        "precip": round(max(pops)) if pops else 0,
+        "text": text,
+        "snow": "snow" in text.lower(),
+    }
+
+
+def fetch_weather(games, now):
+    """{game_id: weather} for this week's outdoor games within NWS's 7-day range."""
+    import datetime as dt
+    out, cache = {}, {}
+    for g in games:
+        if g.get("status") == "Final" or not g.get("date"):
+            continue
+        kickoff = dt.datetime.fromisoformat(g["date"].replace("Z", "+00:00"))
+        if kickoff < now - dt.timedelta(hours=4) or kickoff > now + dt.timedelta(days=6):
+            continue
+        st = stadium_for(g)
+        if not st:
+            out[g["id"]] = {"roof": "neutral"}
+            continue
+        name, lat, lon, roof = st
+        if roof != "open":
+            out[g["id"]] = {"roof": roof, "stadium": name}
+            continue
+        try:
+            key = (lat, lon)
+            if key not in cache:
+                point = _get(f"https://api.weather.gov/points/{lat:.4f},{lon:.4f}")
+                cache[key] = _get(point["properties"]["forecastHourly"])["properties"]["periods"]
+            w = forecast_at(cache[key], g["date"])
+        except Exception as exc:  # weather is a bonus: never fail the run
+            print(f"Weather unavailable for {g.get('short_name')}: {type(exc).__name__}")
+            w = None
+        if w:
+            out[g["id"]] = {"roof": "open", "stadium": name, **w}
+    return out
+
+
+def weather_factor(weather, fields):
+    """Multiplier for a stat given game weather, plus a short reason."""
+    if not weather or weather.get("roof") != "open":
+        return 1.0, None
+    wind, temp, precip, snow = weather.get("wind", 0), weather.get("temp", 60), weather.get("precip", 0), weather.get("snow")
+    passing = any(f in PASSING for f in fields)
+    rushing = any(f in RUSHING for f in fields)
+    f, why = 1.0, []
+    if wind >= 15:
+        if passing:
+            f *= max(0.85, 1 - 0.012 * (wind - 12))
+        if rushing and not passing:
+            f *= 1.02
+        why.append(f"{wind} mph wind")
+    if precip >= 60 and passing:
+        f *= 0.95 if snow else 0.97
+        why.append(("snow" if snow else "rain") + f" {precip}%")
+    if temp <= 25 and passing:
+        f *= 0.97
+        why.append(f"{temp}°F")
+    return f, (", ".join(why) or None)
+
+
+# ---------------------------------------------------------------------------
+# Projection
+# ---------------------------------------------------------------------------
+def _avg(xs):
+    return sum(xs) / len(xs) if xs else None
+
+
+def _sd(xs):
+    if len(xs) < 3:
+        return None
+    m = _avg(xs)
+    return math.sqrt(sum((x - m) ** 2 for x in xs) / (len(xs) - 1))
+
+
+def implied_team_total(odds, home):
+    """Points the market expects this team to score, from total and spread."""
+    if not odds or odds.get("total") is None or odds.get("home_spread") is None:
+        return None, None
+    spread = num(odds["home_spread"]) * (1 if home else -1)   # negative = favorite
+    return (num(odds["total"]) - spread) / 2, spread
+
+
+def norm_over(line, mean, sd):
+    if sd <= 0:
+        return 1.0 if mean > line else 0.0
+    return 0.5 * (1 - math.erf((line - mean) / (sd * math.sqrt(2))))
+
+
+def poisson_over(line, mean):
+    k = math.floor(line)            # P(X > line) = 1 - P(X <= floor(line))
+    mean = max(mean, 0.01)
+    cdf = sum(math.exp(-mean) * mean ** i / math.factorial(i) for i in range(k + 1))
+    return 1 - cdf
+
+
+def role_game(game, pos):
+    """True when the player had a real role that week (not a garbage-time cameo)."""
+    snap = game.get("snap_pct")
+    if snap not in (None, "", 0):
+        return num(snap) >= (50 if pos == "QB" else 35)
+    if pos == "QB":
+        return num(game.get("pass_attempts")) >= 12
+    if pos == "RB":
+        return num(game.get("rush_attempts")) + num(game.get("targets")) >= 6
+    return True
+
+
+def project(player, market, line, ctx):
+    """Rallo projection for one prop.
+
+    ctx: {"pos", "opp", "home", "odds", "weather", "dvp", "league"}
+    Returns {"proj", "prob" (P over), "lean", "edge", "reasons": [...]} or None.
+    """
+    if market not in MARKETS:
+        return None
+    fields = MARKETS[market]
+    pos = ctx.get("pos")
+    logs = sorted(player.get("recent") or [], key=lambda g: g["week"], reverse=True)
+    logs = [g for g in logs if role_game(g, pos)]
+    prev_logs = [g for g in (player.get("previous_season") or {}).get("game_log") or [] if role_game(g, pos)]
+    vals = [market_value(g, market) for g in logs]
+    prev = [market_value(g, market) for g in prev_logs]
+    sample = len(vals) + 0.5 * len(prev)
+    if len(vals) < 2 and len(prev) < 4:
+        return None   # not enough games in this role to say anything
+    reasons = []
+
+    # 1) Baseline: recent form, season, last season (when this season is thin)
+    l5, season = _avg(vals[:5]), _avg(vals)
+    last = _avg(prev) if len(prev) >= 4 else None
+    parts = []
+    if l5 is not None:
+        parts.append((l5, 0.45))
+    if season is not None:
+        parts.append((season, 0.40))
+    if last is not None:
+        parts.append((last, 0.15 if len(vals) >= 6 else 0.4))
+    base = sum(v * w for v, w in parts) / sum(w for _, w in parts)
+    if l5 is not None and season and abs(l5 - season) / max(season, 1) >= 0.2 and len(vals) >= 6:
+        reasons.append(("Trending up" if l5 > season else "Trending down") + f": {l5:.1f} last 5 vs {season:.1f} season")
+
+    # 2) Teammate out: blend toward games without them
+    for t in player.get("teammates_out") or []:
+        if t.get("status") != "Out":
+            continue
+        out_weeks = set(t.get("weeks") or [])
+        without = [market_value(g, market) for g in logs if g["week"] in out_weeks]
+        if len(without) >= 2 and season:
+            w = min(0.5, len(without) / 6)
+            new = base * (1 - w) + _avg(without) * w
+            if abs(new - base) / max(base, 1) >= 0.05:
+                reasons.append(f"Without {t['name']}: {_avg(without):.1f} in {len(without)} games")
+            base = new
+
+    proj = base
+
+    # 3) Matchup: what this defense allows to the position, shrunk by sample
+    dvp_team = (ctx.get("dvp") or {}).get(ctx.get("opp")) or {}
+    league = (ctx.get("league") or {}).get(ctx.get("pos")) or {}
+    allowed = sum((dvp_team.get(ctx.get("pos")) or {}).get(f, {}).get("pg", 0) for f in fields)
+    lg = sum(league.get(f, 0) for f in fields)
+    if dvp_team and lg > 0:
+        raw = allowed / lg
+        weight = min(1.0, dvp_team.get("games", 0) / 10) * 0.6
+        mf = max(0.85, min(1.15, 1 + (raw - 1) * weight))
+        proj *= mf
+        rank = (dvp_team.get(ctx["pos"]) or {}).get(fields[0], {}).get("rank")
+        if rank and (rank <= 8 or rank >= 25):
+            label = "Tough" if rank <= 8 else "Soft"
+            reasons.append(f"{label} matchup: {ctx['opp']} allows {allowed:.1f} to {ctx['pos']}s (rank {rank}/32)")
+
+    # 4) Game environment: implied team total and spread
+    team_pts, spread = implied_team_total(ctx.get("odds"), ctx.get("home"))
+    if team_pts:
+        tf = (team_pts / LEAGUE_TEAM_POINTS) ** (0.8 if market in COUNT_MARKETS else 0.35)
+        if any(f in RUSHING for f in fields) and not any(f in PASSING for f in fields):
+            tf *= 1 - spread * 0.004          # favorites run more
+        elif any(f in PASSING for f in fields):
+            tf *= 1 + spread * 0.003          # underdogs throw more
+        tf = max(0.88, min(1.12, tf))
+        proj *= tf
+        if team_pts >= 26 or team_pts <= 18:
+            reasons.append(f"Team expected to score {team_pts:.1f} (O/U {num(ctx['odds']['total']):g})")
+
+    # 5) Weather
+    wf, why = weather_factor(ctx.get("weather"), fields)
+    if why:
+        proj *= wf
+        reasons.append("Weather: " + why)
+
+    # Thin samples lean on the posted line (the market knows the role too)
+    proj = line + (proj - line) * sample / (sample + 4)
+
+    # Probability of the over
+    if market in COUNT_MARKETS:
+        p = poisson_over(line, proj)
+    else:
+        sd = _sd(vals[:12])
+        floor = max(proj * (0.25 if "attempts" in fields[0] else 0.3 if market == "Receptions" else 0.5), 1.0)
+        sd = max(sd or 0, floor)
+        # Yardage is right-skewed (a few big games pull the average up), and
+        # books set lines near the typical game, so judge the over against the
+        # median, which sits below the mean.
+        center = proj - (0.2 * sd if "yards" in fields[0] else 0.0)
+        p = norm_over(line, center, sd)
+    p = 0.5 + (p - 0.5) * 0.6                 # stay humble: prop lines are sharp
+    p = max(0.30, min(0.70, p))
+    lean = "over" if p >= 0.5 else "under"
+    return {
+        "proj": round(proj, 1), "prob": round(p, 3), "lean": lean,
+        "conf": round(max(p, 1 - p), 3), "edge": round(proj - line, 1), "reasons": reasons[:4],
+    }
+
+
+# ---------------------------------------------------------------------------
+# Prop history: freeze at kickoff, grade from box scores
+# ---------------------------------------------------------------------------
+PLAY_CONF = 0.58     # a "Rallo play": the lean is at least 58% likely
+
+
+def record_props(history, props, now_iso):
+    """props: [{key, game_start, ...}]; keep updating until kickoff, then freeze."""
+    book = history.setdefault("props", {})
+    for p in props:
+        old = book.get(p["key"])
+        if old and (old.get("result") or old["game_start"] <= now_iso):
+            continue
+        book[p["key"]] = {**(old or {}), **p}
+    return history
+
+
+def settle_props(history, actual_for, now_iso):
+    """actual_for(entry) -> number, None (no data yet) or 'dnp'."""
+    for e in history.get("props", {}).values():
+        if e.get("result") or e["game_start"] > now_iso:
+            continue
+        a = actual_for(e)
+        if a is None:
+            continue
+        if a == "dnp":
+            e["result"] = "void"
+            continue
+        e["actual"] = a
+        if a == e["line"]:
+            e["result"] = "push"
+        else:
+            e["result"] = "win" if (a > e["line"]) == (e["lean"] == "over") else "loss"
+    return history
+
+
+def _wl(entries):
+    w = sum(1 for e in entries if e.get("result") == "win")
+    l = sum(1 for e in entries if e.get("result") == "loss")
+    return {"wins": w, "losses": l, "pct": round(w / (w + l) * 100, 1) if w + l else None}
+
+
+def summarize_props(history, group_key="week"):
+    graded = [e for e in history.get("props", {}).values() if e.get("result") in ("win", "loss")]
+    plays = [e for e in graded if e.get("conf", 0) >= PLAY_CONF]
+    groups = sorted({e.get(group_key) for e in graded if e.get(group_key) is not None})
+    out = {
+        "all": _wl(graded), "plays": _wl(plays),
+        "over": _wl([e for e in graded if e["lean"] == "over"]),
+        "under": _wl([e for e in graded if e["lean"] == "under"]),
+        "by_stat": {s: _wl([e for e in graded if e["stat"] == s]) for s in sorted({e["stat"] for e in graded})},
+        "by_book": {b: _wl([e for e in graded if e["book"] == b]) for b in sorted({e["book"] for e in graded})},
+        "by_conf": {
+            "50-55": _wl([e for e in graded if e.get("conf", 0) < 0.55]),
+            "55-60": _wl([e for e in graded if 0.55 <= e.get("conf", 0) < 0.60]),
+            "60+": _wl([e for e in graded if e.get("conf", 0) >= 0.60]),
+        },
+        "play_conf": PLAY_CONF,
+    }
+    if groups:
+        last = groups[-1]
+        out["last"] = {"label": last, **_wl([e for e in graded if e.get(group_key) == last]),
+                       "plays": _wl([e for e in plays if e.get(group_key) == last])}
+    return out

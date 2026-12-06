@@ -631,6 +631,88 @@ update_line_history(
     keep=dt.timedelta(days=7),
 )
 
+# ---------- Rallo projections, weather, defense vs position, accuracy ----------
+import nfl_model
+
+dvp = nfl_model.defense_vs_position(weekly_rows)
+for team in teams:
+    team["dvp"] = {pos: vals for pos, vals in (dvp["teams"].get(team["abbr"]) or {}).items() if pos != "games"}
+print(f"Defense vs position: {len(dvp['teams'])} defenses")
+
+weather = nfl_model.fetch_weather(games, now)
+for game in games:
+    if game.get("id") in weather:
+        game["weather"] = weather[game["id"]]
+print(f"Weather: {sum(1 for w in weather.values() if w.get('roof') == 'open')} outdoor forecasts, "
+      f"{sum(1 for w in weather.values() if w.get('roof') in ('dome', 'retractable'))} indoor")
+
+next_game = {}
+for game in games:
+    if game.get("status") == "Final":
+        continue
+    for side, other in (("home", "away"), ("away", "home")):
+        abbr = (game.get(side) or {}).get("abbr")
+        if abbr and abbr not in next_game:
+            next_game[abbr] = (game, side == "home", (game.get(other) or {}).get("abbr"))
+
+now_iso = now.isoformat()
+history_path = Path("data/nfl-prop-history.json")
+prop_history = json.loads(history_path.read_text()) if history_path.exists() else {"props": {}}
+snapshot = []
+for player in players:
+    found = next_game.get(player["team"])
+    if not found:
+        continue
+    game, home, opp = found
+    ctx = {"pos": player["position"], "opp": opp, "home": home, "odds": game.get("odds"),
+           "weather": game.get("weather"), "dvp": dvp["teams"], "league": dvp["league"]}
+    player["rallo"] = {}
+    for book, lines in player["lines"].items():
+        for market, line in lines.items():
+            res = nfl_model.project(player, market, number(line), ctx)
+            if not res:
+                continue
+            player["rallo"][f"{book}|{market}"] = res
+            if game.get("date"):
+                snapshot.append({
+                    "key": f"{season}-W{game['week']}|{player['id']}|{market}|{book}",
+                    "week": f"{season}-W{int(game['week']):02d}", "week_no": int(game["week"]),
+                    "game_start": dt.datetime.fromisoformat(game["date"].replace("Z", "+00:00")).isoformat(),
+                    "id": player["id"], "name": player["name"], "team": player["team"], "opp": opp,
+                    "stat": market, "book": book, "line": number(line),
+                    "proj": res["proj"], "prob": res["prob"], "lean": res["lean"], "conf": res["conf"],
+                })
+nfl_model.record_props(prop_history, snapshot, now_iso)
+
+stat_rows = {}
+for row in weekly_rows:
+    if row.get("season_type") in {"REG", "Regular", None, ""}:
+        stat_rows[(row.get("player_id"), int(number(row.get("week"))))] = row
+
+
+def prop_actual(entry):
+    row = stat_rows.get((entry["id"], entry["week_no"]))
+    if row is None:
+        # The team has box-score rows for that week but this player doesn't: did not play
+        if (entry["team"], entry["week_no"]) in team_week and entry["game_start"] < (now - dt.timedelta(days=2)).isoformat():
+            return "dnp"
+        return None
+    game = {field: number(row.get(col)) for field, col in nfl_model.DVP_FIELDS.items()}
+    return round(nfl_model.market_value(game, entry["stat"]), 1)
+
+
+nfl_model.settle_props(prop_history, prop_actual, now_iso)
+# keep this season only
+prop_history["props"] = {k: v for k, v in prop_history["props"].items() if k.startswith(f"{season}-")}
+history_path.write_text(json.dumps(prop_history, indent=1), encoding="utf-8")
+prop_record = nfl_model.summarize_props(prop_history)
+last_label = (prop_record.get("last") or {}).get("label")
+recent_plays = sorted(
+    (e for e in prop_history["props"].values()
+     if e.get("week") == last_label and e.get("result") in ("win", "loss", "push") and e.get("conf", 0) >= nfl_model.PLAY_CONF),
+    key=lambda e: -e["conf"])[:40]
+print(f"Rallo props: {len(snapshot)} leans this run; record {prop_record['all']} plays {prop_record['plays']}")
+
 position_order = {"QB": 0, "RB": 1, "WR": 2, "TE": 3}
 players.sort(key=lambda player: (position_order[player["position"]], player["team"], player["name"] or ""))
 
@@ -642,6 +724,10 @@ OUT.write_text(json.dumps({
     "prizepicks_feed": feed_status,
     "underdog_feed": underdog_feed,
     "depth_chart": depth_status,
+    "prop_record": prop_record,
+    "recent_plays": [{k: e.get(k) for k in ("name", "team", "opp", "stat", "book", "line", "lean", "conf", "proj", "actual", "result")}
+                     for e in recent_plays],
+    "dvp_league": dvp["league"],
     "teams": teams,
     "players": players,
 }, indent=2), encoding="utf-8")

@@ -1,0 +1,74 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import nfl_model as m  # noqa: E402
+
+
+def log(week, rec_yards, receptions=5, snap=80, opp="AAA"):
+    return {"week": week, "opponent": opp, "rec_yards": rec_yards, "receptions": receptions, "targets": 7,
+            "rush_yards": 0, "rush_attempts": 0, "pass_attempts": 0, "snap_pct": snap}
+
+
+def player(vals, snaps=None):
+    snaps = snaps or [80] * len(vals)
+    return {"recent": [log(i + 1, v, snap=s) for i, (v, s) in enumerate(zip(vals, snaps))],
+            "previous_season": {"game_log": []}, "teammates_out": []}
+
+
+CTX = {"pos": "WR", "opp": "BBB", "home": True, "odds": None, "weather": None, "dvp": {}, "league": {}}
+
+
+def test_projection_leans_toward_form_and_is_humble():
+    p = player([90, 95, 100, 85, 110, 92, 88, 97])
+    r = m.project(p, "Receiving Yards", 60.5, CTX)
+    assert r["lean"] == "over" and r["proj"] > 60.5
+    assert r["conf"] <= 0.70
+    r = m.project(p, "Receiving Yards", 140.5, CTX)
+    assert r["lean"] == "under"
+
+
+def test_cameo_games_are_ignored():
+    # Two real games at ~80 plus three 10%-snap cameos at ~5
+    p = player([80, 5, 4, 82, 6], snaps=[85, 10, 12, 80, 9])
+    r = m.project(p, "Receiving Yards", 70.5, CTX)
+    assert r["proj"] > 70   # cameos would have pulled the average to ~35
+
+
+def test_not_enough_role_games_gives_no_lean():
+    assert m.project(player([50], snaps=[90]), "Receiving Yards", 40.5, CTX) is None
+
+
+def test_matchup_and_wind():
+    p = player([70] * 8)
+    soft = {"BBB": {"games": 10, "WR": {"rec_yards": {"pg": 200, "rank": 32}}}}
+    ctx = {**CTX, "dvp": soft, "league": {"WR": {"rec_yards": 150}}}
+    assert m.project(p, "Receiving Yards", 70.5, ctx)["proj"] > m.project(p, "Receiving Yards", 70.5, CTX)["proj"]
+    windy = {**CTX, "weather": {"roof": "open", "wind": 25, "temp": 50, "precip": 0}}
+    r = m.project(p, "Receiving Yards", 70.5, windy)
+    assert r["proj"] < 70 and any("wind" in x for x in r["reasons"])
+    dome = {**CTX, "weather": {"roof": "dome"}}
+    assert m.weather_factor(dome["weather"], ("rec_yards",)) == (1.0, None)
+
+
+def test_neutral_site_and_wind_parse():
+    assert m.stadium_for({"home": {"abbr": "KC"}, "venue": "GEHA Field at Arrowhead Stadium"})[3] == "open"
+    assert m.stadium_for({"home": {"abbr": "KC"}, "venue": "Allianz Arena"}) is None
+    assert m.stadium_for({"home": {"abbr": "SF"}, "venue": "Levi's Stadium"}) is not None
+    assert m.parse_wind("10 to 15 mph") == 15 and m.parse_wind("7 mph") == 7
+
+
+def test_history_freezes_at_kickoff_and_grades():
+    h = {"props": {}}
+    base = {"key": "k", "game_start": "2026-12-06T18:00:00+00:00", "week": "2026-W13", "stat": "Receptions",
+            "book": "PrizePicks", "lean": "over", "conf": 0.6}
+    m.record_props(h, [{**base, "line": 4.5}], "2026-12-06T13:00:00+00:00")
+    m.record_props(h, [{**base, "line": 5.5}], "2026-12-06T19:00:00+00:00")   # after kickoff: ignored
+    assert h["props"]["k"]["line"] == 4.5
+    m.settle_props(h, lambda e: 6, "2026-12-07T10:00:00+00:00")
+    assert h["props"]["k"]["result"] == "win"
+    s = m.summarize_props(h)
+    assert s["all"]["wins"] == 1 and s["plays"]["wins"] == 1 and s["last"]["label"] == "2026-W13"
+    h2 = {"props": {"d": {**base, "line": 4.5}}}
+    m.settle_props(h2, lambda e: "dnp", "2026-12-08T10:00:00+00:00")
+    assert h2["props"]["d"]["result"] == "void"
