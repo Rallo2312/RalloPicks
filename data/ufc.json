@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T03:38:44.861989+00:00",
+ "updated_at": "2026-12-08T20:33:57.248037+00:00",
  "event": {
   "id": "600061401",
   "name": "UFC 335: Oliveira vs. Lopes",
@@ -113,7 +113,7 @@
     "odds_open": -180.0,
     "books": 6,
     "model_prob": 0.664,
-    "market_prob": 0.574
+    "market_prob": 0.577
    },
    "blue": {
     "id": "4881999",
@@ -209,15 +209,15 @@
      }
     ],
     "sample_minutes": 82.5,
-    "odds": 125.0,
+    "odds": 127.0,
     "odds_open": 150.0,
     "books": 6,
     "model_prob": 0.336,
-    "market_prob": 0.426
+    "market_prob": 0.423
    },
    "pick": "red",
    "confidence": 0.664,
-   "edge": 0.089,
+   "edge": 0.087,
    "underdog": "blue",
    "tag": "value_favorite",
    "reasons": [
@@ -282,37 +282,43 @@
      "side": "red",
      "method": "KO",
      "prob": 0.175,
-     "odds": null
+     "odds": 330.0,
+     "market": 0.198
     },
     {
      "side": "red",
      "method": "SUB",
      "prob": 0.208,
-     "odds": null
+     "odds": 330.0,
+     "market": 0.198
     },
     {
      "side": "red",
      "method": "DEC",
      "prob": 0.281,
-     "odds": null
+     "odds": 400.0,
+     "market": 0.17
     },
     {
      "side": "blue",
      "method": "KO",
      "prob": 0.137,
-     "odds": null
+     "odds": 275.0,
+     "market": 0.227
     },
     {
      "side": "blue",
      "method": "SUB",
      "prob": 0.122,
-     "odds": null
+     "odds": 800.0,
+     "market": 0.094
     },
     {
      "side": "blue",
      "method": "DEC",
      "prob": 0.078,
-     "odds": null
+     "odds": 650.0,
+     "market": 0.113
     }
    ],
    "method_pick": {
@@ -321,7 +327,14 @@
     "prob": 0.281,
     "name": "Charles Oliveira"
    },
-   "method_value": null,
+   "method_value": {
+    "side": "red",
+    "method": "DEC",
+    "prob": 0.281,
+    "market": 0.17,
+    "odds": 400.0,
+    "name": "Charles Oliveira"
+   },
    "distance": 0.359
   },
   {
@@ -411,11 +424,11 @@
     ],
     "notes": [],
     "sample_minutes": 57.5,
-    "odds": 180,
+    "odds": 160,
     "odds_open": 114.0,
     "books": 1,
     "model_prob": 0.474,
-    "market_prob": 0.343
+    "market_prob": 0.369
    },
    "blue": {
     "id": "4217395",
@@ -506,17 +519,17 @@
     ],
     "notes": [],
     "sample_minutes": 46.8,
-    "odds": -218,
+    "odds": -192,
     "odds_open": -135.0,
     "books": 1,
     "model_prob": 0.526,
-    "market_prob": 0.657
+    "market_prob": 0.631
    },
    "pick": "blue",
    "confidence": 0.526,
-   "edge": -0.132,
+   "edge": -0.105,
    "underdog": "red",
-   "tag": "fade_risk",
+   "tag": null,
    "reasons": [
     "5-inch reach advantage",
     "Better recent form: won 3 of last 5 (opponent 3 of 5)",
@@ -579,37 +592,43 @@
      "side": "red",
      "method": "KO",
      "prob": 0.311,
-     "odds": null
+     "odds": 225.0,
+     "market": 0.266
     },
     {
      "side": "red",
      "method": "SUB",
      "prob": 0.033,
-     "odds": null
+     "odds": 2800.0,
+     "market": 0.03
     },
     {
      "side": "red",
      "method": "DEC",
      "prob": 0.131,
-     "odds": null
+     "odds": 1100.0,
+     "market": 0.072
     },
     {
      "side": "blue",
      "method": "KO",
      "prob": 0.316,
-     "odds": null
+     "odds": -140.0,
+     "market": 0.504
     },
     {
      "side": "blue",
      "method": "SUB",
      "prob": 0.062,
-     "odds": null
+     "odds": 2500.0,
+     "market": 0.033
     },
     {
      "side": "blue",
      "method": "DEC",
      "prob": 0.148,
-     "odds": null
+     "odds": 800.0,
+     "market": 0.096
     }
    ],
    "method_pick": {
@@ -618,7 +637,14 @@
     "prob": 0.316,
     "name": "Sergei Pavlovich"
    },
-   "method_value": null,
+   "method_value": {
+    "side": "red",
+    "method": "DEC",
+    "prob": 0.131,
+    "market": 0.072,
+    "odds": 1100.0,
+    "name": "Alex Pereira"
+   },
    "distance": 0.279
   },
   {
@@ -884,37 +910,43 @@
      "side": "red",
      "method": "KO",
      "prob": 0.1,
-     "odds": null
+     "odds": 700.0,
+     "market": 0.104
     },
     {
      "side": "red",
      "method": "SUB",
      "prob": 0.166,
-     "odds": null
+     "odds": 900.0,
+     "market": 0.084
     },
     {
      "side": "red",
      "method": "DEC",
      "prob": 0.33,
-     "odds": null
+     "odds": -140.0,
+     "market": 0.487
     },
     {
      "side": "blue",
      "method": "KO",
      "prob": 0.098,
-     "odds": null
+     "odds": 1000.0,
+     "market": 0.076
     },
     {
      "side": "blue",
      "method": "SUB",
      "prob": 0.051,
-     "odds": null
+     "odds": 2000.0,
+     "market": 0.04
     },
     {
      "side": "blue",
      "method": "DEC",
      "prob": 0.255,
-     "odds": null
+     "odds": 300.0,
+     "market": 0.209
     }
    ],
    "method_pick": {
@@ -923,7 +955,14 @@
     "prob": 0.33,
     "name": "Brandon Moreno"
    },
-   "method_value": null,
+   "method_value": {
+    "side": "red",
+    "method": "SUB",
+    "prob": 0.166,
+    "market": 0.084,
+    "odds": 900.0,
+    "name": "Brandon Moreno"
+   },
    "distance": 0.585
   },
   {
@@ -1018,11 +1057,11 @@
      }
     ],
     "sample_minutes": 38.4,
-    "odds": -245.0,
+    "odds": -238.0,
     "odds_open": -265.0,
-    "books": 5,
+    "books": 6,
     "model_prob": 0.695,
-    "market_prob": 0.681
+    "market_prob": 0.678
    },
    "blue": {
     "id": "3894823",
@@ -1118,15 +1157,15 @@
      }
     ],
     "sample_minutes": 49.5,
-    "odds": 200.0,
+    "odds": 199.0,
     "odds_open": 215.0,
-    "books": 5,
+    "books": 6,
     "model_prob": 0.305,
-    "market_prob": 0.319
+    "market_prob": 0.322
    },
    "pick": "red",
    "confidence": 0.695,
-   "edge": 0.014,
+   "edge": 0.017,
    "underdog": "blue",
    "tag": null,
    "reasons": [
@@ -1330,11 +1369,11 @@
      }
     ],
     "sample_minutes": 10.2,
-    "odds": -800,
+    "odds": -850,
     "odds_open": -800.0,
     "books": 1,
     "model_prob": 0.705,
-    "market_prob": 0.852
+    "market_prob": 0.858
    },
    "blue": {
     "id": "5282842",
@@ -1417,15 +1456,15 @@
     ],
     "notes": [],
     "sample_minutes": 15.0,
-    "odds": 550,
+    "odds": 575,
     "odds_open": 550.0,
     "books": 1,
     "model_prob": 0.295,
-    "market_prob": 0.148
+    "market_prob": 0.142
    },
    "pick": "red",
    "confidence": 0.705,
-   "edge": -0.148,
+   "edge": -0.153,
    "underdog": "blue",
    "tag": "fade_risk",
    "reasons": [
@@ -1645,7 +1684,7 @@
     "odds_open": 225.0,
     "books": 6,
     "model_prob": 0.296,
-    "market_prob": 0.3
+    "market_prob": 0.298
    },
    "blue": {
     "id": "4917037",
@@ -1728,15 +1767,15 @@
     ],
     "notes": [],
     "sample_minutes": 26.7,
-    "odds": -270.0,
+    "odds": -278.0,
     "odds_open": -278.0,
     "books": 6,
     "model_prob": 0.704,
-    "market_prob": 0.7
+    "market_prob": 0.702
    },
    "pick": "blue",
    "confidence": 0.704,
-   "edge": 0.004,
+   "edge": 0.002,
    "underdog": "red",
    "tag": null,
    "reasons": [
@@ -2323,7 +2362,7 @@
     ],
     "notes": [],
     "sample_minutes": 25.3,
-    "odds": -330.0,
+    "odds": -335.0,
     "odds_open": -360.0,
     "books": 6,
     "model_prob": 0.739,
@@ -2331,7 +2370,7 @@
    },
    "pick": "blue",
    "confidence": 0.739,
-   "edge": -0.0,
+   "edge": -0.001,
    "underdog": "red",
    "tag": null,
    "reasons": [
@@ -2812,11 +2851,11 @@
      }
     ],
     "sample_minutes": 75.0,
-    "odds": 135.0,
+    "odds": 134.0,
     "odds_open": 120.0,
     "books": 6,
     "model_prob": 0.551,
-    "market_prob": 0.409
+    "market_prob": 0.412
    },
    "blue": {
     "id": "4916259",
@@ -2903,15 +2942,15 @@
     ],
     "notes": [],
     "sample_minutes": 30.0,
-    "odds": -160.0,
+    "odds": -157.0,
     "odds_open": -142.0,
     "books": 6,
     "model_prob": 0.449,
-    "market_prob": 0.591
+    "market_prob": 0.588
    },
    "pick": "red",
    "confidence": 0.551,
-   "edge": 0.142,
+   "edge": 0.139,
    "underdog": "red",
    "tag": "value_underdog",
    "reasons": [
@@ -3014,6 +3053,310 @@
   },
   {
    "order": 11,
+   "comp": "401938970",
+   "segment": "Prelims",
+   "weight_class": "Featherweight",
+   "five_rounds": false,
+   "red": {
+    "id": "5212854",
+    "name": "Malcolm Wellmaker",
+    "nickname": "The Machine",
+    "record": {
+     "w": 10,
+     "l": 3,
+     "d": 0
+    },
+    "height": 70,
+    "reach": 71.5,
+    "stance": "Switch",
+    "dob": "1994-04-06",
+    "flag": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+    "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/5212854.png",
+    "slpm": 4.12,
+    "str_acc": 0.544,
+    "sapm": 4.15,
+    "str_def": 0.497,
+    "td_avg": 0.0,
+    "td_acc": 0.0,
+    "td_def": 0.444,
+    "sub_avg": 0.0,
+    "ko_wins": 6,
+    "sub_wins": 2,
+    "ko_losses": 1,
+    "sub_losses": 1,
+    "streak": -3,
+    "last5": [
+     {
+      "result": "loss",
+      "opponent": "Otari Tanzilovi",
+      "date": "2026-10-11",
+      "method": "KO/TKO",
+      "round": 2,
+      "wc": "Bantamweight",
+      "cards": []
+     },
+     {
+      "result": "loss",
+      "opponent": "Juan Diaz",
+      "date": "2026-05-17",
+      "method": "Submission",
+      "round": 2,
+      "wc": "Bantamweight",
+      "cards": []
+     },
+     {
+      "result": "loss",
+      "opponent": "Ethyn Ewing",
+      "date": "2025-11-16",
+      "method": "Decision - Unanimous",
+      "round": 3,
+      "wc": "Featherweight",
+      "cards": [
+       "27-30",
+       "28-29",
+       "28-29"
+      ]
+     },
+     {
+      "result": "win",
+      "opponent": "Kris Moutinho",
+      "date": "2025-06-14",
+      "method": "KO/TKO",
+      "round": 1,
+      "wc": "Bantamweight",
+      "cards": []
+     },
+     {
+      "result": "win",
+      "opponent": "Cameron Saaiman",
+      "date": "2025-04-26",
+      "method": "KO/TKO",
+      "round": 1,
+      "wc": "Bantamweight",
+      "cards": []
+     }
+    ],
+    "notes": [
+     {
+      "kind": "division",
+      "text": "Moving up from Bantamweight"
+     }
+    ],
+    "sample_minutes": 36.4,
+    "odds": -157.0,
+    "odds_open": -175.0,
+    "books": 6,
+    "model_prob": 0.426,
+    "market_prob": 0.592
+   },
+   "blue": {
+    "id": "5145575",
+    "name": "John Yannis",
+    "nickname": "",
+    "record": {
+     "w": 10,
+     "l": 5,
+     "d": 0
+    },
+    "height": 67,
+    "reach": 70.0,
+    "stance": "Southpaw",
+    "dob": "1994-07-07",
+    "flag": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+    "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/5145575.png",
+    "slpm": 3.56,
+    "str_acc": 0.494,
+    "sapm": 3.93,
+    "str_def": 0.632,
+    "td_avg": 0.0,
+    "td_acc": null,
+    "td_def": 0.75,
+    "sub_avg": 0.0,
+    "ko_wins": 6,
+    "sub_wins": 0,
+    "ko_losses": 0,
+    "sub_losses": 2,
+    "streak": -1,
+    "last5": [
+     {
+      "result": "loss",
+      "opponent": "Marcus McGhee",
+      "date": "2026-06-06",
+      "method": "Decision - Unanimous",
+      "round": 3,
+      "wc": "Bantamweight",
+      "cards": [
+       "27-30",
+       "27-30",
+       "28-29"
+      ]
+     },
+     {
+      "result": "win",
+      "opponent": "Jamie Siraj",
+      "date": "2026-04-18",
+      "method": "KO/TKO",
+      "round": 1,
+      "wc": "Bantamweight",
+      "cards": []
+     },
+     {
+      "result": "loss",
+      "opponent": "Austin Bashi",
+      "date": "2025-08-02",
+      "method": "Submission",
+      "round": 1,
+      "wc": "Featherweight",
+      "cards": []
+     },
+     {
+      "result": "win",
+      "opponent": "Nick Aguirre",
+      "date": "2025-05-25",
+      "method": "KO/TKO",
+      "round": 4,
+      "wc": "Bantamweight",
+      "cards": []
+     },
+     {
+      "result": "win",
+      "opponent": "Carlos Jimenez",
+      "date": "2024-12-15",
+      "method": "KO/TKO",
+      "round": 2,
+      "wc": "",
+      "cards": []
+     }
+    ],
+    "notes": [
+     {
+      "kind": "division",
+      "text": "Moving up from Bantamweight"
+     }
+    ],
+    "sample_minutes": 21.4,
+    "odds": 138.0,
+    "odds_open": 145.0,
+    "books": 6,
+    "model_prob": 0.574,
+    "market_prob": 0.408
+   },
+   "pick": "blue",
+   "confidence": 0.574,
+   "edge": 0.167,
+   "underdog": "blue",
+   "tag": "value_underdog",
+   "reasons": [
+    "Better recent form: won 3 of last 5 (opponent 2 of 5)",
+    "0.7 takedowns per 15 min at 38% vs a 51% takedown defense",
+    "Durability: opponent has 1 KO/TKO losses in 13 fights (vs 0 in 15)"
+   ],
+   "risk": "Strike differential -0.0 a minute vs opponent's -0.2",
+   "notes": [
+    {
+     "kind": "late",
+     "text": "Late change: added 4 days before the card"
+    }
+   ],
+   "factors": [
+    {
+     "key": "striking",
+     "value": 0.172,
+     "weight": 0.42,
+     "score": 0.07242198953035033
+    },
+    {
+     "key": "accuracy",
+     "value": -0.216,
+     "weight": 0.35,
+     "score": -0.0757366908353813
+    },
+    {
+     "key": "wrestling",
+     "value": -0.105,
+     "weight": 1.1,
+     "score": -0.11514661430357652
+    },
+    {
+     "key": "submissions",
+     "value": -0.032,
+     "weight": 0.35,
+     "score": -0.011242162606639948
+    },
+    {
+     "key": "reach",
+     "value": 0.5,
+     "weight": 0.12,
+     "score": 0.06
+    },
+    {
+     "key": "form",
+     "value": -0.458,
+     "weight": 0.45,
+     "score": -0.20617828192981952
+    },
+    {
+     "key": "durability",
+     "value": -0.231,
+     "weight": 0.35,
+     "score": -0.08076923076923077
+    },
+    {
+     "key": "experience",
+     "value": -0.067,
+     "weight": 0.25,
+     "score": -0.016691424078065287
+    }
+   ],
+   "methods": [
+    {
+     "side": "red",
+     "method": "KO",
+     "prob": 0.13,
+     "odds": null
+    },
+    {
+     "side": "red",
+     "method": "SUB",
+     "prob": 0.106,
+     "odds": null
+    },
+    {
+     "side": "red",
+     "method": "DEC",
+     "prob": 0.19,
+     "odds": null
+    },
+    {
+     "side": "blue",
+     "method": "KO",
+     "prob": 0.226,
+     "odds": null
+    },
+    {
+     "side": "blue",
+     "method": "SUB",
+     "prob": 0.085,
+     "odds": null
+    },
+    {
+     "side": "blue",
+     "method": "DEC",
+     "prob": 0.263,
+     "odds": null
+    }
+   ],
+   "method_pick": {
+    "side": "blue",
+    "method": "DEC",
+    "prob": 0.263,
+    "name": "John Yannis"
+   },
+   "method_value": null,
+   "distance": 0.453
+  },
+  {
+   "order": 12,
    "comp": "401938971",
    "segment": "Prelims",
    "weight_class": "W Strawweight",
@@ -3124,7 +3467,7 @@
     "odds_open": 200.0,
     "books": 6,
     "model_prob": 0.362,
-    "market_prob": 0.315
+    "market_prob": 0.316
    },
    "blue": {
     "id": "5157674",
@@ -3212,15 +3555,15 @@
      }
     ],
     "sample_minutes": 33.0,
-    "odds": -250.0,
+    "odds": -245.0,
     "odds_open": -245.0,
     "books": 6,
     "model_prob": 0.638,
-    "market_prob": 0.685
+    "market_prob": 0.684
    },
    "pick": "blue",
    "confidence": 0.638,
-   "edge": -0.047,
+   "edge": -0.046,
    "underdog": "red",
    "tag": null,
    "reasons": [
@@ -3320,7 +3663,7 @@
    "distance": 0.599
   },
   {
-   "order": 12,
+   "order": 13,
    "comp": "401936140",
    "segment": "Prelims",
    "weight_class": "Flyweight",
@@ -3402,11 +3745,11 @@
     ],
     "notes": [],
     "sample_minutes": 5.8,
-    "odds": -230.0,
+    "odds": -218.0,
     "odds_open": null,
     "books": 6,
     "model_prob": 0.634,
-    "market_prob": 0.665
+    "market_prob": 0.657
    },
    "blue": {
     "id": "5399264",
@@ -3485,15 +3828,15 @@
     ],
     "notes": [],
     "sample_minutes": 7.5,
-    "odds": 185.0,
+    "odds": 180.0,
     "odds_open": null,
     "books": 6,
     "model_prob": 0.366,
-    "market_prob": 0.335
+    "market_prob": 0.343
    },
    "pick": "red",
    "confidence": 0.634,
-   "edge": -0.031,
+   "edge": -0.024,
    "underdog": "blue",
    "tag": "limited_data",
    "reasons": [
