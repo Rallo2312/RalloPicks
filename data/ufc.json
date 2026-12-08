@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07T11:44:40.038618+00:00",
+ "updated_at": "2026-12-08T03:38:44.861989+00:00",
  "event": {
   "id": "600061401",
   "name": "UFC 335: Oliveira vs. Lopes",
@@ -725,11 +725,11 @@
      }
     ],
     "sample_minutes": 97.4,
-    "odds": -235.0,
+    "odds": -238.0,
     "odds_open": -205.0,
     "books": 6,
     "model_prob": 0.596,
-    "market_prob": 0.674
+    "market_prob": 0.675
    },
    "blue": {
     "id": "4375156",
@@ -821,11 +821,11 @@
     "odds_open": 170.0,
     "books": 6,
     "model_prob": 0.404,
-    "market_prob": 0.326
+    "market_prob": 0.325
    },
    "pick": "red",
    "confidence": 0.596,
-   "edge": -0.078,
+   "edge": -0.079,
    "underdog": "blue",
    "tag": null,
    "reasons": [
@@ -928,6 +928,322 @@
   },
   {
    "order": 4,
+   "comp": "401938585",
+   "segment": "Main card",
+   "weight_class": "Catch Weight",
+   "five_rounds": false,
+   "red": {
+    "id": "2502364",
+    "name": "King Green",
+    "nickname": "",
+    "record": {
+     "w": 36,
+     "l": 18,
+     "d": 1
+    },
+    "height": 70,
+    "reach": 71.0,
+    "stance": "Orthodox",
+    "dob": "1986-09-09",
+    "flag": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+    "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/2502364.png",
+    "slpm": 6.49,
+    "str_acc": 0.559,
+    "sapm": 3.44,
+    "str_def": 0.58,
+    "td_avg": 1.3,
+    "td_acc": 0.429,
+    "td_def": 0.25,
+    "sub_avg": 0.3,
+    "ko_wins": 13,
+    "sub_wins": 10,
+    "ko_losses": 7,
+    "sub_losses": 3,
+    "streak": -1,
+    "last5": [
+     {
+      "result": "loss",
+      "opponent": "Esteban Ribovics",
+      "date": "2026-10-04",
+      "method": "KO/TKO",
+      "round": 1,
+      "wc": "Lightweight",
+      "cards": []
+     },
+     {
+      "result": "win",
+      "opponent": "Terrance McKinney",
+      "date": "2026-07-12",
+      "method": "KO/TKO",
+      "round": 1,
+      "wc": "Lightweight",
+      "cards": []
+     },
+     {
+      "result": "win",
+      "opponent": "Jeremy Stephens",
+      "date": "2026-05-10",
+      "method": "Submission",
+      "round": 1,
+      "wc": "Lightweight",
+      "cards": []
+     },
+     {
+      "result": "win",
+      "opponent": "Daniel Zellhuber",
+      "date": "2026-03-01",
+      "method": "KO/TKO",
+      "round": 2,
+      "wc": "Lightweight",
+      "cards": []
+     },
+     {
+      "result": "win",
+      "opponent": "Lance Gibson Jr.",
+      "date": "2025-12-14",
+      "method": "Decision - Split",
+      "round": 3,
+      "wc": "Catch Weight",
+      "cards": [
+       "29-28",
+       "28-29",
+       "29-28"
+      ]
+     }
+    ],
+    "notes": [
+     {
+      "kind": "close",
+      "text": "Split decisions in last 5: won 1, lost 0"
+     }
+    ],
+    "sample_minutes": 38.4,
+    "odds": -245.0,
+    "odds_open": -265.0,
+    "books": 5,
+    "model_prob": 0.695,
+    "market_prob": 0.681
+   },
+   "blue": {
+    "id": "3894823",
+    "name": "Jared Gordon",
+    "nickname": "Flash",
+    "record": {
+     "w": 21,
+     "l": 10,
+     "d": 0
+    },
+    "height": 69,
+    "reach": 68.0,
+    "stance": "Orthodox",
+    "dob": "1988-06-09",
+    "flag": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+    "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/3894823.png",
+    "slpm": 5.26,
+    "str_acc": 0.648,
+    "sapm": 6.16,
+    "str_def": 0.517,
+    "td_avg": 2.06,
+    "td_acc": 0.346,
+    "td_def": 0.333,
+    "sub_avg": 0.0,
+    "ko_wins": 8,
+    "sub_wins": 2,
+    "ko_losses": 5,
+    "sub_losses": 2,
+    "streak": -3,
+    "last5": [
+     {
+      "result": "loss",
+      "opponent": "Melquizael Costa",
+      "date": "2026-11-14",
+      "method": "Decision - Unanimous",
+      "round": 3,
+      "wc": "Lightweight",
+      "cards": [
+       "28-29",
+       "28-29",
+       "28-29"
+      ]
+     },
+     {
+      "result": "loss",
+      "opponent": "Jim Miller",
+      "date": "2026-05-09",
+      "method": "Submission",
+      "round": 1,
+      "wc": "Lightweight",
+      "cards": []
+     },
+     {
+      "result": "loss",
+      "opponent": "Rafa Garcia",
+      "date": "2025-09-13",
+      "method": "KO/TKO",
+      "round": 3,
+      "wc": "Lightweight",
+      "cards": []
+     },
+     {
+      "result": "win",
+      "opponent": "Thiago Mois\u00e9s",
+      "date": "2025-05-17",
+      "method": "KO/TKO",
+      "round": 1,
+      "wc": "Lightweight",
+      "cards": []
+     },
+     {
+      "result": "loss",
+      "opponent": "Nasrat Haqparast",
+      "date": "2024-06-22",
+      "method": "Decision - Split",
+      "round": 3,
+      "wc": "Lightweight",
+      "cards": [
+       "29-28",
+       "28-29",
+       "28-29"
+      ]
+     }
+    ],
+    "notes": [
+     {
+      "kind": "turnaround",
+      "text": "Quick turnaround: fought 4 weeks ago"
+     },
+     {
+      "kind": "close",
+      "text": "Split decisions in last 5: won 0, lost 1"
+     }
+    ],
+    "sample_minutes": 49.5,
+    "odds": 200.0,
+    "odds_open": 215.0,
+    "books": 5,
+    "model_prob": 0.305,
+    "market_prob": 0.319
+   },
+   "pick": "red",
+   "confidence": 0.695,
+   "edge": 0.014,
+   "underdog": "blue",
+   "tag": null,
+   "reasons": [
+    "Strike differential +2.0 a minute vs opponent's -0.6",
+    "Better recent form: won 4 of last 5 (opponent 1 of 5)",
+    "3-inch reach advantage"
+   ],
+   "risk": "Age edge: 39 vs 40",
+   "notes": [
+    {
+     "kind": "catchweight",
+     "text": "Catchweight bout (often a missed weight or short-notice change)"
+    },
+    {
+     "kind": "late",
+     "text": "Late change: added 4 days before the card"
+    }
+   ],
+   "factors": [
+    {
+     "key": "striking",
+     "value": 2.643,
+     "weight": 0.42,
+     "score": 0.6
+    },
+    {
+     "key": "accuracy",
+     "value": -0.071,
+     "weight": 0.35,
+     "score": -0.024972244261873874
+    },
+    {
+     "key": "wrestling",
+     "value": -0.092,
+     "weight": 1.1,
+     "score": -0.10116515889958375
+    },
+    {
+     "key": "submissions",
+     "value": 0.112,
+     "weight": 0.35,
+     "score": 0.039306445254755094
+    },
+    {
+     "key": "reach",
+     "value": 1.0,
+     "weight": 0.12,
+     "score": 0.12
+    },
+    {
+     "key": "age",
+     "value": -0.459,
+     "weight": 0.35,
+     "score": -0.16073408624229954
+    },
+    {
+     "key": "form",
+     "value": 1.08,
+     "weight": 0.45,
+     "score": 0.4858833776360821
+    },
+    {
+     "key": "experience",
+     "value": 0.28,
+     "weight": 0.25,
+     "score": 0.06995197349192789
+    }
+   ],
+   "methods": [
+    {
+     "side": "red",
+     "method": "KO",
+     "prob": 0.274,
+     "odds": null
+    },
+    {
+     "side": "red",
+     "method": "SUB",
+     "prob": 0.162,
+     "odds": null
+    },
+    {
+     "side": "red",
+     "method": "DEC",
+     "prob": 0.258,
+     "odds": null
+    },
+    {
+     "side": "blue",
+     "method": "KO",
+     "prob": 0.112,
+     "odds": null
+    },
+    {
+     "side": "blue",
+     "method": "SUB",
+     "prob": 0.043,
+     "odds": null
+    },
+    {
+     "side": "blue",
+     "method": "DEC",
+     "prob": 0.15,
+     "odds": null
+    }
+   ],
+   "method_pick": {
+    "side": "red",
+    "method": "KO",
+    "prob": 0.274,
+    "name": "King Green"
+   },
+   "method_value": null,
+   "distance": 0.408
+  },
+  {
+   "order": 5,
    "comp": "401938150",
    "segment": "Main card",
    "weight_class": "Light Heavyweight",
@@ -1014,19 +1330,19 @@
      }
     ],
     "sample_minutes": 10.2,
-    "odds": null,
-    "odds_open": null,
-    "books": 0,
-    "model_prob": 0.691,
-    "market_prob": null
+    "odds": -800,
+    "odds_open": -800.0,
+    "books": 1,
+    "model_prob": 0.705,
+    "market_prob": 0.852
    },
    "blue": {
     "id": "5282842",
     "name": "Chris Ewert",
     "nickname": "El Tanke",
     "record": {
-     "w": 7,
-     "l": 1,
+     "w": 9,
+     "l": 2,
      "d": 0
     },
     "height": 72,
@@ -1043,12 +1359,39 @@
     "td_acc": null,
     "td_def": 0.429,
     "sub_avg": 0.0,
-    "ko_wins": 5,
+    "ko_wins": 7,
     "sub_wins": 0,
-    "ko_losses": 0,
+    "ko_losses": 1,
     "sub_losses": 0,
-    "streak": -1,
+    "streak": 2,
     "last5": [
+     {
+      "result": "win",
+      "opponent": "Ricardo Chavez",
+      "date": "2026-08-15",
+      "method": "KO/TKO",
+      "round": 1,
+      "wc": "Light Heavyweight",
+      "cards": []
+     },
+     {
+      "result": "win",
+      "opponent": "Walter Luna",
+      "date": "2026-04-25",
+      "method": "KO/TKO",
+      "round": 1,
+      "wc": "",
+      "cards": []
+     },
+     {
+      "result": "loss",
+      "opponent": "Andrew Stewart",
+      "date": "2026-03-13",
+      "method": "KO/TKO",
+      "round": 1,
+      "wc": "",
+      "cards": []
+     },
      {
       "result": "loss",
       "opponent": "Yuri Panferov",
@@ -1070,59 +1413,23 @@
       "round": 3,
       "wc": "",
       "cards": []
-     },
-     {
-      "result": "win",
-      "opponent": "Aaron Chambers",
-      "date": "2024-10-06",
-      "method": "KO/TKO",
-      "round": 1,
-      "wc": "",
-      "cards": []
-     },
-     {
-      "result": "win",
-      "opponent": "Matias Iba\u00f1ez",
-      "date": "2024-07-21",
-      "method": "KO/TKO",
-      "round": 1,
-      "wc": "Middleweight",
-      "cards": []
-     },
-     {
-      "result": "win",
-      "opponent": "Jimmie Pace Jr.",
-      "date": "2023-09-23",
-      "method": "Decision - Unanimous",
-      "round": 3,
-      "wc": "",
-      "cards": []
      }
     ],
-    "notes": [
-     {
-      "kind": "layoff",
-      "text": "16-month layoff"
-     },
-     {
-      "kind": "division",
-      "text": "Moving up from Middleweight"
-     }
-    ],
+    "notes": [],
     "sample_minutes": 15.0,
-    "odds": null,
-    "odds_open": null,
-    "books": 0,
-    "model_prob": 0.309,
-    "market_prob": null
+    "odds": 550,
+    "odds_open": 550.0,
+    "books": 1,
+    "model_prob": 0.295,
+    "market_prob": 0.148
    },
    "pick": "red",
-   "confidence": 0.691,
-   "edge": null,
-   "underdog": null,
-   "tag": null,
+   "confidence": 0.705,
+   "edge": -0.148,
+   "underdog": "blue",
+   "tag": "fade_risk",
    "reasons": [
-    "Better recent form: won 5 of last 5 (opponent 4 of 5)",
+    "Better recent form: won 5 of last 5 (opponent 3 of 5)",
     "Strike differential +0.2 a minute vs opponent's -0.4",
     "4-inch reach advantage"
    ],
@@ -1167,66 +1474,72 @@
     },
     {
      "key": "form",
-     "value": 0.619,
+     "value": 0.666,
      "weight": 0.45,
-     "score": 0.2783406806052563
+     "score": 0.2995057538794006
+    },
+    {
+     "key": "durability",
+     "value": 0.273,
+     "weight": 0.35,
+     "score": 0.09545454545454544
     },
     {
      "key": "experience",
-     "value": 0.184,
+     "value": 0.04,
      "weight": 0.25,
-     "score": 0.04596559751566465
+     "score": 0.010005338459192048
     }
    ],
    "methods": [
     {
      "side": "red",
      "method": "KO",
-     "prob": 0.385,
+     "prob": 0.432,
      "odds": null
     },
     {
      "side": "red",
      "method": "SUB",
-     "prob": 0.086,
+     "prob": 0.079,
      "odds": null
     },
     {
      "side": "red",
      "method": "DEC",
-     "prob": 0.22,
+     "prob": 0.194,
      "odds": null
     },
     {
      "side": "blue",
      "method": "KO",
-     "prob": 0.146,
+     "prob": 0.148,
      "odds": null
     },
     {
      "side": "blue",
      "method": "SUB",
-     "prob": 0.031,
+     "prob": 0.028,
      "odds": null
     },
     {
      "side": "blue",
      "method": "DEC",
-     "prob": 0.133,
+     "prob": 0.119,
      "odds": null
     }
    ],
    "method_pick": {
     "side": "red",
     "method": "KO",
-    "prob": 0.385,
+    "prob": 0.432,
     "name": "Damian Pinas"
    },
    "method_value": null,
-   "distance": 0.353
+   "distance": 0.313
   },
   {
-   "order": 5,
+   "order": 6,
    "comp": "401936138",
    "segment": "Prelims",
    "weight_class": "Bantamweight",
@@ -1525,7 +1838,7 @@
    "distance": 0.557
   },
   {
-   "order": 6,
+   "order": 7,
    "comp": "401937587",
    "segment": "Prelims",
    "weight_class": "Lightweight",
@@ -1611,11 +1924,11 @@
     ],
     "notes": [],
     "sample_minutes": 28.8,
-    "odds": 189.0,
+    "odds": 154.0,
     "odds_open": 185.0,
     "books": 6,
     "model_prob": 0.485,
-    "market_prob": 0.332
+    "market_prob": 0.378
    },
    "blue": {
     "id": "3163772",
@@ -1703,17 +2016,17 @@
      }
     ],
     "sample_minutes": 63.7,
-    "odds": -230.0,
+    "odds": -185.0,
     "odds_open": -225.0,
     "books": 6,
     "model_prob": 0.515,
-    "market_prob": 0.668
+    "market_prob": 0.622
    },
    "pick": "blue",
    "confidence": 0.515,
-   "edge": -0.154,
+   "edge": -0.108,
    "underdog": "red",
-   "tag": "fade_risk",
+   "tag": null,
    "reasons": [
     "Better recent form: won 4 of last 5 (opponent 3 of 5)",
     "Durability: opponent has 3 KO/TKO losses in 23 fights (vs 1 in 25)"
@@ -1812,7 +2125,7 @@
    "distance": 0.37
   },
   {
-   "order": 7,
+   "order": 8,
    "comp": "401937588",
    "segment": "Prelims",
    "weight_class": "Bantamweight",
@@ -2120,7 +2433,7 @@
    "distance": 0.543
   },
   {
-   "order": 8,
+   "order": 9,
    "comp": "401930356",
    "segment": "Prelims",
    "weight_class": "Light Heavyweight",
@@ -2193,11 +2506,11 @@
     ],
     "notes": [],
     "sample_minutes": 4.7,
-    "odds": -360.0,
+    "odds": -345.0,
     "odds_open": -355.0,
     "books": 6,
     "model_prob": 0.7,
-    "market_prob": 0.751
+    "market_prob": 0.747
    },
    "blue": {
     "id": "5122234",
@@ -2276,15 +2589,15 @@
     ],
     "notes": [],
     "sample_minutes": 29.1,
-    "odds": 285.0,
+    "odds": 280.0,
     "odds_open": 280.0,
     "books": 6,
     "model_prob": 0.3,
-    "market_prob": 0.249
+    "market_prob": 0.253
    },
    "pick": "red",
    "confidence": 0.7,
-   "edge": -0.051,
+   "edge": -0.046,
    "underdog": "blue",
    "tag": "limited_data",
    "reasons": [
@@ -2392,7 +2705,7 @@
    "distance": 0.248
   },
   {
-   "order": 9,
+   "order": 10,
    "comp": "401936998",
    "segment": "Prelims",
    "weight_class": "W Bantamweight",
@@ -2499,11 +2812,11 @@
      }
     ],
     "sample_minutes": 75.0,
-    "odds": 133.0,
+    "odds": 135.0,
     "odds_open": 120.0,
     "books": 6,
     "model_prob": 0.551,
-    "market_prob": 0.414
+    "market_prob": 0.409
    },
    "blue": {
     "id": "4916259",
@@ -2590,15 +2903,15 @@
     ],
     "notes": [],
     "sample_minutes": 30.0,
-    "odds": -155.0,
+    "odds": -160.0,
     "odds_open": -142.0,
     "books": 6,
     "model_prob": 0.449,
-    "market_prob": 0.586
+    "market_prob": 0.591
    },
    "pick": "red",
    "confidence": 0.551,
-   "edge": 0.137,
+   "edge": 0.142,
    "underdog": "red",
    "tag": "value_underdog",
    "reasons": [
@@ -2700,7 +3013,314 @@
    "distance": 0.603
   },
   {
-   "order": 10,
+   "order": 11,
+   "comp": "401938971",
+   "segment": "Prelims",
+   "weight_class": "W Strawweight",
+   "five_rounds": false,
+   "red": {
+    "id": "3115931",
+    "name": "Angela Hill",
+    "nickname": "Overkill",
+    "record": {
+     "w": 19,
+     "l": 16,
+     "d": 0
+    },
+    "height": 63,
+    "reach": 64.5,
+    "stance": "Orthodox",
+    "dob": "1985-12-01",
+    "flag": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+    "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/3115931.png",
+    "slpm": 5.46,
+    "str_acc": 0.536,
+    "sapm": 5.68,
+    "str_def": 0.551,
+    "td_avg": 0.76,
+    "td_acc": 0.301,
+    "td_def": 0.5,
+    "sub_avg": 0.17,
+    "ko_wins": 5,
+    "sub_wins": 1,
+    "ko_losses": 0,
+    "sub_losses": 2,
+    "streak": 1,
+    "last5": [
+     {
+      "result": "win",
+      "opponent": "Jingnan Xiong",
+      "date": "2026-05-30",
+      "method": "Decision - Unanimous",
+      "round": 3,
+      "wc": "Women's Strawweight",
+      "cards": [
+       "30-27",
+       "30-27",
+       "30-27"
+      ]
+     },
+     {
+      "result": "loss",
+      "opponent": "Fatima Kline",
+      "date": "2025-11-15",
+      "method": "Decision - Unanimous",
+      "round": 3,
+      "wc": "Women's Strawweight",
+      "cards": [
+       "27-30",
+       "26-30",
+       "28-29"
+      ]
+     },
+     {
+      "result": "loss",
+      "opponent": "Iasmin Lucindo",
+      "date": "2025-08-09",
+      "method": "Decision - Unanimous",
+      "round": 3,
+      "wc": "Women's Strawweight",
+      "cards": [
+       "27-30",
+       "27-30",
+       "28-29"
+      ]
+     },
+     {
+      "result": "win",
+      "opponent": "Ketlen Souza",
+      "date": "2025-02-15",
+      "method": "Decision - Split",
+      "round": 3,
+      "wc": "Women's Strawweight",
+      "cards": [
+       "29-28",
+       "28-29",
+       "29-28"
+      ]
+     },
+     {
+      "result": "loss",
+      "opponent": "Tabatha Ricci",
+      "date": "2024-08-25",
+      "method": "Decision - Unanimous",
+      "round": 3,
+      "wc": "Women's Strawweight",
+      "cards": [
+       "28-29",
+       "28-29",
+       "28-29"
+      ]
+     }
+    ],
+    "notes": [
+     {
+      "kind": "close",
+      "text": "Split decisions in last 5: won 1, lost 0"
+     }
+    ],
+    "sample_minutes": 75.0,
+    "odds": 205.0,
+    "odds_open": 200.0,
+    "books": 6,
+    "model_prob": 0.362,
+    "market_prob": 0.315
+   },
+   "blue": {
+    "id": "5157674",
+    "name": "Shanelle Dyer",
+    "nickname": "The Nightmare",
+    "record": {
+     "w": 8,
+     "l": 1,
+     "d": 0
+    },
+    "height": 66,
+    "reach": 65.0,
+    "stance": "Orthodox",
+    "dob": null,
+    "flag": "https://a.espncdn.com/i/teamlogos/countries/500/eng.png",
+    "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/5157674.png",
+    "slpm": 9.1,
+    "str_acc": 0.531,
+    "sapm": 5.82,
+    "str_def": 0.515,
+    "td_avg": 0.91,
+    "td_acc": 0.154,
+    "td_def": null,
+    "sub_avg": 0.0,
+    "ko_wins": 6,
+    "sub_wins": 0,
+    "ko_losses": 0,
+    "sub_losses": 0,
+    "streak": 2,
+    "last5": [
+     {
+      "result": "win",
+      "opponent": "Elise Reed",
+      "date": "2026-08-22",
+      "method": "KO/TKO",
+      "round": 3,
+      "wc": "Women's Strawweight",
+      "cards": []
+     },
+     {
+      "result": "win",
+      "opponent": "Ravena Oliveira",
+      "date": "2026-03-21",
+      "method": "KO/TKO",
+      "round": 2,
+      "wc": "Women's Strawweight",
+      "cards": []
+     },
+     {
+      "result": "loss",
+      "opponent": "Carol Foro",
+      "date": "2025-09-10",
+      "method": "Decision - Unanimous",
+      "round": 3,
+      "wc": "Women's Strawweight",
+      "cards": [
+       "27-30",
+       "28-29",
+       "28-29"
+      ]
+     },
+     {
+      "result": "win",
+      "opponent": "Valentina Scatizzi",
+      "date": "2024-09-28",
+      "method": "Decision - Split",
+      "round": 3,
+      "wc": "Women's Flyweight",
+      "cards": []
+     },
+     {
+      "result": "win",
+      "opponent": "Mariam Torchinava",
+      "date": "2024-06-08",
+      "method": "KO/TKO",
+      "round": 1,
+      "wc": "Women's Flyweight",
+      "cards": []
+     }
+    ],
+    "notes": [
+     {
+      "kind": "close",
+      "text": "Split decisions in last 5: won 1, lost 0"
+     }
+    ],
+    "sample_minutes": 33.0,
+    "odds": -250.0,
+    "odds_open": -245.0,
+    "books": 6,
+    "model_prob": 0.638,
+    "market_prob": 0.685
+   },
+   "pick": "blue",
+   "confidence": 0.638,
+   "edge": -0.047,
+   "underdog": "red",
+   "tag": null,
+   "reasons": [
+    "Strike differential +2.0 a minute vs opponent's -0.2",
+    "Better recent form: won 4 of last 5 (opponent 2 of 5)"
+   ],
+   "risk": "More experience: 35 pro fights vs 9",
+   "notes": [
+    {
+     "kind": "late",
+     "text": "Late change: added 4 days before the card"
+    }
+   ],
+   "factors": [
+    {
+     "key": "striking",
+     "value": -2.215,
+     "weight": 0.42,
+     "score": -0.6
+    },
+    {
+     "key": "accuracy",
+     "value": 0.186,
+     "weight": 0.35,
+     "score": 0.06499230681331852
+    },
+    {
+     "key": "wrestling",
+     "value": -0.021,
+     "weight": 1.1,
+     "score": -0.022877372250110235
+    },
+    {
+     "key": "submissions",
+     "value": 0.025,
+     "weight": 0.35,
+     "score": 0.008889026812313799
+    },
+    {
+     "key": "form",
+     "value": -0.716,
+     "weight": 0.45,
+     "score": -0.32215356551534297
+    },
+    {
+     "key": "experience",
+     "value": 0.64,
+     "weight": 0.25,
+     "score": 0.160116730682758
+    }
+   ],
+   "methods": [
+    {
+     "side": "red",
+     "method": "KO",
+     "prob": 0.089,
+     "odds": null
+    },
+    {
+     "side": "red",
+     "method": "SUB",
+     "prob": 0.041,
+     "odds": null
+    },
+    {
+     "side": "red",
+     "method": "DEC",
+     "prob": 0.232,
+     "odds": null
+    },
+    {
+     "side": "blue",
+     "method": "KO",
+     "prob": 0.207,
+     "odds": null
+    },
+    {
+     "side": "blue",
+     "method": "SUB",
+     "prob": 0.064,
+     "odds": null
+    },
+    {
+     "side": "blue",
+     "method": "DEC",
+     "prob": 0.367,
+     "odds": null
+    }
+   ],
+   "method_pick": {
+    "side": "blue",
+    "method": "DEC",
+    "prob": 0.367,
+    "name": "Shanelle Dyer"
+   },
+   "method_value": null,
+   "distance": 0.599
+  },
+  {
+   "order": 12,
    "comp": "401936140",
    "segment": "Prelims",
    "weight_class": "Flyweight",
@@ -2786,7 +3406,7 @@
     "odds_open": null,
     "books": 6,
     "model_prob": 0.634,
-    "market_prob": 0.669
+    "market_prob": 0.665
    },
    "blue": {
     "id": "5399264",
@@ -2865,15 +3485,15 @@
     ],
     "notes": [],
     "sample_minutes": 7.5,
-    "odds": 190.0,
+    "odds": 185.0,
     "odds_open": null,
     "books": 6,
     "model_prob": 0.366,
-    "market_prob": 0.331
+    "market_prob": 0.335
    },
    "pick": "red",
    "confidence": 0.634,
-   "edge": -0.035,
+   "edge": -0.031,
    "underdog": "blue",
    "tag": "limited_data",
    "reasons": [
