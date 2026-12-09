@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T20:33:57.248037+00:00",
+ "updated_at": "2026-12-09T15:03:00.713815+00:00",
  "event": {
   "id": "600061401",
   "name": "UFC 335: Oliveira vs. Lopes",
@@ -113,7 +113,7 @@
     "odds_open": -180.0,
     "books": 6,
     "model_prob": 0.664,
-    "market_prob": 0.577
+    "market_prob": 0.574
    },
    "blue": {
     "id": "4881999",
@@ -209,15 +209,15 @@
      }
     ],
     "sample_minutes": 82.5,
-    "odds": 127.0,
+    "odds": 125.0,
     "odds_open": 150.0,
     "books": 6,
     "model_prob": 0.336,
-    "market_prob": 0.423
+    "market_prob": 0.426
    },
    "pick": "red",
    "confidence": 0.664,
-   "edge": 0.087,
+   "edge": 0.089,
    "underdog": "blue",
    "tag": "value_favorite",
    "reasons": [
@@ -751,11 +751,11 @@
      }
     ],
     "sample_minutes": 97.4,
-    "odds": -238.0,
+    "odds": -235.0,
     "odds_open": -205.0,
     "books": 6,
     "model_prob": 0.596,
-    "market_prob": 0.675
+    "market_prob": 0.674
    },
    "blue": {
     "id": "4375156",
@@ -847,11 +847,11 @@
     "odds_open": 170.0,
     "books": 6,
     "model_prob": 0.404,
-    "market_prob": 0.325
+    "market_prob": 0.326
    },
    "pick": "red",
    "confidence": 0.596,
-   "edge": -0.079,
+   "edge": -0.078,
    "underdog": "blue",
    "tag": null,
    "reasons": [
@@ -1239,37 +1239,43 @@
      "side": "red",
      "method": "KO",
      "prob": 0.274,
-     "odds": null
+     "odds": 165.0,
+     "market": 0.315
     },
     {
      "side": "red",
      "method": "SUB",
      "prob": 0.162,
-     "odds": null
+     "odds": 650.0,
+     "market": 0.111
     },
     {
      "side": "red",
      "method": "DEC",
      "prob": 0.258,
-     "odds": null
+     "odds": 240.0,
+     "market": 0.246
     },
     {
      "side": "blue",
      "method": "KO",
      "prob": 0.112,
-     "odds": null
+     "odds": 500.0,
+     "market": 0.139
     },
     {
      "side": "blue",
      "method": "SUB",
      "prob": 0.043,
-     "odds": null
+     "odds": 2200.0,
+     "market": 0.036
     },
     {
      "side": "blue",
      "method": "DEC",
      "prob": 0.15,
-     "odds": null
+     "odds": 450.0,
+     "market": 0.152
     }
    ],
    "method_pick": {
@@ -1278,7 +1284,14 @@
     "prob": 0.274,
     "name": "King Green"
    },
-   "method_value": null,
+   "method_value": {
+    "side": "red",
+    "method": "SUB",
+    "prob": 0.162,
+    "market": 0.111,
+    "odds": 650.0,
+    "name": "King Green"
+   },
    "distance": 0.408
   },
   {
@@ -1369,11 +1382,11 @@
      }
     ],
     "sample_minutes": 10.2,
-    "odds": -850,
+    "odds": -1200,
     "odds_open": -800.0,
     "books": 1,
     "model_prob": 0.705,
-    "market_prob": 0.858
+    "market_prob": 0.887
    },
    "blue": {
     "id": "5282842",
@@ -1456,15 +1469,15 @@
     ],
     "notes": [],
     "sample_minutes": 15.0,
-    "odds": 575,
+    "odds": 750,
     "odds_open": 550.0,
     "books": 1,
     "model_prob": 0.295,
-    "market_prob": 0.142
+    "market_prob": 0.113
    },
    "pick": "red",
    "confidence": 0.705,
-   "edge": -0.153,
+   "edge": -0.182,
    "underdog": "blue",
    "tag": "fade_risk",
    "reasons": [
@@ -1535,37 +1548,43 @@
      "side": "red",
      "method": "KO",
      "prob": 0.432,
-     "odds": null
+     "odds": -500.0,
+     "market": 0.706
     },
     {
      "side": "red",
      "method": "SUB",
      "prob": 0.079,
-     "odds": null
+     "odds": 750.0,
+     "market": 0.1
     },
     {
      "side": "red",
      "method": "DEC",
      "prob": 0.194,
-     "odds": null
+     "odds": 1100.0,
+     "market": 0.071
     },
     {
      "side": "blue",
      "method": "KO",
      "prob": 0.148,
-     "odds": null
+     "odds": 1200.0,
+     "market": 0.065
     },
     {
      "side": "blue",
      "method": "SUB",
      "prob": 0.028,
-     "odds": null
+     "odds": 4500.0,
+     "market": 0.018
     },
     {
      "side": "blue",
      "method": "DEC",
      "prob": 0.119,
-     "odds": null
+     "odds": 2000.0,
+     "market": 0.04
     }
    ],
    "method_pick": {
@@ -1574,7 +1593,14 @@
     "prob": 0.432,
     "name": "Damian Pinas"
    },
-   "method_value": null,
+   "method_value": {
+    "side": "red",
+    "method": "DEC",
+    "prob": 0.194,
+    "market": 0.071,
+    "odds": 1100.0,
+    "name": "Damian Pinas"
+   },
    "distance": 0.313
   },
   {
@@ -1680,11 +1706,11 @@
     ],
     "notes": [],
     "sample_minutes": 75.0,
-    "odds": 220.0,
+    "odds": 230.0,
     "odds_open": 225.0,
     "books": 6,
     "model_prob": 0.296,
-    "market_prob": 0.298
+    "market_prob": 0.291
    },
    "blue": {
     "id": "4917037",
@@ -1767,15 +1793,15 @@
     ],
     "notes": [],
     "sample_minutes": 26.7,
-    "odds": -278.0,
+    "odds": -280.0,
     "odds_open": -278.0,
     "books": 6,
     "model_prob": 0.704,
-    "market_prob": 0.702
+    "market_prob": 0.709
    },
    "pick": "blue",
    "confidence": 0.704,
-   "edge": 0.002,
+   "edge": -0.005,
    "underdog": "red",
    "tag": null,
    "reasons": [
@@ -1834,37 +1860,43 @@
      "side": "red",
      "method": "KO",
      "prob": 0.076,
-     "odds": null
+     "odds": 1000.0,
+     "market": 0.076
     },
     {
      "side": "red",
      "method": "SUB",
      "prob": 0.066,
-     "odds": null
+     "odds": 2000.0,
+     "market": 0.04
     },
     {
      "side": "red",
      "method": "DEC",
      "prob": 0.154,
-     "odds": null
+     "odds": 350.0,
+     "market": 0.186
     },
     {
      "side": "blue",
      "method": "KO",
      "prob": 0.258,
-     "odds": null
+     "odds": 225.0,
+     "market": 0.257
     },
     {
      "side": "blue",
      "method": "SUB",
      "prob": 0.044,
-     "odds": null
+     "odds": 1800.0,
+     "market": 0.044
     },
     {
      "side": "blue",
      "method": "DEC",
      "prob": 0.403,
-     "odds": null
+     "odds": 110.0,
+     "market": 0.398
     }
    ],
    "method_pick": {
@@ -1967,7 +1999,7 @@
     "odds_open": 185.0,
     "books": 6,
     "model_prob": 0.485,
-    "market_prob": 0.378
+    "market_prob": 0.38
    },
    "blue": {
     "id": "3163772",
@@ -2055,15 +2087,15 @@
      }
     ],
     "sample_minutes": 63.7,
-    "odds": -185.0,
+    "odds": -180.0,
     "odds_open": -225.0,
     "books": 6,
     "model_prob": 0.515,
-    "market_prob": 0.622
+    "market_prob": 0.62
    },
    "pick": "blue",
    "confidence": 0.515,
-   "edge": -0.108,
+   "edge": -0.105,
    "underdog": "red",
    "tag": null,
    "reasons": [
@@ -2121,37 +2153,43 @@
      "side": "red",
      "method": "KO",
      "prob": 0.109,
-     "odds": null
+     "odds": 1200.0,
+     "market": 0.064
     },
     {
      "side": "red",
      "method": "SUB",
      "prob": 0.183,
-     "odds": null
+     "odds": 320.0,
+     "market": 0.197
     },
     {
      "side": "red",
      "method": "DEC",
      "prob": 0.194,
-     "odds": null
+     "odds": 600.0,
+     "market": 0.118
     },
     {
      "side": "blue",
      "method": "KO",
      "prob": 0.235,
-     "odds": null
+     "odds": 150.0,
+     "market": 0.331
     },
     {
      "side": "blue",
      "method": "SUB",
      "prob": 0.104,
-     "odds": null
+     "odds": 750.0,
+     "market": 0.097
     },
     {
      "side": "blue",
      "method": "DEC",
      "prob": 0.176,
-     "odds": null
+     "odds": 330.0,
+     "market": 0.193
     }
    ],
    "method_pick": {
@@ -2160,7 +2198,14 @@
     "prob": 0.235,
     "name": "Chris Padilla"
    },
-   "method_value": null,
+   "method_value": {
+    "side": "red",
+    "method": "DEC",
+    "prob": 0.194,
+    "market": 0.118,
+    "odds": 600.0,
+    "name": "Chase Hooper"
+   },
    "distance": 0.37
   },
   {
@@ -2429,37 +2474,43 @@
      "side": "red",
      "method": "KO",
      "prob": 0.072,
-     "odds": null
+     "odds": 1000.0,
+     "market": 0.075
     },
     {
      "side": "red",
      "method": "SUB",
      "prob": 0.026,
-     "odds": null
+     "odds": 3000.0,
+     "market": 0.027
     },
     {
      "side": "red",
      "method": "DEC",
      "prob": 0.162,
-     "odds": null
+     "odds": 425.0,
+     "market": 0.158
     },
     {
      "side": "blue",
      "method": "KO",
      "prob": 0.225,
-     "odds": null
+     "odds": 225.0,
+     "market": 0.254
     },
     {
      "side": "blue",
      "method": "SUB",
      "prob": 0.133,
-     "odds": null
+     "odds": 650.0,
+     "market": 0.11
     },
     {
      "side": "blue",
      "method": "DEC",
      "prob": 0.381,
-     "odds": null
+     "odds": 120.0,
+     "market": 0.376
     }
    ],
    "method_pick": {
@@ -2549,7 +2600,7 @@
     "odds_open": -355.0,
     "books": 6,
     "model_prob": 0.7,
-    "market_prob": 0.747
+    "market_prob": 0.742
    },
    "blue": {
     "id": "5122234",
@@ -2628,15 +2679,15 @@
     ],
     "notes": [],
     "sample_minutes": 29.1,
-    "odds": 280.0,
+    "odds": 270.0,
     "odds_open": 280.0,
     "books": 6,
     "model_prob": 0.3,
-    "market_prob": 0.253
+    "market_prob": 0.258
    },
    "pick": "red",
    "confidence": 0.7,
-   "edge": -0.046,
+   "edge": -0.041,
    "underdog": "blue",
    "tag": "limited_data",
    "reasons": [
@@ -2851,11 +2902,11 @@
      }
     ],
     "sample_minutes": 75.0,
-    "odds": 134.0,
+    "odds": 137.0,
     "odds_open": 120.0,
     "books": 6,
     "model_prob": 0.551,
-    "market_prob": 0.412
+    "market_prob": 0.406
    },
    "blue": {
     "id": "4916259",
@@ -2942,15 +2993,15 @@
     ],
     "notes": [],
     "sample_minutes": 30.0,
-    "odds": -157.0,
+    "odds": -162.0,
     "odds_open": -142.0,
     "books": 6,
     "model_prob": 0.449,
-    "market_prob": 0.588
+    "market_prob": 0.594
    },
    "pick": "red",
    "confidence": 0.551,
-   "edge": 0.139,
+   "edge": 0.145,
    "underdog": "red",
    "tag": "value_underdog",
    "reasons": [
@@ -3143,11 +3194,11 @@
      }
     ],
     "sample_minutes": 36.4,
-    "odds": -157.0,
+    "odds": -155.0,
     "odds_open": -175.0,
     "books": 6,
     "model_prob": 0.426,
-    "market_prob": 0.592
+    "market_prob": 0.583
    },
    "blue": {
     "id": "5145575",
@@ -3235,15 +3286,15 @@
      }
     ],
     "sample_minutes": 21.4,
-    "odds": 138.0,
+    "odds": 130.0,
     "odds_open": 145.0,
     "books": 6,
     "model_prob": 0.574,
-    "market_prob": 0.408
+    "market_prob": 0.417
    },
    "pick": "blue",
    "confidence": 0.574,
-   "edge": 0.167,
+   "edge": 0.157,
    "underdog": "blue",
    "tag": "value_underdog",
    "reasons": [
@@ -3467,7 +3518,7 @@
     "odds_open": 200.0,
     "books": 6,
     "model_prob": 0.362,
-    "market_prob": 0.316
+    "market_prob": 0.315
    },
    "blue": {
     "id": "5157674",
@@ -3555,15 +3606,15 @@
      }
     ],
     "sample_minutes": 33.0,
-    "odds": -245.0,
+    "odds": -250.0,
     "odds_open": -245.0,
     "books": 6,
     "model_prob": 0.638,
-    "market_prob": 0.684
+    "market_prob": 0.685
    },
    "pick": "blue",
    "confidence": 0.638,
-   "edge": -0.046,
+   "edge": -0.047,
    "underdog": "red",
    "tag": null,
    "reasons": [
@@ -3745,11 +3796,11 @@
     ],
     "notes": [],
     "sample_minutes": 5.8,
-    "odds": -218.0,
-    "odds_open": null,
+    "odds": -210.0,
+    "odds_open": -218.0,
     "books": 6,
     "model_prob": 0.634,
-    "market_prob": 0.657
+    "market_prob": 0.652
    },
    "blue": {
     "id": "5399264",
@@ -3828,15 +3879,15 @@
     ],
     "notes": [],
     "sample_minutes": 7.5,
-    "odds": 180.0,
-    "odds_open": null,
+    "odds": 176.0,
+    "odds_open": 180.0,
     "books": 6,
     "model_prob": 0.366,
-    "market_prob": 0.343
+    "market_prob": 0.348
    },
    "pick": "red",
    "confidence": 0.634,
-   "edge": -0.024,
+   "edge": -0.018,
    "underdog": "blue",
    "tag": "limited_data",
    "reasons": [
