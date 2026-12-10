@@ -319,7 +319,7 @@
      "blue": "Diego Lopes",
      "pick": "Charles Oliveira",
      "confidence": 0.664,
-     "edge": 0.089,
+     "edge": 0.085,
      "tag": "value_favorite",
      "market_pick": "Charles Oliveira",
      "method_pick": {
@@ -345,7 +345,7 @@
      "blue": "Sergei Pavlovich",
      "pick": "Sergei Pavlovich",
      "confidence": 0.526,
-     "edge": -0.105,
+     "edge": -0.1,
      "tag": null,
      "market_pick": "Sergei Pavlovich",
      "method_pick": {
@@ -397,7 +397,7 @@
      "blue": "Jared Gordon",
      "pick": "King Green",
      "confidence": 0.695,
-     "edge": 0.017,
+     "edge": 0.018,
      "tag": null,
      "market_pick": "King Green",
      "method_pick": {
@@ -423,7 +423,7 @@
      "blue": "Chris Ewert",
      "pick": "Damian Pinas",
      "confidence": 0.705,
-     "edge": -0.182,
+     "edge": -0.189,
      "tag": "fade_risk",
      "market_pick": "Damian Pinas",
      "method_pick": {
@@ -468,7 +468,7 @@
      "blue": "Chris Padilla",
      "pick": "Chris Padilla",
      "confidence": 0.515,
-     "edge": -0.105,
+     "edge": -0.106,
      "tag": null,
      "market_pick": "Chris Padilla",
      "method_pick": {
@@ -494,7 +494,7 @@
      "blue": "Cody Haddon",
      "pick": "Cody Haddon",
      "confidence": 0.739,
-     "edge": -0.001,
+     "edge": -0.004,
      "tag": null,
      "market_pick": "Cody Haddon",
      "method_pick": {
@@ -513,7 +513,7 @@
      "blue": "Junior Tafa",
      "pick": "Quentin Pasley",
      "confidence": 0.7,
-     "edge": -0.041,
+     "edge": -0.047,
      "tag": "limited_data",
      "market_pick": "Quentin Pasley",
      "method_pick": {
@@ -532,7 +532,7 @@
      "blue": "Michelle Montague",
      "pick": "Jacqueline Cavalcanti",
      "confidence": 0.551,
-     "edge": 0.145,
+     "edge": 0.15,
      "tag": "value_underdog",
      "market_pick": "Michelle Montague",
      "method_pick": {
@@ -541,7 +541,14 @@
       "prob": 0.354,
       "name": "Jacqueline Cavalcanti"
      },
-     "method_value": null,
+     "method_value": {
+      "side": "red",
+      "method": "KO",
+      "prob": 0.137,
+      "market": 0.076,
+      "odds": 1000.0,
+      "name": "Jacqueline Cavalcanti"
+     },
      "winner": null,
      "method": null
     },
@@ -551,7 +558,7 @@
      "blue": "John Yannis",
      "pick": "John Yannis",
      "confidence": 0.574,
-     "edge": 0.157,
+     "edge": 0.159,
      "tag": "value_underdog",
      "market_pick": "Malcolm Wellmaker",
      "method_pick": {
@@ -560,7 +567,14 @@
       "prob": 0.263,
       "name": "John Yannis"
      },
-     "method_value": null,
+     "method_value": {
+      "side": "blue",
+      "method": "DEC",
+      "prob": 0.263,
+      "market": 0.184,
+      "odds": 350.0,
+      "name": "John Yannis"
+     },
      "winner": null,
      "method": null
     },
@@ -570,7 +584,7 @@
      "blue": "Shanelle Dyer",
      "pick": "Shanelle Dyer",
      "confidence": 0.638,
-     "edge": -0.047,
+     "edge": -0.056,
      "tag": null,
      "market_pick": "Shanelle Dyer",
      "method_pick": {
