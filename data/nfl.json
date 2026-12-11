@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T06:34:41.506046+00:00",
+  "updated_at": "2026-12-11T11:09:59.227775+00:00",
   "season": 2026,
   "games": [
     {
@@ -58,10 +58,10 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": -137,
-        "away_moneyline": 116,
+        "home_moneyline": -139,
+        "away_moneyline": 117,
         "home_spread": -2.5,
-        "spread_price": -108,
+        "spread_price": -113,
         "total": 43.5,
         "over_price": -107
       },
@@ -111,8 +111,8 @@
         "stadium": "Bank of America Stadium",
         "temp": 58,
         "wind": 5,
-        "precip": 25,
-        "text": "Slight Chance Light Rain",
+        "precip": 52,
+        "text": "Chance Light Rain",
         "snow": false
       }
     },
@@ -191,9 +191,9 @@
       "weather": {
         "roof": "open",
         "stadium": "Huntington Bank Field",
-        "temp": 50,
+        "temp": 48,
         "wind": 14,
-        "precip": 80,
+        "precip": 89,
         "text": "Light Rain",
         "snow": false
       }
@@ -269,9 +269,9 @@
         "roof": "open",
         "stadium": "Hard Rock Stadium",
         "temp": 81,
-        "wind": 20,
-        "precip": 40,
-        "text": "Chance Showers And Thunderstorms",
+        "wind": 21,
+        "precip": 46,
+        "text": "Chance Rain Showers",
         "snow": false
       }
     },
@@ -299,7 +299,7 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": 132,
+        "home_moneyline": 131,
         "away_moneyline": -156,
         "home_spread": 3.0,
         "spread_price": -114,
@@ -310,7 +310,7 @@
         "roof": "open",
         "stadium": "MetLife Stadium",
         "temp": 54,
-        "wind": 7,
+        "wind": 8,
         "precip": 0,
         "text": "Sunny",
         "snow": false
@@ -350,7 +350,7 @@
       "weather": {
         "roof": "open",
         "stadium": "Lincoln Financial Field",
-        "temp": 54,
+        "temp": 55,
         "wind": 10,
         "precip": 0,
         "text": "Sunny",
@@ -382,7 +382,7 @@
       "odds": {
         "book": "DraftKings",
         "home_moneyline": 133,
-        "away_moneyline": -157,
+        "away_moneyline": -158,
         "home_spread": 3.0,
         "spread_price": -109,
         "total": 44.5,
@@ -391,7 +391,7 @@
       "weather": {
         "roof": "open",
         "stadium": "Northwest Stadium",
-        "temp": 56,
+        "temp": 57,
         "wind": 9,
         "precip": 0,
         "text": "Mostly Sunny",
@@ -459,7 +459,7 @@
       "odds": {
         "book": "DraftKings",
         "home_moneyline": -419,
-        "away_moneyline": 329,
+        "away_moneyline": 330,
         "home_spread": -8.5,
         "spread_price": -105,
         "total": 39.5,
@@ -500,7 +500,7 @@
       "odds": {
         "book": "DraftKings",
         "home_moneyline": -267,
-        "away_moneyline": 220,
+        "away_moneyline": 219,
         "home_spread": -5.5,
         "spread_price": -116,
         "total": 46.5,
@@ -541,7 +541,7 @@
       "odds": {
         "book": "DraftKings",
         "home_moneyline": 122,
-        "away_moneyline": -145,
+        "away_moneyline": -144,
         "home_spread": 2.5,
         "spread_price": -105,
         "total": 50.5,
@@ -592,8 +592,8 @@
         "roof": "open",
         "stadium": "EverBank Stadium",
         "temp": 68,
-        "wind": 13,
-        "precip": 62,
+        "wind": 12,
+        "precip": 61,
         "text": "Rain Showers Likely",
         "snow": false
       }
@@ -2512,20 +2512,20 @@
   ],
   "prizepicks_feed": {
     "status": "available",
-    "updated_at": "2026-12-11T06:34:41.506046+00:00",
-    "projection_count": 7061,
+    "updated_at": "2026-12-11T11:09:59.227775+00:00",
+    "projection_count": 7065,
     "matched_players": 148,
     "line_count": 361
   },
   "underdog_feed": {
     "status": "available",
     "source": "v1/over_under_lines",
-    "line_count": 3406,
+    "line_count": 3405,
     "matched_lines": 473
   },
   "depth_chart": {
     "status": "available",
-    "updated_at": "2026-12-10T07:01:10Z",
+    "updated_at": "2026-12-11T07:01:00Z",
     "starters": 190
   },
   "prop_record": {
@@ -9818,7 +9818,7 @@
       "lines": {
         "PrizePicks": {
           "Pass Yards": 222.5,
-          "Rush Yards": 31.5,
+          "Rush Yards": 30.5,
           "Pass Attempts": 29.5,
           "Fantasy Score": 20.0
         },
@@ -10327,6 +10327,10 @@
           [
             "2026-12-11T06:34+00:00",
             31.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            30.5
           ]
         ],
         "PrizePicks|Pass Attempts": [
@@ -10415,11 +10419,11 @@
           ]
         },
         "PrizePicks|Rush Yards": {
-          "proj": 28.8,
-          "prob": 0.436,
+          "proj": 28.7,
+          "prob": 0.441,
           "lean": "under",
-          "conf": 0.564,
-          "edge": -2.7,
+          "conf": 0.559,
+          "edge": -1.8,
           "reasons": [
             "Trending down: 26.6 last 5 vs 33.6 season",
             "Team expected to score 26.5 (O/U 50.5)"
@@ -12145,26 +12149,26 @@
       },
       "rallo": {
         "PrizePicks|Pass Yards": {
-          "proj": 230.7,
-          "prob": 0.455,
+          "proj": 228.2,
+          "prob": 0.45,
           "lean": "under",
-          "conf": 0.545,
-          "edge": 1.2,
+          "conf": 0.55,
+          "edge": -1.3,
           "reasons": [
             "Team expected to score 28.0 (O/U 40.5)",
-            "Weather: 20 mph wind"
+            "Weather: 21 mph wind"
           ]
         },
         "PrizePicks|Pass Attempts": {
-          "proj": 29.1,
-          "prob": 0.455,
+          "proj": 28.8,
+          "prob": 0.445,
           "lean": "under",
-          "conf": 0.545,
-          "edge": -1.4,
+          "conf": 0.555,
+          "edge": -1.7,
           "reasons": [
             "Tough matchup: MIA allows 28.2 to QBs (rank 1/32)",
             "Team expected to score 28.0 (O/U 40.5)",
-            "Weather: 20 mph wind"
+            "Weather: 21 mph wind"
           ]
         },
         "PrizePicks|Rush Yards": {
@@ -12177,30 +12181,30 @@
             "Trending down: 8.2 last 5 vs 18.8 season",
             "Tough matchup: MIA allows 5.3 to QBs (rank 1/32)",
             "Team expected to score 28.0 (O/U 40.5)",
-            "Weather: 20 mph wind"
+            "Weather: 21 mph wind"
           ]
         },
         "Underdog|Pass Yards": {
-          "proj": 231.1,
-          "prob": 0.452,
+          "proj": 228.6,
+          "prob": 0.447,
           "lean": "under",
-          "conf": 0.548,
-          "edge": -0.4,
+          "conf": 0.553,
+          "edge": -2.9,
           "reasons": [
             "Team expected to score 28.0 (O/U 40.5)",
-            "Weather: 20 mph wind"
+            "Weather: 21 mph wind"
           ]
         },
         "Underdog|Pass TDs": {
           "proj": 1.9,
-          "prob": 0.547,
+          "prob": 0.544,
           "lean": "over",
-          "conf": 0.547,
+          "conf": 0.544,
           "edge": 0.4,
           "reasons": [
             "Soft matchup: MIA allows 1.8 to QBs (rank 26/32)",
             "Team expected to score 28.0 (O/U 40.5)",
-            "Weather: 20 mph wind"
+            "Weather: 21 mph wind"
           ]
         },
         "Underdog|Rush Yards": {
@@ -12213,19 +12217,19 @@
             "Trending down: 8.2 last 5 vs 18.8 season",
             "Tough matchup: MIA allows 5.3 to QBs (rank 1/32)",
             "Team expected to score 28.0 (O/U 40.5)",
-            "Weather: 20 mph wind"
+            "Weather: 21 mph wind"
           ]
         },
         "Underdog|Pass Attempts": {
-          "proj": 29.1,
-          "prob": 0.455,
+          "proj": 28.8,
+          "prob": 0.445,
           "lean": "under",
-          "conf": 0.545,
-          "edge": -1.4,
+          "conf": 0.555,
+          "edge": -1.7,
           "reasons": [
             "Tough matchup: MIA allows 28.2 to QBs (rank 1/32)",
             "Team expected to score 28.0 (O/U 40.5)",
-            "Weather: 20 mph wind"
+            "Weather: 21 mph wind"
           ]
         }
       },
@@ -12499,7 +12503,7 @@
           "Rush Yards": 7.5
         },
         "Underdog": {
-          "Pass Yards": 267.5,
+          "Pass Yards": 270.5,
           "Pass TDs": 1.5,
           "Rush Yards": 7.5,
           "Pass Attempts": 37.5
@@ -12793,6 +12797,10 @@
           [
             "2026-12-11T06:34+00:00",
             267.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            270.5
           ]
         ],
         "Underdog|Pass TDs": [
@@ -12845,11 +12853,11 @@
           "reasons": []
         },
         "Underdog|Pass Yards": {
-          "proj": 254.5,
-          "prob": 0.429,
+          "proj": 255.1,
+          "prob": 0.424,
           "lean": "under",
-          "conf": 0.571,
-          "edge": -13.0,
+          "conf": 0.576,
+          "edge": -15.4,
           "reasons": [
             "Tough matchup: KC allows 201.0 to QBs (rank 3/32)",
             "Weather: rain 96%"
@@ -13374,7 +13382,7 @@
           "conf": 0.505,
           "edge": 18.2,
           "reasons": [
-            "Weather: rain 80%"
+            "Weather: rain 89%"
           ]
         },
         "PrizePicks|Pass Attempts": {
@@ -13385,7 +13393,7 @@
           "edge": -2.4,
           "reasons": [
             "Soft matchup: ATL allows 34.2 to QBs (rank 25/32)",
-            "Weather: rain 80%"
+            "Weather: rain 89%"
           ]
         },
         "PrizePicks|Rush Yards": {
@@ -13405,7 +13413,7 @@
           "conf": 0.505,
           "edge": 18.2,
           "reasons": [
-            "Weather: rain 80%"
+            "Weather: rain 89%"
           ]
         },
         "Underdog|Pass TDs": {
@@ -13416,7 +13424,7 @@
           "edge": 0.0,
           "reasons": [
             "Soft matchup: ATL allows 1.8 to QBs (rank 25/32)",
-            "Weather: rain 80%"
+            "Weather: rain 89%"
           ]
         },
         "Underdog|Rush Yards": {
@@ -13437,7 +13445,7 @@
           "edge": -2.4,
           "reasons": [
             "Soft matchup: ATL allows 34.2 to QBs (rank 25/32)",
-            "Weather: rain 80%"
+            "Weather: rain 89%"
           ]
         }
       },
@@ -16313,7 +16321,7 @@
           "Rush Yards": 2.5
         },
         "Underdog": {
-          "Pass Yards": 256.5,
+          "Pass Yards": 263.5,
           "Pass TDs": 1.5,
           "Rush Yards": 2.5,
           "Pass Attempts": 35.5
@@ -16807,6 +16815,10 @@
           [
             "2026-12-10T04:07+00:00",
             256.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            263.5
           ]
         ],
         "Underdog|Pass TDs": [
@@ -16862,11 +16874,11 @@
           ]
         },
         "Underdog|Pass Yards": {
-          "proj": 280.7,
-          "prob": 0.493,
+          "proj": 281.9,
+          "prob": 0.483,
           "lean": "under",
-          "conf": 0.507,
-          "edge": 24.2,
+          "conf": 0.517,
+          "edge": 18.4,
           "reasons": []
         },
         "Underdog|Pass TDs": {
@@ -17162,7 +17174,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Pass Yards": 260.5,
+          "Pass Yards": 261.5,
           "Pass Attempts": 35.5,
           "Fantasy Score": 18.0,
           "Rush Yards": 11.5
@@ -17594,6 +17606,10 @@
           [
             "2026-12-10T04:07+00:00",
             260.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            261.5
           ]
         ],
         "PrizePicks|Pass Attempts": [
@@ -17653,11 +17669,11 @@
       },
       "rallo": {
         "PrizePicks|Pass Yards": {
-          "proj": 280.0,
-          "prob": 0.485,
+          "proj": 280.2,
+          "prob": 0.484,
           "lean": "under",
-          "conf": 0.515,
-          "edge": 19.5,
+          "conf": 0.516,
+          "edge": 18.7,
           "reasons": [
             "Soft matchup: WAS allows 256.3 to QBs (rank 30/32)"
           ]
@@ -18199,12 +18215,12 @@
           "Pass Yards": 227.5,
           "Pass Attempts": 32.5,
           "Fantasy Score": 16.0,
-          "Rush Yards": 10.5
+          "Rush Yards": 9.5
         },
         "Underdog": {
-          "Pass Yards": 228.5,
+          "Pass Yards": 229.5,
           "Pass TDs": 1.5,
-          "Rush Yards": 10.5,
+          "Rush Yards": 9.5,
           "Pass Attempts": 32.5
         }
       },
@@ -18734,12 +18750,20 @@
           [
             "2026-12-11T06:34+00:00",
             10.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            9.5
           ]
         ],
         "Underdog|Pass Yards": [
           [
             "2026-12-10T04:07+00:00",
             228.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            229.5
           ]
         ],
         "Underdog|Pass TDs": [
@@ -18752,6 +18776,10 @@
           [
             "2026-12-10T04:07+00:00",
             10.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            9.5
           ]
         ],
         "Underdog|Pass Attempts": [
@@ -18769,7 +18797,7 @@
           "conf": 0.519,
           "edge": 14.4,
           "reasons": [
-            "Weather: rain 62%"
+            "Weather: rain 61%"
           ]
         },
         "PrizePicks|Pass Attempts": {
@@ -18780,27 +18808,27 @@
           "edge": 0.7,
           "reasons": [
             "Soft matchup: PIT allows 35.3 to QBs (rank 28/32)",
-            "Weather: rain 62%"
+            "Weather: rain 61%"
           ]
         },
         "PrizePicks|Rush Yards": {
-          "proj": 13.2,
-          "prob": 0.497,
-          "lean": "under",
-          "conf": 0.503,
-          "edge": 2.7,
+          "proj": 13.0,
+          "prob": 0.51,
+          "lean": "over",
+          "conf": 0.51,
+          "edge": 3.5,
           "reasons": [
             "Tough matchup: PIT allows 10.8 to QBs (rank 8/32)"
           ]
         },
         "Underdog|Pass Yards": {
-          "proj": 242.0,
-          "prob": 0.479,
+          "proj": 242.2,
+          "prob": 0.477,
           "lean": "under",
-          "conf": 0.521,
-          "edge": 13.5,
+          "conf": 0.523,
+          "edge": 12.7,
           "reasons": [
-            "Weather: rain 62%"
+            "Weather: rain 61%"
           ]
         },
         "Underdog|Pass TDs": {
@@ -18812,15 +18840,15 @@
           "reasons": [
             "Trending down: 1.0 last 5 vs 1.8 season",
             "Tough matchup: PIT allows 1.0 to QBs (rank 5/32)",
-            "Weather: rain 62%"
+            "Weather: rain 61%"
           ]
         },
         "Underdog|Rush Yards": {
-          "proj": 13.2,
-          "prob": 0.497,
-          "lean": "under",
-          "conf": 0.503,
-          "edge": 2.7,
+          "proj": 13.0,
+          "prob": 0.51,
+          "lean": "over",
+          "conf": 0.51,
+          "edge": 3.5,
           "reasons": [
             "Tough matchup: PIT allows 10.8 to QBs (rank 8/32)"
           ]
@@ -18833,7 +18861,7 @@
           "edge": 0.7,
           "reasons": [
             "Soft matchup: PIT allows 35.3 to QBs (rank 28/32)",
-            "Weather: rain 62%"
+            "Weather: rain 61%"
           ]
         }
       },
@@ -19108,7 +19136,7 @@
           "Pass TDs": 1.5
         },
         "Underdog": {
-          "Pass Yards": 260.5,
+          "Pass Yards": 263.5,
           "Pass TDs": 1.5,
           "Rush Yards": 11.5,
           "Pass Attempts": 35.5
@@ -19600,6 +19628,10 @@
           [
             "2026-12-11T06:34+00:00",
             260.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            263.5
           ]
         ],
         "Underdog|Pass TDs": [
@@ -19672,11 +19704,11 @@
           ]
         },
         "Underdog|Pass Yards": {
-          "proj": 272.5,
-          "prob": 0.473,
+          "proj": 273.0,
+          "prob": 0.469,
           "lean": "under",
-          "conf": 0.527,
-          "edge": 12.0,
+          "conf": 0.531,
+          "edge": 9.5,
           "reasons": [
             "Weather: rain 96%"
           ]
@@ -25457,7 +25489,7 @@
           "edge": 2.0,
           "reasons": [
             "Team expected to score 16.0 (O/U 38.5)",
-            "Weather: rain 62%"
+            "Weather: rain 61%"
           ]
         },
         "PrizePicks|Pass Attempts": {
@@ -25468,7 +25500,7 @@
           "edge": -4.6,
           "reasons": [
             "Team expected to score 16.0 (O/U 38.5)",
-            "Weather: rain 62%"
+            "Weather: rain 61%"
           ]
         },
         "PrizePicks|Rush Yards": {
@@ -25490,7 +25522,7 @@
           "edge": 1.6,
           "reasons": [
             "Team expected to score 16.0 (O/U 38.5)",
-            "Weather: rain 62%"
+            "Weather: rain 61%"
           ]
         },
         "Underdog|Pass TDs": {
@@ -25502,7 +25534,7 @@
           "reasons": [
             "Tough matchup: JAX allows 1.2 to QBs (rank 7/32)",
             "Team expected to score 16.0 (O/U 38.5)",
-            "Weather: rain 62%"
+            "Weather: rain 61%"
           ]
         },
         "Underdog|Rush Yards": {
@@ -25524,7 +25556,7 @@
           "edge": -4.6,
           "reasons": [
             "Team expected to score 16.0 (O/U 38.5)",
-            "Weather: rain 62%"
+            "Weather: rain 61%"
           ]
         }
       },
@@ -26622,7 +26654,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Pass Yards": 256.5,
+          "Pass Yards": 255.5,
           "Pass Attempts": 32.0,
           "Fantasy Score": 19.0,
           "Rush Yards": 15.5
@@ -26918,6 +26950,10 @@
           [
             "2026-12-11T06:34+00:00",
             256.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            255.5
           ]
         ],
         "PrizePicks|Pass Attempts": [
@@ -26989,11 +27025,11 @@
       },
       "rallo": {
         "PrizePicks|Pass Yards": {
-          "proj": 263.9,
-          "prob": 0.466,
+          "proj": 263.7,
+          "prob": 0.467,
           "lean": "under",
-          "conf": 0.534,
-          "edge": 7.4,
+          "conf": 0.533,
+          "edge": 8.2,
           "reasons": [
             "Tough matchup: LA allows 207.5 to QBs (rank 5/32)",
             "Team expected to score 26.0 (O/U 46.5)"
@@ -31080,7 +31116,7 @@
           "reasons": [
             "Tough matchup: CLE allows 25.0 to RBs (rank 4/32)",
             "Team expected to score 16.2 (O/U 35.5)",
-            "Weather: rain 80%"
+            "Weather: rain 89%"
           ]
         },
         "Underdog|Rush Yards": {
@@ -31102,7 +31138,7 @@
           "reasons": [
             "Tough matchup: CLE allows 25.0 to RBs (rank 4/32)",
             "Team expected to score 16.2 (O/U 35.5)",
-            "Weather: rain 80%"
+            "Weather: rain 89%"
           ]
         },
         "Underdog|Rush + Rec Yards": {
@@ -31113,7 +31149,7 @@
           "edge": -9.8,
           "reasons": [
             "Team expected to score 16.2 (O/U 35.5)",
-            "Weather: rain 80%"
+            "Weather: rain 89%"
           ]
         },
         "Underdog|Receptions": {
@@ -31125,7 +31161,7 @@
           "reasons": [
             "Tough matchup: CLE allows 3.6 to RBs (rank 5/32)",
             "Team expected to score 16.2 (O/U 35.5)",
-            "Weather: rain 80%"
+            "Weather: rain 89%"
           ]
         }
       },
@@ -34548,19 +34584,19 @@
           "edge": 13.2,
           "reasons": [
             "Team expected to score 28.0 (O/U 40.5)",
-            "Weather: 20 mph wind"
+            "Weather: 21 mph wind"
           ]
         },
         "PrizePicks|Receiving Yards": {
-          "proj": 20.8,
-          "prob": 0.514,
+          "proj": 20.6,
+          "prob": 0.512,
           "lean": "over",
-          "conf": 0.514,
-          "edge": 7.3,
+          "conf": 0.512,
+          "edge": 7.1,
           "reasons": [
             "Soft matchup: MIA allows 37.2 to RBs (rank 25/32)",
             "Team expected to score 28.0 (O/U 40.5)",
-            "Weather: 20 mph wind"
+            "Weather: 21 mph wind"
           ]
         },
         "Underdog|Rush Yards": {
@@ -34571,47 +34607,47 @@
           "edge": 12.4,
           "reasons": [
             "Team expected to score 28.0 (O/U 40.5)",
-            "Weather: 20 mph wind"
+            "Weather: 21 mph wind"
           ]
         },
         "Underdog|Receiving Yards": {
-          "proj": 20.8,
-          "prob": 0.514,
+          "proj": 20.6,
+          "prob": 0.512,
           "lean": "over",
-          "conf": 0.514,
-          "edge": 7.3,
+          "conf": 0.512,
+          "edge": 7.1,
           "reasons": [
             "Soft matchup: MIA allows 37.2 to RBs (rank 25/32)",
             "Team expected to score 28.0 (O/U 40.5)",
-            "Weather: 20 mph wind"
+            "Weather: 21 mph wind"
           ]
         },
         "Underdog|Rush + Rec Yards": {
-          "proj": 79.4,
-          "prob": 0.482,
+          "proj": 78.5,
+          "prob": 0.477,
           "lean": "under",
-          "conf": 0.518,
-          "edge": 4.9,
+          "conf": 0.523,
+          "edge": 4.0,
           "reasons": [
             "Team expected to score 28.0 (O/U 40.5)",
-            "Weather: 20 mph wind"
+            "Weather: 21 mph wind"
           ]
         },
         "Underdog|Receptions": {
           "proj": 2.4,
-          "prob": 0.487,
+          "prob": 0.484,
           "lean": "under",
-          "conf": 0.513,
+          "conf": 0.516,
           "edge": -0.1,
           "reasons": [
             "Team expected to score 28.0 (O/U 40.5)",
-            "Weather: 20 mph wind"
+            "Weather: 21 mph wind"
           ]
         }
       },
       "td": {
-        "prob": 0.606,
-        "fair": -154,
+        "prob": 0.604,
+        "fair": -152,
         "exp": 1.1,
         "share": 0.321,
         "reasons": [
@@ -36258,7 +36294,7 @@
           "edge": 9.7,
           "reasons": [
             "Soft matchup: ATL allows 39.3 to RBs (rank 28/32)",
-            "Weather: rain 80%"
+            "Weather: rain 89%"
           ]
         },
         "Underdog|Rush + Rec Yards": {
@@ -36268,7 +36304,7 @@
           "conf": 0.53,
           "edge": 2.7,
           "reasons": [
-            "Weather: rain 80%"
+            "Weather: rain 89%"
           ]
         },
         "Underdog|Receptions": {
@@ -36280,7 +36316,7 @@
           "reasons": [
             "Trending down: 2.0 last 5 vs 2.8 season",
             "Soft matchup: ATL allows 5.2 to RBs (rank 28/32)",
-            "Weather: rain 80%"
+            "Weather: rain 89%"
           ]
         }
       },
@@ -38413,13 +38449,13 @@
       "lines": {
         "PrizePicks": {
           "Rush Yards": 57.5,
-          "Receiving Yards": 17.5,
+          "Receiving Yards": 18.5,
           "Fantasy Score": 14.0
         },
         "Underdog": {
-          "Rush Yards": 56.5,
+          "Rush Yards": 54.5,
           "Receiving Yards": 17.5,
-          "Rush + Rec Yards": 80.5,
+          "Rush + Rec Yards": 78.5,
           "Receptions": 3.5,
           "Targets": 4.5
         }
@@ -38878,6 +38914,10 @@
           [
             "2026-12-10T04:07+00:00",
             17.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            18.5
           ]
         ],
         "PrizePicks|Fantasy Score": [
@@ -38898,6 +38938,10 @@
           [
             "2026-12-11T06:34+00:00",
             56.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            54.5
           ]
         ],
         "Underdog|Receiving Yards": [
@@ -38922,6 +38966,10 @@
           [
             "2026-12-10T04:07+00:00",
             80.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            78.5
           ]
         ],
         "Underdog|Receptions": [
@@ -38951,21 +38999,21 @@
           "reasons": []
         },
         "PrizePicks|Receiving Yards": {
-          "proj": 24.0,
-          "prob": 0.513,
+          "proj": 24.3,
+          "prob": 0.506,
           "lean": "over",
-          "conf": 0.513,
-          "edge": 6.5,
+          "conf": 0.506,
+          "edge": 5.8,
           "reasons": [
             "Soft matchup: BUF allows 37.6 to RBs (rank 26/32)"
           ]
         },
         "Underdog|Rush Yards": {
-          "proj": 51.8,
-          "prob": 0.411,
+          "proj": 51.2,
+          "prob": 0.423,
           "lean": "under",
-          "conf": 0.589,
-          "edge": -4.7,
+          "conf": 0.577,
+          "edge": -3.3,
           "reasons": []
         },
         "Underdog|Receiving Yards": {
@@ -38979,11 +39027,11 @@
           ]
         },
         "Underdog|Rush + Rec Yards": {
-          "proj": 77.8,
-          "prob": 0.436,
+          "proj": 77.3,
+          "prob": 0.445,
           "lean": "under",
-          "conf": 0.564,
-          "edge": -2.7,
+          "conf": 0.555,
+          "edge": -1.2,
           "reasons": []
         },
         "Underdog|Receptions": {
@@ -39241,7 +39289,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Rush Yards": 55.5,
+          "Rush Yards": 54.5,
           "Receiving Yards": 16.5,
           "Fantasy Score": 13.0
         },
@@ -39729,6 +39777,10 @@
           [
             "2026-12-11T06:34+00:00",
             55.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            54.5
           ]
         ],
         "PrizePicks|Receiving Yards": [
@@ -39788,11 +39840,11 @@
       },
       "rallo": {
         "PrizePicks|Rush Yards": {
-          "proj": 46.0,
-          "prob": 0.362,
+          "proj": 45.8,
+          "prob": 0.369,
           "lean": "under",
-          "conf": 0.638,
-          "edge": -9.5,
+          "conf": 0.631,
+          "edge": -8.7,
           "reasons": []
         },
         "PrizePicks|Receiving Yards": {
@@ -41635,13 +41687,13 @@
       "lines": {
         "PrizePicks": {
           "Rush Yards": 83.5,
-          "Receiving Yards": 18.5,
+          "Receiving Yards": 17.5,
           "Fantasy Score": 17.5
         },
         "Underdog": {
           "Rush Yards": 83.5,
-          "Receiving Yards": 18.5,
-          "Rush + Rec Yards": 107.5,
+          "Receiving Yards": 16.5,
+          "Rush + Rec Yards": 106.5,
           "Receptions": 2.5,
           "Targets": 3.5
         }
@@ -42172,6 +42224,10 @@
           [
             "2026-12-11T06:34+00:00",
             18.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            17.5
           ]
         ],
         "PrizePicks|Fantasy Score": [
@@ -42218,6 +42274,10 @@
           [
             "2026-12-11T06:34+00:00",
             18.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            16.5
           ]
         ],
         "Underdog|Rush + Rec Yards": [
@@ -42236,6 +42296,10 @@
           [
             "2026-12-11T06:34+00:00",
             107.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            106.5
           ]
         ],
         "Underdog|Receptions": [
@@ -42263,11 +42327,11 @@
           ]
         },
         "PrizePicks|Receiving Yards": {
-          "proj": 22.4,
-          "prob": 0.499,
-          "lean": "under",
-          "conf": 0.501,
-          "edge": 3.9,
+          "proj": 22.2,
+          "prob": 0.509,
+          "lean": "over",
+          "conf": 0.509,
+          "edge": 4.7,
           "reasons": [
             "Weather: rain 96%"
           ]
@@ -42283,21 +42347,21 @@
           ]
         },
         "Underdog|Receiving Yards": {
-          "proj": 22.4,
-          "prob": 0.499,
-          "lean": "under",
-          "conf": 0.501,
-          "edge": 3.9,
+          "proj": 22.0,
+          "prob": 0.519,
+          "lean": "over",
+          "conf": 0.519,
+          "edge": 5.5,
           "reasons": [
             "Weather: rain 96%"
           ]
         },
         "Underdog|Rush + Rec Yards": {
-          "proj": 106.4,
-          "prob": 0.447,
+          "proj": 106.2,
+          "prob": 0.451,
           "lean": "under",
-          "conf": 0.553,
-          "edge": -1.1,
+          "conf": 0.549,
+          "edge": -0.3,
           "reasons": [
             "Weather: rain 96%"
           ]
@@ -45528,8 +45592,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.34,
-        "fair": 194,
+        "prob": 0.338,
+        "fair": 196,
         "exp": 0.44,
         "share": 0.385,
         "reasons": [
@@ -48326,7 +48390,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Rush Yards": 47.5,
+          "Rush Yards": 46.5,
           "Receiving Yards": 17.5,
           "Fantasy Score": 11.5
         },
@@ -48818,6 +48882,10 @@
           [
             "2026-12-11T06:34+00:00",
             47.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            46.5
           ]
         ],
         "PrizePicks|Receiving Yards": [
@@ -48901,11 +48969,11 @@
       },
       "rallo": {
         "PrizePicks|Rush Yards": {
-          "proj": 50.8,
-          "prob": 0.478,
+          "proj": 50.6,
+          "prob": 0.484,
           "lean": "under",
-          "conf": 0.522,
-          "edge": 3.3,
+          "conf": 0.516,
+          "edge": 4.1,
           "reasons": []
         },
         "PrizePicks|Receiving Yards": {
@@ -50062,14 +50130,14 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Rush Yards": 59.5,
+          "Rush Yards": 60.5,
           "Receiving Yards": 17.5,
           "Fantasy Score": 12.5
         },
         "Underdog": {
           "Rush Yards": 63.5,
           "Receiving Yards": 18.5,
-          "Rush + Rec Yards": 83.5,
+          "Rush + Rec Yards": 85.5,
           "Receptions": 2.5
         }
       },
@@ -50545,6 +50613,10 @@
           [
             "2026-12-11T06:34+00:00",
             59.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            60.5
           ]
         ],
         "PrizePicks|Receiving Yards": [
@@ -50579,6 +50651,10 @@
           [
             "2026-12-11T06:34+00:00",
             83.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            85.5
           ]
         ],
         "Underdog|Receptions": [
@@ -50590,11 +50666,11 @@
       },
       "rallo": {
         "PrizePicks|Rush Yards": {
-          "proj": 49.9,
-          "prob": 0.398,
+          "proj": 50.0,
+          "prob": 0.394,
           "lean": "under",
-          "conf": 0.602,
-          "edge": -9.6,
+          "conf": 0.606,
+          "edge": -10.5,
           "reasons": [
             "Tough matchup: JAX allows 67.8 to RBs (rank 3/32)",
             "Team expected to score 16.0 (O/U 38.5)"
@@ -50609,7 +50685,7 @@
           "reasons": [
             "Trending down: 10.2 last 5 vs 28.8 season",
             "Team expected to score 16.0 (O/U 38.5)",
-            "Weather: rain 62%"
+            "Weather: rain 61%"
           ]
         },
         "Underdog|Rush Yards": {
@@ -50632,20 +50708,20 @@
           "reasons": [
             "Trending down: 10.2 last 5 vs 28.8 season",
             "Team expected to score 16.0 (O/U 38.5)",
-            "Weather: rain 62%"
+            "Weather: rain 61%"
           ]
         },
         "Underdog|Rush + Rec Yards": {
-          "proj": 67.0,
-          "prob": 0.383,
+          "proj": 67.4,
+          "prob": 0.376,
           "lean": "under",
-          "conf": 0.617,
-          "edge": -16.5,
+          "conf": 0.624,
+          "edge": -18.1,
           "reasons": [
             "Trending down: 69.2 last 5 vs 100.1 season",
             "Tough matchup: JAX allows 99.1 to RBs (rank 3/32)",
             "Team expected to score 16.0 (O/U 38.5)",
-            "Weather: rain 62%"
+            "Weather: rain 61%"
           ]
         },
         "Underdog|Receptions": {
@@ -50658,7 +50734,7 @@
             "Trending down: 2.4 last 5 vs 3.0 season",
             "Soft matchup: JAX allows 4.9 to RBs (rank 25/32)",
             "Team expected to score 16.0 (O/U 38.5)",
-            "Weather: rain 62%"
+            "Weather: rain 61%"
           ]
         }
       },
@@ -54110,7 +54186,7 @@
         },
         "Underdog": {
           "Rush Yards": 47.5,
-          "Receiving Yards": 8.5,
+          "Receiving Yards": 9.5,
           "Rush + Rec Yards": 60.5,
           "Receptions": 1.5
         }
@@ -54655,6 +54731,10 @@
           [
             "2026-12-11T06:34+00:00",
             8.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            9.5
           ]
         ],
         "Underdog|Rush + Rec Yards": [
@@ -54703,11 +54783,11 @@
           "reasons": []
         },
         "Underdog|Receiving Yards": {
-          "proj": 8.6,
-          "prob": 0.454,
+          "proj": 8.8,
+          "prob": 0.441,
           "lean": "under",
-          "conf": 0.546,
-          "edge": 0.1,
+          "conf": 0.559,
+          "edge": -0.7,
           "reasons": [
             "Trending up: 13.0 last 5 vs 8.8 season",
             "Tough matchup: HOU allows 26.0 to RBs (rank 6/32)"
@@ -56130,7 +56210,7 @@
           "edge": 9.6,
           "reasons": [
             "Team expected to score 16.2 (O/U 35.5)",
-            "Weather: rain 80%"
+            "Weather: rain 89%"
           ]
         },
         "Underdog|Receiving Yards": {
@@ -56141,7 +56221,7 @@
           "edge": 9.6,
           "reasons": [
             "Team expected to score 16.2 (O/U 35.5)",
-            "Weather: rain 80%"
+            "Weather: rain 89%"
           ]
         },
         "Underdog|Receptions": {
@@ -56152,7 +56232,7 @@
           "edge": 0.1,
           "reasons": [
             "Team expected to score 16.2 (O/U 35.5)",
-            "Weather: rain 80%"
+            "Weather: rain 89%"
           ]
         }
       },
@@ -56849,7 +56929,7 @@
           "reasons": [
             "Trending up: 53.4 last 5 vs 41.6 season",
             "Team expected to score 16.2 (O/U 35.5)",
-            "Weather: rain 80%"
+            "Weather: rain 89%"
           ]
         }
       },
@@ -63616,7 +63696,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Receiving Yards": 20.5,
+          "Receiving Yards": 21.5,
           "Fantasy Score": 5.5
         },
         "Underdog": {
@@ -64073,6 +64153,10 @@
           [
             "2026-12-11T06:34+00:00",
             20.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            21.5
           ]
         ],
         "PrizePicks|Fantasy Score": [
@@ -64103,46 +64187,46 @@
       "rallo": {
         "PrizePicks|Receiving Yards": {
           "proj": 19.7,
-          "prob": 0.446,
+          "prob": 0.438,
           "lean": "under",
-          "conf": 0.554,
-          "edge": -0.8,
+          "conf": 0.562,
+          "edge": -1.8,
           "reasons": [
             "Trending down: 17.6 last 5 vs 27.7 season",
             "Tough matchup: MIA allows 138.3 to WRs (rank 8/32)",
             "Team expected to score 28.0 (O/U 40.5)",
-            "Weather: 20 mph wind"
+            "Weather: 21 mph wind"
           ]
         },
         "Underdog|Receiving Yards": {
-          "proj": 19.5,
-          "prob": 0.453,
+          "proj": 19.3,
+          "prob": 0.451,
           "lean": "under",
-          "conf": 0.547,
-          "edge": 0.0,
+          "conf": 0.549,
+          "edge": -0.2,
           "reasons": [
             "Trending down: 17.6 last 5 vs 27.7 season",
             "Tough matchup: MIA allows 138.3 to WRs (rank 8/32)",
             "Team expected to score 28.0 (O/U 40.5)",
-            "Weather: 20 mph wind"
+            "Weather: 21 mph wind"
           ]
         },
         "Underdog|Receptions": {
           "proj": 2.3,
-          "prob": 0.48,
+          "prob": 0.478,
           "lean": "under",
-          "conf": 0.52,
+          "conf": 0.522,
           "edge": -0.2,
           "reasons": [
             "Trending down: 2.4 last 5 vs 3.2 season",
             "Team expected to score 28.0 (O/U 40.5)",
-            "Weather: 20 mph wind"
+            "Weather: 21 mph wind"
           ]
         }
       },
       "td": {
-        "prob": 0.144,
-        "fair": 594,
+        "prob": 0.143,
+        "fair": 597,
         "exp": 0.13,
         "share": 0.067,
         "reasons": [
@@ -64860,22 +64944,22 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 48.7,
-          "prob": 0.399,
+          "proj": 48.2,
+          "prob": 0.395,
           "lean": "under",
-          "conf": 0.601,
-          "edge": -7.8,
+          "conf": 0.605,
+          "edge": -8.3,
           "reasons": [
             "Trending down: 48.4 last 5 vs 61.1 season",
             "Tough matchup: MIA allows 138.3 to WRs (rank 8/32)",
             "Team expected to score 28.0 (O/U 40.5)",
-            "Weather: 20 mph wind"
+            "Weather: 21 mph wind"
           ]
         }
       },
       "td": {
-        "prob": 0.256,
-        "fair": 291,
+        "prob": 0.255,
+        "fair": 292,
         "exp": 0.3,
         "share": 0.107,
         "reasons": [
@@ -65555,46 +65639,46 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 61.5,
-          "prob": 0.53,
+          "proj": 60.8,
+          "prob": 0.525,
           "lean": "over",
-          "conf": 0.53,
-          "edge": 10.0,
+          "conf": 0.525,
+          "edge": 9.3,
           "reasons": [
             "Trending up: 81.6 last 5 vs 65.8 season",
             "Tough matchup: MIA allows 138.3 to WRs (rank 8/32)",
             "Team expected to score 28.0 (O/U 40.5)",
-            "Weather: 20 mph wind"
+            "Weather: 21 mph wind"
           ]
         },
         "Underdog|Receiving Yards": {
-          "proj": 61.3,
-          "prob": 0.536,
+          "proj": 60.6,
+          "prob": 0.532,
           "lean": "over",
-          "conf": 0.536,
-          "edge": 10.8,
+          "conf": 0.532,
+          "edge": 10.1,
           "reasons": [
             "Trending up: 81.6 last 5 vs 65.8 season",
             "Tough matchup: MIA allows 138.3 to WRs (rank 8/32)",
             "Team expected to score 28.0 (O/U 40.5)",
-            "Weather: 20 mph wind"
+            "Weather: 21 mph wind"
           ]
         },
         "Underdog|Receptions": {
-          "proj": 3.7,
-          "prob": 0.529,
+          "proj": 3.6,
+          "prob": 0.522,
           "lean": "over",
-          "conf": 0.529,
-          "edge": 0.2,
+          "conf": 0.522,
+          "edge": 0.1,
           "reasons": [
             "Team expected to score 28.0 (O/U 40.5)",
-            "Weather: 20 mph wind"
+            "Weather: 21 mph wind"
           ]
         }
       },
       "td": {
-        "prob": 0.26,
-        "fair": 284,
+        "prob": 0.259,
+        "fair": 286,
         "exp": 0.3,
         "share": 0.088,
         "reasons": [
@@ -66492,7 +66576,7 @@
         },
         "Underdog": {
           "Receiving Yards": 85.5,
-          "Receptions": 6.5,
+          "Receptions": 7.5,
           "Targets": 10.5
         }
       },
@@ -67006,6 +67090,10 @@
           [
             "2026-12-10T04:07+00:00",
             6.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            7.5
           ]
         ],
         "Underdog|Targets": [
@@ -67041,11 +67129,11 @@
           ]
         },
         "Underdog|Receptions": {
-          "proj": 6.4,
-          "prob": 0.496,
+          "proj": 6.6,
+          "prob": 0.444,
           "lean": "under",
-          "conf": 0.504,
-          "edge": -0.1,
+          "conf": 0.556,
+          "edge": -0.9,
           "reasons": [
             "Tough matchup: KC allows 8.8 to WRs (rank 1/32)",
             "Weather: rain 96%"
@@ -67278,7 +67366,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Receiving Yards": 58.5,
+          "Receiving Yards": 60.5,
           "Fantasy Score": 12.5
         },
         "Underdog": {
@@ -67735,6 +67823,10 @@
           [
             "2026-12-11T06:34+00:00",
             58.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            60.5
           ]
         ],
         "PrizePicks|Fantasy Score": [
@@ -67764,11 +67856,11 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 67.1,
-          "prob": 0.492,
+          "proj": 67.4,
+          "prob": 0.485,
           "lean": "under",
-          "conf": 0.508,
-          "edge": 8.6,
+          "conf": 0.515,
+          "edge": 6.9,
           "reasons": [
             "Tough matchup: KC allows 107.3 to WRs (rank 2/32)",
             "Weather: rain 96%"
@@ -68109,7 +68201,7 @@
           "edge": 7.8,
           "reasons": [
             "Trending down: 39.4 last 5 vs 49.3 season",
-            "Weather: rain 80%"
+            "Weather: rain 89%"
           ]
         },
         "Underdog|Receiving Yards": {
@@ -68120,7 +68212,7 @@
           "edge": 8.6,
           "reasons": [
             "Trending down: 39.4 last 5 vs 49.3 season",
-            "Weather: rain 80%"
+            "Weather: rain 89%"
           ]
         },
         "Underdog|Receptions": {
@@ -68130,7 +68222,7 @@
           "conf": 0.552,
           "edge": 0.4,
           "reasons": [
-            "Weather: rain 80%"
+            "Weather: rain 89%"
           ]
         }
       },
@@ -68378,11 +68470,11 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Receiving Yards": 20.5
+          "Receiving Yards": 21.5
         },
         "Underdog": {
-          "Receiving Yards": 20.5,
-          "Receptions": 1.5,
+          "Receiving Yards": 21.5,
+          "Receptions": 2.5,
           "Targets": 3.5
         }
       },
@@ -68886,18 +68978,30 @@
           [
             "2026-12-11T06:34+00:00",
             20.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            21.5
           ]
         ],
         "Underdog|Receiving Yards": [
           [
             "2026-12-11T06:34+00:00",
             20.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            21.5
           ]
         ],
         "Underdog|Receptions": [
           [
             "2026-12-11T06:34+00:00",
             1.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            2.5
           ]
         ],
         "Underdog|Targets": [
@@ -68909,33 +69013,33 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 31.4,
-          "prob": 0.548,
+          "proj": 31.5,
+          "prob": 0.54,
           "lean": "over",
-          "conf": 0.548,
-          "edge": 10.9,
+          "conf": 0.54,
+          "edge": 10.0,
           "reasons": [
-            "Weather: rain 80%"
+            "Weather: rain 89%"
           ]
         },
         "Underdog|Receiving Yards": {
-          "proj": 31.4,
-          "prob": 0.548,
+          "proj": 31.5,
+          "prob": 0.54,
           "lean": "over",
-          "conf": 0.548,
-          "edge": 10.9,
+          "conf": 0.54,
+          "edge": 10.0,
           "reasons": [
-            "Weather: rain 80%"
+            "Weather: rain 89%"
           ]
         },
         "Underdog|Receptions": {
-          "proj": 2.1,
-          "prob": 0.596,
-          "lean": "over",
-          "conf": 0.596,
-          "edge": 0.6,
+          "proj": 2.3,
+          "prob": 0.472,
+          "lean": "under",
+          "conf": 0.528,
+          "edge": -0.2,
           "reasons": [
-            "Weather: rain 80%"
+            "Weather: rain 89%"
           ]
         }
       },
@@ -69261,7 +69365,7 @@
           "conf": 0.543,
           "edge": 13.3,
           "reasons": [
-            "Weather: rain 80%"
+            "Weather: rain 89%"
           ]
         },
         "Underdog|Receptions": {
@@ -69271,7 +69375,7 @@
           "conf": 0.521,
           "edge": 0.1,
           "reasons": [
-            "Weather: rain 80%"
+            "Weather: rain 89%"
           ]
         }
       },
@@ -77631,8 +77735,8 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Receiving Yards": 11.5,
-          "Rush Yards": 5.5,
+          "Receiving Yards": 12.5,
+          "Rush Yards": 4.5,
           "Fantasy Score": 3.5
         },
         "Underdog": {
@@ -78001,12 +78105,20 @@
           [
             "2026-12-10T04:07+00:00",
             11.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            12.5
           ]
         ],
         "PrizePicks|Rush Yards": [
           [
             "2026-12-10T04:07+00:00",
             5.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            4.5
           ]
         ],
         "PrizePicks|Fantasy Score": [
@@ -78044,22 +78156,22 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 15.6,
-          "prob": 0.516,
+          "proj": 15.8,
+          "prob": 0.504,
           "lean": "over",
-          "conf": 0.516,
-          "edge": 4.1,
+          "conf": 0.504,
+          "edge": 3.3,
           "reasons": [
             "Trending down: 15.8 last 5 vs 22.6 season",
             "Tough matchup: BUF allows 137.2 to WRs (rank 7/32)"
           ]
         },
         "PrizePicks|Rush Yards": {
-          "proj": 7.0,
-          "prob": 0.501,
+          "proj": 6.8,
+          "prob": 0.526,
           "lean": "over",
-          "conf": 0.501,
-          "edge": 1.5,
+          "conf": 0.526,
+          "edge": 2.3,
           "reasons": []
         },
         "Underdog|Receiving Yards": {
@@ -78290,7 +78402,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Receiving Yards": 32.5,
+          "Receiving Yards": 30.5,
           "Fantasy Score": 7.0
         },
         "Underdog": {}
@@ -78659,6 +78771,10 @@
           [
             "2026-12-11T06:34+00:00",
             32.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            30.5
           ]
         ],
         "PrizePicks|Fantasy Score": [
@@ -78670,11 +78786,11 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 35.7,
-          "prob": 0.487,
-          "lean": "under",
-          "conf": 0.513,
-          "edge": 3.2,
+          "proj": 35.2,
+          "prob": 0.504,
+          "lean": "over",
+          "conf": 0.504,
+          "edge": 4.7,
           "reasons": []
         }
       },
@@ -82474,7 +82590,7 @@
           "edge": 3.0,
           "reasons": [
             "Trending up: 65.4 last 5 vs 53.0 season",
-            "Weather: rain 62%"
+            "Weather: rain 61%"
           ]
         },
         "Underdog|Receiving Yards": {
@@ -82485,7 +82601,7 @@
           "edge": 3.0,
           "reasons": [
             "Trending up: 65.4 last 5 vs 53.0 season",
-            "Weather: rain 62%"
+            "Weather: rain 61%"
           ]
         },
         "Underdog|Receptions": {
@@ -82497,7 +82613,7 @@
           "reasons": [
             "Trending up: 5.2 last 5 vs 4.0 season",
             "Soft matchup: PIT allows 12.6 to WRs (rank 27/32)",
-            "Weather: rain 62%"
+            "Weather: rain 61%"
           ]
         }
       },
@@ -83514,7 +83630,7 @@
           "conf": 0.514,
           "edge": 6.6,
           "reasons": [
-            "Weather: rain 62%"
+            "Weather: rain 61%"
           ]
         },
         "Underdog|Receiving Yards": {
@@ -83524,7 +83640,7 @@
           "conf": 0.514,
           "edge": 6.6,
           "reasons": [
-            "Weather: rain 62%"
+            "Weather: rain 61%"
           ]
         },
         "Underdog|Receptions": {
@@ -83535,7 +83651,7 @@
           "edge": -0.1,
           "reasons": [
             "Soft matchup: PIT allows 12.6 to WRs (rank 27/32)",
-            "Weather: rain 62%"
+            "Weather: rain 61%"
           ]
         }
       },
@@ -85179,7 +85295,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Receiving Yards": 19.5,
+          "Receiving Yards": 20.5,
           "Fantasy Score": 5.0
         },
         "Underdog": {
@@ -85612,6 +85728,10 @@
           [
             "2026-12-11T06:34+00:00",
             19.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            20.5
           ]
         ],
         "PrizePicks|Fantasy Score": [
@@ -85653,11 +85773,11 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 27.8,
-          "prob": 0.53,
+          "proj": 27.9,
+          "prob": 0.522,
           "lean": "over",
-          "conf": 0.53,
-          "edge": 8.3,
+          "conf": 0.522,
+          "edge": 7.4,
           "reasons": [
             "Weather: rain 96%"
           ]
@@ -86577,7 +86697,7 @@
           "Fantasy Score": 2.0
         },
         "Underdog": {
-          "Receiving Yards": 5.5,
+          "Receiving Yards": 4.5,
           "Receptions": 0.5
         }
       },
@@ -87073,6 +87193,10 @@
           [
             "2026-12-10T04:07+00:00",
             5.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            4.5
           ]
         ],
         "Underdog|Receptions": [
@@ -87092,11 +87216,11 @@
           "reasons": []
         },
         "Underdog|Receiving Yards": {
-          "proj": 5.9,
-          "prob": 0.482,
-          "lean": "under",
-          "conf": 0.518,
-          "edge": 0.4,
+          "proj": 5.6,
+          "prob": 0.544,
+          "lean": "over",
+          "conf": 0.544,
+          "edge": 1.1,
           "reasons": []
         },
         "Underdog|Receptions": {
@@ -91719,42 +91843,42 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 46.6,
-          "prob": 0.453,
+          "proj": 46.1,
+          "prob": 0.449,
           "lean": "under",
-          "conf": 0.547,
-          "edge": 0.1,
+          "conf": 0.551,
+          "edge": -0.4,
           "reasons": [
             "Team expected to score 12.5 (O/U 40.5)",
-            "Weather: 20 mph wind"
+            "Weather: 21 mph wind"
           ]
         },
         "Underdog|Receiving Yards": {
-          "proj": 46.6,
-          "prob": 0.453,
+          "proj": 46.1,
+          "prob": 0.449,
           "lean": "under",
-          "conf": 0.547,
-          "edge": 0.1,
+          "conf": 0.551,
+          "edge": -0.4,
           "reasons": [
             "Team expected to score 12.5 (O/U 40.5)",
-            "Weather: 20 mph wind"
+            "Weather: 21 mph wind"
           ]
         },
         "Underdog|Receptions": {
           "proj": 2.9,
-          "prob": 0.406,
+          "prob": 0.402,
           "lean": "under",
-          "conf": 0.594,
+          "conf": 0.598,
           "edge": -0.6,
           "reasons": [
             "Team expected to score 12.5 (O/U 40.5)",
-            "Weather: 20 mph wind"
+            "Weather: 21 mph wind"
           ]
         }
       },
       "td": {
-        "prob": 0.169,
-        "fair": 492,
+        "prob": 0.168,
+        "fair": 495,
         "exp": 0.17,
         "share": 0.129,
         "reasons": [
@@ -91997,10 +92121,10 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Receiving Yards": 20.5
+          "Receiving Yards": 21.5
         },
         "Underdog": {
-          "Receiving Yards": 20.5,
+          "Receiving Yards": 21.5,
           "Receptions": 2.5
         }
       },
@@ -92030,6 +92154,10 @@
           [
             "2026-12-11T06:34+00:00",
             20.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            21.5
           ]
         ],
         "Underdog|Receiving Yards": [
@@ -92040,6 +92168,10 @@
           [
             "2026-12-11T06:34+00:00",
             20.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            21.5
           ]
         ],
         "Underdog|Receptions": [
@@ -92051,42 +92183,42 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 16.9,
-          "prob": 0.412,
+          "proj": 17.0,
+          "prob": 0.403,
           "lean": "under",
-          "conf": 0.588,
-          "edge": -3.6,
+          "conf": 0.597,
+          "edge": -4.5,
           "reasons": [
             "Team expected to score 12.5 (O/U 40.5)",
-            "Weather: 20 mph wind"
+            "Weather: 21 mph wind"
           ]
         },
         "Underdog|Receiving Yards": {
-          "proj": 16.9,
-          "prob": 0.412,
+          "proj": 17.0,
+          "prob": 0.403,
           "lean": "under",
-          "conf": 0.588,
-          "edge": -3.6,
+          "conf": 0.597,
+          "edge": -4.5,
           "reasons": [
             "Team expected to score 12.5 (O/U 40.5)",
-            "Weather: 20 mph wind"
+            "Weather: 21 mph wind"
           ]
         },
         "Underdog|Receptions": {
           "proj": 1.6,
-          "prob": 0.375,
+          "prob": 0.373,
           "lean": "under",
-          "conf": 0.625,
+          "conf": 0.627,
           "edge": -0.9,
           "reasons": [
             "Team expected to score 12.5 (O/U 40.5)",
-            "Weather: 20 mph wind"
+            "Weather: 21 mph wind"
           ]
         }
       },
       "td": {
-        "prob": 0.104,
-        "fair": 863,
+        "prob": 0.103,
+        "fair": 867,
         "exp": 0.08,
         "share": 0.072,
         "reasons": [
@@ -92318,7 +92450,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Receiving Yards": 13.5
+          "Receiving Yards": 12.5
         },
         "Underdog": {}
       },
@@ -92344,26 +92476,30 @@
           [
             "2026-12-11T06:34+00:00",
             13.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            12.5
           ]
         ]
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 7.9,
-          "prob": 0.372,
+          "proj": 7.6,
+          "prob": 0.381,
           "lean": "under",
-          "conf": 0.628,
-          "edge": -5.6,
+          "conf": 0.619,
+          "edge": -4.9,
           "reasons": [
             "Trending down: 5.0 last 5 vs 9.7 season",
             "Team expected to score 12.5 (O/U 40.5)",
-            "Weather: 20 mph wind"
+            "Weather: 21 mph wind"
           ]
         }
       },
       "td": {
-        "prob": 0.12,
-        "fair": 733,
+        "prob": 0.119,
+        "fair": 737,
         "exp": 0.1,
         "share": 0.061,
         "reasons": [
@@ -98255,10 +98391,10 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Receiving Yards": 17.5
+          "Receiving Yards": 16.5
         },
         "Underdog": {
-          "Receiving Yards": 17.5,
+          "Receiving Yards": 16.5,
           "Receptions": 1.5,
           "Targets": 3.5
         }
@@ -98707,12 +98843,20 @@
           [
             "2026-12-10T04:07+00:00",
             17.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            16.5
           ]
         ],
         "Underdog|Receiving Yards": [
           [
             "2026-12-10T04:07+00:00",
             17.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            16.5
           ]
         ],
         "Underdog|Receptions": [
@@ -98730,11 +98874,11 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 20.6,
-          "prob": 0.475,
+          "proj": 20.5,
+          "prob": 0.482,
           "lean": "under",
-          "conf": 0.525,
-          "edge": 3.1,
+          "conf": 0.518,
+          "edge": 4.0,
           "reasons": [
             "Trending up: 33.2 last 5 vs 23.2 season",
             "Tough matchup: SEA allows 102.5 to WRs (rank 1/32)",
@@ -98743,11 +98887,11 @@
           ]
         },
         "Underdog|Receiving Yards": {
-          "proj": 20.6,
-          "prob": 0.475,
+          "proj": 20.5,
+          "prob": 0.482,
           "lean": "under",
-          "conf": 0.525,
-          "edge": 3.1,
+          "conf": 0.518,
+          "edge": 4.0,
           "reasons": [
             "Trending up: 33.2 last 5 vs 23.2 season",
             "Tough matchup: SEA allows 102.5 to WRs (rank 1/32)",
@@ -101029,7 +101173,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Receiving Yards": 31.5,
+          "Receiving Yards": 32.5,
           "Fantasy Score": 7.0
         },
         "Underdog": {}
@@ -101060,6 +101204,10 @@
           [
             "2026-12-11T06:34+00:00",
             31.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            32.5
           ]
         ],
         "PrizePicks|Fantasy Score": [
@@ -101071,11 +101219,11 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 50.3,
-          "prob": 0.565,
+          "proj": 50.8,
+          "prob": 0.562,
           "lean": "over",
-          "conf": 0.565,
-          "edge": 18.8,
+          "conf": 0.562,
+          "edge": 18.3,
           "reasons": [
             "Tough matchup: DEN allows 132.7 to WRs (rank 6/32)"
           ]
@@ -101777,7 +101925,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Receiving Yards": 68.5,
+          "Receiving Yards": 69.5,
           "Fantasy Score": 15.0
         },
         "Underdog": {
@@ -102286,6 +102434,10 @@
           [
             "2026-12-10T04:07+00:00",
             68.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            69.5
           ]
         ],
         "PrizePicks|Fantasy Score": [
@@ -102327,11 +102479,11 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 81.5,
-          "prob": 0.509,
+          "proj": 81.7,
+          "prob": 0.505,
           "lean": "over",
-          "conf": 0.509,
-          "edge": 13.0,
+          "conf": 0.505,
+          "edge": 12.2,
           "reasons": []
         },
         "Underdog|Receiving Yards": {
@@ -103461,7 +103613,7 @@
             "Trending down: 31.0 last 5 vs 44.1 season",
             "Soft matchup: JAX allows 170.4 to WRs (rank 29/32)",
             "Team expected to score 16.0 (O/U 38.5)",
-            "Weather: rain 62%"
+            "Weather: rain 61%"
           ]
         },
         "Underdog|Receiving Yards": {
@@ -103474,7 +103626,7 @@
             "Trending down: 31.0 last 5 vs 44.1 season",
             "Soft matchup: JAX allows 170.4 to WRs (rank 29/32)",
             "Team expected to score 16.0 (O/U 38.5)",
-            "Weather: rain 62%"
+            "Weather: rain 61%"
           ]
         },
         "Underdog|Receptions": {
@@ -103487,7 +103639,7 @@
             "Trending down: 2.2 last 5 vs 3.6 season",
             "Soft matchup: JAX allows 13.0 to WRs (rank 30/32)",
             "Team expected to score 16.0 (O/U 38.5)",
-            "Weather: rain 62%"
+            "Weather: rain 61%"
           ]
         }
       },
@@ -103801,7 +103953,7 @@
             "Trending down: 27.0 last 5 vs 37.5 season",
             "Soft matchup: JAX allows 170.4 to WRs (rank 29/32)",
             "Team expected to score 16.0 (O/U 38.5)",
-            "Weather: rain 62%"
+            "Weather: rain 61%"
           ]
         },
         "Underdog|Receiving Yards": {
@@ -103814,7 +103966,7 @@
             "Trending down: 27.0 last 5 vs 37.5 season",
             "Soft matchup: JAX allows 170.4 to WRs (rank 29/32)",
             "Team expected to score 16.0 (O/U 38.5)",
-            "Weather: rain 62%"
+            "Weather: rain 61%"
           ]
         },
         "Underdog|Receptions": {
@@ -103827,7 +103979,7 @@
             "Trending down: 2.6 last 5 vs 3.9 season",
             "Soft matchup: JAX allows 13.0 to WRs (rank 30/32)",
             "Team expected to score 16.0 (O/U 38.5)",
-            "Weather: rain 62%"
+            "Weather: rain 61%"
           ]
         }
       },
@@ -118128,8 +118280,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.294,
-        "fair": 240,
+        "prob": 0.293,
+        "fair": 241,
         "exp": 0.36,
         "share": 0.094,
         "reasons": [
@@ -118373,12 +118525,12 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Receiving Yards": 21.5,
+          "Receiving Yards": 19.5,
           "Fantasy Score": 5.5
         },
         "Underdog": {
           "Receiving Yards": 19.5,
-          "Receptions": 2.5,
+          "Receptions": 1.5,
           "Targets": 3.5
         }
       },
@@ -118742,6 +118894,10 @@
           [
             "2026-12-10T04:07+00:00",
             21.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            19.5
           ]
         ],
         "PrizePicks|Fantasy Score": [
@@ -118764,6 +118920,10 @@
           [
             "2026-12-10T04:07+00:00",
             2.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            1.5
           ]
         ],
         "Underdog|Targets": [
@@ -118775,11 +118935,11 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 32.3,
-          "prob": 0.537,
+          "proj": 31.9,
+          "prob": 0.549,
           "lean": "over",
-          "conf": 0.537,
-          "edge": 10.8,
+          "conf": 0.549,
+          "edge": 12.4,
           "reasons": [
             "Soft matchup: KC allows 61.4 to TEs (rank 27/32)",
             "Weather: rain 96%"
@@ -118797,11 +118957,11 @@
           ]
         },
         "Underdog|Receptions": {
-          "proj": 2.8,
-          "prob": 0.541,
+          "proj": 2.5,
+          "prob": 0.652,
           "lean": "over",
-          "conf": 0.541,
-          "edge": 0.3,
+          "conf": 0.652,
+          "edge": 1.0,
           "reasons": [
             "Soft matchup: KC allows 6.5 to TEs (rank 30/32)",
             "Weather: rain 96%"
@@ -119567,7 +119727,7 @@
           "edge": 13.6,
           "reasons": [
             "Trending up: 80.0 last 5 vs 54.8 season",
-            "Weather: rain 80%"
+            "Weather: rain 89%"
           ]
         }
       },
@@ -121257,7 +121417,7 @@
           "Fantasy Score": 8.5
         },
         "Underdog": {
-          "Receiving Yards": 33.5,
+          "Receiving Yards": 31.5,
           "Receptions": 3.5,
           "Targets": 5.5
         }
@@ -121530,6 +121690,10 @@
           [
             "2026-12-11T06:34+00:00",
             33.5
+          ],
+          [
+            "2026-12-11T11:09+00:00",
+            31.5
           ]
         ],
         "Underdog|Receptions": [
@@ -121558,11 +121722,11 @@
           ]
         },
         "Underdog|Receiving Yards": {
-          "proj": 37.1,
-          "prob": 0.494,
-          "lean": "under",
-          "conf": 0.506,
-          "edge": 3.6,
+          "proj": 36.7,
+          "prob": 0.512,
+          "lean": "over",
+          "conf": 0.512,
+          "edge": 5.2,
           "reasons": [
             "Trending down: 22.8 last 5 vs 34.2 season",
             "Soft matchup: BUF allows 62.5 to TEs (rank 28/32)"
@@ -123868,7 +124032,7 @@
           "conf": 0.53,
           "edge": 2.0,
           "reasons": [
-            "Weather: rain 62%"
+            "Weather: rain 61%"
           ]
         },
         "Underdog|Receiving Yards": {
@@ -123878,7 +124042,7 @@
           "conf": 0.53,
           "edge": 2.0,
           "reasons": [
-            "Weather: rain 62%"
+            "Weather: rain 61%"
           ]
         },
         "Underdog|Receptions": {
@@ -123890,7 +124054,7 @@
           "reasons": [
             "Trending down: 2.8 last 5 vs 3.6 season",
             "Tough matchup: PIT allows 4.3 to TEs (rank 7/32)",
-            "Weather: rain 62%"
+            "Weather: rain 61%"
           ]
         }
       },
@@ -127076,45 +127240,45 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 20.0,
-          "prob": 0.438,
+          "proj": 19.8,
+          "prob": 0.437,
           "lean": "under",
-          "conf": 0.562,
-          "edge": -1.5,
+          "conf": 0.563,
+          "edge": -1.7,
           "reasons": [
             "Trending down: 18.8 last 5 vs 31.8 season",
             "Team expected to score 12.5 (O/U 40.5)",
-            "Weather: 20 mph wind"
+            "Weather: 21 mph wind"
           ]
         },
         "Underdog|Receiving Yards": {
-          "proj": 20.0,
-          "prob": 0.438,
+          "proj": 19.8,
+          "prob": 0.437,
           "lean": "under",
-          "conf": 0.562,
-          "edge": -1.5,
+          "conf": 0.563,
+          "edge": -1.7,
           "reasons": [
             "Trending down: 18.8 last 5 vs 31.8 season",
             "Team expected to score 12.5 (O/U 40.5)",
-            "Weather: 20 mph wind"
+            "Weather: 21 mph wind"
           ]
         },
         "Underdog|Receptions": {
-          "proj": 2.2,
-          "prob": 0.459,
+          "proj": 2.1,
+          "prob": 0.457,
           "lean": "under",
-          "conf": 0.541,
-          "edge": -0.3,
+          "conf": 0.543,
+          "edge": -0.4,
           "reasons": [
             "Tough matchup: CHI allows 4.3 to TEs (rank 6/32)",
             "Team expected to score 12.5 (O/U 40.5)",
-            "Weather: 20 mph wind"
+            "Weather: 21 mph wind"
           ]
         }
       },
       "td": {
         "prob": 0.104,
-        "fair": 862,
+        "fair": 866,
         "exp": 0.08,
         "share": 0.077,
         "reasons": [
@@ -132178,7 +132342,7 @@
           "reasons": [
             "Tough matchup: JAX allows 31.4 to TEs (rank 1/32)",
             "Team expected to score 16.0 (O/U 38.5)",
-            "Weather: rain 62%"
+            "Weather: rain 61%"
           ]
         },
         "Underdog|Receiving Yards": {
@@ -132190,7 +132354,7 @@
           "reasons": [
             "Tough matchup: JAX allows 31.4 to TEs (rank 1/32)",
             "Team expected to score 16.0 (O/U 38.5)",
-            "Weather: rain 62%"
+            "Weather: rain 61%"
           ]
         },
         "Underdog|Receptions": {
@@ -132202,7 +132366,7 @@
           "reasons": [
             "Tough matchup: JAX allows 3.9 to TEs (rank 1/32)",
             "Team expected to score 16.0 (O/U 38.5)",
-            "Weather: rain 62%"
+            "Weather: rain 61%"
           ]
         }
       },
