@@ -1,423 +1,7 @@
 {
-  "updated_at": "2026-12-14T05:20:47.271818+00:00",
+  "updated_at": "2026-12-14T14:53:46.455687+00:00",
   "season": 2026,
   "games": [
-    {
-      "id": "2026_14_TB_BAL",
-      "week": 14,
-      "date": "2026-12-13T18:00:00+00:00",
-      "name": "Tampa Bay Buccaneers at Baltimore Ravens",
-      "short_name": "TB @ BAL",
-      "status": "Final",
-      "venue": "M&T Bank Stadium",
-      "home": {
-        "id": "BAL",
-        "name": "Baltimore Ravens",
-        "abbr": "BAL",
-        "logo": null,
-        "score": "32"
-      },
-      "away": {
-        "id": "TB",
-        "name": "Tampa Bay Buccaneers",
-        "abbr": "TB",
-        "logo": null,
-        "score": "33"
-      },
-      "odds": {
-        "book": "nflverse consensus",
-        "home_moneyline": -135.0,
-        "away_moneyline": 114.0,
-        "home_spread": -2.5,
-        "spread_price": -108.0,
-        "total": 43.5,
-        "over_price": -116.0
-      }
-    },
-    {
-      "id": "2026_14_NO_CAR",
-      "week": 14,
-      "date": "2026-12-13T18:00:00+00:00",
-      "name": "New Orleans Saints at Carolina Panthers",
-      "short_name": "NO @ CAR",
-      "status": "Final",
-      "venue": "Bank of America Stadium",
-      "home": {
-        "id": "CAR",
-        "name": "Carolina Panthers",
-        "abbr": "CAR",
-        "logo": null,
-        "score": "52"
-      },
-      "away": {
-        "id": "NO",
-        "name": "New Orleans Saints",
-        "abbr": "NO",
-        "logo": null,
-        "score": "35"
-      },
-      "odds": {
-        "book": "nflverse consensus",
-        "home_moneyline": -280.0,
-        "away_moneyline": 229.0,
-        "home_spread": -6.0,
-        "spread_price": -108.0,
-        "total": 45.5,
-        "over_price": -101.0
-      }
-    },
-    {
-      "id": "2026_14_KC_CIN",
-      "week": 14,
-      "date": "2026-12-13T18:00:00+00:00",
-      "name": "Kansas City Chiefs at Cincinnati Bengals",
-      "short_name": "KC @ CIN",
-      "status": "Final",
-      "venue": "Paycor Stadium",
-      "home": {
-        "id": "CIN",
-        "name": "Cincinnati Bengals",
-        "abbr": "CIN",
-        "logo": null,
-        "score": "30"
-      },
-      "away": {
-        "id": "KC",
-        "name": "Kansas City Chiefs",
-        "abbr": "KC",
-        "logo": null,
-        "score": "20"
-      },
-      "odds": {
-        "book": "nflverse consensus",
-        "home_moneyline": 111.0,
-        "away_moneyline": -131.0,
-        "home_spread": 2.5,
-        "spread_price": -112.0,
-        "total": 49.5,
-        "over_price": -106.0
-      }
-    },
-    {
-      "id": "2026_14_ATL_CLE",
-      "week": 14,
-      "date": "2026-12-13T18:00:00+00:00",
-      "name": "Atlanta Falcons at Cleveland Browns",
-      "short_name": "ATL @ CLE",
-      "status": "Final",
-      "venue": "Huntington Bank Field",
-      "home": {
-        "id": "CLE",
-        "name": "Cleveland Browns",
-        "abbr": "CLE",
-        "logo": null,
-        "score": "27"
-      },
-      "away": {
-        "id": "ATL",
-        "name": "Atlanta Falcons",
-        "abbr": "ATL",
-        "logo": null,
-        "score": "13"
-      },
-      "odds": {
-        "book": "nflverse consensus",
-        "home_moneyline": -188.0,
-        "away_moneyline": 158.0,
-        "home_spread": -3.5,
-        "spread_price": -105.0,
-        "total": 37.5,
-        "over_price": -103.0
-      }
-    },
-    {
-      "id": "2026_14_TEN_DET",
-      "week": 14,
-      "date": "2026-12-13T18:00:00+00:00",
-      "name": "Tennessee Titans at Detroit Lions",
-      "short_name": "TEN @ DET",
-      "status": "Final",
-      "venue": "Ford Field",
-      "home": {
-        "id": "DET",
-        "name": "Detroit Lions",
-        "abbr": "DET",
-        "logo": null,
-        "score": "31"
-      },
-      "away": {
-        "id": "TEN",
-        "name": "Tennessee Titans",
-        "abbr": "TEN",
-        "logo": null,
-        "score": "24"
-      },
-      "odds": {
-        "book": "nflverse consensus",
-        "home_moneyline": -531.0,
-        "away_moneyline": 404.0,
-        "home_spread": -9.5,
-        "spread_price": -114.0,
-        "total": 53.5,
-        "over_price": -111.0
-      }
-    },
-    {
-      "id": "2026_14_CHI_MIA",
-      "week": 14,
-      "date": "2026-12-13T18:00:00+00:00",
-      "name": "Chicago Bears at Miami Dolphins",
-      "short_name": "CHI @ MIA",
-      "status": "Final",
-      "venue": "Hard Rock Stadium",
-      "home": {
-        "id": "MIA",
-        "name": "Miami Dolphins",
-        "abbr": "MIA",
-        "logo": null,
-        "score": "23"
-      },
-      "away": {
-        "id": "CHI",
-        "name": "Chicago Bears",
-        "abbr": "CHI",
-        "logo": null,
-        "score": "29"
-      },
-      "odds": {
-        "book": "nflverse consensus",
-        "home_moneyline": 900.0,
-        "away_moneyline": -1580.0,
-        "home_spread": 16.5,
-        "spread_price": -108.0,
-        "total": 39.5,
-        "over_price": -112.0
-      }
-    },
-    {
-      "id": "2026_14_DEN_NYJ",
-      "week": 14,
-      "date": "2026-12-13T18:00:00+00:00",
-      "name": "Denver Broncos at New York Jets",
-      "short_name": "DEN @ NYJ",
-      "status": "Final",
-      "venue": "MetLife Stadium",
-      "home": {
-        "id": "NYJ",
-        "name": "New York Jets",
-        "abbr": "NYJ",
-        "logo": null,
-        "score": "22"
-      },
-      "away": {
-        "id": "DEN",
-        "name": "Denver Broncos",
-        "abbr": "DEN",
-        "logo": null,
-        "score": "24"
-      },
-      "odds": {
-        "book": "nflverse consensus",
-        "home_moneyline": 155.0,
-        "away_moneyline": -185.0,
-        "home_spread": 3.0,
-        "spread_price": -102.0,
-        "total": 43.5,
-        "over_price": -110.0
-      }
-    },
-    {
-      "id": "2026_14_IND_PHI",
-      "week": 14,
-      "date": "2026-12-13T18:00:00+00:00",
-      "name": "Indianapolis Colts at Philadelphia Eagles",
-      "short_name": "IND @ PHI",
-      "status": "Final",
-      "venue": "Lincoln Financial Field",
-      "home": {
-        "id": "PHI",
-        "name": "Philadelphia Eagles",
-        "abbr": "PHI",
-        "logo": null,
-        "score": "0"
-      },
-      "away": {
-        "id": "IND",
-        "name": "Indianapolis Colts",
-        "abbr": "IND",
-        "logo": null,
-        "score": "27"
-      },
-      "odds": {
-        "book": "nflverse consensus",
-        "home_moneyline": -157.0,
-        "away_moneyline": 132.0,
-        "home_spread": -3.0,
-        "spread_price": 100.0,
-        "total": 41.5,
-        "over_price": -106.0
-      }
-    },
-    {
-      "id": "2026_14_HOU_WAS",
-      "week": 14,
-      "date": "2026-12-13T18:00:00+00:00",
-      "name": "Houston Texans at Washington Commanders",
-      "short_name": "HOU @ WAS",
-      "status": "Final",
-      "venue": "Northwest Stadium",
-      "home": {
-        "id": "WAS",
-        "name": "Washington Commanders",
-        "abbr": "WAS",
-        "logo": null,
-        "score": "22"
-      },
-      "away": {
-        "id": "HOU",
-        "name": "Houston Texans",
-        "abbr": "HOU",
-        "logo": null,
-        "score": "19"
-      },
-      "odds": {
-        "book": "nflverse consensus",
-        "home_moneyline": 137.0,
-        "away_moneyline": -163.0,
-        "home_spread": 3.0,
-        "spread_price": -108.0,
-        "total": 44.5,
-        "over_price": -109.0
-      }
-    },
-    {
-      "id": "2026_14_LAC_LV",
-      "week": 14,
-      "date": "2026-12-13T21:05:00+00:00",
-      "name": "Los Angeles Chargers at Las Vegas Raiders",
-      "short_name": "LAC @ LV",
-      "status": "Final",
-      "venue": "Allegiant Stadium",
-      "home": {
-        "id": "LV",
-        "name": "Las Vegas Raiders",
-        "abbr": "LV",
-        "logo": null,
-        "score": "18"
-      },
-      "away": {
-        "id": "LAC",
-        "name": "Los Angeles Chargers",
-        "abbr": "LAC",
-        "logo": null,
-        "score": "41"
-      },
-      "odds": {
-        "book": "nflverse consensus",
-        "home_moneyline": -165.0,
-        "away_moneyline": 139.0,
-        "home_spread": -3.0,
-        "spread_price": -108.0,
-        "total": 43.5,
-        "over_price": -103.0
-      }
-    },
-    {
-      "id": "2026_14_NYG_SEA",
-      "week": 14,
-      "date": "2026-12-13T21:25:00+00:00",
-      "name": "New York Giants at Seattle Seahawks",
-      "short_name": "NYG @ SEA",
-      "status": "Final",
-      "venue": "Lumen Field",
-      "home": {
-        "id": "SEA",
-        "name": "Seattle Seahawks",
-        "abbr": "SEA",
-        "logo": null,
-        "score": "38"
-      },
-      "away": {
-        "id": "NYG",
-        "name": "New York Giants",
-        "abbr": "NYG",
-        "logo": null,
-        "score": "10"
-      },
-      "odds": {
-        "book": "nflverse consensus",
-        "home_moneyline": -469.0,
-        "away_moneyline": 363.0,
-        "home_spread": -9.5,
-        "spread_price": -104.0,
-        "total": 39.5,
-        "over_price": -116.0
-      }
-    },
-    {
-      "id": "2026_14_LA_SF",
-      "week": 14,
-      "date": "2026-12-13T21:25:00+00:00",
-      "name": "Los Angeles Rams at San Francisco 49ers",
-      "short_name": "LA @ SF",
-      "status": "Final",
-      "venue": "Levi's Stadium",
-      "home": {
-        "id": "SF",
-        "name": "San Francisco 49ers",
-        "abbr": "SF",
-        "logo": null,
-        "score": "27"
-      },
-      "away": {
-        "id": "LA",
-        "name": "Los Angeles Rams",
-        "abbr": "LA",
-        "logo": null,
-        "score": "12"
-      },
-      "odds": {
-        "book": "nflverse consensus",
-        "home_moneyline": -241.0,
-        "away_moneyline": 200.0,
-        "home_spread": -4.5,
-        "spread_price": -113.0,
-        "total": 46.5,
-        "over_price": -103.0
-      }
-    },
-    {
-      "id": "2026_14_BUF_GB",
-      "week": 14,
-      "date": "2026-12-14T01:20:00+00:00",
-      "name": "Buffalo Bills at Green Bay Packers",
-      "short_name": "BUF @ GB",
-      "status": "Final",
-      "venue": "Lambeau Field",
-      "home": {
-        "id": "GB",
-        "name": "Green Bay Packers",
-        "abbr": "GB",
-        "logo": null,
-        "score": "37"
-      },
-      "away": {
-        "id": "BUF",
-        "name": "Buffalo Bills",
-        "abbr": "BUF",
-        "logo": null,
-        "score": "40"
-      },
-      "odds": {
-        "book": "nflverse consensus",
-        "home_moneyline": 128.0,
-        "away_moneyline": -151.0,
-        "home_spread": 2.5,
-        "spread_price": -102.0,
-        "total": 51.5,
-        "over_price": -114.0
-      }
-    },
     {
       "id": "2026_14_PIT_JAX",
       "week": 14,
@@ -442,12 +26,12 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": -273,
-        "away_moneyline": 224,
+        "home_moneyline": -286,
+        "away_moneyline": 234,
         "home_spread": -6.0,
-        "spread_price": -112,
+        "spread_price": -110,
         "total": 37.5,
-        "over_price": -107
+        "over_price": -114
       },
       "weather": {
         "roof": "open",
@@ -483,12 +67,12 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": 630,
-        "away_moneyline": -950,
+        "home_moneyline": 577,
+        "away_moneyline": -830,
         "home_spread": 12.5,
-        "spread_price": -104,
+        "spread_price": -106,
         "total": 47.5,
-        "over_price": -110
+        "over_price": -112
       },
       "weather": {
         "roof": "dome",
@@ -519,19 +103,19 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": 385,
-        "away_moneyline": -503,
+        "home_moneyline": 410,
+        "away_moneyline": -541,
         "home_spread": 10.0,
-        "spread_price": -113,
-        "total": 38.5,
-        "over_price": -116
+        "spread_price": -107,
+        "total": 39.5,
+        "over_price": -106
       },
       "weather": {
         "roof": "open",
         "stadium": "Lincoln Financial Field",
         "temp": 41,
         "wind": 5,
-        "precip": 2,
+        "precip": 1,
         "text": "Mostly Sunny",
         "snow": false
       }
@@ -560,19 +144,19 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": -141,
-        "away_moneyline": 119,
+        "home_moneyline": -137,
+        "away_moneyline": 116,
         "home_spread": -2.5,
-        "spread_price": -110,
-        "total": 53.5,
-        "over_price": -115
+        "spread_price": -109,
+        "total": 54.5,
+        "over_price": -112
       },
       "weather": {
         "roof": "open",
         "stadium": "Highmark Stadium",
-        "temp": 33,
-        "wind": 6,
-        "precip": 16,
+        "temp": 31,
+        "wind": 5,
+        "precip": 15,
         "text": "Slight Chance Snow Showers",
         "snow": true
       }
@@ -601,12 +185,12 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": 162,
-        "away_moneyline": -193,
+        "home_moneyline": 180,
+        "away_moneyline": -216,
         "home_spread": 3.5,
-        "spread_price": -115,
-        "total": 52.5,
-        "over_price": -112
+        "spread_price": -108,
+        "total": 54.5,
+        "over_price": -114
       }
     },
     {
@@ -633,12 +217,12 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": -1140,
-        "away_moneyline": 730,
-        "home_spread": -14.0,
+        "home_moneyline": -1060,
+        "away_moneyline": 680,
+        "home_spread": -13.5,
         "spread_price": -110,
-        "total": 43.5,
-        "over_price": -110
+        "total": 42.5,
+        "over_price": -118
       }
     },
     {
@@ -665,12 +249,12 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": 111,
-        "away_moneyline": -131,
-        "home_spread": 2.5,
-        "spread_price": -114,
+        "home_moneyline": 128,
+        "away_moneyline": -152,
+        "home_spread": 3.0,
+        "spread_price": -117,
         "total": 47.5,
-        "over_price": -103
+        "over_price": -107
       }
     },
     {
@@ -697,12 +281,12 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": -149,
-        "away_moneyline": 126,
+        "home_moneyline": -147,
+        "away_moneyline": 124,
         "home_spread": -2.5,
-        "spread_price": -116,
-        "total": 38.5,
-        "over_price": -112
+        "spread_price": -118,
+        "total": 39.5,
+        "over_price": -108
       }
     },
     {
@@ -729,12 +313,12 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": -152,
-        "away_moneyline": 129,
+        "home_moneyline": -156,
+        "away_moneyline": 132,
         "home_spread": -3.0,
-        "spread_price": -102,
-        "total": 40.5,
-        "over_price": -103
+        "spread_price": -107,
+        "total": 39.5,
+        "over_price": -110
       }
     },
     {
@@ -761,12 +345,12 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": -310,
-        "away_moneyline": 252,
+        "home_moneyline": -307,
+        "away_moneyline": 250,
         "home_spread": -6.5,
-        "spread_price": -115,
+        "spread_price": -110,
         "total": 44.5,
-        "over_price": -110
+        "over_price": -115
       }
     },
     {
@@ -793,12 +377,12 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": -116,
-        "away_moneyline": -101,
+        "home_moneyline": -111,
+        "away_moneyline": -107,
         "home_spread": -1.5,
-        "spread_price": -103,
+        "spread_price": 102,
         "total": 47.5,
-        "over_price": -105
+        "over_price": -112
       }
     },
     {
@@ -825,12 +409,12 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": -252,
-        "away_moneyline": 208,
+        "home_moneyline": -267,
+        "away_moneyline": 219,
         "home_spread": -6.0,
         "spread_price": -110,
         "total": 40.5,
-        "over_price": -110
+        "over_price": -109
       }
     },
     {
@@ -857,12 +441,12 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": 155,
-        "away_moneyline": -184,
+        "home_moneyline": 156,
+        "away_moneyline": -186,
         "home_spread": 3.5,
-        "spread_price": -118,
-        "total": 45.5,
-        "over_price": -110
+        "spread_price": -117,
+        "total": 44.5,
+        "over_price": -109
       }
     },
     {
@@ -889,12 +473,12 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": -226,
-        "away_moneyline": 188,
-        "home_spread": -5.5,
-        "spread_price": -109,
+        "home_moneyline": -212,
+        "away_moneyline": 177,
+        "home_spread": -3.5,
+        "spread_price": -117,
         "total": 51.5,
-        "over_price": -109
+        "over_price": -102
       }
     },
     {
@@ -921,12 +505,12 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": 204,
-        "away_moneyline": -247,
-        "home_spread": 5.5,
-        "spread_price": -116,
+        "home_moneyline": 223,
+        "away_moneyline": -271,
+        "home_spread": 6.0,
+        "spread_price": -113,
         "total": 44.5,
-        "over_price": -109
+        "over_price": -110
       }
     },
     {
@@ -953,12 +537,12 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": -174,
-        "away_moneyline": 146,
+        "home_moneyline": -184,
+        "away_moneyline": 154,
         "home_spread": -3.5,
-        "spread_price": -105,
+        "spread_price": -108,
         "total": 46.5,
-        "over_price": -110
+        "over_price": -105
       }
     },
     {
@@ -985,12 +569,12 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": -660,
-        "away_moneyline": 483,
-        "home_spread": -10.0,
-        "spread_price": -114,
+        "home_moneyline": -610,
+        "away_moneyline": 452,
+        "home_spread": -10.5,
+        "spread_price": -109,
         "total": 39.5,
-        "over_price": -110
+        "over_price": -103
       }
     }
   ],
@@ -2193,151 +1777,151 @@
   ],
   "prizepicks_feed": {
     "status": "available",
-    "updated_at": "2026-12-14T05:20:47.271818+00:00",
-    "projection_count": 934,
+    "updated_at": "2026-12-14T14:53:46.455687+00:00",
+    "projection_count": 1343,
     "matched_players": 20,
     "line_count": 40
   },
   "underdog_feed": {
     "status": "available",
     "source": "v1/over_under_lines",
-    "line_count": 431,
-    "matched_lines": 78
+    "line_count": 443,
+    "matched_lines": 84
   },
   "depth_chart": {
     "status": "available",
-    "updated_at": "2026-12-13T17:01:11Z",
-    "starters": 180
+    "updated_at": "2026-12-14T07:01:14Z",
+    "starters": 179
   },
   "prop_record": {
     "all": {
-      "wins": 345,
-      "losses": 305,
-      "pct": 53.1
+      "wins": 364,
+      "losses": 336,
+      "pct": 52.0
     },
     "plays": {
-      "wins": 60,
-      "losses": 78,
-      "pct": 43.5
+      "wins": 61,
+      "losses": 80,
+      "pct": 43.3
     },
     "over": {
-      "wins": 153,
-      "losses": 112,
-      "pct": 57.7
+      "wins": 167,
+      "losses": 120,
+      "pct": 58.2
     },
     "under": {
-      "wins": 192,
-      "losses": 193,
-      "pct": 49.9
+      "wins": 197,
+      "losses": 216,
+      "pct": 47.7
     },
     "by_stat": {
       "Pass Attempts": {
-        "wins": 24,
-        "losses": 26,
-        "pct": 48.0
+        "wins": 26,
+        "losses": 28,
+        "pct": 48.1
       },
       "Pass TDs": {
-        "wins": 18,
-        "losses": 15,
-        "pct": 54.5
+        "wins": 19,
+        "losses": 16,
+        "pct": 54.3
       },
       "Pass Yards": {
         "wins": 26,
-        "losses": 25,
-        "pct": 51.0
+        "losses": 29,
+        "pct": 47.3
       },
       "Receiving Yards": {
-        "wins": 129,
-        "losses": 128,
-        "pct": 50.2
+        "wins": 138,
+        "losses": 138,
+        "pct": 50.0
       },
       "Receptions": {
-        "wins": 71,
-        "losses": 54,
-        "pct": 56.8
+        "wins": 75,
+        "losses": 60,
+        "pct": 55.6
       },
       "Rush + Rec Yards": {
-        "wins": 17,
-        "losses": 8,
-        "pct": 68.0
+        "wins": 18,
+        "losses": 9,
+        "pct": 66.7
       },
       "Rush TDs": {
         "wins": 4,
-        "losses": 3,
-        "pct": 57.1
+        "losses": 4,
+        "pct": 50.0
       },
       "Rush Yards": {
-        "wins": 56,
-        "losses": 46,
-        "pct": 54.9
+        "wins": 58,
+        "losses": 52,
+        "pct": 52.7
       }
     },
     "by_book": {
       "PrizePicks": {
-        "wins": 125,
-        "losses": 125,
-        "pct": 50.0
+        "wins": 131,
+        "losses": 137,
+        "pct": 48.9
       },
       "Underdog": {
-        "wins": 220,
-        "losses": 180,
-        "pct": 55.0
+        "wins": 233,
+        "losses": 199,
+        "pct": 53.9
       }
     },
     "by_conf": {
       "50-55": {
-        "wins": 208,
-        "losses": 175,
-        "pct": 54.3
-      },
-      "55-60": {
-        "wins": 98,
-        "losses": 87,
+        "wins": 220,
+        "losses": 195,
         "pct": 53.0
       },
+      "55-60": {
+        "wins": 104,
+        "losses": 97,
+        "pct": 51.7
+      },
       "60+": {
-        "wins": 39,
-        "losses": 43,
+        "wins": 40,
+        "losses": 44,
         "pct": 47.6
       }
     },
     "play_conf": 0.58,
     "last": {
       "label": "2026-W14",
-      "wins": 304,
-      "losses": 258,
-      "pct": 54.1,
+      "wins": 323,
+      "losses": 289,
+      "pct": 52.8,
       "plays": {
-        "wins": 53,
-        "losses": 72,
-        "pct": 42.4
+        "wins": 54,
+        "losses": 74,
+        "pct": 42.2
       }
     }
   },
   "td_calibration": [
     {
       "label": "Under 20%",
-      "n": 81,
-      "said": 14.0,
-      "scored": 17.3
+      "n": 86,
+      "said": 14.1,
+      "scored": 17.4
     },
     {
       "label": "20-35%",
-      "n": 82,
-      "said": 25.7,
-      "scored": 32.9
+      "n": 85,
+      "said": 25.8,
+      "scored": 35.3
     },
     {
       "label": "35-50%",
-      "n": 23,
-      "said": 40.9,
-      "scored": 43.5
+      "n": 25,
+      "said": 40.6,
+      "scored": 48.0
     },
     {
       "label": "50%+",
-      "n": 19,
-      "said": 56.1,
-      "scored": 52.6
+      "n": 21,
+      "said": 56.7,
+      "scored": 57.1
     }
   ],
   "recent_plays": [
@@ -2864,7 +2448,7 @@
   ],
   "dvp_league": {
     "QB": {
-      "pass_yards": 233.9,
+      "pass_yards": 234.1,
       "pass_tds": 1.5,
       "pass_attempts": 32.6,
       "rush_yards": 15.9,
@@ -2889,10 +2473,10 @@
       "pass_yards": 0.2,
       "pass_tds": 0.0,
       "pass_attempts": 0.0,
-      "rush_yards": 3.5,
+      "rush_yards": 3.6,
       "rush_tds": 0.0,
-      "rush_attempts": 0.6,
-      "rec_yards": 148.4,
+      "rush_attempts": 0.7,
+      "rec_yards": 148.7,
       "receptions": 11.2,
       "rec_tds": 0.9
     },
@@ -2940,7 +2524,7 @@
           },
           "pass_tds": {
             "pg": 1.5,
-            "rank": 13
+            "rank": 11
           },
           "pass_attempts": {
             "pg": 36.1,
@@ -3032,7 +2616,7 @@
           },
           "rush_attempts": {
             "pg": 0.5,
-            "rank": 9
+            "rank": 8
           },
           "rec_yards": {
             "pg": 148.2,
@@ -3044,7 +2628,7 @@
           },
           "rec_tds": {
             "pg": 1.0,
-            "rank": 21
+            "rank": 19
           }
         },
         "TE": {
@@ -3106,35 +2690,35 @@
       "differential_rank": 3,
       "plays_pg": 62.0,
       "pace_rank": 8,
-      "pass_yds_allowed_pg": 237.3,
-      "rush_yds_allowed_pg": 96.2,
-      "pass_def_rank": 15,
-      "rush_def_rank": 7,
+      "pass_yds_allowed_pg": 240.8,
+      "rush_yds_allowed_pg": 99.4,
+      "pass_def_rank": 20,
+      "rush_def_rank": 8,
       "dvp": {
         "QB": {
           "pass_yards": {
-            "pg": 237.3,
-            "rank": 15
+            "pg": 240.8,
+            "rank": 20
           },
           "pass_tds": {
-            "pg": 1.4,
-            "rank": 12
+            "pg": 1.5,
+            "rank": 20
           },
           "pass_attempts": {
-            "pg": 35.7,
+            "pg": 35.6,
             "rank": 28
           },
           "rush_yards": {
-            "pg": 13.7,
-            "rank": 10
+            "pg": 12.6,
+            "rank": 9
           },
           "rush_tds": {
-            "pg": 0.0,
-            "rank": 5
+            "pg": 0.1,
+            "rank": 10
           },
           "rush_attempts": {
-            "pg": 2.9,
-            "rank": 4
+            "pg": 2.8,
+            "rank": 3
           },
           "rec_yards": {
             "pg": 0.0,
@@ -3163,7 +2747,7 @@
             "rank": 26
           },
           "rush_yards": {
-            "pg": 80.2,
+            "pg": 80.6,
             "rank": 7
           },
           "rush_tds": {
@@ -3175,8 +2759,8 @@
             "rank": 9
           },
           "rec_yards": {
-            "pg": 37.6,
-            "rank": 27
+            "pg": 36.5,
+            "rank": 24
           },
           "receptions": {
             "pg": 5.2,
@@ -3201,28 +2785,28 @@
             "rank": 19
           },
           "rush_yards": {
-            "pg": 2.2,
-            "rank": 11
+            "pg": 6.2,
+            "rank": 28
           },
           "rush_tds": {
             "pg": 0.0,
             "rank": 22
           },
           "rush_attempts": {
-            "pg": 0.4,
-            "rank": 7
+            "pg": 0.7,
+            "rank": 20
           },
           "rec_yards": {
-            "pg": 137.2,
-            "rank": 8
+            "pg": 142.0,
+            "rank": 9
           },
           "receptions": {
-            "pg": 10.6,
+            "pg": 10.8,
             "rank": 17
           },
           "rec_tds": {
-            "pg": 0.9,
-            "rank": 19
+            "pg": 1.1,
+            "rank": 25
           }
         },
         "TE": {
@@ -3251,8 +2835,8 @@
             "rank": 8
           },
           "rec_yards": {
-            "pg": 62.5,
-            "rank": 27
+            "pg": 62.2,
+            "rank": 26
           },
           "receptions": {
             "pg": 5.4,
@@ -3286,13 +2870,13 @@
       "pace_rank": 1,
       "pass_yds_allowed_pg": 239.9,
       "rush_yds_allowed_pg": 107.5,
-      "pass_def_rank": 19,
+      "pass_def_rank": 18,
       "rush_def_rank": 12,
       "dvp": {
         "QB": {
           "pass_yards": {
             "pg": 239.9,
-            "rank": 19
+            "rank": 18
           },
           "pass_tds": {
             "pg": 1.2,
@@ -3354,7 +2938,7 @@
           },
           "rec_yards": {
             "pg": 37.0,
-            "rank": 24
+            "rank": 25
           },
           "receptions": {
             "pg": 4.5,
@@ -3380,7 +2964,7 @@
           },
           "rush_yards": {
             "pg": 2.7,
-            "rank": 15
+            "rank": 14
           },
           "rush_tds": {
             "pg": 0.0,
@@ -3388,7 +2972,7 @@
           },
           "rush_attempts": {
             "pg": 0.6,
-            "rank": 19
+            "rank": 18
           },
           "rec_yards": {
             "pg": 156.5,
@@ -3558,7 +3142,7 @@
           },
           "rush_yards": {
             "pg": 2.5,
-            "rank": 13
+            "rank": 12
           },
           "rush_tds": {
             "pg": 0.0,
@@ -3574,11 +3158,11 @@
           },
           "receptions": {
             "pg": 12.7,
-            "rank": 27
+            "rank": 26
           },
           "rec_tds": {
             "pg": 0.9,
-            "rank": 20
+            "rank": 18
           }
         },
         "TE": {
@@ -3664,7 +3248,7 @@
           },
           "rush_tds": {
             "pg": 0.1,
-            "rank": 9
+            "rank": 8
           },
           "rush_attempts": {
             "pg": 3.1,
@@ -3744,7 +3328,7 @@
           },
           "rush_attempts": {
             "pg": 0.5,
-            "rank": 16
+            "rank": 15
           },
           "rec_yards": {
             "pg": 127.8,
@@ -3790,7 +3374,7 @@
           },
           "receptions": {
             "pg": 4.2,
-            "rank": 4
+            "rank": 3
           },
           "rec_tds": {
             "pg": 0.3,
@@ -3830,7 +3414,7 @@
           },
           "pass_tds": {
             "pg": 1.5,
-            "rank": 15
+            "rank": 13
           },
           "pass_attempts": {
             "pg": 35.4,
@@ -3842,11 +3426,11 @@
           },
           "rush_tds": {
             "pg": 0.1,
-            "rank": 6
+            "rank": 4
           },
           "rush_attempts": {
             "pg": 3.6,
-            "rank": 13
+            "rank": 12
           },
           "rec_yards": {
             "pg": 0.0,
@@ -4020,11 +3604,11 @@
           },
           "rush_tds": {
             "pg": 0.1,
-            "rank": 10
+            "rank": 9
           },
           "rush_attempts": {
             "pg": 3.7,
-            "rank": 14
+            "rank": 13
           },
           "rec_yards": {
             "pg": 0.0,
@@ -4176,13 +3760,13 @@
       "pace_rank": 16,
       "pass_yds_allowed_pg": 239.5,
       "rush_yds_allowed_pg": 123.6,
-      "pass_def_rank": 17,
+      "pass_def_rank": 16,
       "rush_def_rank": 22,
       "dvp": {
         "QB": {
           "pass_yards": {
             "pg": 239.5,
-            "rank": 17
+            "rank": 16
           },
           "pass_tds": {
             "pg": 1.2,
@@ -4244,7 +3828,7 @@
           },
           "rec_yards": {
             "pg": 31.1,
-            "rank": 11
+            "rank": 12
           },
           "receptions": {
             "pg": 4.5,
@@ -4270,7 +3854,7 @@
           },
           "rush_yards": {
             "pg": 5.5,
-            "rank": 28
+            "rank": 27
           },
           "rush_tds": {
             "pg": 0.0,
@@ -4278,7 +3862,7 @@
           },
           "rush_attempts": {
             "pg": 0.6,
-            "rank": 20
+            "rank": 19
           },
           "rec_yards": {
             "pg": 134.9,
@@ -4290,7 +3874,7 @@
           },
           "rec_tds": {
             "pg": 1.0,
-            "rank": 23
+            "rank": 21
           }
         },
         "TE": {
@@ -4422,7 +4006,7 @@
           },
           "rec_yards": {
             "pg": 31.3,
-            "rank": 12
+            "rank": 13
           },
           "receptions": {
             "pg": 4.9,
@@ -4448,7 +4032,7 @@
           },
           "rush_yards": {
             "pg": 5.2,
-            "rank": 27
+            "rank": 26
           },
           "rush_tds": {
             "pg": 0.0,
@@ -4554,11 +4138,11 @@
           },
           "rush_tds": {
             "pg": 0.0,
-            "rank": 4
+            "rank": 3
           },
           "rush_attempts": {
             "pg": 2.9,
-            "rank": 3
+            "rank": 4
           },
           "rec_yards": {
             "pg": -0.2,
@@ -4642,7 +4226,7 @@
           },
           "receptions": {
             "pg": 12.6,
-            "rank": 26
+            "rank": 25
           },
           "rec_tds": {
             "pg": 0.4,
@@ -4680,7 +4264,7 @@
           },
           "receptions": {
             "pg": 4.3,
-            "rank": 5
+            "rank": 4
           },
           "rec_tds": {
             "pg": 0.3,
@@ -4732,7 +4316,7 @@
           },
           "rush_tds": {
             "pg": 0.1,
-            "rank": 7
+            "rank": 6
           },
           "rush_attempts": {
             "pg": 4.0,
@@ -4804,7 +4388,7 @@
           },
           "rush_yards": {
             "pg": 4.8,
-            "rank": 26
+            "rank": 25
           },
           "rush_tds": {
             "pg": 0.0,
@@ -4914,7 +4498,7 @@
           },
           "rush_attempts": {
             "pg": 3.3,
-            "rank": 9
+            "rank": 8
           },
           "rec_yards": {
             "pg": 0.0,
@@ -4990,11 +4574,11 @@
           },
           "rush_attempts": {
             "pg": 0.5,
-            "rank": 12
+            "rank": 11
           },
           "rec_yards": {
             "pg": 146.2,
-            "rank": 13
+            "rank": 12
           },
           "receptions": {
             "pg": 11.1,
@@ -5066,7 +4650,7 @@
       "pace_rank": 13,
       "pass_yds_allowed_pg": 215.7,
       "rush_yds_allowed_pg": 125.7,
-      "pass_def_rank": 7,
+      "pass_def_rank": 6,
       "rush_def_rank": 25,
       "dvp": {
         "QB": {
@@ -5172,7 +4756,7 @@
           },
           "rec_yards": {
             "pg": 142.5,
-            "rank": 11
+            "rank": 10
           },
           "receptions": {
             "pg": 10.6,
@@ -5245,7 +4829,7 @@
       "pass_yds_allowed_pg": 209.2,
       "rush_yds_allowed_pg": 96.9,
       "pass_def_rank": 4,
-      "rush_def_rank": 8,
+      "rush_def_rank": 7,
       "dvp": {
         "QB": {
           "pass_yards": {
@@ -5346,7 +4930,7 @@
           },
           "rush_attempts": {
             "pg": 0.5,
-            "rank": 11
+            "rank": 10
           },
           "rec_yards": {
             "pg": 122.4,
@@ -5432,7 +5016,7 @@
           },
           "pass_tds": {
             "pg": 1.5,
-            "rank": 18
+            "rank": 16
           },
           "pass_attempts": {
             "pg": 36.4,
@@ -5524,7 +5108,7 @@
           },
           "rush_attempts": {
             "pg": 0.5,
-            "rank": 13
+            "rank": 12
           },
           "rec_yards": {
             "pg": 165.0,
@@ -5610,7 +5194,7 @@
           },
           "pass_tds": {
             "pg": 1.5,
-            "rank": 21
+            "rank": 19
           },
           "pass_attempts": {
             "pg": 32.4,
@@ -5618,7 +5202,7 @@
           },
           "rush_yards": {
             "pg": 13.8,
-            "rank": 11
+            "rank": 10
           },
           "rush_tds": {
             "pg": 0.2,
@@ -5626,7 +5210,7 @@
           },
           "rush_attempts": {
             "pg": 3.2,
-            "rank": 8
+            "rank": 7
           },
           "rec_yards": {
             "pg": 0.0,
@@ -5668,7 +5252,7 @@
           },
           "rec_yards": {
             "pg": 37.1,
-            "rank": 25
+            "rank": 26
           },
           "receptions": {
             "pg": 4.2,
@@ -5774,37 +5358,37 @@
       "offense_rank": 12,
       "defense_rank": 18,
       "differential_rank": 17,
-      "plays_pg": 57.4,
-      "pace_rank": 27,
-      "pass_yds_allowed_pg": 212.3,
-      "rush_yds_allowed_pg": 133.1,
-      "pass_def_rank": 5,
+      "plays_pg": 57.7,
+      "pace_rank": 25,
+      "pass_yds_allowed_pg": 215.7,
+      "rush_yds_allowed_pg": 133.5,
+      "pass_def_rank": 7,
       "rush_def_rank": 29,
       "dvp": {
         "QB": {
           "pass_yards": {
-            "pg": 212.3,
-            "rank": 5
+            "pg": 215.7,
+            "rank": 6
           },
           "pass_tds": {
-            "pg": 1.4,
-            "rank": 11
+            "pg": 1.6,
+            "rank": 21
           },
           "pass_attempts": {
             "pg": 33.6,
             "rank": 22
           },
           "rush_yards": {
-            "pg": 12.0,
-            "rank": 9
+            "pg": 14.8,
+            "rank": 13
           },
           "rush_tds": {
-            "pg": 0.0,
-            "rank": 2
+            "pg": 0.1,
+            "rank": 5
           },
           "rush_attempts": {
-            "pg": 3.2,
-            "rank": 6
+            "pg": 3.8,
+            "rank": 14
           },
           "rec_yards": {
             "pg": 0.0,
@@ -5833,20 +5417,20 @@
             "rank": 13
           },
           "rush_yards": {
-            "pg": 116.3,
-            "rank": 31
+            "pg": 115.3,
+            "rank": 30
           },
           "rush_tds": {
             "pg": 1.2,
             "rank": 30
           },
           "rush_attempts": {
-            "pg": 26.0,
-            "rank": 29
+            "pg": 25.2,
+            "rank": 27
           },
           "rec_yards": {
-            "pg": 31.4,
-            "rank": 13
+            "pg": 30.6,
+            "rank": 11
           },
           "receptions": {
             "pg": 4.2,
@@ -5871,28 +5455,28 @@
             "rank": 10
           },
           "rush_yards": {
-            "pg": 4.8,
-            "rank": 25
+            "pg": 3.4,
+            "rank": 17
           },
           "rush_tds": {
             "pg": 0.0,
             "rank": 9
           },
           "rush_attempts": {
-            "pg": 1.0,
+            "pg": 1.1,
             "rank": 30
           },
           "rec_yards": {
-            "pg": 142.4,
-            "rank": 10
+            "pg": 146.2,
+            "rank": 13
           },
           "receptions": {
-            "pg": 12.6,
-            "rank": 25
+            "pg": 13.0,
+            "rank": 28
           },
           "rec_tds": {
-            "pg": 0.9,
-            "rank": 17
+            "pg": 1.1,
+            "rank": 24
           }
         },
         "TE": {
@@ -5921,12 +5505,12 @@
             "rank": 6
           },
           "rec_yards": {
-            "pg": 38.5,
+            "pg": 38.9,
             "rank": 2
           },
           "receptions": {
-            "pg": 4.2,
-            "rank": 3
+            "pg": 4.4,
+            "rank": 5
           },
           "rec_tds": {
             "pg": 0.3,
@@ -6070,7 +5654,7 @@
           },
           "rec_tds": {
             "pg": 1.0,
-            "rank": 24
+            "rank": 22
           }
         },
         "TE": {
@@ -6134,13 +5718,13 @@
       "pace_rank": 6,
       "pass_yds_allowed_pg": 240.6,
       "rush_yds_allowed_pg": 108.1,
-      "pass_def_rank": 20,
+      "pass_def_rank": 19,
       "rush_def_rank": 14,
       "dvp": {
         "QB": {
           "pass_yards": {
             "pg": 240.6,
-            "rank": 20
+            "rank": 19
           },
           "pass_tds": {
             "pg": 1.2,
@@ -6236,7 +5820,7 @@
           },
           "rush_attempts": {
             "pg": 0.5,
-            "rank": 17
+            "rank": 16
           },
           "rec_yards": {
             "pg": 161.8,
@@ -6312,17 +5896,17 @@
       "pace_rank": 9,
       "pass_yds_allowed_pg": 239.6,
       "rush_yds_allowed_pg": 91.6,
-      "pass_def_rank": 18,
+      "pass_def_rank": 17,
       "rush_def_rank": 4,
       "dvp": {
         "QB": {
           "pass_yards": {
             "pg": 239.6,
-            "rank": 18
+            "rank": 17
           },
           "pass_tds": {
             "pg": 1.5,
-            "rank": 20
+            "rank": 18
           },
           "pass_attempts": {
             "pg": 32.3,
@@ -6334,11 +5918,11 @@
           },
           "rush_tds": {
             "pg": 0.0,
-            "rank": 3
+            "rank": 2
           },
           "rush_attempts": {
             "pg": 3.2,
-            "rank": 7
+            "rank": 6
           },
           "rec_yards": {
             "pg": 0.0,
@@ -6546,7 +6130,7 @@
           },
           "rush_yards": {
             "pg": 115.4,
-            "rank": 30
+            "rank": 31
           },
           "rush_tds": {
             "pg": 1.0,
@@ -6762,7 +6346,7 @@
           },
           "rush_yards": {
             "pg": 2.4,
-            "rank": 12
+            "rank": 11
           },
           "rush_tds": {
             "pg": 0.0,
@@ -6770,7 +6354,7 @@
           },
           "rush_attempts": {
             "pg": 0.5,
-            "rank": 18
+            "rank": 17
           },
           "rec_yards": {
             "pg": 167.2,
@@ -6846,13 +6430,13 @@
       "pace_rank": 29,
       "pass_yds_allowed_pg": 212.9,
       "rush_yds_allowed_pg": 126.8,
-      "pass_def_rank": 6,
+      "pass_def_rank": 5,
       "rush_def_rank": 26,
       "dvp": {
         "QB": {
           "pass_yards": {
             "pg": 212.9,
-            "rank": 6
+            "rank": 5
           },
           "pass_tds": {
             "pg": 1.6,
@@ -6864,7 +6448,7 @@
           },
           "rush_yards": {
             "pg": 14.7,
-            "rank": 13
+            "rank": 12
           },
           "rush_tds": {
             "pg": 0.4,
@@ -6960,7 +6544,7 @@
           },
           "rec_tds": {
             "pg": 1.0,
-            "rank": 25
+            "rank": 23
           }
         },
         "TE": {
@@ -7021,7 +6605,7 @@
       "defense_rank": 26,
       "differential_rank": 23,
       "plays_pg": 57.5,
-      "pace_rank": 26,
+      "pace_rank": 27,
       "pass_yds_allowed_pg": 247.1,
       "rush_yds_allowed_pg": 104.1,
       "pass_def_rank": 24,
@@ -7034,7 +6618,7 @@
           },
           "pass_tds": {
             "pg": 1.5,
-            "rank": 14
+            "rank": 12
           },
           "pass_attempts": {
             "pg": 32.6,
@@ -7126,7 +6710,7 @@
           },
           "rush_attempts": {
             "pg": 0.5,
-            "rank": 10
+            "rank": 9
           },
           "rec_yards": {
             "pg": 167.7,
@@ -7212,7 +6796,7 @@
           },
           "pass_tds": {
             "pg": 1.5,
-            "rank": 17
+            "rank": 15
           },
           "pass_attempts": {
             "pg": 28.5,
@@ -7228,7 +6812,7 @@
           },
           "rush_attempts": {
             "pg": 3.5,
-            "rank": 12
+            "rank": 11
           },
           "rec_yards": {
             "pg": 0.0,
@@ -7474,7 +7058,7 @@
           },
           "rush_yards": {
             "pg": 2.6,
-            "rank": 14
+            "rank": 13
           },
           "rush_tds": {
             "pg": 0.1,
@@ -7490,7 +7074,7 @@
           },
           "receptions": {
             "pg": 12.8,
-            "rank": 28
+            "rank": 27
           },
           "rec_tds": {
             "pg": 1.2,
@@ -7576,7 +7160,7 @@
           },
           "rush_yards": {
             "pg": 14.5,
-            "rank": 12
+            "rank": 11
           },
           "rush_tds": {
             "pg": 0.2,
@@ -7584,7 +7168,7 @@
           },
           "rush_attempts": {
             "pg": 3.4,
-            "rank": 10
+            "rank": 9
           },
           "rec_yards": {
             "pg": 0.0,
@@ -7758,7 +7342,7 @@
           },
           "rush_tds": {
             "pg": 0.1,
-            "rank": 8
+            "rank": 7
           },
           "rush_attempts": {
             "pg": 4.2,
@@ -7804,7 +7388,7 @@
           },
           "rec_yards": {
             "pg": 37.3,
-            "rank": 26
+            "rank": 27
           },
           "receptions": {
             "pg": 4.2,
@@ -7838,7 +7422,7 @@
           },
           "rush_attempts": {
             "pg": 0.5,
-            "rank": 14
+            "rank": 13
           },
           "rec_yards": {
             "pg": 148.2,
@@ -7850,7 +7434,7 @@
           },
           "rec_tds": {
             "pg": 0.9,
-            "rank": 18
+            "rank": 17
           }
         },
         "TE": {
@@ -7880,7 +7464,7 @@
           },
           "rec_yards": {
             "pg": 62.5,
-            "rank": 26
+            "rank": 27
           },
           "receptions": {
             "pg": 5.4,
@@ -7940,7 +7524,7 @@
           },
           "rush_attempts": {
             "pg": 3.5,
-            "rank": 11
+            "rank": 10
           },
           "rec_yards": {
             "pg": 0.0,
@@ -8008,7 +7592,7 @@
           },
           "rush_yards": {
             "pg": 3.2,
-            "rank": 17
+            "rank": 16
           },
           "rush_tds": {
             "pg": 0.0,
@@ -8016,7 +7600,7 @@
           },
           "rush_attempts": {
             "pg": 0.5,
-            "rank": 8
+            "rank": 7
           },
           "rec_yards": {
             "pg": 152.0,
@@ -8092,17 +7676,17 @@
       "pace_rank": 30,
       "pass_yds_allowed_pg": 237.8,
       "rush_yds_allowed_pg": 118.3,
-      "pass_def_rank": 16,
+      "pass_def_rank": 15,
       "rush_def_rank": 18,
       "dvp": {
         "QB": {
           "pass_yards": {
             "pg": 237.4,
-            "rank": 16
+            "rank": 15
           },
           "pass_tds": {
             "pg": 1.5,
-            "rank": 19
+            "rank": 17
           },
           "pass_attempts": {
             "pg": 30.5,
@@ -8156,7 +7740,7 @@
           },
           "rush_attempts": {
             "pg": 25.5,
-            "rank": 28
+            "rank": 29
           },
           "rec_yards": {
             "pg": 26.5,
@@ -8186,7 +7770,7 @@
           },
           "rush_yards": {
             "pg": 2.9,
-            "rank": 16
+            "rank": 15
           },
           "rush_tds": {
             "pg": 0.1,
@@ -8194,11 +7778,11 @@
           },
           "rush_attempts": {
             "pg": 0.5,
-            "rank": 15
+            "rank": 14
           },
           "rec_yards": {
             "pg": 145.2,
-            "rank": 12
+            "rank": 11
           },
           "receptions": {
             "pg": 10.6,
@@ -8267,7 +7851,7 @@
       "defense_rank": 29,
       "differential_rank": 30,
       "plays_pg": 57.6,
-      "pace_rank": 25,
+      "pace_rank": 26,
       "pass_yds_allowed_pg": 281.0,
       "rush_yds_allowed_pg": 121.3,
       "pass_def_rank": 32,
@@ -8280,7 +7864,7 @@
           },
           "pass_tds": {
             "pg": 1.5,
-            "rank": 16
+            "rank": 14
           },
           "pass_attempts": {
             "pg": 33.2,
@@ -8384,7 +7968,7 @@
           },
           "rec_tds": {
             "pg": 1.0,
-            "rank": 22
+            "rank": 20
           }
         },
         "TE": {
@@ -8512,7 +8096,7 @@
           },
           "rush_attempts": {
             "pg": 25.4,
-            "rank": 27
+            "rank": 28
           },
           "rec_yards": {
             "pg": 35.5,
@@ -8554,7 +8138,7 @@
           },
           "rec_yards": {
             "pg": 141.5,
-            "rank": 9
+            "rank": 8
           },
           "receptions": {
             "pg": 10.2,
@@ -8645,7 +8229,8 @@
           "fantasy": 18.0,
           "target_share": 0.0,
           "team": "ATL",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 100
         },
         {
           "week": 13,
@@ -8871,7 +8456,8 @@
           "fantasy": 21.52,
           "target_share": 0.0,
           "team": "BAL",
-          "carry_share": 8.7
+          "carry_share": 8.7,
+          "snap_pct": 100
         },
         {
           "week": 12,
@@ -9503,10 +9089,6 @@
       "line_moves": {
         "Underdog|Pass Yards": [
           [
-            "2026-12-07T08:55+00:00",
-            231.5
-          ],
-          [
             "2026-12-10T04:07+00:00",
             242.5
           ],
@@ -9518,18 +9100,18 @@
       },
       "rallo": {
         "Underdog|Pass Yards": {
-          "proj": 242.4,
-          "prob": 0.478,
+          "proj": 240.4,
+          "prob": 0.474,
           "lean": "under",
-          "conf": 0.522,
-          "edge": 12.9,
+          "conf": 0.526,
+          "edge": 10.9,
           "reasons": []
         }
       },
       "td": {
-        "prob": 0.107,
-        "fair": 835,
-        "exp": 0.09,
+        "prob": 0.105,
+        "fair": 851,
+        "exp": 0.08,
         "share": 0.106,
         "reasons": [
           "11% of team carries \u00b7 0 TDs in 4 games",
@@ -9548,17 +9130,36 @@
       "college": "Wyoming; Reedley",
       "experience": 8,
       "season": {
-        "games": 12,
-        "pass_yards": 2825.0,
-        "pass_tds": 16.0,
-        "rush_yards": 403.0,
-        "rush_tds": 11.0,
+        "games": 13,
+        "pass_yards": 3081.0,
+        "pass_tds": 20.0,
+        "rush_yards": 452.0,
+        "rush_tds": 12.0,
         "receptions": 1.0,
         "targets": 1.0,
         "rec_yards": 1.0,
         "rec_tds": 0.0
       },
       "recent": [
+        {
+          "week": 14,
+          "opponent": "GB",
+          "pass_yards": 256.0,
+          "pass_tds": 4.0,
+          "pass_attempts": 34.0,
+          "rush_yards": 49.0,
+          "rush_tds": 1.0,
+          "rush_attempts": 10.0,
+          "receptions": 0.0,
+          "targets": 0.0,
+          "rec_yards": 0.0,
+          "rec_tds": 0.0,
+          "fantasy": 35.14,
+          "target_share": 0.0,
+          "team": "BUF",
+          "carry_share": 35.7,
+          "snap_pct": 100
+        },
         {
           "week": 13,
           "opponent": "NE",
@@ -9790,7 +9391,9 @@
       ],
       "lines": {
         "PrizePicks": {},
-        "Underdog": {}
+        "Underdog": {
+          "Pass Yards": 241.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -10259,17 +9862,35 @@
           }
         ]
       },
-      "line_moves": {},
-      "rallo": {},
+      "line_moves": {
+        "Underdog|Pass Yards": [
+          [
+            "2026-12-14T14:53+00:00",
+            241.5
+          ]
+        ]
+      },
+      "rallo": {
+        "Underdog|Pass Yards": {
+          "proj": 244.6,
+          "prob": 0.458,
+          "lean": "under",
+          "conf": 0.542,
+          "edge": 3.1,
+          "reasons": [
+            "Team expected to score 28.5 (O/U 54.5)"
+          ]
+        }
+      },
       "td": {
-        "prob": 0.461,
-        "fair": 117,
-        "exp": 0.69,
-        "share": 0.174,
+        "prob": 0.478,
+        "fair": 109,
+        "exp": 0.73,
+        "share": 0.203,
         "reasons": [
-          "17% of team carries \u00b7 11 TDs in 12 games",
+          "20% of team carries \u00b7 12 TDs in 13 games",
           "Soft TD matchup: CHI allows 0.30 QB TDs a game (avg 0.20)",
-          "Team expected to score 28.0"
+          "Team expected to score 28.5"
         ]
       }
     },
@@ -10311,7 +9932,8 @@
           "fantasy": 28.18,
           "target_share": 0.0,
           "team": "CAR",
-          "carry_share": 7.1
+          "carry_share": 7.1,
+          "snap_pct": 100
         },
         {
           "week": 13,
@@ -11016,9 +10638,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.098,
-        "fair": 917,
-        "exp": 0.07,
+        "prob": 0.101,
+        "fair": 893,
+        "exp": 0.08,
         "share": 0.044,
         "reasons": [
           "4% of team carries \u00b7 1 TDs in 13 games"
@@ -11063,7 +10685,8 @@
           "fantasy": 16.88,
           "target_share": 0.0,
           "team": "CHI",
-          "carry_share": 16.1
+          "carry_share": 16.1,
+          "snap_pct": 100
         },
         {
           "week": 13,
@@ -11752,10 +11375,6 @@
       "line_moves": {
         "Underdog|Pass Yards": [
           [
-            "2026-12-07T08:55+00:00",
-            228.5
-          ],
-          [
             "2026-12-08T02:58+00:00",
             241.5
           ],
@@ -11771,22 +11390,25 @@
       },
       "rallo": {
         "Underdog|Pass Yards": {
-          "proj": 254.3,
-          "prob": 0.478,
+          "proj": 257.5,
+          "prob": 0.484,
           "lean": "under",
-          "conf": 0.522,
-          "edge": 13.8,
-          "reasons": []
+          "conf": 0.516,
+          "edge": 17.0,
+          "reasons": [
+            "Team expected to score 26.0 (O/U 54.5)"
+          ]
         }
       },
       "td": {
-        "prob": 0.186,
-        "fair": 438,
-        "exp": 0.19,
+        "prob": 0.189,
+        "fair": 430,
+        "exp": 0.2,
         "share": 0.148,
         "reasons": [
           "15% of team carries \u00b7 2 TDs in 10 games",
-          "Tough TD matchup: BUF allows 0.00 QB TDs a game (avg 0.20)"
+          "Tough TD matchup: BUF allows 0.10 QB TDs a game (avg 0.20)",
+          "Team expected to score 26.0"
         ]
       }
     },
@@ -11828,7 +11450,8 @@
           "fantasy": 14.68,
           "target_share": 0.0,
           "team": "CIN",
-          "carry_share": 19.4
+          "carry_share": 19.4,
+          "snap_pct": 100
         },
         {
           "week": 13,
@@ -12309,14 +11932,14 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.332,
-        "fair": 202,
-        "exp": 0.42,
+        "prob": 0.34,
+        "fair": 194,
+        "exp": 0.44,
         "share": 0.149,
         "reasons": [
           "15% of team carries \u00b7 5 TDs in 13 games",
           "Soft TD matchup: CAR allows 0.30 QB TDs a game (avg 0.20)",
-          "Team expected to score 28.0"
+          "Team expected to score 29.0"
         ]
       }
     },
@@ -12358,7 +11981,8 @@
           "fantasy": 15.7,
           "target_share": 0.0,
           "team": "CLE",
-          "carry_share": 10.5
+          "carry_share": 10.5,
+          "snap_pct": 100
         },
         {
           "week": 13,
@@ -12717,8 +12341,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.261,
-        "fair": 282,
+        "prob": 0.267,
+        "fair": 275,
         "exp": 0.31,
         "share": 0.243,
         "reasons": [
@@ -13499,9 +13123,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.177,
-        "fair": 466,
-        "exp": 0.18,
+        "prob": 0.182,
+        "fair": 449,
+        "exp": 0.19,
         "share": 0.108,
         "reasons": [
           "11% of team carries \u00b7 3 TDs in 13 games"
@@ -13546,7 +13170,8 @@
           "fantasy": 17.16,
           "target_share": 0.0,
           "team": "DEN",
-          "carry_share": 23.8
+          "carry_share": 23.8,
+          "snap_pct": 100
         },
         {
           "week": 13,
@@ -14281,10 +13906,6 @@
       "line_moves": {
         "Underdog|Pass Yards": [
           [
-            "2026-12-07T08:55+00:00",
-            200.5
-          ],
-          [
             "2026-12-10T04:07+00:00",
             202.5
           ],
@@ -14296,20 +13917,20 @@
       },
       "rallo": {
         "Underdog|Pass Yards": {
-          "proj": 234.7,
+          "proj": 235.0,
           "prob": 0.508,
           "lean": "over",
           "conf": 0.508,
-          "edge": 27.2,
+          "edge": 27.5,
           "reasons": [
             "Soft matchup: LV allows 249.6 to QBs (rank 28/32)"
           ]
         }
       },
       "td": {
-        "prob": 0.248,
-        "fair": 303,
-        "exp": 0.28,
+        "prob": 0.25,
+        "fair": 300,
+        "exp": 0.29,
         "share": 0.136,
         "reasons": [
           "14% of team carries \u00b7 2 TDs in 13 games",
@@ -14355,7 +13976,8 @@
           "fantasy": 25.84,
           "target_share": 0.0,
           "team": "DET",
-          "carry_share": 20.0
+          "carry_share": 20.0,
+          "snap_pct": 100
         },
         {
           "week": 13,
@@ -15109,17 +14731,36 @@
       "college": "Utah State",
       "experience": 6,
       "season": {
-        "games": 12,
-        "pass_yards": 3380.0,
-        "pass_tds": 24.0,
+        "games": 13,
+        "pass_yards": 3662.0,
+        "pass_tds": 27.0,
         "rush_yards": 30.0,
-        "rush_tds": 2.0,
+        "rush_tds": 3.0,
         "receptions": 0.0,
         "targets": 0.0,
         "rec_yards": 0.0,
         "rec_tds": 0.0
       },
       "recent": [
+        {
+          "week": 14,
+          "opponent": "BUF",
+          "pass_yards": 282.0,
+          "pass_tds": 3.0,
+          "pass_attempts": 35.0,
+          "rush_yards": 0.0,
+          "rush_tds": 1.0,
+          "rush_attempts": 2.0,
+          "receptions": 0.0,
+          "targets": 0.0,
+          "rec_yards": 0.0,
+          "rec_tds": 0.0,
+          "fantasy": 29.28,
+          "target_share": 0.0,
+          "team": "GB",
+          "carry_share": 7.7,
+          "snap_pct": 100
+        },
         {
           "week": 13,
           "opponent": "NO",
@@ -15797,10 +15438,6 @@
       "line_moves": {
         "Underdog|Pass Yards": [
           [
-            "2026-12-07T08:55+00:00",
-            256.5
-          ],
-          [
             "2026-12-08T07:17+00:00",
             260.5
           ],
@@ -15820,24 +15457,24 @@
       },
       "rallo": {
         "Underdog|Pass Yards": {
-          "proj": 275.4,
-          "prob": 0.495,
+          "proj": 273.3,
+          "prob": 0.492,
           "lean": "under",
-          "conf": 0.505,
-          "edge": 24.9,
+          "conf": 0.508,
+          "edge": 22.8,
           "reasons": [
-            "Team expected to score 28.8 (O/U 43.5)"
+            "Team expected to score 28.0 (O/U 42.5)"
           ]
         }
       },
       "td": {
-        "prob": 0.14,
-        "fair": 616,
-        "exp": 0.13,
-        "share": 0.037,
+        "prob": 0.164,
+        "fair": 508,
+        "exp": 0.16,
+        "share": 0.049,
         "reasons": [
-          "4% of team carries \u00b7 2 TDs in 12 games",
-          "Team expected to score 28.8"
+          "5% of team carries \u00b7 3 TDs in 13 games",
+          "Team expected to score 28.0"
         ]
       }
     },
@@ -15879,7 +15516,8 @@
           "fantasy": 13.26,
           "target_share": 0.0,
           "team": "HOU",
-          "carry_share": 7.4
+          "carry_share": 7.4,
+          "snap_pct": 100
         },
         {
           "week": 13,
@@ -16545,18 +16183,18 @@
       },
       "rallo": {
         "Underdog|Pass Yards": {
-          "proj": 256.5,
-          "prob": 0.433,
+          "proj": 255.9,
+          "prob": 0.431,
           "lean": "under",
-          "conf": 0.567,
-          "edge": -11.0,
+          "conf": 0.569,
+          "edge": -11.6,
           "reasons": []
         }
       },
       "td": {
-        "prob": 0.167,
-        "fair": 499,
-        "exp": 0.17,
+        "prob": 0.166,
+        "fair": 503,
+        "exp": 0.16,
         "share": 0.128,
         "reasons": [
           "13% of team carries \u00b7 1 TDs in 13 games"
@@ -16601,7 +16239,8 @@
           "fantasy": 26.5,
           "target_share": 0.0,
           "team": "IND",
-          "carry_share": 20.5
+          "carry_share": 20.5,
+          "snap_pct": 100
         },
         {
           "week": 12,
@@ -17021,16 +16660,16 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Pass Yards": 229.5,
+          "Pass Yards": 228.5,
           "Pass Attempts": 33.0,
           "Fantasy Score": 16.0,
           "Rush Yards": 9.5
         },
         "Underdog": {
-          "Pass Yards": 229.5,
+          "Pass Yards": 224.5,
           "Pass TDs": 1.5,
-          "Rush Yards": 9.5,
-          "Pass Attempts": 33.5
+          "Rush Yards": 10.5,
+          "Pass Attempts": 32.5
         }
       },
       "starter": true,
@@ -17552,6 +17191,10 @@
           [
             "2026-12-12T06:31+00:00",
             229.5
+          ],
+          [
+            "2026-12-14T14:53+00:00",
+            228.5
           ]
         ],
         "PrizePicks|Pass Attempts": [
@@ -17608,6 +17251,10 @@
           [
             "2026-12-11T11:09+00:00",
             229.5
+          ],
+          [
+            "2026-12-14T14:53+00:00",
+            224.5
           ]
         ],
         "Underdog|Pass TDs": [
@@ -17624,6 +17271,10 @@
           [
             "2026-12-11T11:09+00:00",
             9.5
+          ],
+          [
+            "2026-12-14T14:53+00:00",
+            10.5
           ]
         ],
         "Underdog|Pass Attempts": [
@@ -17634,16 +17285,20 @@
           [
             "2026-12-13T05:12+00:00",
             33.5
+          ],
+          [
+            "2026-12-14T14:53+00:00",
+            32.5
           ]
         ]
       },
       "rallo": {
         "PrizePicks|Pass Yards": {
-          "proj": 226.8,
-          "prob": 0.447,
+          "proj": 226.5,
+          "prob": 0.448,
           "lean": "under",
-          "conf": 0.553,
-          "edge": -2.7,
+          "conf": 0.552,
+          "edge": -2.0,
           "reasons": [
             "Without Parker Washington: 203.5 in 2 games",
             "Weather: rain 100%"
@@ -17672,11 +17327,11 @@
           ]
         },
         "Underdog|Pass Yards": {
-          "proj": 226.8,
-          "prob": 0.447,
+          "proj": 225.9,
+          "prob": 0.455,
           "lean": "under",
-          "conf": 0.553,
-          "edge": -2.7,
+          "conf": 0.545,
+          "edge": 1.4,
           "reasons": [
             "Without Parker Washington: 203.5 in 2 games",
             "Weather: rain 100%"
@@ -17696,22 +17351,22 @@
           ]
         },
         "Underdog|Rush Yards": {
-          "proj": 14.7,
-          "prob": 0.539,
+          "proj": 14.9,
+          "prob": 0.525,
           "lean": "over",
-          "conf": 0.539,
-          "edge": 5.2,
+          "conf": 0.525,
+          "edge": 4.4,
           "reasons": [
             "Without Parker Washington: 23.5 in 2 games",
             "Tough matchup: PIT allows 10.8 to QBs (rank 7/32)"
           ]
         },
         "Underdog|Pass Attempts": {
-          "proj": 33.4,
-          "prob": 0.497,
-          "lean": "under",
-          "conf": 0.503,
-          "edge": -0.1,
+          "proj": 33.2,
+          "prob": 0.518,
+          "lean": "over",
+          "conf": 0.518,
+          "edge": 0.7,
           "reasons": [
             "Soft matchup: PIT allows 35.3 to QBs (rank 26/32)",
             "Weather: rain 100%"
@@ -17767,7 +17422,8 @@
           "fantasy": 13.92,
           "target_share": 0.0,
           "team": "KC",
-          "carry_share": 16.7
+          "carry_share": 16.7,
+          "snap_pct": 100
         },
         {
           "week": 13,
@@ -18416,9 +18072,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.159,
-        "fair": 529,
-        "exp": 0.15,
+        "prob": 0.16,
+        "fair": 524,
+        "exp": 0.16,
         "share": 0.109,
         "reasons": [
           "11% of team carries \u00b7 1 TDs in 13 games"
@@ -18463,7 +18119,8 @@
           "fantasy": 5.04,
           "target_share": 0.0,
           "team": "LA",
-          "carry_share": 5.6
+          "carry_share": 5.6,
+          "snap_pct": 100
         },
         {
           "week": 13,
@@ -19196,13 +18853,13 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.095,
-        "fair": 950,
+        "prob": 0.093,
+        "fair": 972,
         "exp": 0.07,
         "share": 0.052,
         "reasons": [
           "5% of team carries \u00b7 0 TDs in 13 games",
-          "Team expected to score 28.5"
+          "Team expected to score 27.5"
         ]
       }
     },
@@ -19244,7 +18901,8 @@
           "fantasy": 32.58,
           "target_share": 0.0,
           "team": "LAC",
-          "carry_share": 34.6
+          "carry_share": 34.6,
+          "snap_pct": 100
         },
         {
           "week": 13,
@@ -19458,7 +19116,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Pass Yards": 206.5,
+          "Pass Yards": 205.5,
           "Rush Yards": 25.5
         },
         "Underdog": {
@@ -19957,6 +19615,10 @@
           [
             "2026-12-14T05:20+00:00",
             206.5
+          ],
+          [
+            "2026-12-14T14:53+00:00",
+            205.5
           ]
         ],
         "PrizePicks|Rush Yards": [
@@ -19975,10 +19637,6 @@
         ],
         "Underdog|Pass Yards": [
           [
-            "2026-12-07T08:55+00:00",
-            197.5
-          ],
-          [
             "2026-12-10T04:07+00:00",
             204.5
           ],
@@ -19994,11 +19652,11 @@
       },
       "rallo": {
         "PrizePicks|Pass Yards": {
-          "proj": 189.3,
-          "prob": 0.411,
+          "proj": 189.0,
+          "prob": 0.412,
           "lean": "under",
-          "conf": 0.589,
-          "edge": -17.2,
+          "conf": 0.588,
+          "edge": -16.5,
           "reasons": [
             "Team expected to score 17.5 (O/U 47.5)"
           ]
@@ -20015,11 +19673,11 @@
           ]
         },
         "Underdog|Pass Yards": {
-          "proj": 190.4,
+          "proj": 190.3,
           "prob": 0.397,
           "lean": "under",
           "conf": 0.603,
-          "edge": -23.1,
+          "edge": -23.2,
           "reasons": [
             "Team expected to score 17.5 (O/U 47.5)"
           ]
@@ -20073,7 +19731,8 @@
           "fantasy": 10.34,
           "target_share": 0.0,
           "team": "LV",
-          "carry_share": 7.4
+          "carry_share": 7.4,
+          "snap_pct": 79
         },
         {
           "week": 12,
@@ -20178,10 +19837,6 @@
       "line_moves": {
         "Underdog|Pass Yards": [
           [
-            "2026-12-07T08:55+00:00",
-            198.5
-          ],
-          [
             "2026-12-08T02:58+00:00",
             203.5
           ],
@@ -20205,18 +19860,18 @@
       },
       "rallo": {
         "Underdog|Pass Yards": {
-          "proj": 190.9,
-          "prob": 0.451,
+          "proj": 190.6,
+          "prob": 0.45,
           "lean": "under",
-          "conf": 0.549,
-          "edge": -0.6,
+          "conf": 0.55,
+          "edge": -0.9,
           "reasons": []
         }
       },
       "td": {
-        "prob": 0.223,
-        "fair": 349,
-        "exp": 0.25,
+        "prob": 0.221,
+        "fair": 353,
+        "exp": 0.24,
         "share": 0.185,
         "reasons": [
           "19% of team carries \u00b7 1 TDs in 4 games",
@@ -20262,7 +19917,8 @@
           "fantasy": 18.1,
           "target_share": 0.0,
           "team": "MIA",
-          "carry_share": 13.3
+          "carry_share": 13.3,
+          "snap_pct": 100
         },
         {
           "week": 13,
@@ -20375,13 +20031,13 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.132,
-        "fair": 657,
+        "prob": 0.131,
+        "fair": 666,
         "exp": 0.12,
         "share": 0.087,
         "reasons": [
           "9% of team carries \u00b7 1 TDs in 5 games",
-          "Tough TD matchup: GB allows 0.00 QB TDs a game (avg 0.20)"
+          "Tough TD matchup: GB allows 0.10 QB TDs a game (avg 0.20)"
         ]
       }
     },
@@ -21162,8 +20818,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.113,
-        "fair": 787,
+        "prob": 0.111,
+        "fair": 797,
         "exp": 0.09,
         "share": 0.14,
         "reasons": [
@@ -21210,7 +20866,8 @@
           "fantasy": 12.14,
           "target_share": 0.0,
           "team": "NYG",
-          "carry_share": 8.3
+          "carry_share": 8.3,
+          "snap_pct": 97
         },
         {
           "week": 13,
@@ -21671,9 +21328,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.136,
-        "fair": 635,
-        "exp": 0.12,
+        "prob": 0.138,
+        "fair": 623,
+        "exp": 0.13,
         "share": 0.149,
         "reasons": [
           "15% of team carries \u00b7 0 TDs in 7 games",
@@ -21719,7 +21376,8 @@
           "fantasy": 13.44,
           "target_share": 0.0,
           "team": "NYJ",
-          "carry_share": 10.0
+          "carry_share": 10.0,
+          "snap_pct": 100
         },
         {
           "week": 12,
@@ -22398,10 +22056,6 @@
       "line_moves": {
         "Underdog|Pass Yards": [
           [
-            "2026-12-07T08:55+00:00",
-            201.5
-          ],
-          [
             "2026-12-10T04:07+00:00",
             199.5
           ],
@@ -22413,17 +22067,17 @@
       },
       "rallo": {
         "Underdog|Pass Yards": {
-          "proj": 213.6,
-          "prob": 0.457,
+          "proj": 212.3,
+          "prob": 0.454,
           "lean": "under",
-          "conf": 0.543,
-          "edge": 2.1,
+          "conf": 0.546,
+          "edge": 0.8,
           "reasons": []
         }
       },
       "td": {
-        "prob": 0.105,
-        "fair": 850,
+        "prob": 0.104,
+        "fair": 862,
         "exp": 0.08,
         "share": 0.069,
         "reasons": [
@@ -22469,7 +22123,8 @@
           "fantasy": 1.96,
           "target_share": 0.0,
           "team": "PHI",
-          "carry_share": 13.3
+          "carry_share": 13.3,
+          "snap_pct": 76
         },
         {
           "week": 13,
@@ -22696,8 +22351,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.175,
-        "fair": 473,
+        "prob": 0.179,
+        "fair": 459,
         "exp": 0.18,
         "share": 0.222,
         "reasons": [
@@ -22827,15 +22482,15 @@
       "lines": {
         "PrizePicks": {
           "Pass Yards": 182.5,
-          "Pass Attempts": 30.5,
-          "Fantasy Score": 12.0,
+          "Pass Attempts": 29.5,
+          "Fantasy Score": 12.5,
           "Rush Yards": 4.5
         },
         "Underdog": {
-          "Pass Yards": 182.5,
+          "Pass Yards": 184.5,
           "Pass TDs": 0.5,
           "Rush Yards": 4.5,
-          "Pass Attempts": 30.5
+          "Pass Attempts": 29.5
         }
       },
       "starter": true,
@@ -23016,12 +22671,20 @@
           [
             "2026-12-11T06:34+00:00",
             30.5
+          ],
+          [
+            "2026-12-14T14:53+00:00",
+            29.5
           ]
         ],
         "PrizePicks|Fantasy Score": [
           [
             "2026-12-11T06:34+00:00",
             12.0
+          ],
+          [
+            "2026-12-14T14:53+00:00",
+            12.5
           ]
         ],
         "PrizePicks|Rush Yards": [
@@ -23046,6 +22709,10 @@
           [
             "2026-12-14T04:22+00:00",
             182.5
+          ],
+          [
+            "2026-12-14T14:53+00:00",
+            184.5
           ]
         ],
         "Underdog|Pass TDs": [
@@ -23076,27 +22743,31 @@
           [
             "2026-12-11T06:34+00:00",
             30.5
+          ],
+          [
+            "2026-12-14T14:53+00:00",
+            29.5
           ]
         ]
       },
       "rallo": {
         "PrizePicks|Pass Yards": {
-          "proj": 183.9,
+          "proj": 183.8,
           "prob": 0.456,
           "lean": "under",
           "conf": 0.544,
-          "edge": 1.4,
+          "edge": 1.3,
           "reasons": [
             "Team expected to score 15.8 (O/U 37.5)",
             "Weather: rain 100%"
           ]
         },
         "PrizePicks|Pass Attempts": {
-          "proj": 25.8,
-          "prob": 0.341,
+          "proj": 25.3,
+          "prob": 0.351,
           "lean": "under",
-          "conf": 0.659,
-          "edge": -4.7,
+          "conf": 0.649,
+          "edge": -4.2,
           "reasons": [
             "Team expected to score 15.8 (O/U 37.5)",
             "Weather: rain 100%"
@@ -23113,11 +22784,11 @@
           ]
         },
         "Underdog|Pass Yards": {
-          "proj": 183.9,
-          "prob": 0.456,
+          "proj": 185.0,
+          "prob": 0.454,
           "lean": "under",
-          "conf": 0.544,
-          "edge": 1.4,
+          "conf": 0.546,
+          "edge": 0.5,
           "reasons": [
             "Team expected to score 15.8 (O/U 37.5)",
             "Weather: rain 100%"
@@ -23146,11 +22817,11 @@
           ]
         },
         "Underdog|Pass Attempts": {
-          "proj": 25.8,
-          "prob": 0.341,
+          "proj": 25.3,
+          "prob": 0.351,
           "lean": "under",
-          "conf": 0.659,
-          "edge": -4.7,
+          "conf": 0.649,
+          "edge": -4.2,
           "reasons": [
             "Team expected to score 15.8 (O/U 37.5)",
             "Weather: rain 100%"
@@ -23205,7 +22876,8 @@
           "fantasy": 29.36,
           "target_share": 0.0,
           "team": "SEA",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 80
         },
         {
           "week": 13,
@@ -23881,8 +23553,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.096,
-        "fair": 940,
+        "prob": 0.097,
+        "fair": 928,
         "exp": 0.07,
         "share": 0.049,
         "reasons": [
@@ -23929,7 +23601,8 @@
           "fantasy": 19.48,
           "target_share": 0.0,
           "team": "SF",
-          "carry_share": 25.0
+          "carry_share": 25.0,
+          "snap_pct": 100
         },
         {
           "week": 13,
@@ -24143,8 +23816,8 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Pass Yards": 255.5,
-          "Rush Yards": 18.5
+          "Pass Yards": 257.5,
+          "Rush Yards": 20.5
         },
         "Underdog": {
           "Pass Yards": 258.5
@@ -24450,6 +24123,10 @@
           [
             "2026-12-14T05:20+00:00",
             255.5
+          ],
+          [
+            "2026-12-14T14:53+00:00",
+            257.5
           ]
         ],
         "PrizePicks|Rush Yards": [
@@ -24468,13 +24145,13 @@
           [
             "2026-12-14T04:22+00:00",
             18.5
+          ],
+          [
+            "2026-12-14T14:53+00:00",
+            20.5
           ]
         ],
         "Underdog|Pass Yards": [
-          [
-            "2026-12-07T08:55+00:00",
-            251.5
-          ],
           [
             "2026-12-08T02:58+00:00",
             260.5
@@ -24491,32 +24168,32 @@
       },
       "rallo": {
         "PrizePicks|Pass Yards": {
-          "proj": 280.8,
-          "prob": 0.495,
+          "proj": 281.1,
+          "prob": 0.492,
           "lean": "under",
-          "conf": 0.505,
-          "edge": 25.3,
+          "conf": 0.508,
+          "edge": 23.6,
           "reasons": [
             "Team expected to score 30.0 (O/U 47.5)"
           ]
         },
         "PrizePicks|Rush Yards": {
-          "proj": 19.0,
-          "prob": 0.461,
+          "proj": 19.3,
+          "prob": 0.432,
           "lean": "under",
-          "conf": 0.539,
-          "edge": 0.5,
+          "conf": 0.568,
+          "edge": -1.2,
           "reasons": [
             "Tough matchup: LAC allows 10.8 to QBs (rank 6/32)",
             "Team expected to score 30.0 (O/U 47.5)"
           ]
         },
         "Underdog|Pass Yards": {
-          "proj": 281.4,
+          "proj": 281.3,
           "prob": 0.491,
           "lean": "under",
           "conf": 0.509,
-          "edge": 22.9,
+          "edge": 22.8,
           "reasons": [
             "Team expected to score 30.0 (O/U 47.5)"
           ]
@@ -24571,7 +24248,8 @@
           "fantasy": 28.24,
           "target_share": 0.0,
           "team": "TB",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 100
         },
         {
           "week": 13,
@@ -25249,10 +24927,6 @@
       "line_moves": {
         "Underdog|Pass Yards": [
           [
-            "2026-12-07T08:55+00:00",
-            186.5
-          ],
-          [
             "2026-12-08T02:58+00:00",
             201.5
           ],
@@ -25268,11 +24942,11 @@
       },
       "rallo": {
         "Underdog|Pass Yards": {
-          "proj": 237.6,
-          "prob": 0.491,
+          "proj": 237.5,
+          "prob": 0.49,
           "lean": "under",
-          "conf": 0.509,
-          "edge": 19.1,
+          "conf": 0.51,
+          "edge": 19.0,
           "reasons": [
             "Trending up: 258.6 last 5 vs 197.2 season",
             "Soft matchup: NO allows 247.9 to QBs (rank 25/32)"
@@ -25328,7 +25002,8 @@
           "fantasy": 21.54,
           "target_share": 0.0,
           "team": "TEN",
-          "carry_share": 20.8
+          "carry_share": 20.8,
+          "snap_pct": 100
         },
         {
           "week": 13,
@@ -26108,7 +25783,8 @@
           "fantasy": 14.66,
           "target_share": 0.0,
           "team": "WAS",
-          "carry_share": 25.0
+          "carry_share": 25.0,
+          "snap_pct": 100
         },
         {
           "week": 13,
@@ -26547,11 +26223,11 @@
       },
       "rallo": {
         "Underdog|Pass Yards": {
-          "proj": 213.3,
+          "proj": 213.2,
           "prob": 0.411,
           "lean": "under",
           "conf": 0.589,
-          "edge": -19.2,
+          "edge": -19.3,
           "reasons": []
         }
       },
@@ -27337,9 +27013,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.456,
-        "fair": 119,
-        "exp": 0.68,
+        "prob": 0.449,
+        "fair": 123,
+        "exp": 0.66,
         "share": 0.334,
         "reasons": [
           "33% of team touches \u00b7 5 TDs in 13 games"
@@ -27384,7 +27060,8 @@
           "fantasy": 14.4,
           "target_share": 10.3,
           "team": "ATL",
-          "carry_share": 100.0
+          "carry_share": 100.0,
+          "snap_pct": 72
         },
         {
           "week": 13,
@@ -28119,10 +27796,6 @@
       "line_moves": {
         "Underdog|Rush Yards": [
           [
-            "2026-12-07T08:55+00:00",
-            88.5
-          ],
-          [
             "2026-12-10T04:07+00:00",
             86.5
           ],
@@ -28197,7 +27870,8 @@
           "fantasy": 8.6,
           "target_share": 3.4,
           "team": "BAL",
-          "carry_share": 65.2
+          "carry_share": 65.2,
+          "snap_pct": 58
         },
         {
           "week": 12,
@@ -28932,10 +28606,6 @@
       "line_moves": {
         "Underdog|Rush Yards": [
           [
-            "2026-12-07T08:55+00:00",
-            59.5
-          ],
-          [
             "2026-12-10T04:07+00:00",
             60.5
           ]
@@ -28943,11 +28613,11 @@
       },
       "rallo": {
         "Underdog|Rush Yards": {
-          "proj": 53.4,
-          "prob": 0.394,
+          "proj": 53.0,
+          "prob": 0.391,
           "lean": "under",
-          "conf": 0.606,
-          "edge": -7.1,
+          "conf": 0.609,
+          "edge": -7.5,
           "reasons": [
             "Trending down: 54.0 last 5 vs 69.4 season",
             "Tough matchup: PIT allows 69.8 to RBs (rank 4/32)"
@@ -28955,9 +28625,9 @@
         }
       },
       "td": {
-        "prob": 0.451,
-        "fair": 122,
-        "exp": 0.67,
+        "prob": 0.444,
+        "fair": 125,
+        "exp": 0.65,
         "share": 0.373,
         "reasons": [
           "37% of team touches \u00b7 13 TDs in 13 games",
@@ -28976,17 +28646,36 @@
       "college": "Georgia",
       "experience": 4,
       "season": {
-        "games": 12,
+        "games": 13,
         "pass_yards": 0.0,
         "pass_tds": 0.0,
-        "rush_yards": 1230.0,
-        "rush_tds": 12.0,
-        "receptions": 17.0,
-        "targets": 24.0,
-        "rec_yards": 131.0,
-        "rec_tds": 0.0
+        "rush_yards": 1326.0,
+        "rush_tds": 13.0,
+        "receptions": 20.0,
+        "targets": 27.0,
+        "rec_yards": 152.0,
+        "rec_tds": 1.0
       },
       "recent": [
+        {
+          "week": 14,
+          "opponent": "GB",
+          "pass_yards": 0.0,
+          "pass_tds": 0.0,
+          "pass_attempts": 0.0,
+          "rush_yards": 96.0,
+          "rush_tds": 1.0,
+          "rush_attempts": 14.0,
+          "receptions": 3.0,
+          "targets": 3.0,
+          "rec_yards": 21.0,
+          "rec_tds": 1.0,
+          "fantasy": 26.7,
+          "target_share": 9.1,
+          "team": "BUF",
+          "carry_share": 50.0,
+          "snap_pct": 60
+        },
         {
           "week": 13,
           "opponent": "NE",
@@ -29218,7 +28907,9 @@
       ],
       "lines": {
         "PrizePicks": {},
-        "Underdog": {}
+        "Underdog": {
+          "Rush Yards": 91.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -29715,16 +29406,34 @@
           }
         ]
       },
-      "line_moves": {},
-      "rallo": {},
+      "line_moves": {
+        "Underdog|Rush Yards": [
+          [
+            "2026-12-14T14:53+00:00",
+            91.5
+          ]
+        ]
+      },
+      "rallo": {
+        "Underdog|Rush Yards": {
+          "proj": 105.1,
+          "prob": 0.514,
+          "lean": "over",
+          "conf": 0.514,
+          "edge": 13.6,
+          "reasons": [
+            "Team expected to score 28.5 (O/U 54.5)"
+          ]
+        }
+      },
       "td": {
-        "prob": 0.62,
-        "fair": -163,
-        "exp": 1.16,
-        "share": 0.434,
+        "prob": 0.615,
+        "fair": -160,
+        "exp": 1.14,
+        "share": 0.408,
         "reasons": [
-          "43% of team touches \u00b7 12 TDs in 12 games",
-          "Team expected to score 28.0"
+          "41% of team touches \u00b7 14 TDs in 13 games",
+          "Team expected to score 28.5"
         ]
       }
     },
@@ -29766,7 +29475,8 @@
           "fantasy": 39.5,
           "target_share": 6.9,
           "team": "CAR",
-          "carry_share": 73.8
+          "carry_share": 73.8,
+          "snap_pct": 76
         },
         {
           "week": 13,
@@ -30445,10 +30155,6 @@
       "line_moves": {
         "Underdog|Rush Yards": [
           [
-            "2026-12-07T08:55+00:00",
-            86.5
-          ],
-          [
             "2026-12-12T06:31+00:00",
             84.5
           ],
@@ -30460,20 +30166,20 @@
       },
       "rallo": {
         "Underdog|Rush Yards": {
-          "proj": 94.5,
-          "prob": 0.525,
+          "proj": 95.7,
+          "prob": 0.531,
           "lean": "over",
-          "conf": 0.525,
-          "edge": 15.0,
+          "conf": 0.531,
+          "edge": 16.2,
           "reasons": [
             "Trending up: 127.0 last 5 vs 96.5 season"
           ]
         }
       },
       "td": {
-        "prob": 0.572,
-        "fair": -134,
-        "exp": 0.99,
+        "prob": 0.585,
+        "fair": -141,
+        "exp": 1.03,
         "share": 0.483,
         "reasons": [
           "48% of team touches \u00b7 17 TDs in 13 games",
@@ -30519,7 +30225,8 @@
           "fantasy": 21.0,
           "target_share": 18.5,
           "team": "CIN",
-          "carry_share": 54.8
+          "carry_share": 54.8,
+          "snap_pct": 82
         },
         {
           "week": 13,
@@ -31252,14 +30959,14 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.506,
-        "fair": -103,
-        "exp": 0.8,
+        "prob": 0.517,
+        "fair": -107,
+        "exp": 0.83,
         "share": 0.303,
         "reasons": [
           "30% of team touches \u00b7 4 TDs in 13 games",
           "Soft TD matchup: CAR allows 1.60 RB TDs a game (avg 0.90)",
-          "Team expected to score 28.0"
+          "Team expected to score 29.0"
         ]
       }
     },
@@ -32016,20 +31723,20 @@
       },
       "rallo": {
         "Underdog|Rush Yards": {
-          "proj": 60.3,
-          "prob": 0.464,
+          "proj": 61.5,
+          "prob": 0.472,
           "lean": "under",
-          "conf": 0.536,
-          "edge": 1.8,
+          "conf": 0.528,
+          "edge": 3.0,
           "reasons": [
             "Tough matchup: LA allows 71.8 to RBs (rank 5/32)"
           ]
         }
       },
       "td": {
-        "prob": 0.476,
-        "fair": 110,
-        "exp": 0.73,
+        "prob": 0.489,
+        "fair": 105,
+        "exp": 0.76,
         "share": 0.381,
         "reasons": [
           "38% of team touches \u00b7 15 TDs in 13 games",
@@ -32075,7 +31782,8 @@
           "fantasy": 10.9,
           "target_share": 3.0,
           "team": "DEN",
-          "carry_share": 66.7
+          "carry_share": 66.7,
+          "snap_pct": 46
         },
         {
           "week": 13,
@@ -32254,9 +31962,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.624,
-        "fair": -166,
-        "exp": 1.17,
+        "prob": 0.627,
+        "fair": -168,
+        "exp": 1.18,
         "share": 0.366,
         "reasons": [
           "37% of team touches \u00b7 8 TDs in 8 games",
@@ -32275,17 +31983,36 @@
       "college": "Alabama",
       "experience": 7,
       "season": {
-        "games": 4,
+        "games": 5,
         "pass_yards": 0.0,
         "pass_tds": 0.0,
-        "rush_yards": 149.0,
-        "rush_tds": 1.0,
-        "receptions": 14.0,
-        "targets": 17.0,
-        "rec_yards": 76.0,
+        "rush_yards": 225.0,
+        "rush_tds": 2.0,
+        "receptions": 17.0,
+        "targets": 20.0,
+        "rec_yards": 91.0,
         "rec_tds": 2.0
       },
       "recent": [
+        {
+          "week": 14,
+          "opponent": "BUF",
+          "pass_yards": 0.0,
+          "pass_tds": 0.0,
+          "pass_attempts": 0.0,
+          "rush_yards": 76.0,
+          "rush_tds": 1.0,
+          "rush_attempts": 19.0,
+          "receptions": 3.0,
+          "targets": 3.0,
+          "rec_yards": 15.0,
+          "rec_tds": 0.0,
+          "fantasy": 18.1,
+          "target_share": 8.6,
+          "team": "GB",
+          "carry_share": 73.1,
+          "snap_pct": 57
+        },
         {
           "week": 13,
           "opponent": "NO",
@@ -32809,14 +32536,14 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.679,
-        "fair": -211,
-        "exp": 1.4,
-        "share": 0.409,
+        "prob": 0.653,
+        "fair": -188,
+        "exp": 1.29,
+        "share": 0.408,
         "reasons": [
-          "41% of team touches \u00b7 3 TDs in 3 games",
+          "41% of team touches \u00b7 4 TDs in 4 games",
           "Soft TD matchup: MIA allows 1.20 RB TDs a game (avg 0.90)",
-          "Team expected to score 28.8"
+          "Team expected to score 28.0"
         ]
       }
     },
@@ -32858,7 +32585,8 @@
           "fantasy": 8.5,
           "target_share": 10.2,
           "team": "HOU",
-          "carry_share": 48.1
+          "carry_share": 48.1,
+          "snap_pct": 50
         },
         {
           "week": 13,
@@ -33569,20 +33297,20 @@
       },
       "rallo": {
         "Underdog|Rush Yards": {
-          "proj": 39.2,
-          "prob": 0.325,
+          "proj": 39.0,
+          "prob": 0.323,
           "lean": "under",
-          "conf": 0.675,
-          "edge": -13.3,
+          "conf": 0.677,
+          "edge": -13.5,
           "reasons": [
             "Tough matchup: JAX allows 67.8 to RBs (rank 2/32)"
           ]
         }
       },
       "td": {
-        "prob": 0.293,
-        "fair": 242,
-        "exp": 0.36,
+        "prob": 0.29,
+        "fair": 244,
+        "exp": 0.35,
         "share": 0.273,
         "reasons": [
           "27% of team touches \u00b7 2 TDs in 12 games",
@@ -33628,7 +33356,8 @@
           "fantasy": 23.5,
           "target_share": 13.8,
           "team": "IND",
-          "carry_share": 70.5
+          "carry_share": 70.5,
+          "snap_pct": 88
         },
         {
           "week": 12,
@@ -34378,10 +34107,6 @@
       "line_moves": {
         "Underdog|Rush Yards": [
           [
-            "2026-12-07T08:55+00:00",
-            70.5
-          ],
-          [
             "2026-12-10T04:07+00:00",
             73.5
           ],
@@ -34636,10 +34361,11 @@
           "Receiving Yards": 12.5
         },
         "Underdog": {
-          "Rush Yards": 49.5,
+          "Rush Yards": 48.5,
           "Receiving Yards": 12.5,
-          "Rush + Rec Yards": 67.5,
-          "Receptions": 2.5
+          "Rush + Rec Yards": 65.5,
+          "Receptions": 1.5,
+          "Targets": 3.5
         }
       },
       "starter": true,
@@ -35113,6 +34839,10 @@
           [
             "2026-12-14T04:22+00:00",
             49.5
+          ],
+          [
+            "2026-12-14T14:53+00:00",
+            48.5
           ]
         ],
         "Underdog|Receiving Yards": [
@@ -35129,12 +34859,26 @@
           [
             "2026-12-14T05:20+00:00",
             67.5
+          ],
+          [
+            "2026-12-14T14:53+00:00",
+            65.5
           ]
         ],
         "Underdog|Receptions": [
           [
             "2026-12-14T04:22+00:00",
             2.5
+          ],
+          [
+            "2026-12-14T14:53+00:00",
+            1.5
+          ]
+        ],
+        "Underdog|Targets": [
+          [
+            "2026-12-14T14:53+00:00",
+            3.5
           ]
         ]
       },
@@ -35162,11 +34906,11 @@
           ]
         },
         "Underdog|Rush Yards": {
-          "proj": 48.8,
-          "prob": 0.445,
+          "proj": 48.5,
+          "prob": 0.453,
           "lean": "under",
-          "conf": 0.555,
-          "edge": -0.7,
+          "conf": 0.547,
+          "edge": 0.0,
           "reasons": [
             "Tough matchup: PIT allows 69.8 to RBs (rank 4/32)"
           ]
@@ -35184,22 +34928,22 @@
           ]
         },
         "Underdog|Rush + Rec Yards": {
-          "proj": 69.9,
-          "prob": 0.468,
+          "proj": 69.4,
+          "prob": 0.479,
           "lean": "under",
-          "conf": 0.532,
-          "edge": 2.4,
+          "conf": 0.521,
+          "edge": 3.9,
           "reasons": [
             "Tough matchup: PIT allows 113.8 to RBs (rank 4/32)",
             "Weather: rain 100%"
           ]
         },
         "Underdog|Receptions": {
-          "proj": 2.3,
-          "prob": 0.449,
-          "lean": "under",
-          "conf": 0.551,
-          "edge": -0.2,
+          "proj": 2.0,
+          "prob": 0.612,
+          "lean": "over",
+          "conf": 0.612,
+          "edge": 0.5,
           "reasons": [
             "Soft matchup: PIT allows 6.0 to RBs (rank 32/32)",
             "Weather: rain 100%"
@@ -35255,7 +34999,8 @@
           "fantasy": 10.5,
           "target_share": 12.9,
           "team": "KC",
-          "carry_share": 79.2
+          "carry_share": 79.2,
+          "snap_pct": 81
         },
         {
           "week": 13,
@@ -35933,10 +35678,6 @@
       "line_moves": {
         "Underdog|Rush Yards": [
           [
-            "2026-12-07T08:55+00:00",
-            64.5
-          ],
-          [
             "2026-12-08T02:58+00:00",
             77.5
           ],
@@ -35960,20 +35701,20 @@
       },
       "rallo": {
         "Underdog|Rush Yards": {
-          "proj": 83.7,
-          "prob": 0.439,
+          "proj": 84.1,
+          "prob": 0.441,
           "lean": "under",
-          "conf": 0.561,
-          "edge": -2.8,
+          "conf": 0.559,
+          "edge": -2.4,
           "reasons": [
             "Trending down: 65.2 last 5 vs 99.1 season"
           ]
         }
       },
       "td": {
-        "prob": 0.615,
-        "fair": -160,
-        "exp": 1.14,
+        "prob": 0.618,
+        "fair": -162,
+        "exp": 1.15,
         "share": 0.441,
         "reasons": [
           "44% of team touches \u00b7 12 TDs in 10 games"
@@ -36018,7 +35759,8 @@
           "fantasy": 12.1,
           "target_share": 2.9,
           "team": "LA",
-          "carry_share": 61.1
+          "carry_share": 61.1,
+          "snap_pct": 32
         },
         {
           "week": 13,
@@ -36751,14 +36493,14 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.621,
-        "fair": -164,
-        "exp": 1.16,
-        "share": 0.351,
+        "prob": 0.612,
+        "fair": -158,
+        "exp": 1.13,
+        "share": 0.355,
         "reasons": [
-          "35% of team touches \u00b7 4 TDs in 7 games",
+          "35% of team touches \u00b7 4 TDs in 6 games",
           "Soft TD matchup: DAL allows 1.40 RB TDs a game (avg 0.90)",
-          "Team expected to score 28.5"
+          "Team expected to score 27.5"
         ]
       }
     },
@@ -36800,7 +36542,8 @@
           "fantasy": 12.9,
           "target_share": 4.0,
           "team": "LAC",
-          "carry_share": 61.5
+          "carry_share": 61.5,
+          "snap_pct": 74
         },
         {
           "week": 13,
@@ -37033,8 +36776,8 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Rush Yards": 61.5,
-          "Receiving Yards": 6.5
+          "Rush Yards": 60.5,
+          "Receiving Yards": 7.5
         },
         "Underdog": {
           "Rush Yards": 61.5
@@ -37332,6 +37075,10 @@
           [
             "2026-12-14T04:22+00:00",
             61.5
+          ],
+          [
+            "2026-12-14T14:53+00:00",
+            60.5
           ]
         ],
         "PrizePicks|Receiving Yards": [
@@ -37354,13 +37101,13 @@
           [
             "2026-12-14T04:22+00:00",
             6.5
+          ],
+          [
+            "2026-12-14T14:53+00:00",
+            7.5
           ]
         ],
         "Underdog|Rush Yards": [
-          [
-            "2026-12-07T08:55+00:00",
-            69.5
-          ],
           [
             "2026-12-10T04:07+00:00",
             71.5
@@ -37377,11 +37124,11 @@
       },
       "rallo": {
         "PrizePicks|Rush Yards": {
-          "proj": 56.2,
-          "prob": 0.409,
+          "proj": 56.0,
+          "prob": 0.416,
           "lean": "under",
-          "conf": 0.591,
-          "edge": -5.3,
+          "conf": 0.584,
+          "edge": -4.5,
           "reasons": [
             "Trending up: 79.0 last 5 vs 64.6 season",
             "Tough matchup: SF allows 75.3 to RBs (rank 6/32)",
@@ -37389,11 +37136,11 @@
           ]
         },
         "PrizePicks|Receiving Yards": {
-          "proj": 8.1,
-          "prob": 0.496,
+          "proj": 8.3,
+          "prob": 0.475,
           "lean": "under",
-          "conf": 0.504,
-          "edge": 1.6,
+          "conf": 0.525,
+          "edge": 0.8,
           "reasons": [
             "Team expected to score 17.5 (O/U 47.5)"
           ]
@@ -37460,7 +37207,8 @@
           "fantasy": 12.5,
           "target_share": 20.9,
           "team": "LV",
-          "carry_share": 59.3
+          "carry_share": 59.3,
+          "snap_pct": 61
         },
         {
           "week": 12,
@@ -38193,8 +37941,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.352,
-        "fair": 184,
+        "prob": 0.349,
+        "fair": 187,
         "exp": 0.46,
         "share": 0.34,
         "reasons": [
@@ -39616,13 +39364,13 @@
           "edge": 1.4,
           "reasons": [
             "Without Drake Maye: 78.3 in 3 games",
-            "Team expected to score 14.8 (O/U 39.5)"
+            "Team expected to score 14.5 (O/U 39.5)"
           ]
         }
       },
       "td": {
-        "prob": 0.308,
-        "fair": 225,
+        "prob": 0.304,
+        "fair": 229,
         "exp": 0.38,
         "share": 0.318,
         "reasons": [
@@ -39669,7 +39417,8 @@
           "fantasy": 14.9,
           "target_share": 9.1,
           "team": "NO",
-          "carry_share": 55.6
+          "carry_share": 55.6,
+          "snap_pct": 59
         },
         {
           "week": 13,
@@ -40366,7 +40115,8 @@
           "fantasy": 6.2,
           "target_share": 3.3,
           "team": "NYG",
-          "carry_share": 45.8
+          "carry_share": 45.8,
+          "snap_pct": 48
         },
         {
           "week": 12,
@@ -40790,9 +40540,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.385,
-        "fair": 160,
-        "exp": 0.53,
+        "prob": 0.392,
+        "fair": 155,
+        "exp": 0.54,
         "share": 0.333,
         "reasons": [
           "33% of team touches \u00b7 4 TDs in 10 games",
@@ -40838,7 +40588,8 @@
           "fantasy": 8.6,
           "target_share": 18.4,
           "team": "NYJ",
-          "carry_share": 36.7
+          "carry_share": 36.7,
+          "snap_pct": 45
         },
         {
           "week": 12,
@@ -41448,9 +41199,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.482,
-        "fair": 107,
-        "exp": 0.74,
+        "prob": 0.476,
+        "fair": 110,
+        "exp": 0.73,
         "share": 0.333,
         "reasons": [
           "33% of team touches \u00b7 2 TDs in 8 games"
@@ -41495,7 +41246,8 @@
           "fantasy": 6.1,
           "target_share": 3.8,
           "team": "PHI",
-          "carry_share": 66.7
+          "carry_share": 66.7,
+          "snap_pct": 59
         },
         {
           "week": 13,
@@ -42175,9 +41927,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.379,
-        "fair": 164,
-        "exp": 0.51,
+        "prob": 0.388,
+        "fair": 158,
+        "exp": 0.53,
         "share": 0.35,
         "reasons": [
           "35% of team touches \u00b7 4 TDs in 6 games",
@@ -42438,7 +42190,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Rush Yards": 52.5,
+          "Rush Yards": 54.5,
           "Receiving Yards": 17.5,
           "Fantasy Score": 12.0
         },
@@ -42938,6 +42690,10 @@
           [
             "2026-12-14T04:22+00:00",
             52.5
+          ],
+          [
+            "2026-12-14T14:53+00:00",
+            54.5
           ]
         ],
         "PrizePicks|Receiving Yards": [
@@ -43025,11 +42781,11 @@
       },
       "rallo": {
         "PrizePicks|Rush Yards": {
-          "proj": 48.7,
-          "prob": 0.431,
+          "proj": 49.0,
+          "prob": 0.421,
           "lean": "under",
-          "conf": 0.569,
-          "edge": -3.8,
+          "conf": 0.579,
+          "edge": -5.5,
           "reasons": [
             "Tough matchup: JAX allows 67.8 to RBs (rank 2/32)",
             "Team expected to score 15.8 (O/U 37.5)"
@@ -43146,7 +42902,8 @@
           "fantasy": 16.9,
           "target_share": 10.5,
           "team": "SEA",
-          "carry_share": 60.0
+          "carry_share": 60.0,
+          "snap_pct": 69
         },
         {
           "week": 13,
@@ -43731,20 +43488,20 @@
       },
       "rallo": {
         "Underdog|Rush Yards": {
-          "proj": 82.3,
-          "prob": 0.497,
+          "proj": 82.8,
+          "prob": 0.5,
           "lean": "under",
-          "conf": 0.503,
-          "edge": 7.8,
+          "conf": 0.5,
+          "edge": 8.3,
           "reasons": [
             "Soft matchup: PHI allows 109.2 to RBs (rank 27/32)"
           ]
         }
       },
       "td": {
-        "prob": 0.505,
-        "fair": -102,
-        "exp": 0.8,
+        "prob": 0.511,
+        "fair": -105,
+        "exp": 0.81,
         "share": 0.399,
         "reasons": [
           "40% of team touches \u00b7 3 TDs in 6 games"
@@ -43789,7 +43546,8 @@
           "fantasy": 13.6,
           "target_share": 14.8,
           "team": "SF",
-          "carry_share": 50.0
+          "carry_share": 50.0,
+          "snap_pct": 74
         },
         {
           "week": 13,
@@ -44022,7 +43780,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Rush Yards": 64.5,
+          "Rush Yards": 65.5,
           "Receiving Yards": 33.5
         },
         "Underdog": {
@@ -44537,6 +44295,10 @@
           [
             "2026-12-14T04:22+00:00",
             64.5
+          ],
+          [
+            "2026-12-14T14:53+00:00",
+            65.5
           ]
         ],
         "PrizePicks|Receiving Yards": [
@@ -44559,10 +44321,6 @@
         ],
         "Underdog|Rush Yards": [
           [
-            "2026-12-07T08:55+00:00",
-            62.5
-          ],
-          [
             "2026-12-08T02:58+00:00",
             57.5
           ],
@@ -44578,11 +44336,11 @@
       },
       "rallo": {
         "PrizePicks|Rush Yards": {
-          "proj": 75.4,
-          "prob": 0.521,
+          "proj": 75.6,
+          "prob": 0.516,
           "lean": "over",
-          "conf": 0.521,
-          "edge": 10.9,
+          "conf": 0.516,
+          "edge": 10.1,
           "reasons": [
             "Team expected to score 30.0 (O/U 47.5)"
           ]
@@ -44660,7 +44418,8 @@
           "fantasy": 9.8,
           "target_share": 9.3,
           "team": "TB",
-          "carry_share": 81.0
+          "carry_share": 81.0,
+          "snap_pct": 74
         },
         {
           "week": 13,
@@ -44894,7 +44653,7 @@
       "lines": {
         "PrizePicks": {},
         "Underdog": {
-          "Rush Yards": 103.5
+          "Rush Yards": 95.5
         }
       },
       "starter": true,
@@ -45199,10 +44958,6 @@
       "line_moves": {
         "Underdog|Rush Yards": [
           [
-            "2026-12-07T08:55+00:00",
-            83.5
-          ],
-          [
             "2026-12-10T04:07+00:00",
             88.5
           ],
@@ -45213,16 +44968,20 @@
           [
             "2026-12-14T04:22+00:00",
             103.5
+          ],
+          [
+            "2026-12-14T14:53+00:00",
+            95.5
           ]
         ]
       },
       "rallo": {
         "Underdog|Rush Yards": {
-          "proj": 103.2,
-          "prob": 0.451,
+          "proj": 101.7,
+          "prob": 0.481,
           "lean": "under",
-          "conf": 0.549,
-          "edge": -0.3,
+          "conf": 0.519,
+          "edge": 6.2,
           "reasons": [
             "Soft matchup: NO allows 114.6 to RBs (rank 29/32)"
           ]
@@ -45277,7 +45036,8 @@
           "fantasy": 24.8,
           "target_share": 12.8,
           "team": "TEN",
-          "carry_share": 75.0
+          "carry_share": 75.0,
+          "snap_pct": 91
         },
         {
           "week": 13,
@@ -46012,10 +45772,6 @@
       "line_moves": {
         "Underdog|Rush Yards": [
           [
-            "2026-12-07T08:55+00:00",
-            67.5
-          ],
-          [
             "2026-12-08T02:58+00:00",
             70.5
           ],
@@ -46091,7 +45847,8 @@
           "fantasy": 14.4,
           "target_share": 5.9,
           "team": "WAS",
-          "carry_share": 47.2
+          "carry_share": 47.2,
+          "snap_pct": 53
         },
         {
           "week": 13,
@@ -46888,8 +46645,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.157,
-        "fair": 536,
+        "prob": 0.155,
+        "fair": 547,
         "exp": 0.15,
         "share": 0.096,
         "reasons": [
@@ -47020,8 +46777,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.253,
-        "fair": 295,
+        "prob": 0.249,
+        "fair": 302,
         "exp": 0.29,
         "share": 0.046,
         "reasons": [
@@ -47483,8 +47240,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.149,
-        "fair": 571,
+        "prob": 0.147,
+        "fair": 582,
         "exp": 0.14,
         "share": 0.057,
         "reasons": [
@@ -47530,7 +47287,8 @@
           "fantasy": 26.6,
           "target_share": 30.8,
           "team": "ATL",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 94
         },
         {
           "week": 13,
@@ -48125,10 +47883,6 @@
       "line_moves": {
         "Underdog|Receiving Yards": [
           [
-            "2026-12-07T08:55+00:00",
-            76.5
-          ],
-          [
             "2026-12-10T04:07+00:00",
             56.5
           ],
@@ -48140,11 +47894,11 @@
       },
       "rallo": {
         "Underdog|Receiving Yards": {
-          "proj": 82.4,
-          "prob": 0.524,
+          "proj": 82.3,
+          "prob": 0.523,
           "lean": "over",
-          "conf": 0.524,
-          "edge": 13.9,
+          "conf": 0.523,
+          "edge": 13.8,
           "reasons": [
             "Team expected to score 17.2 (O/U 40.5)"
           ]
@@ -48198,7 +47952,8 @@
           "fantasy": 1.7,
           "target_share": 10.3,
           "team": "ATL",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 93
         },
         {
           "week": 10,
@@ -48884,7 +48639,8 @@
           "fantasy": 5.2,
           "target_share": 12.8,
           "team": "ATL",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 59
         },
         {
           "week": 13,
@@ -49129,7 +48885,8 @@
           "fantasy": 11.0,
           "target_share": 13.8,
           "team": "BAL",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 63
         },
         {
           "week": 10,
@@ -49270,8 +49027,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.09,
-        "fair": 1005,
+        "prob": 0.089,
+        "fair": 1022,
         "exp": 0.06,
         "share": 0.067,
         "reasons": [
@@ -49318,7 +49075,8 @@
           "fantasy": 18.8,
           "target_share": 31.0,
           "team": "BAL",
-          "carry_share": 4.3
+          "carry_share": 4.3,
+          "snap_pct": 77
         },
         {
           "week": 12,
@@ -50034,10 +49792,6 @@
       "line_moves": {
         "Underdog|Receiving Yards": [
           [
-            "2026-12-07T08:55+00:00",
-            73.5
-          ],
-          [
             "2026-12-10T04:07+00:00",
             75.5
           ],
@@ -50057,18 +49811,18 @@
       },
       "rallo": {
         "Underdog|Receiving Yards": {
-          "proj": 72.6,
-          "prob": 0.463,
+          "proj": 71.9,
+          "prob": 0.46,
           "lean": "under",
-          "conf": 0.537,
-          "edge": 2.1,
+          "conf": 0.54,
+          "edge": 1.4,
           "reasons": []
         }
       },
       "td": {
-        "prob": 0.245,
-        "fair": 309,
-        "exp": 0.28,
+        "prob": 0.24,
+        "fair": 317,
+        "exp": 0.27,
         "share": 0.153,
         "reasons": [
           "15% of team touches \u00b7 4 TDs in 10 games",
@@ -50087,17 +49841,36 @@
       "college": "Maryland",
       "experience": 8,
       "season": {
-        "games": 10,
+        "games": 11,
         "pass_yards": 0.0,
         "pass_tds": 0.0,
-        "rush_yards": 24.0,
+        "rush_yards": 16.0,
         "rush_tds": 0.0,
-        "receptions": 37.0,
-        "targets": 59.0,
-        "rec_yards": 516.0,
-        "rec_tds": 4.0
+        "receptions": 44.0,
+        "targets": 67.0,
+        "rec_yards": 614.0,
+        "rec_tds": 5.0
       },
       "recent": [
+        {
+          "week": 14,
+          "opponent": "GB",
+          "pass_yards": 0.0,
+          "pass_tds": 0.0,
+          "pass_attempts": 0.0,
+          "rush_yards": -8.0,
+          "rush_tds": 0.0,
+          "rush_attempts": 1.0,
+          "receptions": 7.0,
+          "targets": 8.0,
+          "rec_yards": 98.0,
+          "rec_tds": 1.0,
+          "fantasy": 20.0,
+          "target_share": 24.2,
+          "team": "BUF",
+          "carry_share": 3.6,
+          "snap_pct": 74
+        },
         {
           "week": 13,
           "opponent": "NE",
@@ -50291,7 +50064,9 @@
       ],
       "lines": {
         "PrizePicks": {},
-        "Underdog": {}
+        "Underdog": {
+          "Receiving Yards": 57.5
+        }
       },
       "starter": true,
       "depth_rank": 1,
@@ -50788,17 +50563,35 @@
           }
         ]
       },
-      "line_moves": {},
-      "rallo": {},
+      "line_moves": {
+        "Underdog|Receiving Yards": [
+          [
+            "2026-12-14T14:53+00:00",
+            57.5
+          ]
+        ]
+      },
+      "rallo": {
+        "Underdog|Receiving Yards": {
+          "proj": 65.3,
+          "prob": 0.504,
+          "lean": "over",
+          "conf": 0.504,
+          "edge": 7.8,
+          "reasons": [
+            "Team expected to score 28.5 (O/U 54.5)"
+          ]
+        }
+      },
       "td": {
-        "prob": 0.278,
-        "fair": 259,
-        "exp": 0.33,
-        "share": 0.095,
+        "prob": 0.293,
+        "fair": 242,
+        "exp": 0.36,
+        "share": 0.105,
         "reasons": [
-          "10% of team touches \u00b7 4 TDs in 9 games",
+          "10% of team touches \u00b7 5 TDs in 10 games",
           "Tough TD matchup: CHI allows 0.70 WR TDs a game (avg 0.90)",
-          "Team expected to score 28.0"
+          "Team expected to score 28.5"
         ]
       }
     },
@@ -50813,17 +50606,36 @@
       "college": "Florida State; Michigan State",
       "experience": 2,
       "season": {
-        "games": 11,
+        "games": 12,
         "pass_yards": 0.0,
         "pass_tds": 0.0,
         "rush_yards": 0.0,
         "rush_tds": 0.0,
-        "receptions": 26.0,
-        "targets": 41.0,
-        "rec_yards": 332.0,
+        "receptions": 27.0,
+        "targets": 45.0,
+        "rec_yards": 347.0,
         "rec_tds": 3.0
       },
       "recent": [
+        {
+          "week": 14,
+          "opponent": "GB",
+          "pass_yards": 0.0,
+          "pass_tds": 0.0,
+          "pass_attempts": 0.0,
+          "rush_yards": 0.0,
+          "rush_tds": 0.0,
+          "rush_attempts": 0.0,
+          "receptions": 1.0,
+          "targets": 4.0,
+          "rec_yards": 15.0,
+          "rec_tds": 0.0,
+          "fantasy": 2.5,
+          "target_share": 12.1,
+          "team": "BUF",
+          "carry_share": 0.0,
+          "snap_pct": 78
+        },
         {
           "week": 12,
           "opponent": "KC",
@@ -51396,14 +51208,14 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.173,
-        "fair": 478,
+        "prob": 0.168,
+        "fair": 496,
         "exp": 0.17,
-        "share": 0.046,
+        "share": 0.049,
         "reasons": [
-          "5% of team touches \u00b7 3 TDs in 11 games",
+          "5% of team touches \u00b7 3 TDs in 12 games",
           "Tough TD matchup: CHI allows 0.70 WR TDs a game (avg 0.90)",
-          "Team expected to score 28.0"
+          "Team expected to score 28.5"
         ]
       }
     },
@@ -51418,17 +51230,36 @@
       "college": "Boise State",
       "experience": 4,
       "season": {
-        "games": 12,
+        "games": 13,
         "pass_yards": 0.0,
         "pass_tds": 0.0,
-        "rush_yards": 31.0,
+        "rush_yards": 26.0,
         "rush_tds": 0.0,
-        "receptions": 46.0,
-        "targets": 67.0,
-        "rec_yards": 662.0,
-        "rec_tds": 2.0
+        "receptions": 55.0,
+        "targets": 76.0,
+        "rec_yards": 730.0,
+        "rec_tds": 3.0
       },
       "recent": [
+        {
+          "week": 14,
+          "opponent": "GB",
+          "pass_yards": 0.0,
+          "pass_tds": 0.0,
+          "pass_attempts": 0.0,
+          "rush_yards": -5.0,
+          "rush_tds": 0.0,
+          "rush_attempts": 1.0,
+          "receptions": 9.0,
+          "targets": 9.0,
+          "rec_yards": 68.0,
+          "rec_tds": 1.0,
+          "fantasy": 21.3,
+          "target_share": 27.3,
+          "team": "BUF",
+          "carry_share": 3.6,
+          "snap_pct": 80
+        },
         {
           "week": 13,
           "opponent": "NE",
@@ -52132,14 +51963,14 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.191,
-        "fair": 423,
-        "exp": 0.2,
-        "share": 0.092,
+        "prob": 0.222,
+        "fair": 350,
+        "exp": 0.25,
+        "share": 0.107,
         "reasons": [
-          "9% of team touches \u00b7 2 TDs in 12 games",
+          "11% of team touches \u00b7 3 TDs in 13 games",
           "Tough TD matchup: CHI allows 0.70 WR TDs a game (avg 0.90)",
-          "Team expected to score 28.0"
+          "Team expected to score 28.5"
         ]
       }
     },
@@ -52181,7 +52012,8 @@
           "fantasy": 17.0,
           "target_share": 31.0,
           "team": "CAR",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 78
         },
         {
           "week": 13,
@@ -52727,9 +52559,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.249,
-        "fair": 302,
-        "exp": 0.29,
+        "prob": 0.256,
+        "fair": 291,
+        "exp": 0.3,
         "share": 0.098,
         "reasons": [
           "10% of team touches \u00b7 4 TDs in 12 games"
@@ -53347,9 +53179,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.112,
-        "fair": 794,
-        "exp": 0.09,
+        "prob": 0.115,
+        "fair": 771,
+        "exp": 0.1,
         "share": 0.032,
         "reasons": [
           "3% of team touches \u00b7 1 TDs in 11 games"
@@ -53394,7 +53226,8 @@
           "fantasy": 18.1,
           "target_share": 20.7,
           "team": "CAR",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 76
         },
         {
           "week": 13,
@@ -54129,10 +53962,6 @@
       "line_moves": {
         "Underdog|Receiving Yards": [
           [
-            "2026-12-07T08:55+00:00",
-            66.5
-          ],
-          [
             "2026-12-10T04:07+00:00",
             69.5
           ],
@@ -54148,20 +53977,20 @@
       },
       "rallo": {
         "Underdog|Receiving Yards": {
-          "proj": 69.5,
-          "prob": 0.442,
+          "proj": 70.2,
+          "prob": 0.446,
           "lean": "under",
-          "conf": 0.558,
-          "edge": -2.0,
+          "conf": 0.554,
+          "edge": -1.3,
           "reasons": [
             "Tough matchup: CIN allows 134.9 to WRs (rank 7/32)"
           ]
         }
       },
       "td": {
-        "prob": 0.294,
-        "fair": 241,
-        "exp": 0.36,
+        "prob": 0.302,
+        "fair": 231,
+        "exp": 0.37,
         "share": 0.114,
         "reasons": [
           "11% of team touches \u00b7 6 TDs in 13 games"
@@ -54206,7 +54035,8 @@
           "fantasy": 15.5,
           "target_share": 30.4,
           "team": "CHI",
-          "carry_share": 3.2
+          "carry_share": 3.2,
+          "snap_pct": 48
         },
         {
           "week": 13,
@@ -54894,12 +54724,14 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.179,
-        "fair": 459,
-        "exp": 0.18,
+        "prob": 0.196,
+        "fair": 411,
+        "exp": 0.21,
         "share": 0.078,
         "reasons": [
-          "8% of team touches \u00b7 2 TDs in 13 games"
+          "8% of team touches \u00b7 2 TDs in 13 games",
+          "Soft TD matchup: BUF allows 1.10 WR TDs a game (avg 0.90)",
+          "Team expected to score 26.0"
         ]
       }
     },
@@ -55617,12 +55449,14 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.268,
-        "fair": 274,
-        "exp": 0.32,
+        "prob": 0.293,
+        "fair": 241,
+        "exp": 0.36,
         "share": 0.102,
         "reasons": [
-          "10% of team touches \u00b7 5 TDs in 13 games"
+          "10% of team touches \u00b7 5 TDs in 13 games",
+          "Soft TD matchup: BUF allows 1.10 WR TDs a game (avg 0.90)",
+          "Team expected to score 26.0"
         ]
       }
     },
@@ -55664,7 +55498,8 @@
           "fantasy": 10.3,
           "target_share": 26.1,
           "team": "CHI",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 88
         },
         {
           "week": 13,
@@ -56270,10 +56105,6 @@
       "line_moves": {
         "Underdog|Receiving Yards": [
           [
-            "2026-12-07T08:55+00:00",
-            53.5
-          ],
-          [
             "2026-12-10T04:07+00:00",
             55.5
           ],
@@ -56293,24 +56124,26 @@
       },
       "rallo": {
         "Underdog|Receiving Yards": {
-          "proj": 74.4,
-          "prob": 0.573,
+          "proj": 76.1,
+          "prob": 0.58,
           "lean": "over",
-          "conf": 0.573,
-          "edge": 18.9,
+          "conf": 0.58,
+          "edge": 20.6,
           "reasons": [
             "Without Colston Loveland: 96.0 in 2 games",
-            "Tough matchup: BUF allows 137.2 to WRs (rank 8/32)"
+            "Team expected to score 26.0 (O/U 54.5)"
           ]
         }
       },
       "td": {
-        "prob": 0.258,
-        "fair": 288,
-        "exp": 0.3,
+        "prob": 0.282,
+        "fair": 254,
+        "exp": 0.34,
         "share": 0.091,
         "reasons": [
-          "9% of team touches \u00b7 5 TDs in 13 games"
+          "9% of team touches \u00b7 5 TDs in 13 games",
+          "Soft TD matchup: BUF allows 1.10 WR TDs a game (avg 0.90)",
+          "Team expected to score 26.0"
         ]
       }
     },
@@ -56859,13 +56692,13 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.113,
-        "fair": 784,
-        "exp": 0.09,
+        "prob": 0.116,
+        "fair": 764,
+        "exp": 0.1,
         "share": 0.049,
         "reasons": [
           "5% of team touches \u00b7 0 TDs in 4 games",
-          "Team expected to score 28.0"
+          "Team expected to score 29.0"
         ]
       }
     },
@@ -56907,7 +56740,8 @@
           "fantasy": 15.0,
           "target_share": 29.6,
           "team": "CIN",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 89
         },
         {
           "week": 13,
@@ -57614,10 +57448,6 @@
       "line_moves": {
         "Underdog|Receiving Yards": [
           [
-            "2026-12-07T08:55+00:00",
-            91.5
-          ],
-          [
             "2026-12-08T07:17+00:00",
             89.5
           ],
@@ -57637,25 +57467,25 @@
       },
       "rallo": {
         "Underdog|Receiving Yards": {
-          "proj": 110.3,
-          "prob": 0.501,
+          "proj": 111.3,
+          "prob": 0.505,
           "lean": "over",
-          "conf": 0.501,
-          "edge": 13.8,
+          "conf": 0.505,
+          "edge": 14.8,
           "reasons": [
             "Soft matchup: CAR allows 165.0 to WRs (rank 25/32)",
-            "Team expected to score 28.0 (O/U 52.5)"
+            "Team expected to score 29.0 (O/U 54.5)"
           ]
         }
       },
       "td": {
-        "prob": 0.382,
-        "fair": 162,
-        "exp": 0.52,
+        "prob": 0.392,
+        "fair": 155,
+        "exp": 0.54,
         "share": 0.174,
         "reasons": [
           "17% of team touches \u00b7 7 TDs in 12 games",
-          "Team expected to score 28.0"
+          "Team expected to score 29.0"
         ]
       }
     },
@@ -57697,7 +57527,8 @@
           "fantasy": 7.6,
           "target_share": 22.2,
           "team": "CIN",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 71
         },
         {
           "week": 11,
@@ -58349,25 +58180,25 @@
       },
       "rallo": {
         "Underdog|Receiving Yards": {
-          "proj": 79.9,
-          "prob": 0.511,
+          "proj": 80.6,
+          "prob": 0.515,
           "lean": "over",
-          "conf": 0.511,
-          "edge": 12.4,
+          "conf": 0.515,
+          "edge": 13.1,
           "reasons": [
             "Soft matchup: CAR allows 165.0 to WRs (rank 25/32)",
-            "Team expected to score 28.0 (O/U 52.5)"
+            "Team expected to score 29.0 (O/U 54.5)"
           ]
         }
       },
       "td": {
-        "prob": 0.327,
-        "fair": 205,
-        "exp": 0.42,
+        "prob": 0.336,
+        "fair": 198,
+        "exp": 0.43,
         "share": 0.104,
         "reasons": [
           "10% of team touches \u00b7 7 TDs in 11 games",
-          "Team expected to score 28.0"
+          "Team expected to score 29.0"
         ]
       }
     },
@@ -58409,7 +58240,8 @@
           "fantasy": 3.2,
           "target_share": 6.2,
           "team": "CLE",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 23
         },
         {
           "week": 13,
@@ -58656,12 +58488,12 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.213,
-        "fair": 370,
-        "exp": 0.23,
-        "share": 0.072,
+        "prob": 0.243,
+        "fair": 312,
+        "exp": 0.28,
+        "share": 0.086,
         "reasons": [
-          "7% of team touches \u00b7 3 TDs in 12 games",
+          "9% of team touches \u00b7 3 TDs in 11 games",
           "Soft TD matchup: NYG allows 1.30 WR TDs a game (avg 0.90)"
         ]
       }
@@ -58704,7 +58536,8 @@
           "fantasy": 3.5,
           "target_share": 12.5,
           "team": "CLE",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 41
         },
         {
           "week": 13,
@@ -59429,9 +59262,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.174,
-        "fair": 476,
-        "exp": 0.17,
+        "prob": 0.177,
+        "fair": 465,
+        "exp": 0.18,
         "share": 0.06,
         "reasons": [
           "6% of team touches \u00b7 2 TDs in 12 games",
@@ -59477,7 +59310,8 @@
           "fantasy": 16.9,
           "target_share": 31.2,
           "team": "CLE",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 67
         },
         {
           "week": 13,
@@ -59743,9 +59577,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.251,
-        "fair": 298,
-        "exp": 0.29,
+        "prob": 0.256,
+        "fair": 290,
+        "exp": 0.3,
         "share": 0.115,
         "reasons": [
           "12% of team touches \u00b7 3 TDs in 12 games",
@@ -60422,11 +60256,11 @@
       },
       "rallo": {
         "Underdog|Receiving Yards": {
-          "proj": 98.3,
-          "prob": 0.516,
+          "proj": 99.0,
+          "prob": 0.519,
           "lean": "over",
-          "conf": 0.516,
-          "edge": 14.8,
+          "conf": 0.519,
+          "edge": 15.5,
           "reasons": [
             "Trending up: 126.4 last 5 vs 103.2 season",
             "Tough matchup: LA allows 122.4 to WRs (rank 4/32)"
@@ -60434,9 +60268,9 @@
         }
       },
       "td": {
-        "prob": 0.348,
-        "fair": 187,
-        "exp": 0.46,
+        "prob": 0.359,
+        "fair": 179,
+        "exp": 0.48,
         "share": 0.163,
         "reasons": [
           "16% of team touches \u00b7 10 TDs in 13 games"
@@ -61205,20 +61039,20 @@
       },
       "rallo": {
         "Underdog|Receiving Yards": {
-          "proj": 69.2,
-          "prob": 0.475,
+          "proj": 69.6,
+          "prob": 0.478,
           "lean": "under",
-          "conf": 0.525,
-          "edge": 3.7,
+          "conf": 0.522,
+          "edge": 4.1,
           "reasons": [
             "Tough matchup: LA allows 122.4 to WRs (rank 4/32)"
           ]
         }
       },
       "td": {
-        "prob": 0.27,
-        "fair": 271,
-        "exp": 0.32,
+        "prob": 0.278,
+        "fair": 260,
+        "exp": 0.33,
         "share": 0.125,
         "reasons": [
           "13% of team touches \u00b7 6 TDs in 12 games"
@@ -61922,9 +61756,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.166,
-        "fair": 504,
-        "exp": 0.16,
+        "prob": 0.171,
+        "fair": 485,
+        "exp": 0.17,
         "share": 0.063,
         "reasons": [
           "6% of team touches \u00b7 3 TDs in 12 games"
@@ -61969,7 +61803,8 @@
           "fantasy": 5.5,
           "target_share": 18.2,
           "team": "DEN",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 73
         },
         {
           "week": 12,
@@ -62683,8 +62518,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.231,
-        "fair": 334,
+        "prob": 0.232,
+        "fair": 331,
         "exp": 0.26,
         "share": 0.083,
         "reasons": [
@@ -62731,7 +62566,8 @@
           "fantasy": 9.7,
           "target_share": 12.1,
           "team": "DEN",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 68
         },
         {
           "week": 13,
@@ -63436,8 +63272,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.238,
-        "fair": 319,
+        "prob": 0.24,
+        "fair": 316,
         "exp": 0.27,
         "share": 0.095,
         "reasons": [
@@ -63484,7 +63320,8 @@
           "fantasy": 17.9,
           "target_share": 18.2,
           "team": "DEN",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 78
         },
         {
           "week": 13,
@@ -64029,8 +63866,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.359,
-        "fair": 179,
+        "prob": 0.361,
+        "fair": 177,
         "exp": 0.48,
         "share": 0.078,
         "reasons": [
@@ -64077,7 +63914,8 @@
           "fantasy": 25.2,
           "target_share": 39.4,
           "team": "DET",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 86
         },
         {
           "week": 13,
@@ -64812,10 +64650,6 @@
       "line_moves": {
         "Underdog|Receiving Yards": [
           [
-            "2026-12-07T08:55+00:00",
-            78.5
-          ],
-          [
             "2026-12-10T04:07+00:00",
             83.5
           ],
@@ -64827,11 +64661,11 @@
       },
       "rallo": {
         "Underdog|Receiving Yards": {
-          "proj": 77.0,
+          "proj": 76.9,
           "prob": 0.466,
           "lean": "under",
           "conf": 0.534,
-          "edge": 2.5,
+          "edge": 2.4,
           "reasons": [
             "Tough matchup: MIN allows 127.8 to WRs (rank 6/32)"
           ]
@@ -64886,7 +64720,8 @@
           "fantasy": 1.2,
           "target_share": 3.0,
           "team": "DET",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 56
         },
         {
           "week": 13,
@@ -65564,7 +65399,8 @@
           "fantasy": 31.5,
           "target_share": 30.3,
           "team": "DET",
-          "carry_share": 3.3
+          "carry_share": 3.3,
+          "snap_pct": 89
         },
         {
           "week": 13,
@@ -66299,10 +66135,6 @@
       "line_moves": {
         "Underdog|Receiving Yards": [
           [
-            "2026-12-07T08:55+00:00",
-            56.5
-          ],
-          [
             "2026-12-10T04:07+00:00",
             60.5
           ],
@@ -66314,11 +66146,11 @@
       },
       "rallo": {
         "Underdog|Receiving Yards": {
-          "proj": 61.0,
+          "proj": 60.9,
           "prob": 0.529,
           "lean": "over",
           "conf": 0.529,
-          "edge": 10.5,
+          "edge": 10.4,
           "reasons": [
             "Tough matchup: MIN allows 127.8 to WRs (rank 6/32)"
           ]
@@ -66346,17 +66178,36 @@
       "college": "North Dakota State",
       "experience": 4,
       "season": {
-        "games": 12,
+        "games": 13,
         "pass_yards": 0.0,
         "pass_tds": 0.0,
         "rush_yards": 0.0,
         "rush_tds": 0.0,
-        "receptions": 60.0,
-        "targets": 90.0,
-        "rec_yards": 1084.0,
-        "rec_tds": 9.0
+        "receptions": 66.0,
+        "targets": 101.0,
+        "rec_yards": 1132.0,
+        "rec_tds": 10.0
       },
       "recent": [
+        {
+          "week": 14,
+          "opponent": "BUF",
+          "pass_yards": 0.0,
+          "pass_tds": 0.0,
+          "pass_attempts": 0.0,
+          "rush_yards": 0.0,
+          "rush_tds": 0.0,
+          "rush_attempts": 0.0,
+          "receptions": 6.0,
+          "targets": 11.0,
+          "rec_yards": 48.0,
+          "rec_tds": 1.0,
+          "fantasy": 16.8,
+          "target_share": 31.4,
+          "team": "GB",
+          "carry_share": 0.0,
+          "snap_pct": 87
+        },
         {
           "week": 13,
           "opponent": "NO",
@@ -66894,10 +66745,6 @@
       "line_moves": {
         "Underdog|Receiving Yards": [
           [
-            "2026-12-07T08:55+00:00",
-            69.5
-          ],
-          [
             "2026-12-10T04:07+00:00",
             72.5
           ],
@@ -66909,24 +66756,25 @@
       },
       "rallo": {
         "Underdog|Receiving Yards": {
-          "proj": 86.6,
-          "prob": 0.542,
+          "proj": 80.2,
+          "prob": 0.512,
           "lean": "over",
-          "conf": 0.542,
-          "edge": 17.1,
+          "conf": 0.512,
+          "edge": 10.7,
           "reasons": [
-            "Team expected to score 28.8 (O/U 43.5)"
+            "Tough matchup: MIA allows 141.5 to WRs (rank 8/32)",
+            "Team expected to score 28.0 (O/U 42.5)"
           ]
         }
       },
       "td": {
-        "prob": 0.434,
-        "fair": 131,
-        "exp": 0.63,
-        "share": 0.114,
+        "prob": 0.422,
+        "fair": 137,
+        "exp": 0.6,
+        "share": 0.118,
         "reasons": [
-          "11% of team touches \u00b7 9 TDs in 12 games",
-          "Team expected to score 28.8"
+          "12% of team touches \u00b7 10 TDs in 13 games",
+          "Team expected to score 28.0"
         ]
       }
     },
@@ -66941,17 +66789,36 @@
       "college": "Texas; Houston",
       "experience": 1,
       "season": {
-        "games": 12,
+        "games": 13,
         "pass_yards": 0.0,
         "pass_tds": 0.0,
         "rush_yards": 6.0,
         "rush_tds": 0.0,
-        "receptions": 65.0,
-        "targets": 115.0,
-        "rec_yards": 1028.0,
-        "rec_tds": 6.0
+        "receptions": 69.0,
+        "targets": 121.0,
+        "rec_yards": 1122.0,
+        "rec_tds": 8.0
       },
       "recent": [
+        {
+          "week": 14,
+          "opponent": "BUF",
+          "pass_yards": 0.0,
+          "pass_tds": 0.0,
+          "pass_attempts": 0.0,
+          "rush_yards": 0.0,
+          "rush_tds": 0.0,
+          "rush_attempts": 0.0,
+          "receptions": 4.0,
+          "targets": 6.0,
+          "rec_yards": 94.0,
+          "rec_tds": 2.0,
+          "fantasy": 25.4,
+          "target_share": 17.1,
+          "team": "GB",
+          "carry_share": 0.0,
+          "snap_pct": 84
+        },
         {
           "week": 13,
           "opponent": "NO",
@@ -67599,13 +67466,13 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.396,
+        "prob": 0.397,
         "fair": 152,
         "exp": 0.55,
-        "share": 0.151,
+        "share": 0.136,
         "reasons": [
-          "15% of team touches \u00b7 6 TDs in 12 games",
-          "Team expected to score 28.8"
+          "14% of team touches \u00b7 8 TDs in 13 games",
+          "Team expected to score 28.0"
         ]
       }
     },
@@ -67620,17 +67487,36 @@
       "college": "TCU",
       "experience": 1,
       "season": {
-        "games": 7,
+        "games": 8,
         "pass_yards": 0.0,
         "pass_tds": 0.0,
-        "rush_yards": 64.0,
+        "rush_yards": 92.0,
         "rush_tds": 0.0,
-        "receptions": 15.0,
-        "targets": 19.0,
-        "rec_yards": 158.0,
+        "receptions": 18.0,
+        "targets": 24.0,
+        "rec_yards": 192.0,
         "rec_tds": 1.0
       },
       "recent": [
+        {
+          "week": 14,
+          "opponent": "BUF",
+          "pass_yards": 0.0,
+          "pass_tds": 0.0,
+          "pass_attempts": 0.0,
+          "rush_yards": 28.0,
+          "rush_tds": 0.0,
+          "rush_attempts": 3.0,
+          "receptions": 3.0,
+          "targets": 5.0,
+          "rec_yards": 34.0,
+          "rec_tds": 0.0,
+          "fantasy": 9.2,
+          "target_share": 14.3,
+          "team": "GB",
+          "carry_share": 11.5,
+          "snap_pct": 63
+        },
         {
           "week": 13,
           "opponent": "NO",
@@ -68127,13 +68013,13 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.195,
-        "fair": 413,
+        "prob": 0.197,
+        "fair": 408,
         "exp": 0.21,
-        "share": 0.072,
+        "share": 0.087,
         "reasons": [
-          "7% of team touches \u00b7 1 TDs in 7 games",
-          "Team expected to score 28.8"
+          "9% of team touches \u00b7 1 TDs in 8 games",
+          "Team expected to score 28.0"
         ]
       }
     },
@@ -68175,7 +68061,8 @@
           "fantasy": 8.8,
           "target_share": 16.3,
           "team": "HOU",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 77
         },
         {
           "week": 13,
@@ -68711,8 +68598,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.192,
-        "fair": 420,
+        "prob": 0.191,
+        "fair": 424,
         "exp": 0.2,
         "share": 0.071,
         "reasons": [
@@ -68758,7 +68645,8 @@
           "fantasy": 15.3,
           "target_share": 18.4,
           "team": "HOU",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 90
         },
         {
           "week": 13,
@@ -69414,19 +69302,19 @@
       },
       "rallo": {
         "Underdog|Receiving Yards": {
-          "proj": 74.3,
-          "prob": 0.515,
+          "proj": 74.0,
+          "prob": 0.514,
           "lean": "over",
-          "conf": 0.515,
-          "edge": 9.8,
+          "conf": 0.514,
+          "edge": 9.5,
           "reasons": [
             "Soft matchup: JAX allows 170.4 to WRs (rank 30/32)"
           ]
         }
       },
       "td": {
-        "prob": 0.297,
-        "fair": 236,
+        "prob": 0.295,
+        "fair": 239,
         "exp": 0.36,
         "share": 0.119,
         "reasons": [
@@ -69472,7 +69360,8 @@
           "fantasy": 16.7,
           "target_share": 20.4,
           "team": "HOU",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 62
         },
         {
           "week": 13,
@@ -70177,8 +70066,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.232,
-        "fair": 330,
+        "prob": 0.231,
+        "fair": 334,
         "exp": 0.26,
         "share": 0.089,
         "reasons": [
@@ -70224,7 +70113,8 @@
           "fantasy": 11.4,
           "target_share": 17.2,
           "team": "IND",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 56
         },
         {
           "week": 12,
@@ -70795,7 +70685,8 @@
           "fantasy": 0.3,
           "target_share": 3.4,
           "team": "IND",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 54
         },
         {
           "week": 12,
@@ -71075,7 +70966,8 @@
           "fantasy": 10.6,
           "target_share": 24.1,
           "team": "IND",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 83
         },
         {
           "week": 12,
@@ -71778,12 +71670,13 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Receiving Yards": 53.5,
+          "Receiving Yards": 54.5,
           "Fantasy Score": 12.0
         },
         "Underdog": {
           "Receiving Yards": 53.5,
-          "Receptions": 4.5
+          "Receptions": 4.5,
+          "Targets": 8.5
         }
       },
       "starter": true,
@@ -72285,6 +72178,10 @@
           [
             "2026-12-14T05:20+00:00",
             53.5
+          ],
+          [
+            "2026-12-14T14:53+00:00",
+            54.5
           ]
         ],
         "PrizePicks|Fantasy Score": [
@@ -72316,15 +72213,21 @@
             "2026-12-11T06:34+00:00",
             4.5
           ]
+        ],
+        "Underdog|Targets": [
+          [
+            "2026-12-14T14:53+00:00",
+            8.5
+          ]
         ]
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 58.6,
-          "prob": 0.494,
+          "proj": 58.7,
+          "prob": 0.486,
           "lean": "under",
-          "conf": 0.506,
-          "edge": 5.1,
+          "conf": 0.514,
+          "edge": 4.2,
           "reasons": [
             "Trending up: 65.4 last 5 vs 53.0 season",
             "Without Parker Washington: 71.5 in 2 games",
@@ -72332,11 +72235,11 @@
           ]
         },
         "Underdog|Receiving Yards": {
-          "proj": 58.6,
-          "prob": 0.494,
+          "proj": 58.5,
+          "prob": 0.493,
           "lean": "under",
-          "conf": 0.506,
-          "edge": 5.1,
+          "conf": 0.507,
+          "edge": 5.0,
           "reasons": [
             "Trending up: 65.4 last 5 vs 53.0 season",
             "Without Parker Washington: 71.5 in 2 games",
@@ -72352,7 +72255,7 @@
           "reasons": [
             "Trending up: 5.2 last 5 vs 4.0 season",
             "Without Parker Washington: 7.5 in 2 games",
-            "Soft matchup: PIT allows 12.6 to WRs (rank 26/32)",
+            "Soft matchup: PIT allows 12.6 to WRs (rank 25/32)",
             "Weather: rain 100%"
           ]
         }
@@ -72626,7 +72529,8 @@
         },
         "Underdog": {
           "Receiving Yards": 37.5,
-          "Receptions": 3.5
+          "Receptions": 3.5,
+          "Targets": 5.5
         }
       },
       "starter": true,
@@ -72701,6 +72605,12 @@
             "2026-12-13T05:12+00:00",
             3.5
           ]
+        ],
+        "Underdog|Targets": [
+          [
+            "2026-12-14T14:53+00:00",
+            5.5
+          ]
         ]
       },
       "rallo": {
@@ -72735,7 +72645,7 @@
           "reasons": [
             "Trending up: 2.2 last 5 vs 1.8 season",
             "Without Parker Washington: 3.5 in 2 games",
-            "Soft matchup: PIT allows 12.6 to WRs (rank 26/32)",
+            "Soft matchup: PIT allows 12.6 to WRs (rank 25/32)",
             "Weather: rain 100%"
           ]
         }
@@ -73486,7 +73396,8 @@
           "fantasy": 3.7,
           "target_share": 16.1,
           "team": "KC",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 60
         },
         {
           "week": 13,
@@ -74210,8 +74121,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.231,
-        "fair": 334,
+        "prob": 0.232,
+        "fair": 330,
         "exp": 0.26,
         "share": 0.108,
         "reasons": [
@@ -74258,7 +74169,8 @@
           "fantasy": 5.5,
           "target_share": 12.9,
           "team": "KC",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 65
         },
         {
           "week": 13,
@@ -74682,8 +74594,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.218,
-        "fair": 359,
+        "prob": 0.219,
+        "fair": 356,
         "exp": 0.24,
         "share": 0.084,
         "reasons": [
@@ -74730,7 +74642,8 @@
           "fantasy": 0.0,
           "target_share": 6.5,
           "team": "KC",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 52
         },
         {
           "week": 13,
@@ -75379,8 +75292,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.175,
-        "fair": 471,
+        "prob": 0.176,
+        "fair": 467,
         "exp": 0.18,
         "share": 0.057,
         "reasons": [
@@ -75427,7 +75340,8 @@
           "fantasy": 3.0,
           "target_share": 8.8,
           "team": "LA",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 32
         },
         {
           "week": 13,
@@ -75491,17 +75405,7 @@
       },
       "line_moves": {},
       "rallo": {},
-      "td": {
-        "prob": 0.116,
-        "fair": 766,
-        "exp": 0.1,
-        "share": 0.034,
-        "reasons": [
-          "3% of team touches \u00b7 0 TDs in 2 games",
-          "Soft TD matchup: DAL allows 1.40 WR TDs a game (avg 0.90)",
-          "Team expected to score 28.5"
-        ]
-      }
+      "td": null
     },
     {
       "id": "00-0040590",
@@ -75541,7 +75445,8 @@
           "fantasy": 9.7,
           "target_share": 20.6,
           "team": "LA",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 97
         },
         {
           "week": 13,
@@ -76059,14 +75964,14 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.189,
-        "fair": 430,
-        "exp": 0.2,
+        "prob": 0.184,
+        "fair": 444,
+        "exp": 0.19,
         "share": 0.058,
         "reasons": [
           "6% of team touches \u00b7 1 TDs in 10 games",
           "Soft TD matchup: DAL allows 1.40 WR TDs a game (avg 0.90)",
-          "Team expected to score 28.5"
+          "Team expected to score 27.5"
         ]
       }
     },
@@ -76108,7 +76013,8 @@
           "fantasy": 3.2,
           "target_share": 5.9,
           "team": "LA",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 68
         },
         {
           "week": 13,
@@ -76699,14 +76605,14 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.069,
-        "fair": 1341,
+        "prob": 0.068,
+        "fair": 1364,
         "exp": 0.04,
         "share": 0.015,
         "reasons": [
           "1% of team touches \u00b7 0 TDs in 3 games",
           "Soft TD matchup: DAL allows 1.40 WR TDs a game (avg 0.90)",
-          "Team expected to score 28.5"
+          "Team expected to score 27.5"
         ]
       }
     },
@@ -76748,7 +76654,8 @@
           "fantasy": 18.0,
           "target_share": 28.0,
           "team": "LAC",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 78
         },
         {
           "week": 13,
@@ -76924,7 +76831,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Receiving Yards": 58.5
+          "Receiving Yards": 54.5
         },
         "Underdog": {
           "Receiving Yards": 58.5
@@ -77418,6 +77325,10 @@
           [
             "2026-12-14T05:20+00:00",
             58.5
+          ],
+          [
+            "2026-12-14T14:53+00:00",
+            54.5
           ]
         ],
         "Underdog|Receiving Yards": [
@@ -77437,21 +77348,21 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 59.7,
-          "prob": 0.462,
+          "proj": 58.8,
+          "prob": 0.487,
           "lean": "under",
-          "conf": 0.538,
-          "edge": 1.2,
+          "conf": 0.513,
+          "edge": 4.3,
           "reasons": [
             "Team expected to score 17.5 (O/U 47.5)"
           ]
         },
         "Underdog|Receiving Yards": {
-          "proj": 59.7,
-          "prob": 0.462,
+          "proj": 59.6,
+          "prob": 0.461,
           "lean": "under",
-          "conf": 0.538,
-          "edge": 1.2,
+          "conf": 0.539,
+          "edge": 1.1,
           "reasons": [
             "Team expected to score 17.5 (O/U 47.5)"
           ]
@@ -77505,7 +77416,8 @@
           "fantasy": 24.6,
           "target_share": 32.0,
           "team": "LAC",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 69
         },
         {
           "week": 13,
@@ -78117,721 +78029,6 @@
       }
     },
     {
-      "id": "00-0040727",
-      "name": "Tre Harris",
-      "team": "LAC",
-      "position": "WR",
-      "jersey": "9",
-      "status": "ACT",
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/v5ofh8jggzo8rygtpwl7",
-      "college": "Mississippi; Louisiana Tech",
-      "experience": 1,
-      "season": {
-        "games": 11,
-        "pass_yards": 0.0,
-        "pass_tds": 0.0,
-        "rush_yards": 0.0,
-        "rush_tds": 0.0,
-        "receptions": 36.0,
-        "targets": 53.0,
-        "rec_yards": 442.0,
-        "rec_tds": 0.0
-      },
-      "recent": [
-        {
-          "week": 13,
-          "opponent": "TB",
-          "pass_yards": 0.0,
-          "pass_tds": 0.0,
-          "pass_attempts": 0.0,
-          "rush_yards": 0.0,
-          "rush_tds": 0.0,
-          "rush_attempts": 0.0,
-          "receptions": 2.0,
-          "targets": 3.0,
-          "rec_yards": 9.0,
-          "rec_tds": 0.0,
-          "fantasy": 2.9,
-          "target_share": 11.1,
-          "team": "LAC",
-          "carry_share": 0.0,
-          "snap_pct": 59
-        },
-        {
-          "week": 12,
-          "opponent": "NE",
-          "pass_yards": 0.0,
-          "pass_tds": 0.0,
-          "pass_attempts": 0.0,
-          "rush_yards": 0.0,
-          "rush_tds": 0.0,
-          "rush_attempts": 0.0,
-          "receptions": 6.0,
-          "targets": 8.0,
-          "rec_yards": 57.0,
-          "rec_tds": 0.0,
-          "fantasy": 11.7,
-          "target_share": 26.7,
-          "team": "LAC",
-          "carry_share": 0.0,
-          "snap_pct": 66
-        },
-        {
-          "week": 11,
-          "opponent": "NYJ",
-          "pass_yards": 0.0,
-          "pass_tds": 0.0,
-          "pass_attempts": 0.0,
-          "rush_yards": 0.0,
-          "rush_tds": 0.0,
-          "rush_attempts": 0.0,
-          "receptions": 2.0,
-          "targets": 2.0,
-          "rec_yards": 28.0,
-          "rec_tds": 0.0,
-          "fantasy": 4.8,
-          "target_share": 9.5,
-          "team": "LAC",
-          "carry_share": 0.0,
-          "snap_pct": 68
-        },
-        {
-          "week": 10,
-          "opponent": "BAL",
-          "pass_yards": 0.0,
-          "pass_tds": 0.0,
-          "pass_attempts": 0.0,
-          "rush_yards": 0.0,
-          "rush_tds": 0.0,
-          "rush_attempts": 0.0,
-          "receptions": 5.0,
-          "targets": 5.0,
-          "rec_yards": 86.0,
-          "rec_tds": 0.0,
-          "fantasy": 13.6,
-          "target_share": 31.2,
-          "team": "LAC",
-          "carry_share": 0.0,
-          "snap_pct": 98
-        },
-        {
-          "week": 9,
-          "opponent": "HOU",
-          "pass_yards": 0.0,
-          "pass_tds": 0.0,
-          "pass_attempts": 0.0,
-          "rush_yards": 0.0,
-          "rush_tds": 0.0,
-          "rush_attempts": 0.0,
-          "receptions": 3.0,
-          "targets": 7.0,
-          "rec_yards": 6.0,
-          "rec_tds": 0.0,
-          "fantasy": 3.6,
-          "target_share": 23.3,
-          "team": "LAC",
-          "carry_share": 0.0,
-          "snap_pct": 83
-        },
-        {
-          "week": 8,
-          "opponent": "LA",
-          "pass_yards": 0.0,
-          "pass_tds": 0.0,
-          "pass_attempts": 0.0,
-          "rush_yards": 0.0,
-          "rush_tds": 0.0,
-          "rush_attempts": 0.0,
-          "receptions": 3.0,
-          "targets": 3.0,
-          "rec_yards": 31.0,
-          "rec_tds": 0.0,
-          "fantasy": 6.1,
-          "target_share": 10.0,
-          "team": "LAC",
-          "carry_share": 0.0,
-          "snap_pct": 51
-        },
-        {
-          "week": 5,
-          "opponent": "DEN",
-          "pass_yards": 0.0,
-          "pass_tds": 0.0,
-          "pass_attempts": 0.0,
-          "rush_yards": 0.0,
-          "rush_tds": 0.0,
-          "rush_attempts": 0.0,
-          "receptions": 2.0,
-          "targets": 4.0,
-          "rec_yards": 16.0,
-          "rec_tds": 0.0,
-          "fantasy": 3.6,
-          "target_share": 19.0,
-          "team": "LAC",
-          "carry_share": 0.0,
-          "snap_pct": 45
-        },
-        {
-          "week": 4,
-          "opponent": "SEA",
-          "pass_yards": 0.0,
-          "pass_tds": 0.0,
-          "pass_attempts": 1.0,
-          "rush_yards": 0.0,
-          "rush_tds": 0.0,
-          "rush_attempts": 0.0,
-          "receptions": 3.0,
-          "targets": 5.0,
-          "rec_yards": 60.0,
-          "rec_tds": 0.0,
-          "fantasy": 9.0,
-          "target_share": 16.1,
-          "team": "LAC",
-          "carry_share": 0.0,
-          "snap_pct": 93
-        },
-        {
-          "week": 3,
-          "opponent": "BUF",
-          "pass_yards": 0.0,
-          "pass_tds": 0.0,
-          "pass_attempts": 0.0,
-          "rush_yards": 0.0,
-          "rush_tds": 0.0,
-          "rush_attempts": 0.0,
-          "receptions": 6.0,
-          "targets": 7.0,
-          "rec_yards": 76.0,
-          "rec_tds": 0.0,
-          "fantasy": 13.6,
-          "target_share": 21.2,
-          "team": "LAC",
-          "carry_share": 0.0,
-          "snap_pct": 58
-        },
-        {
-          "week": 2,
-          "opponent": "LV",
-          "pass_yards": 0.0,
-          "pass_tds": 0.0,
-          "pass_attempts": 0.0,
-          "rush_yards": 0.0,
-          "rush_tds": 0.0,
-          "rush_attempts": 0.0,
-          "receptions": 1.0,
-          "targets": 3.0,
-          "rec_yards": 53.0,
-          "rec_tds": 0.0,
-          "fantasy": 6.3,
-          "target_share": 11.5,
-          "team": "LAC",
-          "carry_share": 0.0,
-          "snap_pct": 82
-        },
-        {
-          "week": 1,
-          "opponent": "ARI",
-          "pass_yards": 0.0,
-          "pass_tds": 0.0,
-          "pass_attempts": 0.0,
-          "rush_yards": 0.0,
-          "rush_tds": 0.0,
-          "rush_attempts": 0.0,
-          "receptions": 3.0,
-          "targets": 6.0,
-          "rec_yards": 20.0,
-          "rec_tds": 0.0,
-          "fantasy": 5.0,
-          "target_share": 22.2,
-          "team": "LAC",
-          "carry_share": 0.0,
-          "snap_pct": 75
-        }
-      ],
-      "lines": {
-        "PrizePicks": {},
-        "Underdog": {}
-      },
-      "starter": true,
-      "depth_rank": 3,
-      "teammates_out": [],
-      "previous_season": {
-        "season": 2025,
-        "games": 16,
-        "pass_yards": 0.0,
-        "pass_tds": 0.0,
-        "rush_yards": 10.0,
-        "rush_tds": 0.0,
-        "receptions": 30.0,
-        "targets": 43.0,
-        "rec_yards": 324.0,
-        "rec_tds": 1.0,
-        "recent": [
-          {
-            "week": 18,
-            "opponent": "DEN",
-            "pass_yards": 0.0,
-            "pass_tds": 0.0,
-            "pass_attempts": 0.0,
-            "rush_yards": 0.0,
-            "rush_tds": 0.0,
-            "rush_attempts": 0.0,
-            "receptions": 2.0,
-            "targets": 6.0,
-            "rec_yards": 28.0,
-            "rec_tds": 0.0
-          },
-          {
-            "week": 17,
-            "opponent": "HOU",
-            "pass_yards": 0.0,
-            "pass_tds": 0.0,
-            "pass_attempts": 0.0,
-            "rush_yards": 7.0,
-            "rush_tds": 0.0,
-            "rush_attempts": 1.0,
-            "receptions": 1.0,
-            "targets": 1.0,
-            "rec_yards": 8.0,
-            "rec_tds": 0.0
-          },
-          {
-            "week": 16,
-            "opponent": "DAL",
-            "pass_yards": 0.0,
-            "pass_tds": 0.0,
-            "pass_attempts": 0.0,
-            "rush_yards": 0.0,
-            "rush_tds": 0.0,
-            "rush_attempts": 0.0,
-            "receptions": 4.0,
-            "targets": 5.0,
-            "rec_yards": 54.0,
-            "rec_tds": 0.0
-          },
-          {
-            "week": 15,
-            "opponent": "KC",
-            "pass_yards": 0.0,
-            "pass_tds": 0.0,
-            "pass_attempts": 0.0,
-            "rush_yards": 0.0,
-            "rush_tds": 0.0,
-            "rush_attempts": 0.0,
-            "receptions": 3.0,
-            "targets": 5.0,
-            "rec_yards": 49.0,
-            "rec_tds": 0.0
-          },
-          {
-            "week": 14,
-            "opponent": "PHI",
-            "pass_yards": 0.0,
-            "pass_tds": 0.0,
-            "pass_attempts": 0.0,
-            "rush_yards": 3.0,
-            "rush_tds": 0.0,
-            "rush_attempts": 1.0,
-            "receptions": 1.0,
-            "targets": 2.0,
-            "rec_yards": 18.0,
-            "rec_tds": 0.0
-          },
-          {
-            "week": 13,
-            "opponent": "LV",
-            "pass_yards": 0.0,
-            "pass_tds": 0.0,
-            "pass_attempts": 0.0,
-            "rush_yards": 0.0,
-            "rush_tds": 0.0,
-            "rush_attempts": 0.0,
-            "receptions": 3.0,
-            "targets": 4.0,
-            "rec_yards": 30.0,
-            "rec_tds": 0.0
-          },
-          {
-            "week": 11,
-            "opponent": "JAX",
-            "pass_yards": 0.0,
-            "pass_tds": 0.0,
-            "pass_attempts": 0.0,
-            "rush_yards": 0.0,
-            "rush_tds": 0.0,
-            "rush_attempts": 0.0,
-            "receptions": 1.0,
-            "targets": 1.0,
-            "rec_yards": 12.0,
-            "rec_tds": 0.0
-          },
-          {
-            "week": 10,
-            "opponent": "PIT",
-            "pass_yards": 0.0,
-            "pass_tds": 0.0,
-            "pass_attempts": 0.0,
-            "rush_yards": 0.0,
-            "rush_tds": 0.0,
-            "rush_attempts": 0.0,
-            "receptions": 2.0,
-            "targets": 2.0,
-            "rec_yards": 4.0,
-            "rec_tds": 0.0
-          },
-          {
-            "week": 9,
-            "opponent": "TEN",
-            "pass_yards": 0.0,
-            "pass_tds": 0.0,
-            "pass_attempts": 0.0,
-            "rush_yards": 0.0,
-            "rush_tds": 0.0,
-            "rush_attempts": 0.0,
-            "receptions": 2.0,
-            "targets": 2.0,
-            "rec_yards": 18.0,
-            "rec_tds": 0.0
-          },
-          {
-            "week": 8,
-            "opponent": "MIN",
-            "pass_yards": 0.0,
-            "pass_tds": 0.0,
-            "pass_attempts": 0.0,
-            "rush_yards": 0.0,
-            "rush_tds": 0.0,
-            "rush_attempts": 0.0,
-            "receptions": 2.0,
-            "targets": 2.0,
-            "rec_yards": 8.0,
-            "rec_tds": 1.0
-          },
-          {
-            "week": 7,
-            "opponent": "IND",
-            "pass_yards": 0.0,
-            "pass_tds": 0.0,
-            "pass_attempts": 0.0,
-            "rush_yards": 0.0,
-            "rush_tds": 0.0,
-            "rush_attempts": 0.0,
-            "receptions": 2.0,
-            "targets": 2.0,
-            "rec_yards": 23.0,
-            "rec_tds": 0.0
-          },
-          {
-            "week": 6,
-            "opponent": "MIA",
-            "pass_yards": 0.0,
-            "pass_tds": 0.0,
-            "pass_attempts": 0.0,
-            "rush_yards": 0.0,
-            "rush_tds": 0.0,
-            "rush_attempts": 0.0,
-            "receptions": 4.0,
-            "targets": 5.0,
-            "rec_yards": 27.0,
-            "rec_tds": 0.0
-          },
-          {
-            "week": 4,
-            "opponent": "NYG",
-            "pass_yards": 0.0,
-            "pass_tds": 0.0,
-            "pass_attempts": 0.0,
-            "rush_yards": 0.0,
-            "rush_tds": 0.0,
-            "rush_attempts": 0.0,
-            "receptions": 0.0,
-            "targets": 1.0,
-            "rec_yards": 0.0,
-            "rec_tds": 0.0
-          },
-          {
-            "week": 3,
-            "opponent": "DEN",
-            "pass_yards": 0.0,
-            "pass_tds": 0.0,
-            "pass_attempts": 0.0,
-            "rush_yards": 0.0,
-            "rush_tds": 0.0,
-            "rush_attempts": 0.0,
-            "receptions": 0.0,
-            "targets": 1.0,
-            "rec_yards": 0.0,
-            "rec_tds": 0.0
-          },
-          {
-            "week": 2,
-            "opponent": "LV",
-            "pass_yards": 0.0,
-            "pass_tds": 0.0,
-            "pass_attempts": 0.0,
-            "rush_yards": 0.0,
-            "rush_tds": 0.0,
-            "rush_attempts": 0.0,
-            "receptions": 2.0,
-            "targets": 3.0,
-            "rec_yards": 34.0,
-            "rec_tds": 0.0
-          },
-          {
-            "week": 1,
-            "opponent": "KC",
-            "pass_yards": 0.0,
-            "pass_tds": 0.0,
-            "pass_attempts": 0.0,
-            "rush_yards": 0.0,
-            "rush_tds": 0.0,
-            "rush_attempts": 0.0,
-            "receptions": 1.0,
-            "targets": 1.0,
-            "rec_yards": 11.0,
-            "rec_tds": 0.0
-          }
-        ],
-        "game_log": [
-          {
-            "week": 18,
-            "opponent": "DEN",
-            "pass_yards": 0.0,
-            "pass_tds": 0.0,
-            "pass_attempts": 0.0,
-            "rush_yards": 0.0,
-            "rush_tds": 0.0,
-            "rush_attempts": 0.0,
-            "receptions": 2.0,
-            "targets": 6.0,
-            "rec_yards": 28.0,
-            "rec_tds": 0.0
-          },
-          {
-            "week": 17,
-            "opponent": "HOU",
-            "pass_yards": 0.0,
-            "pass_tds": 0.0,
-            "pass_attempts": 0.0,
-            "rush_yards": 7.0,
-            "rush_tds": 0.0,
-            "rush_attempts": 1.0,
-            "receptions": 1.0,
-            "targets": 1.0,
-            "rec_yards": 8.0,
-            "rec_tds": 0.0
-          },
-          {
-            "week": 16,
-            "opponent": "DAL",
-            "pass_yards": 0.0,
-            "pass_tds": 0.0,
-            "pass_attempts": 0.0,
-            "rush_yards": 0.0,
-            "rush_tds": 0.0,
-            "rush_attempts": 0.0,
-            "receptions": 4.0,
-            "targets": 5.0,
-            "rec_yards": 54.0,
-            "rec_tds": 0.0
-          },
-          {
-            "week": 15,
-            "opponent": "KC",
-            "pass_yards": 0.0,
-            "pass_tds": 0.0,
-            "pass_attempts": 0.0,
-            "rush_yards": 0.0,
-            "rush_tds": 0.0,
-            "rush_attempts": 0.0,
-            "receptions": 3.0,
-            "targets": 5.0,
-            "rec_yards": 49.0,
-            "rec_tds": 0.0
-          },
-          {
-            "week": 14,
-            "opponent": "PHI",
-            "pass_yards": 0.0,
-            "pass_tds": 0.0,
-            "pass_attempts": 0.0,
-            "rush_yards": 3.0,
-            "rush_tds": 0.0,
-            "rush_attempts": 1.0,
-            "receptions": 1.0,
-            "targets": 2.0,
-            "rec_yards": 18.0,
-            "rec_tds": 0.0
-          },
-          {
-            "week": 13,
-            "opponent": "LV",
-            "pass_yards": 0.0,
-            "pass_tds": 0.0,
-            "pass_attempts": 0.0,
-            "rush_yards": 0.0,
-            "rush_tds": 0.0,
-            "rush_attempts": 0.0,
-            "receptions": 3.0,
-            "targets": 4.0,
-            "rec_yards": 30.0,
-            "rec_tds": 0.0
-          },
-          {
-            "week": 11,
-            "opponent": "JAX",
-            "pass_yards": 0.0,
-            "pass_tds": 0.0,
-            "pass_attempts": 0.0,
-            "rush_yards": 0.0,
-            "rush_tds": 0.0,
-            "rush_attempts": 0.0,
-            "receptions": 1.0,
-            "targets": 1.0,
-            "rec_yards": 12.0,
-            "rec_tds": 0.0
-          },
-          {
-            "week": 10,
-            "opponent": "PIT",
-            "pass_yards": 0.0,
-            "pass_tds": 0.0,
-            "pass_attempts": 0.0,
-            "rush_yards": 0.0,
-            "rush_tds": 0.0,
-            "rush_attempts": 0.0,
-            "receptions": 2.0,
-            "targets": 2.0,
-            "rec_yards": 4.0,
-            "rec_tds": 0.0
-          },
-          {
-            "week": 9,
-            "opponent": "TEN",
-            "pass_yards": 0.0,
-            "pass_tds": 0.0,
-            "pass_attempts": 0.0,
-            "rush_yards": 0.0,
-            "rush_tds": 0.0,
-            "rush_attempts": 0.0,
-            "receptions": 2.0,
-            "targets": 2.0,
-            "rec_yards": 18.0,
-            "rec_tds": 0.0
-          },
-          {
-            "week": 8,
-            "opponent": "MIN",
-            "pass_yards": 0.0,
-            "pass_tds": 0.0,
-            "pass_attempts": 0.0,
-            "rush_yards": 0.0,
-            "rush_tds": 0.0,
-            "rush_attempts": 0.0,
-            "receptions": 2.0,
-            "targets": 2.0,
-            "rec_yards": 8.0,
-            "rec_tds": 1.0
-          },
-          {
-            "week": 7,
-            "opponent": "IND",
-            "pass_yards": 0.0,
-            "pass_tds": 0.0,
-            "pass_attempts": 0.0,
-            "rush_yards": 0.0,
-            "rush_tds": 0.0,
-            "rush_attempts": 0.0,
-            "receptions": 2.0,
-            "targets": 2.0,
-            "rec_yards": 23.0,
-            "rec_tds": 0.0
-          },
-          {
-            "week": 6,
-            "opponent": "MIA",
-            "pass_yards": 0.0,
-            "pass_tds": 0.0,
-            "pass_attempts": 0.0,
-            "rush_yards": 0.0,
-            "rush_tds": 0.0,
-            "rush_attempts": 0.0,
-            "receptions": 4.0,
-            "targets": 5.0,
-            "rec_yards": 27.0,
-            "rec_tds": 0.0
-          },
-          {
-            "week": 4,
-            "opponent": "NYG",
-            "pass_yards": 0.0,
-            "pass_tds": 0.0,
-            "pass_attempts": 0.0,
-            "rush_yards": 0.0,
-            "rush_tds": 0.0,
-            "rush_attempts": 0.0,
-            "receptions": 0.0,
-            "targets": 1.0,
-            "rec_yards": 0.0,
-            "rec_tds": 0.0
-          },
-          {
-            "week": 3,
-            "opponent": "DEN",
-            "pass_yards": 0.0,
-            "pass_tds": 0.0,
-            "pass_attempts": 0.0,
-            "rush_yards": 0.0,
-            "rush_tds": 0.0,
-            "rush_attempts": 0.0,
-            "receptions": 0.0,
-            "targets": 1.0,
-            "rec_yards": 0.0,
-            "rec_tds": 0.0
-          },
-          {
-            "week": 2,
-            "opponent": "LV",
-            "pass_yards": 0.0,
-            "pass_tds": 0.0,
-            "pass_attempts": 0.0,
-            "rush_yards": 0.0,
-            "rush_tds": 0.0,
-            "rush_attempts": 0.0,
-            "receptions": 2.0,
-            "targets": 3.0,
-            "rec_yards": 34.0,
-            "rec_tds": 0.0
-          },
-          {
-            "week": 1,
-            "opponent": "KC",
-            "pass_yards": 0.0,
-            "pass_tds": 0.0,
-            "pass_attempts": 0.0,
-            "rush_yards": 0.0,
-            "rush_tds": 0.0,
-            "rush_attempts": 0.0,
-            "receptions": 1.0,
-            "targets": 1.0,
-            "rec_yards": 11.0,
-            "rec_tds": 0.0
-          }
-        ]
-      },
-      "line_moves": {},
-      "rallo": {},
-      "td": {
-        "prob": 0.11,
-        "fair": 812,
-        "exp": 0.09,
-        "share": 0.076,
-        "reasons": [
-          "8% of team touches \u00b7 0 TDs in 11 games"
-        ]
-      }
-    },
-    {
       "id": "00-0040729",
       "name": "Jack Bech",
       "team": "LV",
@@ -78869,7 +78066,8 @@
           "fantasy": 7.4,
           "target_share": 4.7,
           "team": "LV",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 27
         },
         {
           "week": 12,
@@ -79404,12 +78602,12 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.19,
-        "fair": 425,
-        "exp": 0.2,
-        "share": 0.062,
+        "prob": 0.201,
+        "fair": 398,
+        "exp": 0.21,
+        "share": 0.069,
         "reasons": [
-          "6% of team touches \u00b7 2 TDs in 6 games",
+          "7% of team touches \u00b7 2 TDs in 5 games",
           "Tough TD matchup: DEN allows 0.70 WR TDs a game (avg 0.90)"
         ]
       }
@@ -79452,7 +78650,8 @@
           "fantasy": 1.7,
           "target_share": 9.3,
           "team": "LV",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 64
         },
         {
           "week": 11,
@@ -80128,8 +79327,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.118,
-        "fair": 750,
+        "prob": 0.117,
+        "fair": 757,
         "exp": 0.1,
         "share": 0.063,
         "reasons": [
@@ -80176,7 +79375,8 @@
           "fantasy": 19.7,
           "target_share": 16.3,
           "team": "LV",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 72
         },
         {
           "week": 12,
@@ -80909,9 +80109,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.216,
-        "fair": 364,
-        "exp": 0.24,
+        "prob": 0.214,
+        "fair": 368,
+        "exp": 0.23,
         "share": 0.091,
         "reasons": [
           "9% of team touches \u00b7 5 TDs in 13 games",
@@ -80957,7 +80157,8 @@
           "fantasy": 12.4,
           "target_share": 10.3,
           "team": "MIA",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 53
         },
         {
           "week": 13,
@@ -81165,12 +80366,13 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.225,
-        "fair": 345,
-        "exp": 0.25,
+        "prob": 0.24,
+        "fair": 317,
+        "exp": 0.27,
         "share": 0.111,
         "reasons": [
-          "11% of team touches \u00b7 3 TDs in 10 games"
+          "11% of team touches \u00b7 3 TDs in 10 games",
+          "Soft TD matchup: GB allows 1.10 WR TDs a game (avg 0.90)"
         ]
       }
     },
@@ -81212,7 +80414,8 @@
           "fantasy": 6.1,
           "target_share": 20.5,
           "team": "MIA",
-          "carry_share": 3.3
+          "carry_share": 3.3,
+          "snap_pct": 85
         },
         {
           "week": 13,
@@ -81458,12 +80661,13 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.128,
-        "fair": 680,
-        "exp": 0.11,
+        "prob": 0.136,
+        "fair": 635,
+        "exp": 0.12,
         "share": 0.077,
         "reasons": [
-          "8% of team touches \u00b7 1 TDs in 12 games"
+          "8% of team touches \u00b7 1 TDs in 12 games",
+          "Soft TD matchup: GB allows 1.10 WR TDs a game (avg 0.90)"
         ]
       }
     },
@@ -81740,12 +80944,13 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.147,
-        "fair": 582,
-        "exp": 0.14,
+        "prob": 0.156,
+        "fair": 541,
+        "exp": 0.15,
         "share": 0.065,
         "reasons": [
-          "6% of team touches \u00b7 2 TDs in 12 games"
+          "6% of team touches \u00b7 2 TDs in 12 games",
+          "Soft TD matchup: GB allows 1.10 WR TDs a game (avg 0.90)"
         ]
       }
     },
@@ -83132,11 +82337,11 @@
       },
       "rallo": {
         "Underdog|Receiving Yards": {
-          "proj": 92.9,
+          "proj": 92.8,
           "prob": 0.454,
           "lean": "under",
           "conf": 0.546,
-          "edge": 0.4,
+          "edge": 0.3,
           "reasons": [
             "Trending up: 107.2 last 5 vs 81.5 season"
           ]
@@ -84473,8 +83678,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.142,
-        "fair": 603,
+        "prob": 0.141,
+        "fair": 612,
         "exp": 0.13,
         "share": 0.084,
         "reasons": [
@@ -85107,8 +84312,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.141,
-        "fair": 611,
+        "prob": 0.139,
+        "fair": 619,
         "exp": 0.13,
         "share": 0.091,
         "reasons": [
@@ -85778,9 +84983,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.153,
-        "fair": 553,
-        "exp": 0.15,
+        "prob": 0.151,
+        "fair": 561,
+        "exp": 0.14,
         "share": 0.077,
         "reasons": [
           "8% of team touches \u00b7 2 TDs in 6 games",
@@ -85826,7 +85031,8 @@
           "fantasy": 27.6,
           "target_share": 33.3,
           "team": "NO",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 86
         },
         {
           "week": 13,
@@ -86544,10 +85750,6 @@
       "line_moves": {
         "Underdog|Receiving Yards": [
           [
-            "2026-12-07T08:55+00:00",
-            53.5
-          ],
-          [
             "2026-12-10T04:07+00:00",
             58.5
           ],
@@ -86563,11 +85765,11 @@
       },
       "rallo": {
         "Underdog|Receiving Yards": {
-          "proj": 76.0,
+          "proj": 75.9,
           "prob": 0.549,
           "lean": "over",
           "conf": 0.549,
-          "edge": 17.5,
+          "edge": 17.4,
           "reasons": []
         }
       },
@@ -86619,7 +85821,8 @@
           "fantasy": 6.1,
           "target_share": 12.1,
           "team": "NO",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 86
         },
         {
           "week": 13,
@@ -87186,7 +86389,8 @@
           "fantasy": 11.6,
           "target_share": 15.2,
           "team": "NO",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 73
         },
         {
           "week": 13,
@@ -87366,7 +86570,8 @@
           "fantasy": 0.0,
           "target_share": 3.3,
           "team": "NYG",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 50
         },
         {
           "week": 13,
@@ -88043,8 +87248,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.091,
-        "fair": 997,
+        "prob": 0.092,
+        "fair": 982,
         "exp": 0.07,
         "share": 0.056,
         "reasons": [
@@ -88090,7 +87295,8 @@
           "fantasy": 0.0,
           "target_share": 13.3,
           "team": "NYG",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 82
         },
         {
           "week": 13,
@@ -88345,8 +87551,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.161,
-        "fair": 520,
+        "prob": 0.164,
+        "fair": 509,
         "exp": 0.16,
         "share": 0.08,
         "reasons": [
@@ -88392,7 +87598,8 @@
           "fantasy": 13.6,
           "target_share": 30.0,
           "team": "NYG",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 80
         },
         {
           "week": 13,
@@ -88761,9 +87968,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.222,
-        "fair": 351,
-        "exp": 0.24,
+        "prob": 0.225,
+        "fair": 343,
+        "exp": 0.25,
         "share": 0.127,
         "reasons": [
           "13% of team touches \u00b7 3 TDs in 13 games"
@@ -88808,7 +88015,8 @@
           "fantasy": 7.1,
           "target_share": 15.8,
           "team": "NYJ",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 84
         },
         {
           "week": 12,
@@ -89437,8 +88645,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.32,
-        "fair": 213,
+        "prob": 0.315,
+        "fair": 217,
         "exp": 0.4,
         "share": 0.085,
         "reasons": [
@@ -89485,7 +88693,8 @@
           "fantasy": 9.6,
           "target_share": 21.1,
           "team": "NYJ",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 93
         },
         {
           "week": 12,
@@ -89921,10 +89130,6 @@
       "line_moves": {
         "Underdog|Receiving Yards": [
           [
-            "2026-12-07T08:55+00:00",
-            57.5
-          ],
-          [
             "2026-12-10T04:07+00:00",
             48.5
           ],
@@ -89940,18 +89145,18 @@
       },
       "rallo": {
         "Underdog|Receiving Yards": {
-          "proj": 66.9,
-          "prob": 0.527,
+          "proj": 66.5,
+          "prob": 0.524,
           "lean": "over",
-          "conf": 0.527,
-          "edge": 10.4,
+          "conf": 0.524,
+          "edge": 10.0,
           "reasons": []
         }
       },
       "td": {
-        "prob": 0.319,
-        "fair": 214,
-        "exp": 0.4,
+        "prob": 0.314,
+        "fair": 219,
+        "exp": 0.39,
         "share": 0.126,
         "reasons": [
           "13% of team touches \u00b7 3 TDs in 12 games",
@@ -90096,9 +89301,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.367,
-        "fair": 173,
-        "exp": 0.49,
+        "prob": 0.361,
+        "fair": 177,
+        "exp": 0.48,
         "share": 0.086,
         "reasons": [
           "9% of team touches \u00b7 2 TDs in 5 games",
@@ -90144,7 +89349,8 @@
           "fantasy": 2.2,
           "target_share": 11.5,
           "team": "PHI",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 59
         },
         {
           "week": 13,
@@ -90582,9 +89788,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.174,
-        "fair": 476,
-        "exp": 0.17,
+        "prob": 0.178,
+        "fair": 462,
+        "exp": 0.18,
         "share": 0.077,
         "reasons": [
           "8% of team touches \u00b7 5 TDs in 11 games",
@@ -90630,7 +89836,8 @@
           "fantasy": 0.0,
           "target_share": 15.4,
           "team": "PHI",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 76
         },
         {
           "week": 13,
@@ -90768,9 +89975,7 @@
       ],
       "lines": {
         "PrizePicks": {},
-        "Underdog": {
-          "Receiving Yards": 67.5
-        }
+        "Underdog": {}
       },
       "starter": true,
       "depth_rank": 1,
@@ -91280,44 +90485,12 @@
           }
         ]
       },
-      "line_moves": {
-        "Underdog|Receiving Yards": [
-          [
-            "2026-12-07T08:55+00:00",
-            78.5
-          ],
-          [
-            "2026-12-08T02:58+00:00",
-            74.5
-          ],
-          [
-            "2026-12-10T04:07+00:00",
-            70.5
-          ],
-          [
-            "2026-12-14T04:22+00:00",
-            67.5
-          ]
-        ]
-      },
-      "rallo": {
-        "Underdog|Receiving Yards": {
-          "proj": 47.8,
-          "prob": 0.379,
-          "lean": "under",
-          "conf": 0.621,
-          "edge": -19.7,
-          "reasons": [
-            "Without Dallas Goedert: 41.7 in 3 games",
-            "Tough matchup: SEA allows 101.2 to WRs (rank 1/32)",
-            "Team expected to score 14.2 (O/U 38.5)"
-          ]
-        }
-      },
+      "line_moves": {},
+      "rallo": {},
       "td": {
-        "prob": 0.245,
-        "fair": 308,
-        "exp": 0.28,
+        "prob": 0.251,
+        "fair": 298,
+        "exp": 0.29,
         "share": 0.183,
         "reasons": [
           "18% of team touches \u00b7 5 TDs in 8 games",
@@ -91363,7 +90536,8 @@
           "fantasy": 8.7,
           "target_share": 19.2,
           "team": "PHI",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 87
         },
         {
           "week": 13,
@@ -91631,8 +90805,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.124,
-        "fair": 705,
+        "prob": 0.127,
+        "fair": 687,
         "exp": 0.11,
         "share": 0.095,
         "reasons": [
@@ -92744,9 +91918,9 @@
       "rallo": {
         "PrizePicks|Receiving Yards": {
           "proj": 27.2,
-          "prob": 0.515,
+          "prob": 0.514,
           "lean": "over",
-          "conf": 0.515,
+          "conf": 0.514,
           "edge": 7.7,
           "reasons": [
             "Trending down: 27.0 last 5 vs 37.5 season",
@@ -92757,9 +91931,9 @@
         },
         "Underdog|Receiving Yards": {
           "proj": 27.2,
-          "prob": 0.515,
+          "prob": 0.514,
           "lean": "over",
-          "conf": 0.515,
+          "conf": 0.514,
           "edge": 7.7,
           "reasons": [
             "Trending down: 27.0 last 5 vs 37.5 season",
@@ -93454,7 +92628,8 @@
           "fantasy": 7.2,
           "target_share": 5.3,
           "team": "SEA",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 47
         },
         {
           "week": 13,
@@ -94159,9 +93334,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.247,
-        "fair": 305,
-        "exp": 0.28,
+        "prob": 0.25,
+        "fair": 299,
+        "exp": 0.29,
         "share": 0.042,
         "reasons": [
           "4% of team touches \u00b7 5 TDs in 13 games",
@@ -94207,7 +93382,8 @@
           "fantasy": 42.1,
           "target_share": 47.4,
           "team": "SEA",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 73
         },
         {
           "week": 13,
@@ -94949,20 +94125,20 @@
       },
       "rallo": {
         "Underdog|Receiving Yards": {
-          "proj": 124.6,
-          "prob": 0.548,
+          "proj": 125.3,
+          "prob": 0.55,
           "lean": "over",
-          "conf": 0.548,
-          "edge": 25.1,
+          "conf": 0.55,
+          "edge": 25.8,
           "reasons": [
             "Soft matchup: PHI allows 182.5 to WRs (rank 31/32)"
           ]
         }
       },
       "td": {
-        "prob": 0.515,
-        "fair": -106,
-        "exp": 0.82,
+        "prob": 0.521,
+        "fair": -109,
+        "exp": 0.84,
         "share": 0.136,
         "reasons": [
           "14% of team touches \u00b7 14 TDs in 13 games",
@@ -95008,7 +94184,8 @@
           "fantasy": 3.7,
           "target_share": 10.5,
           "team": "SEA",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 61
         },
         {
           "week": 13,
@@ -95731,8 +94908,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.156,
-        "fair": 543,
+        "prob": 0.158,
+        "fair": 534,
         "exp": 0.15,
         "share": 0.056,
         "reasons": [
@@ -95928,7 +95105,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Receiving Yards": 33.5,
+          "Receiving Yards": 34.5,
           "Rush Yards": 8.5
         },
         "Underdog": {}
@@ -96413,6 +95590,10 @@
           [
             "2026-12-14T04:22+00:00",
             33.5
+          ],
+          [
+            "2026-12-14T14:53+00:00",
+            34.5
           ]
         ],
         "PrizePicks|Rush Yards": [
@@ -96428,21 +95609,21 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 46.5,
-          "prob": 0.564,
+          "proj": 46.6,
+          "prob": 0.557,
           "lean": "over",
-          "conf": 0.564,
-          "edge": 13.0,
+          "conf": 0.557,
+          "edge": 12.1,
           "reasons": [
             "Team expected to score 30.0 (O/U 47.5)"
           ]
         },
         "PrizePicks|Rush Yards": {
-          "proj": 19.4,
-          "prob": 0.558,
+          "proj": 19.1,
+          "prob": 0.555,
           "lean": "over",
-          "conf": 0.558,
-          "edge": 10.9,
+          "conf": 0.555,
+          "edge": 10.6,
           "reasons": [
             "Team expected to score 30.0 (O/U 47.5)"
           ]
@@ -96498,7 +95679,8 @@
           "fantasy": 5.9,
           "target_share": 11.1,
           "team": "SF",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 50
         },
         {
           "week": 13,
@@ -97304,7 +96486,8 @@
           "fantasy": 2.8,
           "target_share": 11.1,
           "team": "SF",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 68
         },
         {
           "week": 13,
@@ -97480,7 +96663,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Receiving Yards": 55.5
+          "Receiving Yards": 56.5
         },
         "Underdog": {
           "Receiving Yards": 56.5
@@ -97742,13 +96925,13 @@
           [
             "2026-12-13T05:12+00:00",
             55.5
+          ],
+          [
+            "2026-12-14T14:53+00:00",
+            56.5
           ]
         ],
         "Underdog|Receiving Yards": [
-          [
-            "2026-12-07T08:55+00:00",
-            59.5
-          ],
           [
             "2026-12-08T02:58+00:00",
             56.5
@@ -97765,21 +96948,21 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 62.9,
-          "prob": 0.507,
+          "proj": 63.1,
+          "prob": 0.501,
           "lean": "over",
-          "conf": 0.507,
-          "edge": 7.4,
+          "conf": 0.501,
+          "edge": 6.6,
           "reasons": [
             "Team expected to score 30.0 (O/U 47.5)"
           ]
         },
         "Underdog|Receiving Yards": {
-          "proj": 63.2,
+          "proj": 63.1,
           "prob": 0.501,
           "lean": "over",
           "conf": 0.501,
-          "edge": 6.7,
+          "edge": 6.6,
           "reasons": [
             "Team expected to score 30.0 (O/U 47.5)"
           ]
@@ -97835,7 +97018,8 @@
           "fantasy": 8.9,
           "target_share": 14.0,
           "team": "TB",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 97
         },
         {
           "week": 13,
@@ -98849,7 +98033,8 @@
           "fantasy": 23.2,
           "target_share": 28.2,
           "team": "TEN",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 99
         },
         {
           "week": 13,
@@ -99113,7 +98298,8 @@
           "fantasy": 7.9,
           "target_share": 10.3,
           "team": "TEN",
-          "carry_share": 4.2
+          "carry_share": 4.2,
+          "snap_pct": 79
         },
         {
           "week": 13,
@@ -99865,7 +99051,8 @@
           "fantasy": 5.9,
           "target_share": 12.8,
           "team": "TEN",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 66
         },
         {
           "week": 13,
@@ -100092,7 +99279,8 @@
           "fantasy": 8.8,
           "target_share": 29.4,
           "team": "WAS",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 72
         },
         {
           "week": 13,
@@ -100864,7 +100052,8 @@
           "fantasy": 0.0,
           "target_share": 5.9,
           "team": "WAS",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 86
         },
         {
           "week": 13,
@@ -102108,18 +101297,18 @@
       },
       "rallo": {
         "Underdog|Receiving Yards": {
-          "proj": 64.4,
-          "prob": 0.488,
+          "proj": 63.9,
+          "prob": 0.485,
           "lean": "under",
-          "conf": 0.512,
-          "edge": 4.9,
+          "conf": 0.515,
+          "edge": 4.4,
           "reasons": []
         }
       },
       "td": {
-        "prob": 0.363,
-        "fair": 176,
-        "exp": 0.48,
+        "prob": 0.357,
+        "fair": 180,
+        "exp": 0.47,
         "share": 0.142,
         "reasons": [
           "14% of team touches \u00b7 7 TDs in 13 games"
@@ -102164,7 +101353,8 @@
           "fantasy": 6.8,
           "target_share": 17.9,
           "team": "ATL",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 78
         },
         {
           "week": 13,
@@ -102945,7 +102135,8 @@
           "fantasy": 1.9,
           "target_share": 6.9,
           "team": "BAL",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 58
         },
         {
           "week": 12,
@@ -103678,9 +102869,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.122,
-        "fair": 717,
-        "exp": 0.11,
+        "prob": 0.12,
+        "fair": 731,
+        "exp": 0.1,
         "share": 0.068,
         "reasons": [
           "7% of team touches \u00b7 1 TDs in 13 games"
@@ -103698,17 +102889,36 @@
       "college": "Utah; Univ of California-San Diego",
       "experience": 3,
       "season": {
-        "games": 11,
+        "games": 12,
         "pass_yards": 0.0,
         "pass_tds": 0.0,
         "rush_yards": 0.0,
         "rush_tds": 0.0,
-        "receptions": 38.0,
-        "targets": 50.0,
-        "rec_yards": 541.0,
+        "receptions": 42.0,
+        "targets": 55.0,
+        "rec_yards": 579.0,
         "rec_tds": 3.0
       },
       "recent": [
+        {
+          "week": 14,
+          "opponent": "GB",
+          "pass_yards": 0.0,
+          "pass_tds": 0.0,
+          "pass_attempts": 0.0,
+          "rush_yards": 0.0,
+          "rush_tds": 0.0,
+          "rush_attempts": 0.0,
+          "receptions": 4.0,
+          "targets": 5.0,
+          "rec_yards": 38.0,
+          "rec_tds": 0.0,
+          "fantasy": 7.8,
+          "target_share": 15.2,
+          "team": "BUF",
+          "carry_share": 0.0,
+          "snap_pct": 62
+        },
         {
           "week": 13,
           "opponent": "NE",
@@ -104281,14 +103491,14 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.182,
-        "fair": 450,
-        "exp": 0.19,
+        "prob": 0.174,
+        "fair": 474,
+        "exp": 0.18,
         "share": 0.059,
         "reasons": [
-          "6% of team touches \u00b7 3 TDs in 11 games",
+          "6% of team touches \u00b7 3 TDs in 12 games",
           "Tough TD matchup: CHI allows 0.30 TE TDs a game (avg 0.40)",
-          "Team expected to score 28.0"
+          "Team expected to score 28.5"
         ]
       }
     },
@@ -104330,7 +103540,8 @@
           "fantasy": 25.7,
           "target_share": 24.1,
           "team": "CAR",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 91
         },
         {
           "week": 13,
@@ -105007,9 +104218,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.179,
-        "fair": 458,
-        "exp": 0.18,
+        "prob": 0.184,
+        "fair": 442,
+        "exp": 0.19,
         "share": 0.057,
         "reasons": [
           "6% of team touches \u00b7 5 TDs in 13 games",
@@ -105055,7 +104266,8 @@
           "fantasy": 5.9,
           "target_share": 14.8,
           "team": "CIN",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 32
         },
         {
           "week": 13,
@@ -105629,13 +104841,13 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.264,
-        "fair": 279,
-        "exp": 0.31,
-        "share": 0.058,
+        "prob": 0.275,
+        "fair": 264,
+        "exp": 0.33,
+        "share": 0.053,
         "reasons": [
-          "6% of team touches \u00b7 5 TDs in 9 games",
-          "Team expected to score 28.0"
+          "5% of team touches \u00b7 5 TDs in 8 games",
+          "Team expected to score 29.0"
         ]
       }
     },
@@ -106381,8 +105593,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.249,
-        "fair": 302,
+        "prob": 0.254,
+        "fair": 294,
         "exp": 0.29,
         "share": 0.1,
         "reasons": [
@@ -106428,7 +105640,8 @@
           "fantasy": 3.7,
           "target_share": 6.1,
           "team": "DEN",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 40
         },
         {
           "week": 13,
@@ -107133,8 +106346,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.189,
-        "fair": 430,
+        "prob": 0.19,
+        "fair": 426,
         "exp": 0.2,
         "share": 0.051,
         "reasons": [
@@ -107181,7 +106394,8 @@
           "fantasy": 5.8,
           "target_share": 12.1,
           "team": "DET",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 82
         },
         {
           "week": 13,
@@ -107711,17 +106925,36 @@
       "college": "South Dakota State",
       "experience": 3,
       "season": {
-        "games": 12,
+        "games": 13,
         "pass_yards": 0.0,
         "pass_tds": 0.0,
         "rush_yards": 13.0,
         "rush_tds": 0.0,
-        "receptions": 42.0,
-        "targets": 63.0,
-        "rec_yards": 411.0,
+        "receptions": 46.0,
+        "targets": 67.0,
+        "rec_yards": 458.0,
         "rec_tds": 3.0
       },
       "recent": [
+        {
+          "week": 14,
+          "opponent": "BUF",
+          "pass_yards": 0.0,
+          "pass_tds": 0.0,
+          "pass_attempts": 0.0,
+          "rush_yards": 0.0,
+          "rush_tds": 0.0,
+          "rush_attempts": 0.0,
+          "receptions": 4.0,
+          "targets": 4.0,
+          "rec_yards": 47.0,
+          "rec_tds": 0.0,
+          "fantasy": 8.7,
+          "target_share": 11.4,
+          "team": "GB",
+          "carry_share": 0.0,
+          "snap_pct": 24
+        },
         {
           "week": 13,
           "opponent": "NO",
@@ -108201,14 +107434,14 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.29,
-        "fair": 245,
-        "exp": 0.35,
+        "prob": 0.285,
+        "fair": 251,
+        "exp": 0.34,
         "share": 0.08,
         "reasons": [
           "8% of team touches \u00b7 3 TDs in 12 games",
           "Soft TD matchup: MIA allows 0.60 TE TDs a game (avg 0.40)",
-          "Team expected to score 28.8"
+          "Team expected to score 28.0"
         ]
       }
     },
@@ -108250,7 +107483,8 @@
           "fantasy": 6.1,
           "target_share": 14.3,
           "team": "HOU",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 59
         },
         {
           "week": 13,
@@ -108983,8 +108217,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.154,
-        "fair": 551,
+        "prob": 0.152,
+        "fair": 556,
         "exp": 0.15,
         "share": 0.057,
         "reasons": [
@@ -109030,7 +108264,8 @@
           "fantasy": 6.4,
           "target_share": 20.7,
           "team": "IND",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 94
         },
         {
           "week": 12,
@@ -109989,7 +109224,8 @@
         },
         "Underdog": {
           "Receiving Yards": 33.5,
-          "Receptions": 3.5
+          "Receptions": 3.5,
+          "Targets": 5.5
         }
       },
       "starter": true,
@@ -110398,6 +109634,12 @@
             "2026-12-11T06:34+00:00",
             3.5
           ]
+        ],
+        "Underdog|Targets": [
+          [
+            "2026-12-14T14:53+00:00",
+            5.5
+          ]
         ]
       },
       "rallo": {
@@ -110429,7 +109671,7 @@
           "edge": -0.6,
           "reasons": [
             "Trending down: 2.8 last 5 vs 3.6 season",
-            "Tough matchup: PIT allows 4.3 to TEs (rank 5/32)",
+            "Tough matchup: PIT allows 4.3 to TEs (rank 4/32)",
             "Weather: rain 100%"
           ]
         }
@@ -110482,7 +109724,8 @@
           "fantasy": 23.0,
           "target_share": 32.3,
           "team": "KC",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 87
         },
         {
           "week": 13,
@@ -111215,9 +110458,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.266,
-        "fair": 276,
-        "exp": 0.31,
+        "prob": 0.268,
+        "fair": 273,
+        "exp": 0.32,
         "share": 0.107,
         "reasons": [
           "11% of team touches \u00b7 6 TDs in 12 games",
@@ -111263,7 +110506,8 @@
           "fantasy": 6.7,
           "target_share": 26.5,
           "team": "LA",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 63
         },
         {
           "week": 13,
@@ -111781,14 +111025,14 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.218,
-        "fair": 358,
-        "exp": 0.24,
+        "prob": 0.213,
+        "fair": 370,
+        "exp": 0.23,
         "share": 0.067,
         "reasons": [
           "7% of team touches \u00b7 2 TDs in 11 games",
           "Soft TD matchup: DAL allows 0.50 TE TDs a game (avg 0.40)",
-          "Team expected to score 28.5"
+          "Team expected to score 27.5"
         ]
       }
     },
@@ -111830,7 +111074,8 @@
           "fantasy": 4.4,
           "target_share": 12.0,
           "team": "LAC",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 50
         },
         {
           "week": 13,
@@ -112334,7 +111579,8 @@
           "fantasy": 8.5,
           "target_share": 16.3,
           "team": "LV",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 52
         },
         {
           "week": 10,
@@ -112864,20 +112110,20 @@
       },
       "rallo": {
         "Underdog|Receiving Yards": {
-          "proj": 79.7,
-          "prob": 0.567,
+          "proj": 79.5,
+          "prob": 0.566,
           "lean": "over",
-          "conf": 0.567,
-          "edge": 19.2,
+          "conf": 0.566,
+          "edge": 19.0,
           "reasons": [
             "Soft matchup: DEN allows 61.7 to TEs (rank 25/32)"
           ]
         }
       },
       "td": {
-        "prob": 0.4,
-        "fair": 150,
-        "exp": 0.56,
+        "prob": 0.396,
+        "fair": 152,
+        "exp": 0.55,
         "share": 0.136,
         "reasons": [
           "14% of team touches \u00b7 6 TDs in 8 games",
@@ -112923,7 +112169,8 @@
           "fantasy": 7.4,
           "target_share": 12.8,
           "team": "MIA",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 56
         },
         {
           "week": 13,
@@ -113423,8 +112670,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.114,
-        "fair": 779,
+        "prob": 0.113,
+        "fair": 789,
         "exp": 0.09,
         "share": 0.074,
         "reasons": [
@@ -114924,9 +114171,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.153,
-        "fair": 554,
-        "exp": 0.15,
+        "prob": 0.151,
+        "fair": 562,
+        "exp": 0.14,
         "share": 0.063,
         "reasons": [
           "6% of team touches \u00b7 3 TDs in 12 games",
@@ -114972,7 +114219,8 @@
           "fantasy": 13.0,
           "target_share": 24.2,
           "team": "NO",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 62
         },
         {
           "week": 13,
@@ -115745,7 +114993,8 @@
           "fantasy": 19.6,
           "target_share": 40.0,
           "team": "NYG",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 82
         },
         {
           "week": 13,
@@ -116338,9 +115587,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.407,
-        "fair": 146,
-        "exp": 0.57,
+        "prob": 0.413,
+        "fair": 142,
+        "exp": 0.58,
         "share": 0.12,
         "reasons": [
           "12% of team touches \u00b7 9 TDs in 13 games",
@@ -116386,7 +115635,8 @@
           "fantasy": 9.4,
           "target_share": 13.2,
           "team": "NYJ",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 65
         },
         {
           "week": 12,
@@ -116950,9 +116200,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.237,
-        "fair": 322,
-        "exp": 0.27,
+        "prob": 0.234,
+        "fair": 328,
+        "exp": 0.26,
         "share": 0.051,
         "reasons": [
           "5% of team touches \u00b7 2 TDs in 10 games",
@@ -117783,7 +117033,8 @@
           "fantasy": 2.0,
           "target_share": 10.5,
           "team": "SEA",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 75
         },
         {
           "week": 13,
@@ -118516,8 +117767,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.223,
-        "fair": 349,
+        "prob": 0.226,
+        "fair": 342,
         "exp": 0.25,
         "share": 0.077,
         "reasons": [
@@ -118564,7 +117815,8 @@
           "fantasy": 11.0,
           "target_share": 14.8,
           "team": "SF",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 87
         },
         {
           "week": 13,
@@ -118797,7 +118049,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Receiving Yards": 53.5
+          "Receiving Yards": 54.5
         },
         "Underdog": {}
       },
@@ -119141,16 +118393,20 @@
           [
             "2026-12-14T04:22+00:00",
             53.5
+          ],
+          [
+            "2026-12-14T14:53+00:00",
+            54.5
           ]
         ]
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 62.3,
-          "prob": 0.519,
+          "proj": 62.4,
+          "prob": 0.513,
           "lean": "over",
-          "conf": 0.519,
-          "edge": 8.8,
+          "conf": 0.513,
+          "edge": 7.9,
           "reasons": [
             "Soft matchup: LAC allows 66.0 to TEs (rank 29/32)",
             "Team expected to score 30.0 (O/U 47.5)"
@@ -119207,7 +118463,8 @@
           "fantasy": 21.5,
           "target_share": 20.9,
           "team": "TB",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 90
         },
         {
           "week": 13,
@@ -119913,7 +119170,8 @@
           "fantasy": 14.3,
           "target_share": 25.6,
           "team": "TEN",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 84
         },
         {
           "week": 13,
@@ -120647,7 +119905,8 @@
           "fantasy": 4.2,
           "target_share": 35.3,
           "team": "WAS",
-          "carry_share": 0.0
+          "carry_share": 0.0,
+          "snap_pct": 68
         },
         {
           "week": 13,
