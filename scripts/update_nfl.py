@@ -296,10 +296,9 @@ roster_request = urllib.request.Request(NFLVERSE_ROSTER, headers={"User-Agent": 
 with urllib.request.urlopen(roster_request, timeout=60) as response:
     roster_rows = list(csv.DictReader(io.TextIOWrapper(response, encoding="utf-8")))
 latest_roster = {}
+any_name = {r.get("gsis_id"): r.get("full_name") or r.get("football_name") for r in roster_rows if r.get("gsis_id")}
 for row in roster_rows:
     if row.get("position") not in {"QB", "RB", "WR", "TE"}:
-        continue
-    if row.get("status") != "ACT":
         continue
     player_id = row.get("gsis_id") or row.get("espn_id") or normalized(row.get("full_name"))
     if not player_id or not row.get("team"):
@@ -308,6 +307,10 @@ for row in roster_rows:
     if current and int(number(current.get("week"))) > int(number(row.get("week"))):
         continue
     latest_roster[player_id] = row
+# Keep players whose latest roster status is active. INA = a game-day inactive
+# for that week's game, still on the roster: he can play this week (current
+# injuries come from ESPN below). RES / CUT / DEV etc. can't.
+latest_roster = {pid: row for pid, row in latest_roster.items() if row.get("status") in {"ACT", "INA"}}
 
 players = []
 for player_id, row in latest_roster.items():
@@ -347,8 +350,8 @@ espn_injuries = load_espn_injuries()
 name_of = {pid: row.get("full_name") or row.get("football_name") for pid, row in latest_roster.items()}
 ruled_out = {pid for pid, name in name_of.items()
              if espn_injuries and RULED_OUT.search(espn_injuries.get(normalized(name), ""))}
-# depth-chart names no longer on the active roster (IR, released) can't start either
-missing = {pid for ids in (depth_order or {}).values() for pid in ids if pid not in latest_roster}
+# depth-chart names no longer on the roster (IR, released) can't start either
+missing = {pid for ids in (depth_order or {}).values() for pid in ids if pid not in latest_roster and pid in any_name}
 if depth_starters:
     chosen = nfl_model.pick_starters(depth_order, ruled_out | missing, STARTER_DEPTH) if espn_injuries is not None else {pid: {"rank": r, "for": []} for pid, r in depth_starters.items()}
     players = [player for player in players if player["id"] in chosen]
@@ -356,7 +359,7 @@ if depth_starters:
         player["starter"] = True
         player["depth_rank"] = chosen[player["id"]]["rank"]
         if chosen[player["id"]]["for"]:
-            player["promoted_for"] = [name_of.get(pid) for pid in chosen[player["id"]]["for"]]
+            player["promoted_for"] = [any_name.get(pid) or "the starter" for pid in chosen[player["id"]]["for"]]
         if espn_injuries and espn_injuries.get(normalized(player["name"])):
             player["injury"] = espn_injuries[normalized(player["name"])]
     depth_status = {"status": "available", "updated_at": depth_updated, "starters": len(players),
