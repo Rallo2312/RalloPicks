@@ -384,6 +384,10 @@ if espn_raw:
     stale = sum(1 for e in espn_raw.values() if RULED_OUT.search(e["status"])) - len(ruled_out)
     print(f"ESPN injuries: {len(espn_raw)} listed, {len(ruled_out)} skill players ruled out now, "
           f"~{max(stale, 0)} older or other-position tags ignored; sample date {next(iter(espn_raw.values()))['date']!r}")
+    for pid in sorted(ruled_out & set(depth_starters or {})):
+        e = espn_raw.get(normalized(name_of[pid])) or {}
+        print(f"  ruled out starter: {name_of[pid]} ({latest_roster[pid].get('team')}) {e.get('status')} posted {e.get('date')} "
+              f"last game {last_played.get(latest_roster[pid].get('team'))}")
 # depth-chart names no longer on the roster (IR, released) can't start either
 missing = {pid for ids in (depth_order or {}).values() for pid in ids if pid not in latest_roster and pid in any_name}
 if depth_starters:
