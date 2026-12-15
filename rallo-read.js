@@ -14,7 +14,7 @@
     const lower = Number(r.line) < Number(r.otherLine);
     return (x.lean === 'over') === lower ? 'better' : 'worse';
   }
-  const rank = (x, r) => !x ? -1 : (isPlay(x) ? 1 : 0) + x.conf + (r && lineEdge(r) === 'better' ? 0.2 : r && lineEdge(r) === 'worse' ? -0.2 : 0);
+  const rank = (x, r) => !x ? -1 : (x.strong ? 0.5 : 0) + (isPlay(x) ? 1 : 0) + x.conf + (r && lineEdge(r) === 'better' ? 0.2 : r && lineEdge(r) === 'worse' ? -0.2 : 0);
 
   // Table cell: "O 62%" + projection, green for over, red for under; ⭐ for plays.
   function cell(r) {
@@ -24,7 +24,7 @@
     const tag = le === 'better' ? '<small class="rr-line good" title="' + esc(other) + ' has ' + esc(r.otherLine) + ': this line is the better one for the ' + x.lean + '">💰 better line</small>'
       : le === 'worse' ? '<small class="rr-line bad" title="Take it on ' + esc(other) + ' at ' + esc(r.otherLine) + ' instead">' + esc(other) + ' ' + esc(r.otherLine) + ' is better</small>' : '';
     return '<td class="rpp-rallo ' + x.lean + (play ? ' play' : '') + '" title="Rallo projects ' + esc(x.proj) + (x.reasons && x.reasons.length ? ' · ' + esc(x.reasons.join(' · ')) : '') + '">' +
-      '<b>' + (play ? '⭐ ' : '') + (x.lean === 'over' ? 'O' : 'U') + ' ' + pct(x.conf) + '</b><small>proj ' + esc(x.proj) + (x.min ? ' · ' + Math.round(x.min) + 'm' : '') + '</small>' + tag + '</td>';
+      '<b>' + (x.strong ? '🔒 ' : play ? '⭐ ' : '') + (x.lean === 'over' ? 'O' : 'U') + ' ' + pct(x.conf) + '</b><small>proj ' + esc(x.proj) + (x.min ? ' · ' + Math.round(x.min) + 'm' : '') + '</small>' + tag + '</td>';
   }
 
   // Box inside the player chart for the selected market.
@@ -33,7 +33,7 @@
     const play = isPlay(x);
     return '<div class="rr-box ' + x.lean + '">' +
       '<div class="rr-main"><span>Rallo read</span><b>' + (x.lean === 'over' ? 'Over' : 'Under') + ' ' + esc(line) + '</b>' +
-      '<small>' + pct(x.conf) + ' likely · projects <b>' + esc(x.proj) + '</b>' + (play ? ' · ⭐ Rallo play' : '') + '</small></div>' +
+      '<small>' + pct(x.conf) + ' likely · projects <b>' + esc(x.proj) + '</b>' + (x.strong ? ' · 🔒 Strong play' : play ? ' · ⭐ Rallo play' : '') + '</small></div>' +
       (x.reasons && x.reasons.length ? '<ul>' + x.reasons.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '<ul><li>Recent form and season average, no big matchup or game-script edge.</li></ul>') +
       '</div>';
   }
@@ -58,6 +58,7 @@
         '<div class="rr-cell' + tone(rec.plays) + '"><span>⭐ Rallo plays</span><b>' + wl(rec.plays) + '</b><small>season' + (rec.plays_new && (rec.plays_new.wins + rec.plays_new.losses) ? ' · new rule ' + wl(rec.plays_new) : ' · new rule from Dec 15') + '</small></div>' +
         '<div class="rr-cell' + tone(rec.all) + '"><span>Every lean</span><b>' + wl(rec.all) + '</b><small>overs ' + wl(rec.over) + ' · unders ' + wl(rec.under) + '</small></div>' +
         last +
+        (rec.strong && (rec.strong.wins + rec.strong.losses) ? '<div class="rr-cell' + tone(rec.strong) + '"><span>🔒 Strong plays</span><b>' + wl(rec.strong) + '</b><small>since Dec 15</small></div>' : '') +
       '</div>' +
       '<details class="rr-more"><summary>Accuracy by stat and confidence</summary>' +
         (stats ? '<div class="rr-row"><span>By stat</span>' + stats + '</div>' : '') +
@@ -118,11 +119,11 @@
 
   // ---------- entry odds ----------
   // What we save with a pick: Rallo's lean, whether it was a ⭐ play, and the line edge.
-  const pickMeta = r => ({ lean: r.rallo ? r.rallo.lean : null, play: isPlay(r.rallo), edge: lineEdge(r) });
+  const pickMeta = r => ({ lean: r.rallo ? r.rallo.lean : null, play: isPlay(r.rallo), strong: !!(r.rallo && r.rallo.strong), edge: lineEdge(r) });
   // Hit chance per pick, from how picks like it have actually done (backtest:
   // ⭐ plays ~57%, other Rallo leans ~51%, going against Rallo ~49%).
   function pickChance(p) {
-    let c = !p.lean ? 0.5 : p.side !== p.lean ? 0.49 : p.play ? 0.57 : 0.51;
+    let c = !p.lean ? 0.5 : p.side !== p.lean ? 0.49 : p.strong ? 0.62 : p.play ? 0.57 : 0.51;
     if (p.lean && p.side === p.lean) c += p.edge === 'better' ? 0.02 : p.edge === 'worse' ? -0.02 : 0;
     return c;
   }
@@ -156,16 +157,16 @@
     const ps = open.map(pickChance), n = ps.length, v = entryValue(ps), best = bestEntry(ps);
     const line = (label, ev) => ev == null ? '' : '<div class="rr-ev' + (ev >= 1 ? ' good' : ' bad') + '"><span>' + label + '</span><b>' + money(ev) + '</b><small>back per $1, on average</small></div>';
     const verdict = !best || best.ev < 1
-      ? 'None of these entries is expected to make money. Swap your weakest picks for ⭐ plays with a 💰 better line.'
+      ? 'None of these entries is expected to make money. Swap your weakest picks for 🔒 or ⭐ plays with a 💰 better line.'
       : best.n === n ? 'Best entry: all ' + n + ' as a <b>' + best.type + '</b> play.'
       : 'Best entry: your strongest <b>' + best.n + '</b> as a <b>' + best.type + '</b> play (' + money(best.ev) + ' per $1). Each extra pick adds more risk than reward.';
-    const chips = open.map((p, i) => '<span class="rr-chip' + (ps[i] >= 0.55 ? ' good' : ps[i] < 0.5 ? ' bad' : '') + '">' + esc(p.name.split(' ').slice(-1)[0]) + ' ' + Math.round(ps[i] * 100) + '%' + (p.lean && p.side === p.lean && p.play ? ' ⭐' : '') + (p.edge === 'better' && p.side === p.lean ? ' 💰' : '') + '</span>').join('');
+    const chips = open.map((p, i) => '<span class="rr-chip' + (ps[i] >= 0.55 ? ' good' : ps[i] < 0.5 ? ' bad' : '') + '">' + esc(p.name.split(' ').slice(-1)[0]) + ' ' + Math.round(ps[i] * 100) + '%' + (p.lean && p.side === p.lean ? (p.strong ? ' 🔒' : p.play ? ' ⭐' : '') : '') + (p.edge === 'better' && p.side === p.lean ? ' 💰' : '') + '</span>').join('');
     return '<div class="rr-entry"><b>🎯 Entry odds · ' + n + ' picks</b>' +
       '<div class="rr-all">Chance all ' + n + ' hit: <b>' + (v.all * 100 < 1 ? (v.all * 100).toFixed(1) : Math.round(v.all * 100)) + '%</b></div>' +
       '<div class="rr-evs">' + line('Power · all must hit', v.power) + line('Flex · pays with a miss', v.flex) + '</div>' +
       (n > 6 ? '<small>PrizePicks entries max out at 6 picks.</small>' : '') +
       '<p>' + verdict + '</p><div class="rr-pchips">' + chips + '</div>' +
-      '<small>Hit chances are from how picks like these have done: ⭐ plays about 57%, other Rallo leans about 51%, against Rallo about 49%; ±2% for a better or worse line. Standard PrizePicks payouts; promos and your state can change them.</small></div>';
+      '<small>Hit chances are from how picks like these have done: 🔒 strong plays about 62%, ⭐ plays about 57%, other Rallo leans about 51%, against Rallo about 49%; ±2% for a better or worse line. Standard PrizePicks payouts; promos and your state can change them.</small></div>';
   }
 
   window.RalloRead = { isPlay, rank, lineEdge, pickMeta, pickChance, entryValue, bestEntry, cell, box, recordHtml, wxChip, wxText, PLAY, pickId, grade, pickCard, slipSummary };

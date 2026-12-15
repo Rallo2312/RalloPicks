@@ -395,7 +395,7 @@ for p in out_players:
                 "key": f"{today.isoformat()}|{p['id']}|{market}|{book}", "day": today.isoformat(), "g": g["id"],
                 "game_start": dt.datetime.fromisoformat(g["date"].replace("Z", "+00:00")).isoformat(),
                 "id": p["id"], "name": p["name"], "team": p["team"], "opp": opp, "stat": market, "book": book,
-                "line": float(line), "proj": res["proj"], "prob": res["prob"], "lean": res["lean"], "conf": res["conf"], "play": res["play"], "raw": res["raw"],
+                "line": float(line), "proj": res["proj"], "prob": res["prob"], "lean": res["lean"], "conf": res["conf"], "play": res["play"], "raw": res["raw"], "strong": bool(res.get("strong")),
             })
 nba_model.record_props(prop_history, snapshot, now.isoformat())
 

@@ -180,6 +180,30 @@ def project(player, market, line, ctx):
         p = norm_over(line, proj, sd)
     p = 0.5 + (p - 0.5) * 0.6
     p = max(0.30, min(0.70, p))
-    return mark_play({"proj": round(proj, 1), "prob": round(p, 3), "lean": "over" if p >= 0.5 else "under",
-                      "conf": round(max(p, 1 - p), 3), "edge": round(proj - line, 1), "min": round(exp_min, 1),
-                      "reasons": reasons[:4]}, line, market, ctx)
+    res = mark_play({"proj": round(proj, 1), "prob": round(p, 3), "lean": "over" if p >= 0.5 else "under",
+                     "conf": round(max(p, 1 - p), 3), "edge": round(proj - line, 1), "min": round(exp_min, 1),
+                     "reasons": reasons[:4]}, line, market, ctx)
+    return strong_under(res, logs, market, line)
+
+
+# Steals, threes and blocks: when the season average sits 10%+ under the line,
+# the under hit 61-67% in every quarter of the 2026-27 season so far (356 props).
+# The lines are low (0.5-2.5), so one good night inflates them.
+STRONG_MARKETS = {"3-PT Made", "Steals", "Blocks", "Blks+Stls"}
+STRONG_GAP = 0.90
+STRONG_HIT = 0.62
+
+
+def strong_under(res, logs, market, line):
+    if market not in STRONG_MARKETS:
+        return res
+    played = [value(g, market) for g in logs if num(g.get("min")) >= 10]
+    if len(played) < 8:
+        return res
+    avg = sum(played) / len(played)
+    if avg > STRONG_GAP * line:
+        return res
+    res.update({"lean": "under", "prob": round(min(res["prob"], 1 - STRONG_HIT), 3), "conf": round(max(res["conf"], STRONG_HIT), 3),
+                "play": True, "strong": True})
+    res["reasons"] = [f"Season average {avg:.2f} vs line {line:g}: unders like this hit about 64% this season"] + res["reasons"][:3]
+    return res

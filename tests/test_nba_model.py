@@ -35,3 +35,14 @@ def test_cameos_ignored_and_thin_sample():
 def test_spread_size():
     from nba_model import spread_size
     assert spread_size("TOR -11.5") == 11.5 and spread_size("EVEN") is None and spread_size(None) is None
+
+
+def test_strong_under_for_low_count_lines():
+    from nba_model import strong_under
+    logs = [{"min": 30, "stl": 1 if i % 3 == 0 else 0} for i in range(12)]   # 0.33 steals a game
+    res = {"proj": 0.6, "prob": 0.45, "lean": "under", "conf": 0.55, "play": False, "reasons": []}
+    out = strong_under(dict(res), logs, "Steals", 1.5)
+    assert out["strong"] and out["play"] and out["lean"] == "under" and out["conf"] >= 0.62
+    busy = [{"min": 30, "stl": 2} for _ in range(12)]
+    assert "strong" not in strong_under(dict(res), busy, "Steals", 1.5)
+    assert "strong" not in strong_under(dict(res), logs, "Points", 1.5)

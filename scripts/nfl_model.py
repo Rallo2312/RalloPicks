@@ -492,6 +492,7 @@ def summarize_props(history, group_key="week"):
         },
         "play_conf": PLAY_CONF,
         "plays_new": _wl(new_plays),
+        "strong": _wl([e for e in graded if e.get("strong")]),
     }
     if groups:
         last = groups[-1]
