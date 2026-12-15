@@ -67,7 +67,8 @@ def load_espn_injuries():
             for item in team.get("injuries", []):
                 name = (item.get("athlete") or {}).get("displayName")
                 if name:
-                    out[normalized(name)] = str(item.get("status") or (item.get("type") or {}).get("description") or "")
+                    out[normalized(name)] = {"status": str(item.get("status") or (item.get("type") or {}).get("description") or ""),
+                                             "date": str(item.get("date") or "")}
         return out
     except (urllib.error.URLError, TimeoutError, ValueError) as error:
         print(f"ESPN injuries unavailable: {error}")
@@ -346,10 +347,43 @@ depth_starters, depth_updated, depth_order = load_depth_chart_starters(season)
 depth_status = {"status": "unavailable", "updated_at": depth_updated, "starters": 0}
 # Game-day inactives: ESPN marks players Out ~90 minutes before kickoff; the
 # next man on the depth chart takes the starter's spot (and his softer lines).
-espn_injuries = load_espn_injuries()
+espn_raw = load_espn_injuries()
+# ESPN keeps last game's "Out" tag until the new week's reports (Wednesday for a
+# Sunday game). An Out/Doubtful only counts once it's dated after the team's last
+# game; IR / suspensions always count.
+last_played = {}
+for row in season_rows:
+    when = game_event_time(row)
+    if when and row.get("home_score") not in (None, "") and when < now:
+        for side in ("home_team", "away_team"):
+            if row.get(side) and when > last_played.get(row[side], dt.datetime.min.replace(tzinfo=dt.timezone.utc)):
+                last_played[row[side]] = when
+
+
+def current_status(entry, team):
+    if not entry:
+        return ""
+    status = entry["status"]
+    if re.search(r"reserve|suspen", status, re.I):
+        return status
+    try:
+        posted = dt.datetime.fromisoformat(entry["date"].replace("Z", "+00:00"))
+    except ValueError:
+        return ""
+    last = last_played.get(team)
+    return status if last is None or posted > last + dt.timedelta(hours=6) else ""
+
+
 name_of = {pid: row.get("full_name") or row.get("football_name") for pid, row in latest_roster.items()}
+espn_injuries = None if espn_raw is None else {
+    normalized(name): s for pid, name in name_of.items()
+    if (s := current_status(espn_raw.get(normalized(name)), latest_roster[pid].get("team")))}
 ruled_out = {pid for pid, name in name_of.items()
              if espn_injuries and RULED_OUT.search(espn_injuries.get(normalized(name), ""))}
+if espn_raw:
+    stale = sum(1 for e in espn_raw.values() if RULED_OUT.search(e["status"])) - len(ruled_out)
+    print(f"ESPN injuries: {len(espn_raw)} listed, {len(ruled_out)} skill players ruled out now, "
+          f"~{max(stale, 0)} older or other-position tags ignored; sample date {next(iter(espn_raw.values()))['date']!r}")
 # depth-chart names no longer on the roster (IR, released) can't start either
 missing = {pid for ids in (depth_order or {}).values() for pid in ids if pid not in latest_roster and pid in any_name}
 if depth_starters:
