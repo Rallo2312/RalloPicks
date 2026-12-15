@@ -40,3 +40,36 @@ html body:not(#sb-x) #nbaLabBack { background: var(--sb-surface-2, #1b1f26) !imp
   .nba-lab-list { grid-template-columns: 1fr; }
   #nbaProjectionsView .rpp-filters.rpp-filters-3 { grid-template-columns: 1fr 1fr; }
 }
+
+/* Tonight's slate */
+#nbaSlateView .rpp-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+#nbaSlateView .rpp-top h2 { margin: 0; font-size: 24px; }
+#nbaSlateView .rpp-updated { color: var(--sb-muted, #8b93a1); font-size: 12px; }
+.nsl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
+.nsl-game { display: grid; gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--sb-surface, #14171c); border: 1px solid var(--sb-border, #262b35); min-width: 0; }
+.nsl-game header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.nsl-game header b { font-size: 17px; }
+.nsl-game header span { color: var(--sb-muted, #8b93a1); font-size: 13px; font-weight: 700; }
+.nsl-live { color: #ff5c5c; }
+.nsl-lines { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 13px; color: var(--sb-muted, #8b93a1); }
+.nsl-lines b { color: var(--sb-text, #f2f4f7); }
+.nsl-tag { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+.nsl-tag.warn { background: rgba(245, 184, 61, .16); color: #f5d38a; }
+.nsl-tag.good { background: rgba(34, 211, 107, .14); color: #9af0bd; }
+.nsl-tag.cold { background: rgba(110, 160, 255, .14); color: #b5ccff; }
+.nsl-teams { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.nsl-team { display: grid; gap: 4px; padding: 8px 10px; border-radius: 10px; background: var(--sb-surface-2, #1b1f26); min-width: 0; }
+.nsl-name { display: flex; align-items: center; gap: 4px; }
+.nsl-team small { color: var(--sb-muted, #8b93a1); font-size: 11px; }
+.nsl-outs { display: flex; flex-wrap: wrap; gap: 4px; font-size: 11px; }
+.nsl-outs span { padding: 1px 6px; border-radius: 6px; background: rgba(255, 92, 92, .14); color: #ffb0b0; font-weight: 700; }
+.nsl-outs em, .nsl-plays em { color: var(--sb-muted, #8b93a1); font-style: normal; font-size: 12px; }
+.nsl-plays { display: grid; gap: 4px; }
+.nsl-plays > span { font-size: 12px; font-weight: 800; color: var(--sb-muted, #8b93a1); }
+html body:not(#sb-x) .nsl-plays button, html body:not(#sb-x) .nsl-all {
+  text-align: left; padding: 6px 10px !important; border-radius: 8px !important; border: 1px solid var(--sb-border, #262b35) !important;
+  background: var(--sb-surface-2, #1b1f26) !important; color: var(--sb-text, #f2f4f7) !important; font-size: 13px !important; cursor: pointer; }
+.nsl-plays button b.over { color: #22d36b; } .nsl-plays button b.under { color: #ff7a7a; }
+.nsl-plays button small { color: var(--sb-muted, #8b93a1); }
+html body:not(#sb-x) .nsl-all { color: var(--sb-accent, #22d36b) !important; font-weight: 800 !important; text-align: center; }
+@media (max-width: 760px) { .nsl-grid { grid-template-columns: 1fr; } }

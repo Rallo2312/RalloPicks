@@ -86,3 +86,18 @@ def test_live_odds_ignored_and_td_projection():
     hi = m.td_projection(rb, usage, ctx)["prob"]
     lo = m.td_projection(wr3, usage, {**ctx, "pos": "WR"})["prob"]
     assert 0.35 < hi <= 0.70 and lo < 0.15 and m.fair_odds(0.5) == -100
+
+
+def test_calibration_and_play_rule():
+    props = {}
+    for i in range(40):   # receiving yards ran 8 over projection; overs hit 30/40
+        props[f"r{i}"] = {"stat": "Receiving Yards", "proj": 40, "line": 45, "actual": 48 if i < 30 else 30,
+                          "result": "win", "lean": "over", "conf": 0.6}
+    cal = m.calibration({"props": props})
+    assert cal["bias"]["Receiving Yards"] > 0 and cal["side"]["Receiving Yards"]["over"] > 0.6
+    ctx = {"calib": cal}
+    over = m.mark_play({"proj": 60, "prob": 0.62, "lean": "over", "conf": 0.62}, 50, "Receiving Yards", ctx)
+    under = m.mark_play({"proj": 40, "prob": 0.38, "lean": "under", "conf": 0.62}, 50, "Receiving Yards", ctx)
+    close = m.mark_play({"proj": 52, "prob": 0.55, "lean": "over", "conf": 0.55}, 50, "Receiving Yards", ctx)
+    assert over["play"] and not under["play"] and not close["play"]
+    assert m.is_play({"conf": 0.6}) and not m.is_play({"conf": 0.6, "play": False})

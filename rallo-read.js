@@ -5,20 +5,23 @@
   const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const PLAY = 0.58;
   const pct = c => Math.round(c * 100) + '%';
+  // New rule (Dec 2026): the data job marks plays itself; older data falls back to 58%+.
+  const isPlay = x => !!x && (x.play != null ? !!x.play : x.conf >= PLAY);
+  const rank = x => !x ? -1 : (isPlay(x) ? 1 : 0) + x.conf;
 
   // Table cell: "O 62%" + projection, green for over, red for under; ⭐ for plays.
   function cell(r) {
     const x = r && r.rallo;
     if (!x) return '<td class="rpp-rallo rpp-na" title="Not enough games in this role">—</td>';
-    const play = x.conf >= PLAY;
+    const play = isPlay(x);
     return '<td class="rpp-rallo ' + x.lean + (play ? ' play' : '') + '" title="Rallo projects ' + esc(x.proj) + (x.reasons && x.reasons.length ? ' · ' + esc(x.reasons.join(' · ')) : '') + '">' +
-      '<b>' + (play ? '⭐ ' : '') + (x.lean === 'over' ? 'O' : 'U') + ' ' + pct(x.conf) + '</b><small>proj ' + esc(x.proj) + '</small></td>';
+      '<b>' + (play ? '⭐ ' : '') + (x.lean === 'over' ? 'O' : 'U') + ' ' + pct(x.conf) + '</b><small>proj ' + esc(x.proj) + (x.min ? ' · ' + Math.round(x.min) + 'm' : '') + '</small></td>';
   }
 
   // Box inside the player chart for the selected market.
   function box(x, line) {
     if (!x) return '';
-    const play = x.conf >= PLAY;
+    const play = isPlay(x);
     return '<div class="rr-box ' + x.lean + '">' +
       '<div class="rr-main"><span>Rallo read</span><b>' + (x.lean === 'over' ? 'Over' : 'Under') + ' ' + esc(line) + '</b>' +
       '<small>' + pct(x.conf) + ' likely · projects <b>' + esc(x.proj) + '</b>' + (play ? ' · ⭐ Rallo play' : '') + '</small></div>' +
@@ -43,7 +46,7 @@
       (e.result === 'win' ? '✓' : e.result === 'loss' ? '✗' : '–') + ' ' + esc(e.name) + ' ' + (e.lean === 'over' ? 'O' : 'U') + ' ' + esc(e.line) + ' ' + esc(e.stat) + '</span>').join('');
     return '<div class="rr-record">' +
       '<div class="rr-cells">' +
-        '<div class="rr-cell' + tone(rec.plays) + '"><span>⭐ Rallo plays (' + Math.round((rec.play_conf || PLAY) * 100) + '%+)</span><b>' + wl(rec.plays) + '</b><small>season</small></div>' +
+        '<div class="rr-cell' + tone(rec.plays) + '"><span>⭐ Rallo plays</span><b>' + wl(rec.plays) + '</b><small>season' + (rec.plays_new && (rec.plays_new.wins + rec.plays_new.losses) ? ' · new rule ' + wl(rec.plays_new) : ' · new rule from Dec 15') + '</small></div>' +
         '<div class="rr-cell' + tone(rec.all) + '"><span>Every lean</span><b>' + wl(rec.all) + '</b><small>overs ' + wl(rec.over) + ' · unders ' + wl(rec.under) + '</small></div>' +
         last +
       '</div>' +
@@ -51,7 +54,7 @@
         (stats ? '<div class="rr-row"><span>By stat</span>' + stats + '</div>' : '') +
         '<div class="rr-row"><span>By confidence</span>' + conf + '</div>' +
         (plays ? '<div class="rr-row"><span>' + (unit === 'week' ? 'Last week’s plays' : 'Last night’s plays') + '</span>' + plays + '</div>' : '') +
-        '<p>Breakeven on PrizePicks / Underdog pick’em is about 54–58% per pick depending on the entry, so plays need to stay above that line.</p>' +
+        '<p>⭐ plays (new rule from Dec 15): Rallo’s projection is at least 15% off the line, after correcting for how each stat has run this season, and that over/under side hasn’t been a loser this season. Breakeven on PrizePicks / Underdog pick’em is about 54–58% per pick depending on the entry, so plays need to stay above that line.</p>' +
       '</details></div>';
   }
 
@@ -104,5 +107,5 @@
     return w + l ? '<div class="rr-slip-sum">Your graded picks: <b>' + w + '-' + l + '</b> (' + Math.round(w / (w + l) * 100) + '%)</div>' : '';
   }
 
-  window.RalloRead = { cell, box, recordHtml, wxChip, wxText, PLAY, pickId, grade, pickCard, slipSummary };
+  window.RalloRead = { isPlay, rank, cell, box, recordHtml, wxChip, wxText, PLAY, pickId, grade, pickCard, slipSummary };
 })();

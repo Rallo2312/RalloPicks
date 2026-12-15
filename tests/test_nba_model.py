@@ -30,3 +30,8 @@ def test_cameos_ignored_and_thin_sample():
     p = {"logs": logs(8, 24) + [{"d": "2026-10-2%d" % i, "g": "x%d" % i, "min": 4, "pts": 0} for i in range(5)]}
     assert m.project(p, "Points", 21.5, {})["proj"] > 21.5
     assert m.project({"logs": logs(2, 30)}, "Points", 20.5, {}) is None
+
+
+def test_spread_size():
+    from nba_model import spread_size
+    assert spread_size("TOR -11.5") == 11.5 and spread_size("EVEN") is None and spread_size(None) is None

@@ -368,6 +368,7 @@ def project(player, market, line, ctx):
 
     # Thin samples lean on the posted line (the market knows the role too)
     proj = line + (proj - line) * sample / (sample + 4)
+    proj = apply_bias(proj, market, ctx, reasons)
 
     # Probability of the over
     if market in COUNT_MARKETS:
@@ -376,24 +377,65 @@ def project(player, market, line, ctx):
         sd = _sd(vals[:12])
         floor = max(proj * (0.25 if "attempts" in fields[0] else 0.3 if market == "Receptions" else 0.5), 1.0)
         sd = max(sd or 0, floor)
-        # Yardage is right-skewed (a few big games pull the average up), and
-        # books set lines near the typical game, so judge the over against the
-        # median, which sits below the mean.
-        center = proj - (0.2 * sd if "yards" in fields[0] else 0.0)
-        p = norm_over(line, center, sd)
+        p = norm_over(line, proj, sd)
     p = 0.5 + (p - 0.5) * 0.6                 # stay humble: prop lines are sharp
     p = max(0.30, min(0.70, p))
     lean = "over" if p >= 0.5 else "under"
-    return {
+    return mark_play({
         "proj": round(proj, 1), "prob": round(p, 3), "lean": lean,
         "conf": round(max(p, 1 - p), 3), "edge": round(proj - line, 1), "reasons": reasons[:4],
-    }
+    }, line, market, ctx)
 
 
 # ---------------------------------------------------------------------------
 # Prop history: freeze at kickoff, grade from box scores
 # ---------------------------------------------------------------------------
-PLAY_CONF = 0.58     # a "Rallo play": the lean is at least 58% likely
+PLAY_CONF = 0.58     # old rule (before Dec 2026): the lean is at least 58% likely
+PLAY_EDGE = 0.15     # a "Rallo play": projection at least 15% away from the line...
+PLAY_SIDE = 0.50     # ...on a side (stat + over/under) that hasn't been losing this season
+BIAS_SHRINK = 50     # graded props it takes before a stat's bias correction counts half
+SIDE_SHRINK = 15
+
+
+def calibration(history):
+    """Learn from graded props: how far off each stat's projection runs, and how
+    often the over hits for each stat. Both are shrunk toward zero / 50%."""
+    diffs, overs = {}, {}
+    for e in history.get("props", {}).values():
+        a = e.get("actual")
+        if e.get("kind") == "td" or e.get("result") not in ("win", "loss") or not isinstance(a, (int, float)):
+            continue
+        diffs.setdefault(e["stat"], []).append(a - e.get("raw", e["proj"]))
+        overs.setdefault(e["stat"], []).append(a > e["line"])
+    bias = {s: round(sum(d) / (len(d) + BIAS_SHRINK), 2) for s, d in diffs.items()}
+    side = {}
+    for s, o in overs.items():
+        over = (sum(o) + SIDE_SHRINK / 2) / (len(o) + SIDE_SHRINK)
+        side[s] = {"over": round(over, 3), "under": round(1 - over, 3), "n": len(o)}
+    return {"bias": bias, "side": side}
+
+
+def apply_bias(proj, market, ctx, reasons):
+    b = ((ctx.get("calib") or {}).get("bias") or {}).get(market, 0)
+    if abs(b) >= 0.05 * max(abs(proj), 1) / 2:
+        reasons.append(f"Adjusted {b:+g} for how this stat has run vs Rallo this season")
+    return max(proj + b, 0)
+
+
+def mark_play(res, line, market, ctx):
+    """A play needs a real gap to the line and a side that has held up."""
+    side = (((ctx.get("calib") or {}).get("side") or {}).get(market) or {}).get(res["lean"], 0.5)
+    # tiny yardage lines (a QB's 4.5 rush yards) swing on one scramble: judge them against 25 yards
+    gap = abs(res["proj"] - line) / max(line, 25 if "Yards" in market else 1)
+    agrees = (res["proj"] > line) == (res["lean"] == "over")
+    res["play"] = bool(gap >= PLAY_EDGE and side >= PLAY_SIDE and agrees and res["conf"] >= 0.53)
+    res["side_rate"] = side
+    res["raw"] = round(res["proj"] - ((ctx.get("calib") or {}).get("bias") or {}).get(market, 0), 1)
+    return res
+
+
+def is_play(e):
+    return e["play"] if "play" in e else e.get("conf", 0) >= PLAY_CONF
 
 
 def record_props(history, props, now_iso):
@@ -434,7 +476,8 @@ def _wl(entries):
 
 def summarize_props(history, group_key="week"):
     graded = [e for e in history.get("props", {}).values() if e.get("result") in ("win", "loss") and e.get("kind") != "td"]
-    plays = [e for e in graded if e.get("conf", 0) >= PLAY_CONF]
+    plays = [e for e in graded if is_play(e)]
+    new_plays = [e for e in graded if "play" in e and e["play"]]
     groups = sorted({e.get(group_key) for e in graded if e.get(group_key) is not None})
     out = {
         "all": _wl(graded), "plays": _wl(plays),
@@ -448,6 +491,7 @@ def summarize_props(history, group_key="week"):
             "60+": _wl([e for e in graded if e.get("conf", 0) >= 0.60]),
         },
         "play_conf": PLAY_CONF,
+        "plays_new": _wl(new_plays),
     }
     if groups:
         last = groups[-1]

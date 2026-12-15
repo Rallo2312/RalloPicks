@@ -7,7 +7,7 @@ opponent's defense, game pace / total, rest and injured teammates. Prop history
 import datetime as dt
 import math
 
-from nfl_model import norm_over, poisson_over, record_props, settle_props, summarize_props, PLAY_CONF  # noqa: F401
+from nfl_model import norm_over, poisson_over, record_props, settle_props, summarize_props, PLAY_CONF, calibration, apply_bias, mark_play, is_play  # noqa: F401
 
 MARKETS = {
     "Points": ("pts",), "Rebounds": ("reb",), "Assists": ("ast",), "3-PT Made": ("fg3m",),
@@ -65,6 +65,16 @@ def _sd(xs):
         return None
     m = _avg(xs)
     return math.sqrt(sum((x - m) ** 2 for x in xs) / (len(xs) - 1))
+
+
+def spread_size(details):
+    """'TOR -1.5' -> 1.5; 'EVEN' / None -> None."""
+    if details is None:
+        return None
+    try:
+        return abs(float(str(details).split()[-1]))
+    except ValueError:
+        return None
 
 
 def project(player, market, line, ctx):
@@ -146,6 +156,13 @@ def project(player, market, line, ctx):
         reasons.append("Back-to-back: second night")
     elif rest is not None and rest >= 3:
         proj *= 1.01
+    # 6) Blowout risk: big spreads mean starters sit more of the 4th quarter
+    spread = spread_size(ctx.get("spread"))
+    if spread and spread >= 10:
+        bf = 0.95 if spread >= 13 else 0.97
+        proj *= bf
+        exp_min *= bf
+        reasons.append(f"Blowout risk: {spread:g}-point spread, fewer 4th-quarter minutes")
     opp_rest = ctx.get("opp_rest")
     if opp_rest is not None and opp_rest <= 0 and (rest is None or rest > 0):
         proj *= 1.015
@@ -154,6 +171,7 @@ def project(player, market, line, ctx):
     # Thin samples lean on the posted line
     sample = len(role)
     proj = line + (proj - line) * sample / (sample + 4)
+    proj = apply_bias(proj, market, ctx, reasons)
 
     if market in COUNT_MARKETS:
         p = poisson_over(line, proj)
@@ -162,5 +180,6 @@ def project(player, market, line, ctx):
         p = norm_over(line, proj, sd)
     p = 0.5 + (p - 0.5) * 0.6
     p = max(0.30, min(0.70, p))
-    return {"proj": round(proj, 1), "prob": round(p, 3), "lean": "over" if p >= 0.5 else "under",
-            "conf": round(max(p, 1 - p), 3), "edge": round(proj - line, 1), "min": round(exp_min, 1), "reasons": reasons[:4]}
+    return mark_play({"proj": round(proj, 1), "prob": round(p, 3), "lean": "over" if p >= 0.5 else "under",
+                      "conf": round(max(p, 1 - p), 3), "edge": round(proj - line, 1), "min": round(exp_min, 1),
+                      "reasons": reasons[:4]}, line, market, ctx)

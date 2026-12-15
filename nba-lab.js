@@ -117,7 +117,7 @@
     if (!s) return '<td class="rpp-heat rpp-na">—</td>';
     return '<td class="rpp-heat rpp-' + (s > 0 ? 'good' : 'bad') + '" style="--rpp-s:' + Math.min(1, Math.abs(s) / 6).toFixed(2) + '">' + (s > 0 ? '' : '−') + Math.abs(s) + '</td>';
   }
-  const sortVal = (r, k) => ({ rallo: r.rallo?.conf, name: r.name, line: r.line, avg: r.avg, diff: r.diff, l5: r.l5?.pct, l10: r.l10?.pct, l15: r.l15?.pct, h2h: r.h2h?.pct, streak: r.streak }[k]);
+  const sortVal = (r, k) => ({ rallo: r.rallo ? RR().rank(r.rallo) : null, name: r.name, line: r.line, avg: r.avg, diff: r.diff, l5: r.l5?.pct, l10: r.l10?.pct, l15: r.l15?.pct, h2h: r.h2h?.pct, streak: r.streak }[k]);
   function otherLineHtml(r) {
     if (r.otherLine == null) return '';
     const diff = Number(r.otherLine) - r.line;
@@ -130,7 +130,7 @@
     if (error) { body.innerHTML = '<tr><td colspan="11" class="rpp-empty">' + esc(error) + '</td></tr>'; return; }
     if (!data) { body.innerHTML = '<tr><td colspan="11" class="rpp-empty">Loading projections…</td></tr>'; return; }
     const q = ui.q.trim().toLowerCase(), picks = new Map(getPicks().map(p => [p.key + '@' + (p.gid || ''), p.side]));
-    const list = rows.filter(r => r.book === ui.book && (ui.stat === 'ALL' || r.stat === ui.stat) && (ui.game === 'ALL' || r.gameLabel === ui.game) && (!ui.plays || (r.rallo && r.rallo.conf >= RR().PLAY)) && (!q || (r.name + ' ' + r.team).toLowerCase().includes(q)))
+    const list = rows.filter(r => r.book === ui.book && (ui.stat === 'ALL' || r.stat === ui.stat) && (ui.game === 'ALL' || r.gameLabel === ui.game) && (!ui.plays || RR().isPlay(r.rallo)) && (!q || (r.name + ' ' + r.team).toLowerCase().includes(q)))
       .sort((a, b) => { const x = sortVal(a, ui.sort), y = sortVal(b, ui.sort); if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; return (typeof x === 'string' ? x.localeCompare(y) : x - y) * ui.dir; });
     el('nbaRppCount').textContent = list.length + ' props';
     const empty = !(data.games || []).some(g => g.state !== 'post') ? 'No NBA games left today.'
@@ -181,7 +181,52 @@
         '<small>L10: ' + avg('pts') + ' PTS · ' + avg('reb') + ' REB · ' + avg('ast') + ' AST</small></span><span class="open-cue">OPEN ›</span></button>';
     }).join('') : '<div class="rpp-empty">' + (ui.labOnlyStarters && !q ? 'No starters posted for today yet. Turn off “Starting today” to search every player.' : 'No players match that search.') + '</div>';
   }
-  function renderAll() { renderFilters(); renderTable(); renderPicks(); renderLabList(); }
+  function renderAll() { renderFilters(); renderTable(); renderPicks(); renderLabList(); renderSlate(); }
+
+  // ---------- tonight's slate ----------
+  const spreadSize = s => { const n = parseFloat(String(s || '').split(' ').pop()); return isFinite(n) ? Math.abs(n) : null; };
+  function outsFor(team) {
+    const seen = new Map();
+    (data?.players || []).forEach(p => {
+      if (p.team !== team) return;
+      (p.teammates_out || []).forEach(t => { if (!seen.has(t.id)) seen.set(t.id, { name: t.name, status: t.status || 'Out' }); });
+      if (p.injury && /out|doubt/i.test(p.injury)) seen.set(p.id, { name: p.name, status: p.injury });
+    });
+    return [...seen.values()];
+  }
+  function renderSlate() {
+    const host = el('nbaSlate'); if (!host) return;
+    if (error) { host.innerHTML = '<div class="rpp-empty">' + esc(error) + '</div>'; return; }
+    if (!data) { host.innerHTML = '<div class="rpp-empty">Loading tonight’s games…</div>'; return; }
+    const games = (data.games || []).filter(g => g.state !== 'post');
+    if (!games.length) { host.innerHTML = '<div class="rpp-empty">No games left today. The next slate shows up in the morning.</div>'; return; }
+    const lg = data.league_def || {};
+    host.innerHTML = games.map(g => {
+      const a = g.away?.abbr, h = g.home?.abbr, label = matchup(a, g);
+      const time = g.state === 'in' ? '<b class="nsl-live">● Live</b>' : new Date(g.date).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      const sp = spreadSize(g.spread), tot = Number(g.total);
+      const tags = [];
+      if (sp != null && sp >= 10) tags.push('<span class="nsl-tag warn" title="Starters may sit late if it gets out of hand">Blowout risk</span>');
+      else if (sp != null && sp <= 3) tags.push('<span class="nsl-tag good" title="Close game: starters should play full minutes">Close game</span>');
+      if (tot >= 236) tags.push('<span class="nsl-tag good">High total</span>'); else if (tot && tot <= 218) tags.push('<span class="nsl-tag cold">Low total</span>');
+      const team = t => {
+        const d = data.defense?.[t] || {}, outs = outsFor(t);
+        return '<div class="nsl-team"><div class="nsl-name"><b>' + esc(t) + '</b>' + restChip(restOf(g, t)) + '</div>' +
+          '<small>Pace #' + esc(d.pace_rank || '—') + ' · allows ' + esc(d.pts?.pg ?? '—') + ' pts' + (d.pts && lg.pts ? ' (#' + esc(d.pts.rank) + ' D)' : '') + '</small>' +
+          '<div class="nsl-outs">' + (outs.length ? outs.slice(0, 6).map(o => '<span title="' + esc(o.status) + '">' + esc(o.name) + (/doubt/i.test(o.status) ? ' (D)' : '') + '</span>').join('') : '<em>No one listed out</em>') + '</div></div>';
+      };
+      const seen = new Set();
+      const plays = rows.filter(r => r.gid === g.id && RR().isPlay(r.rallo)).sort((x, y) => y.rallo.conf - x.rallo.conf)
+        .filter(r => { const k = r.id + '|' + r.stat; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 3);
+      return '<article class="nsl-game">' +
+        '<header><b>' + esc(a) + ' @ ' + esc(h) + '</b><span>' + time + '</span></header>' +
+        '<div class="nsl-lines"><span>Spread <b>' + esc(g.spread || '—') + '</b></span><span>Total <b>' + esc(g.total ?? '—') + '</b></span>' + tags.join('') + '</div>' +
+        '<div class="nsl-teams">' + team(a) + team(h) + '</div>' +
+        '<div class="nsl-plays"><span>⭐ Rallo plays</span>' + (plays.length ? plays.map(r => '<button type="button" data-open="' + esc(r.id) + '" data-stat="' + esc(r.statKey) + '" data-book="' + esc(r.book) + '">' + esc(r.name) + ' <b class="' + r.rallo.lean + '">' + (r.rallo.lean === 'over' ? 'O' : 'U') + ' ' + esc(r.line) + '</b> ' + esc(r.stat) + ' <small>' + (r.book === 'PrizePicks' ? 'PP' : 'UD') + '</small></button>').join('') : '<em>None in this game</em>') + '</div>' +
+        '<button type="button" class="nsl-all" data-slate-game="' + esc(label) + '">See every prop in this game →</button>' +
+        '</article>';
+    }).join('');
+  }
 
   // Opponent's per-game allowed stats and ranks (1 = fewest allowed) from data.defense.
   function defenseFor(team) {
@@ -211,6 +256,7 @@
     view = name;
     el('nbaProjectionsView').hidden = name !== 'projections';
     el('nbaPlayersView').hidden = name !== 'players';
+    el('nbaSlateView').hidden = name !== 'slate';
     document.querySelectorAll('#nbaLabNav button').forEach(b => b.classList.toggle('active', b.dataset.nbaView === name));
     if (name === 'players' && !el('nbaLabChart').innerHTML) el('nbaPlayersView').classList.remove('pc-player-open');
   }
@@ -222,14 +268,15 @@
     const lab = document.createElement('section');
     lab.id = 'nbaLab';
     lab.innerHTML =
-      '<nav class="nav app-main-nav" id="nbaLabNav"><button class="active" data-nba-view="projections">📋 Projections</button><button data-nba-view="players">🔎 Player Lab</button></nav>' +
+      '<nav class="nav app-main-nav" id="nbaLabNav"><button class="active" data-nba-view="projections">📋 Projections</button><button data-nba-view="slate">🗓 Tonight</button><button data-nba-view="players">🔎 Player Lab</button></nav>' +
       '<div id="nbaProjectionsView"><div class="rpp-shell">' +
         '<aside class="rpp-side-col"><div class="rpp-builder"><div class="rpp-builder-title">Pick Builder <span class="rpp-badge" id="nbaRppPickCount">0</span></div><div id="nbaRppPicks"></div></div></aside>' +
         '<div class="rpp-main"><div class="rpp-top"><h2>Projections</h2><span class="rpp-chip">🏀 NBA · Starters only</span><span class="rpp-updated" id="nbaRppUpdated"></span><span class="rpp-count" id="nbaRppCount"></span></div>' +
           '<div id="nbaRppRecord"></div><div class="rpp-filters"><input id="nbaRppSearch" type="search" placeholder="Search for a player or team…" autocomplete="off"><select id="nbaRppBook" aria-label="Sportsbook"></select><select id="nbaRppGame" aria-label="Game"></select><select id="nbaRppStat" aria-label="Stat"></select><button type="button" class="rpp-plays-btn" id="nbaRppPlays" aria-pressed="false">⭐ Rallo plays</button></div>' +
           '<div class="rpp-table-wrap"><table class="rpp-table"><thead><tr><th data-sort="name" class="rpp-left">Player</th><th data-sort="line">Line</th><th data-sort="avg">Avg L10</th><th data-sort="diff">Diff</th><th data-sort="rallo" title="Rallo lean and how likely it is">Rallo</th><th data-sort="l5">L5</th><th data-sort="l10">L10</th><th data-sort="l15">L15</th><th data-sort="h2h">H2H</th><th data-sort="streak">Streak</th><th>Pick</th></tr></thead><tbody id="nbaRppBody"></tbody></table></div>' +
-          '<p class="rpp-foot">Starters only: confirmed from the box score once a game tips off, otherwise projected from who started the team’s last game minus players listed out or doubtful. Hit rates show how often the player went <b>over</b> this line in his last 5, 10 and 15 games. H2H counts games against tonight’s opponent this season. <b>Rallo</b> is our lean for the posted line: per-minute production times expected minutes, adjusted for the opponent’s defense, the game total, rest (B2B = second night of a back-to-back) and injured teammates. ⭐ marks plays rated 58%+. Tap a player for his chart. Research only, not betting advice.</p>' +
+          '<p class="rpp-foot">Starters only: confirmed from the box score once a game tips off, otherwise projected from who started the team’s last game minus players listed out or doubtful. Hit rates show how often the player went <b>over</b> this line in his last 5, 10 and 15 games. H2H counts games against tonight’s opponent this season. <b>Rallo</b> is our lean for the posted line: per-minute production times expected minutes, adjusted for the opponent’s defense, the game total, rest (B2B = second night of a back-to-back) and injured teammates, plus blowout risk when the spread is 10+. ⭐ Rallo plays: the projection is at least 15% off the line and that over/under side has held up this season. Tap a player for his chart. Research only, not betting advice.</p>' +
         '</div></div></div>' +
+      '<div id="nbaSlateView" hidden><div class="rpp-top"><h2>Tonight’s games</h2><span class="rpp-updated">Spread, total, rest, who’s out and the best Rallo plays for each game</span></div><div id="nbaSlate" class="nsl-grid"></div></div>' +
       '<div id="nbaPlayersView" hidden>' +
         '<div class="nba-lab-tools"><div class="rpp-top"><h2>NBA Player Lab</h2><span class="rpp-updated" id="nbaLabCount"></span></div>' +
           '<div class="nba-lab-search"><input id="nbaLabSearch" type="search" placeholder="Search a player or team — e.g. Wembanyama" autocomplete="off"><label class="nba-lab-toggle"><input type="checkbox" id="nbaLabStarters" checked> Starting today</label></div>' +
@@ -241,6 +288,7 @@
 
     lab.addEventListener('click', e => {
       const nav = e.target.closest('[data-nba-view]'); if (nav) return showView(nav.dataset.nbaView);
+      const sg = e.target.closest('[data-slate-game]'); if (sg) { ui.game = sg.dataset.slateGame; renderFilters(); renderTable(); showView('projections'); el('nbaRppGame').value = ui.game; return; }
       const pick = e.target.closest('[data-pick]'); if (pick) return togglePick(pick.dataset.pick, pick.dataset.side, pick.dataset.gid);
       const rm = e.target.closest('[data-remove]'); if (rm) return setPicks(getPicks().filter(p => RR().pickId(p) !== rm.dataset.remove && p.key !== rm.dataset.remove));
       if (e.target.closest('[data-clear-done]')) return setPicks(getPicks().filter(p => p.sport !== 'NBA' || !p.result));

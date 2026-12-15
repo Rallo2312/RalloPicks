@@ -372,6 +372,7 @@ for team, (g, opp) in game_for.items():
 
 history_path = Path("data/nba-prop-history.json")
 prop_history = json.loads(history_path.read_text()) if history_path.exists() else {"props": {}}
+calib = nba_model.calibration(prop_history)
 snapshot = []
 for p in out_players:
     found = game_for.get(p.get("team"))
@@ -382,7 +383,7 @@ for p in out_players:
         continue
     ctx = {"opp": opp, "defense": defense, "league_def": league_def, "total": g.get("total"),
            "pace": ((defense.get(p["team"]) or {}).get("pace"), (defense.get(opp) or {}).get("pace")), "league_pace": league_pace,
-           "rest": rest.get(p["team"]), "opp_rest": rest.get(opp)}
+           "rest": rest.get(p["team"]), "opp_rest": rest.get(opp), "spread": g.get("spread"), "calib": calib}
     p["rallo"] = {}
     for book, lines in (("PrizePicks", p.get("lines") or {}), ("Underdog", p.get("ud_lines") or {})):
         for market, line in lines.items():
@@ -394,7 +395,7 @@ for p in out_players:
                 "key": f"{today.isoformat()}|{p['id']}|{market}|{book}", "day": today.isoformat(), "g": g["id"],
                 "game_start": dt.datetime.fromisoformat(g["date"].replace("Z", "+00:00")).isoformat(),
                 "id": p["id"], "name": p["name"], "team": p["team"], "opp": opp, "stat": market, "book": book,
-                "line": float(line), "proj": res["proj"], "prob": res["prob"], "lean": res["lean"], "conf": res["conf"],
+                "line": float(line), "proj": res["proj"], "prob": res["prob"], "lean": res["lean"], "conf": res["conf"], "play": res["play"], "raw": res["raw"],
             })
 nba_model.record_props(prop_history, snapshot, now.isoformat())
 
@@ -416,7 +417,7 @@ history_path.write_text(json.dumps(prop_history, indent=1), encoding="utf-8")
 prop_record = nba_model.summarize_props(prop_history, group_key="day")
 last_day = (prop_record.get("last") or {}).get("label")
 recent_plays = sorted((e for e in prop_history["props"].values()
-                       if e.get("day") == last_day and e.get("result") in ("win", "loss", "push") and e.get("conf", 0) >= nba_model.PLAY_CONF),
+                       if e.get("day") == last_day and e.get("result") in ("win", "loss", "push") and nba_model.is_play(e)),
                       key=lambda e: -e["conf"])[:40]
 print(f"Rallo NBA props: {len(snapshot)} leans; record {prop_record['all']} plays {prop_record['plays']}; rest {rest}")
 

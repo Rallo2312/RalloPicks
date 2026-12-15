@@ -137,12 +137,12 @@
     return '<td class="rpp-heat rpp-' + tone + '" style="--rpp-s:' + strength.toFixed(2) + '" title="' + Math.abs(s) + ' straight ' + (s > 0 ? 'overs' : 'unders') + '">' + (s > 0 ? '' : '−') + Math.abs(s) + '</td>';
   }
   const fmt = (v, d = 1) => v == null ? '—' : (Math.round(v * 10 ** d) / 10 ** d).toString();
-  const sortVal = (r, k) => ({ rallo: r.rallo?.conf, name: r.name, move: Math.abs(r.move || 0) || null, line: r.line, avg: r.avg, diff: r.diff, l5: r.l5?.pct, l10: r.l10?.pct, l15: r.l15?.pct, h2h: r.h2h?.pct, streak: r.streak }[k]);
+  const sortVal = (r, k) => ({ rallo: r.rallo ? RR().rank(r.rallo) : null, name: r.name, move: Math.abs(r.move || 0) || null, line: r.line, avg: r.avg, diff: r.diff, l5: r.l5?.pct, l10: r.l10?.pct, l15: r.l15?.pct, h2h: r.h2h?.pct, streak: r.streak }[k]);
 
   function filtered() {
     const q = ui.q.trim().toLowerCase();
     return rows.filter(r => r.book === ui.book && (ui.stat === 'ALL' || r.stat === ui.stat) && (ui.game === 'ALL' || r.gameLabel === ui.game) &&
-      (ui.pos === 'ALL' || r.pos === ui.pos) && (!ui.plays || (r.rallo && r.rallo.conf >= RR().PLAY)) && (!q || (r.name + ' ' + r.team + ' ' + r.opp).toLowerCase().includes(q)))
+      (ui.pos === 'ALL' || r.pos === ui.pos) && (!ui.plays || RR().isPlay(r.rallo)) && (!q || (r.name + ' ' + r.team + ' ' + r.opp).toLowerCase().includes(q)))
       .sort((a, b) => {
         const x = sortVal(a, ui.sort), y = sortVal(b, ui.sort);
         if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;

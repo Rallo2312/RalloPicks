@@ -659,6 +659,7 @@ usage = nfl_model.team_usage(weekly_rows)
 now_iso = now.isoformat()
 history_path = Path("data/nfl-prop-history.json")
 prop_history = json.loads(history_path.read_text()) if history_path.exists() else {"props": {}}
+calib = nfl_model.calibration(prop_history)
 snapshot = []
 for player in players:
     found = next_game.get(player["team"])
@@ -666,7 +667,7 @@ for player in players:
         continue
     game, home, opp = found
     ctx = {"pos": player["position"], "opp": opp, "home": home, "odds": game.get("odds"),
-           "weather": game.get("weather"), "dvp": dvp["teams"], "league": dvp["league"]}
+           "weather": game.get("weather"), "dvp": dvp["teams"], "league": dvp["league"], "calib": calib}
     player["rallo"] = {}
     player["td"] = nfl_model.td_projection(player, usage, ctx)
     if player["td"] and game.get("date"):
@@ -691,7 +692,7 @@ for player in players:
                     "game_start": dt.datetime.fromisoformat(game["date"].replace("Z", "+00:00")).isoformat(),
                     "id": player["id"], "name": player["name"], "team": player["team"], "opp": opp,
                     "stat": market, "book": book, "line": number(line),
-                    "proj": res["proj"], "prob": res["prob"], "lean": res["lean"], "conf": res["conf"],
+                    "proj": res["proj"], "prob": res["prob"], "lean": res["lean"], "conf": res["conf"], "play": res["play"], "raw": res["raw"],
                 })
 nfl_model.record_props(prop_history, snapshot, now_iso)
 
@@ -722,7 +723,7 @@ prop_record = nfl_model.summarize_props(prop_history)
 last_label = (prop_record.get("last") or {}).get("label")
 recent_plays = sorted(
     (e for e in prop_history["props"].values()
-     if e.get("week") == last_label and e.get("kind") != "td" and e.get("result") in ("win", "loss", "push") and e.get("conf", 0) >= nfl_model.PLAY_CONF),
+     if e.get("week") == last_label and e.get("kind") != "td" and e.get("result") in ("win", "loss", "push") and nfl_model.is_play(e)),
     key=lambda e: -e["conf"])[:40]
 print(f"Rallo props: {len(snapshot)} leans this run; record {prop_record['all']} plays {prop_record['plays']}")
 

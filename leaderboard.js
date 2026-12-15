@@ -44,7 +44,7 @@
       const once = list => { const seen = new Set(); return list.filter(r => { const k = r.id + '|' + r.stat; if (seen.has(k)) return false; seen.add(k); return true; }); };
       const overs = once(rated.slice().sort((a, b) => b.l10.pct - a.l10.pct || tie(a, b))).slice(0, TOP);
       const unders = once(rated.slice().sort((a, b) => a.l10.pct - b.l10.pct || -tie(a, b))).slice(0, TOP);
-      const plays = once(all.filter(r => r.rallo && r.rallo.conf >= 0.58).sort((a, b) => b.rallo.conf - a.rallo.conf)).slice(0, TOP);
+      const plays = once(all.filter(r => window.RalloRead ? RalloRead.isPlay(r.rallo) : (r.rallo && r.rallo.conf >= 0.58)).sort((a, b) => b.rallo.conf - a.rallo.conf)).slice(0, TOP);
       const moves = all.filter(r => r.move).sort((a, b) => Math.abs(b.move) - Math.abs(a.move)).slice(0, TOP);
       const col = (title, hint, list, kind, empty) => '<section class="rlb-col"><h3>' + title + '</h3><p>' + hint + '</p>' +
         (list.length ? list.map((r, i) => item(r, i + 1, kind)).join('') : '<div class="rpp-empty">' + empty + '</div>') + '</section>';
