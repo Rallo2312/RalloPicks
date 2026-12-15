@@ -87,7 +87,7 @@
     const i = list.findIndex(x => x.key === key && (x.gid || '') === (gid || r?.gid || ''));
     if (i >= 0 && list[i].side === side) list.splice(i, 1);
     else if (i >= 0) list[i].side = side;
-    else if (r) list.push({ key, gid: r.gid, side, name: r.name, stat: r.stat, statKey: r.statKey, line: r.line, matchup: r.matchup, sport: 'NBA', book: r.book, pid: r.id, gameDate: r.gameDate });
+    else if (r) list.push({ key, gid: r.gid, side, name: r.name, stat: r.stat, statKey: r.statKey, line: r.line, matchup: r.matchup, sport: 'NBA', book: r.book, pid: r.id, gameDate: r.gameDate, ...RR().pickMeta(r) });
     setPicks(list);
   }
   // Grade saved picks from the box scores (logs carry the game id).
@@ -117,7 +117,7 @@
     if (!s) return '<td class="rpp-heat rpp-na">—</td>';
     return '<td class="rpp-heat rpp-' + (s > 0 ? 'good' : 'bad') + '" style="--rpp-s:' + Math.min(1, Math.abs(s) / 6).toFixed(2) + '">' + (s > 0 ? '' : '−') + Math.abs(s) + '</td>';
   }
-  const sortVal = (r, k) => ({ rallo: r.rallo ? RR().rank(r.rallo) : null, name: r.name, line: r.line, avg: r.avg, diff: r.diff, l5: r.l5?.pct, l10: r.l10?.pct, l15: r.l15?.pct, h2h: r.h2h?.pct, streak: r.streak }[k]);
+  const sortVal = (r, k) => ({ rallo: r.rallo ? RR().rank(r.rallo, r) : null, name: r.name, line: r.line, avg: r.avg, diff: r.diff, l5: r.l5?.pct, l10: r.l10?.pct, l15: r.l15?.pct, h2h: r.h2h?.pct, streak: r.streak }[k]);
   function otherLineHtml(r) {
     if (r.otherLine == null) return '';
     const diff = Number(r.otherLine) - r.line;

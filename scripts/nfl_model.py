@@ -597,3 +597,19 @@ def td_calibration(history):
             out.append({"label": label, "n": len(b), "said": round(sum(e["prob"] for e in b) / len(b) * 100, 1),
                         "scored": round(sum(1 for e in b if e["result"] == "win") / len(b) * 100, 1)})
     return out
+
+
+# ---------------------------------------------------------------------------
+# Game-day starters
+# ---------------------------------------------------------------------------
+def pick_starters(order, ruled_out, depth):
+    """order: {(team, pos): [ids by depth rank]}. Skip players ruled out; the next
+    man up starts. Returns {id: {"rank": n, "for": [ids he replaces]}}."""
+    chosen = {}
+    for (team, pos), ids in order.items():
+        need = depth.get(pos, 0)
+        skipped = [pid for pid in ids[:need] if pid in ruled_out]
+        healthy = [pid for pid in ids if pid not in ruled_out][:need]
+        for rank, pid in enumerate(healthy, 1):
+            chosen[pid] = {"rank": rank, "for": skipped if pid not in ids[:need] else []}
+    return chosen

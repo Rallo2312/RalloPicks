@@ -78,7 +78,7 @@
         out.push({
           key: p.id + '|' + stat + (book === 'PrizePicks' ? '' : '|UD'), book, otherLine: p.lines?.[book === 'PrizePicks' ? 'Underdog' : 'PrizePicks']?.[stat] ?? null, ...lineMove(p, book, stat), id: p.id, name: p.name, pos: p.position, team: p.team, headshot: p.headshot,
           opp: game.opp, matchup: game.home ? p.team + ' vs ' + game.opp : p.team + ' @ ' + game.opp,
-          gameLabel: game.label, gameDate: game.date, weather: game.weather, week: game.week, gid: 'W' + game.week, stat, line: Number(line), rallo: p.rallo?.[book + '|' + stat] || null,
+          gameLabel: game.label, gameDate: game.date, weather: game.weather, week: game.week, gid: 'W' + game.week, promoted: p.promoted_for || null, stat, line: Number(line), rallo: p.rallo?.[book + '|' + stat] || null,
           avg, diff: avg == null ? null : avg - line,
           l5: hitRate(values, line, 5), l10: hitRate(values, line, 10), l15: hitRate(values, line, 15),
           h2h: hitRate(h2hGames.map(g => valueOf(g, field)), line, 99), streak, games: values.length
@@ -96,7 +96,7 @@
     const list = getPicks(), i = list.findIndex(x => x.key === key && (x.gid || '') === (gid || r?.gid || ''));
     if (i >= 0 && list[i].side === side) list.splice(i, 1);
     else if (i >= 0) list[i].side = side;
-    else if (r) list.push({ key, gid: r.gid, side, name: r.name, stat: r.stat, line: r.line, matchup: r.matchup, sport: 'NFL', book: r.book, pid: r.id, week: r.week, gameDate: r.gameDate });
+    else if (r) list.push({ key, gid: r.gid, side, name: r.name, stat: r.stat, line: r.line, matchup: r.matchup, sport: 'NFL', book: r.book, pid: r.id, week: r.week, gameDate: r.gameDate, ...RR().pickMeta(r) });
     setPicks(list);
   }
   // Grade saved picks from the box scores once the week's stats are in.
@@ -137,7 +137,7 @@
     return '<td class="rpp-heat rpp-' + tone + '" style="--rpp-s:' + strength.toFixed(2) + '" title="' + Math.abs(s) + ' straight ' + (s > 0 ? 'overs' : 'unders') + '">' + (s > 0 ? '' : '−') + Math.abs(s) + '</td>';
   }
   const fmt = (v, d = 1) => v == null ? '—' : (Math.round(v * 10 ** d) / 10 ** d).toString();
-  const sortVal = (r, k) => ({ rallo: r.rallo ? RR().rank(r.rallo) : null, name: r.name, move: Math.abs(r.move || 0) || null, line: r.line, avg: r.avg, diff: r.diff, l5: r.l5?.pct, l10: r.l10?.pct, l15: r.l15?.pct, h2h: r.h2h?.pct, streak: r.streak }[k]);
+  const sortVal = (r, k) => ({ rallo: r.rallo ? RR().rank(r.rallo, r) : null, name: r.name, move: Math.abs(r.move || 0) || null, line: r.line, avg: r.avg, diff: r.diff, l5: r.l5?.pct, l10: r.l10?.pct, l15: r.l15?.pct, h2h: r.h2h?.pct, streak: r.streak }[k]);
 
   function filtered() {
     const q = ui.q.trim().toLowerCase();
@@ -163,7 +163,7 @@
         '<td class="rpp-player" data-key="' + esc(r.key) + '" title="Open player chart"><div class="rpp-player-in">' +
           '<span class="rpp-face">' + (r.headshot ? '<img src="' + esc(r.headshot) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '<b>' + esc(r.name.split(' ').map(s => s[0]).join('').slice(0, 2)) + '</b></span>' +
           '<div><div class="rpp-name">' + esc(r.name) + ' <span class="rpp-pos">(' + esc(r.pos) + ')</span> <span class="rpp-match">' + esc(r.matchup) + '</span>' + (RR()?.wxChip(r.weather) || '') + '</div>' +
-          '<div class="rpp-sub">' + esc(fmt(r.line)) + ' ' + esc(r.stat) + otherLineHtml(r) + '</div></div></div></td>' +
+          '<div class="rpp-sub">' + esc(fmt(r.line)) + ' ' + esc(r.stat) + otherLineHtml(r) + '</div>' + (r.promoted ? '<div class="rpp-sub rr-up" title="Ruled out on the latest injury report or inactives list">⬆ Starting for ' + esc(r.promoted.join(', ')) + '</div>' : '') + '</div></div></td>' +
         '<td class="rpp-num rpp-line">' + esc(fmt(r.line)) + moveTag(r) + '</td>' +
         '<td class="rpp-num">' + fmt(r.avg) + '</td>' +
         '<td class="rpp-num ' + (r.diff == null ? '' : r.diff > 0 ? 'rpp-pos-diff' : 'rpp-neg-diff') + '">' + (r.diff == null ? '—' : (r.diff > 0 ? '+' : '') + fmt(r.diff)) + '</td>' +

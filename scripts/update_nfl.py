@@ -10,6 +10,8 @@ import urllib.request
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import nfl_model
+
 
 OUT = Path("data/nfl.json")
 OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -40,13 +42,38 @@ def load_depth_chart_starters(season):
     except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, csv.Error) as error:
         print(f"Depth chart unavailable: {error}")
         return None, None
-    starters = {}
+    starters, order = {}, {}
     for row in latest_rows:
         rank = int(number(row.get("pos_rank"), 99))
         player_id = row.get("gsis_id")
+        if player_id and rank <= STARTER_DEPTH[row["pos_abb"]] + 2:
+            order.setdefault((row.get("team"), row["pos_abb"]), []).append((rank, player_id))
         if player_id and rank <= STARTER_DEPTH[row["pos_abb"]]:
             starters[player_id] = min(rank, starters.get(player_id, 99))
-    return (starters or None), latest_dt
+    order = {k: [pid for _, pid in sorted(set(v))] for k, v in order.items()}
+    return (starters or None), latest_dt, order
+
+
+ESPN_INJURIES = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries"
+RULED_OUT = re.compile(r"\b(out|doubtful|injured reserve|suspension|inactive)\b", re.I)
+
+
+def load_espn_injuries():
+    """{normalized name: status} from ESPN's live injury list. On game day this
+    includes inactives (listed Out about 90 minutes before kickoff)."""
+    try:
+        out = {}
+        for team in get_json(ESPN_INJURIES).get("injuries", []):
+            for item in team.get("injuries", []):
+                name = (item.get("athlete") or {}).get("displayName")
+                if name:
+                    out[normalized(name)] = str(item.get("status") or (item.get("type") or {}).get("description") or "")
+        return out
+    except (urllib.error.URLError, TimeoutError, ValueError) as error:
+        print(f"ESPN injuries unavailable: {error}")
+        return None
+
+
 
 
 def get_json(url, params=None):
@@ -312,14 +339,28 @@ try:
 except (urllib.error.HTTPError, urllib.error.URLError):
     weekly_rows = []
 
-depth_starters, depth_updated = load_depth_chart_starters(season)
+depth_starters, depth_updated, depth_order = load_depth_chart_starters(season)
 depth_status = {"status": "unavailable", "updated_at": depth_updated, "starters": 0}
+# Game-day inactives: ESPN marks players Out ~90 minutes before kickoff; the
+# next man on the depth chart takes the starter's spot (and his softer lines).
+espn_injuries = load_espn_injuries()
+name_of = {pid: row.get("full_name") or row.get("football_name") for pid, row in latest_roster.items()}
+ruled_out = {pid for pid, name in name_of.items()
+             if espn_injuries and RULED_OUT.search(espn_injuries.get(normalized(name), ""))}
+# depth-chart names no longer on the active roster (IR, released) can't start either
+missing = {pid for ids in (depth_order or {}).values() for pid in ids if pid not in latest_roster}
 if depth_starters:
-    players = [player for player in players if player["id"] in depth_starters]
+    chosen = nfl_model.pick_starters(depth_order, ruled_out | missing, STARTER_DEPTH) if espn_injuries is not None else {pid: {"rank": r, "for": []} for pid, r in depth_starters.items()}
+    players = [player for player in players if player["id"] in chosen]
     for player in players:
         player["starter"] = True
-        player["depth_rank"] = depth_starters[player["id"]]
-    depth_status = {"status": "available", "updated_at": depth_updated, "starters": len(players)}
+        player["depth_rank"] = chosen[player["id"]]["rank"]
+        if chosen[player["id"]]["for"]:
+            player["promoted_for"] = [name_of.get(pid) for pid in chosen[player["id"]]["for"]]
+        if espn_injuries and espn_injuries.get(normalized(player["name"])):
+            player["injury"] = espn_injuries[normalized(player["name"])]
+    depth_status = {"status": "available", "updated_at": depth_updated, "starters": len(players),
+                    "ruled_out": len(ruled_out & set(depth_starters)), "inactives_feed": espn_injuries is not None}
 print(f"Depth chart: {depth_status}")
 
 players_by_id = {player["id"]: player for player in players}
@@ -419,6 +460,11 @@ injured_now = {
     if int(number(r.get("week"))) == latest_injury_week and r.get("report_status") in {"Out", "Doubtful"}
     and r.get("position") in {"QB", "RB", "WR", "TE"}
 }
+for pid in ruled_out:
+    row = latest_roster.get(pid) or {}
+    if pid not in injured_now and row.get("position") in {"QB", "RB", "WR", "TE"}:
+        injured_now[pid] = {"name": name_of.get(pid), "team": row.get("team"), "pos": row.get("position"),
+                            "status": espn_injuries.get(normalized(name_of.get(pid)), "Out")}
 played_weeks = {}   # gsis id -> {team: {week: row}}
 for row in weekly_rows:
     if row.get("season_type") not in {"REG", "Regular", None, ""}:
@@ -632,7 +678,6 @@ update_line_history(
 )
 
 # ---------- Rallo projections, weather, defense vs position, accuracy ----------
-import nfl_model
 
 dvp = nfl_model.defense_vs_position(weekly_rows)
 for team in teams:

@@ -101,3 +101,10 @@ def test_calibration_and_play_rule():
     close = m.mark_play({"proj": 52, "prob": 0.55, "lean": "over", "conf": 0.55}, 50, "Receiving Yards", ctx)
     assert over["play"] and not under["play"] and not close["play"]
     assert m.is_play({"conf": 0.6}) and not m.is_play({"conf": 0.6, "play": False})
+
+
+def test_pick_starters_promotes_next_man_up():
+    order = {("DET", "RB"): ["gibbs", "montgomery", "rb3"], ("DET", "WR"): ["w1", "w2", "w3", "w4", "w5"]}
+    got = m.pick_starters(order, {"gibbs", "w2"}, {"RB": 1, "WR": 3})
+    assert got["montgomery"] == {"rank": 1, "for": ["gibbs"]} and "gibbs" not in got
+    assert set(got) == {"montgomery", "w1", "w3", "w4"} and got["w4"]["for"] == ["w2"] and got["w1"]["for"] == []
