@@ -108,3 +108,22 @@ def test_pick_starters_promotes_next_man_up():
     got = m.pick_starters(order, {"gibbs", "w2"}, {"RB": 1, "WR": 3})
     assert got["montgomery"] == {"rank": 1, "for": ["gibbs"]} and "gibbs" not in got
     assert set(got) == {"montgomery", "w1", "w3", "w4"} and got["w4"]["for"] == ["w2"] and got["w1"]["for"] == []
+
+
+def test_pattern_needs_enough_weeks():
+    props = {}
+    for w in range(13, 15):
+        for i in range(80):
+            props[f"{w}-{i}"] = {"stat": "Receptions", "line": 3.5, "actual": 5 if i < 60 else 2, "result": "win",
+                                 "week": f"2026-W{w}", "feat": {"ssn": 0.3, "hr": 0.8, "n": 8}, "proj": 4, "lean": "over"}
+    rec = {p["id"]: p for p in m.pattern_record({"props": props})}["rec_over_avg"]
+    assert rec["wins"] == 120 and rec["pct"] == 75.0 and not rec["active"]       # only 2 weeks
+    for w in range(15, 18):
+        for i in range(10):
+            props[f"{w}-{i}"] = {"stat": "Receptions", "line": 3.5, "actual": 5, "result": "win",
+                                 "week": f"2026-W{w}", "feat": {"ssn": 0.3, "hr": 0.8, "n": 8}, "proj": 4, "lean": "over"}
+    rec = {p["id"]: p for p in m.pattern_record({"props": props})}["rec_over_avg"]
+    assert rec["active"]
+    res = m.apply_patterns({"proj": 3, "prob": 0.45, "lean": "under", "conf": 0.55, "play": False, "reasons": []},
+                           {"ssn": 0.2, "hr": 0.7, "n": 9}, "Receptions", {"active_patterns": ["rec_over_avg"]})
+    assert res["strong"] and res["lean"] == "over" and res["conf"] == 0.6

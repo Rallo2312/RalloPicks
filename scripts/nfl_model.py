@@ -381,10 +381,12 @@ def project(player, market, line, ctx):
     p = 0.5 + (p - 0.5) * 0.6                 # stay humble: prop lines are sharp
     p = max(0.30, min(0.70, p))
     lean = "over" if p >= 0.5 else "under"
-    return mark_play({
+    res = mark_play({
         "proj": round(proj, 1), "prob": round(p, 3), "lean": lean,
         "conf": round(max(p, 1 - p), 3), "edge": round(proj - line, 1), "reasons": reasons[:4],
     }, line, market, ctx)
+    season_vals = [market_value(g, market) for g in player.get("recent") or [] if g.get("week") is not None]
+    return apply_patterns(res, features(season_vals, market, line), market, ctx)
 
 
 # ---------------------------------------------------------------------------
@@ -614,3 +616,68 @@ def pick_starters(order, ruled_out, depth):
         for rank, pid in enumerate(healthy, 1):
             chosen[pid] = {"rank": rank, "for": skipped if pid not in ids[:need] else []}
     return chosen
+
+
+# ---------------------------------------------------------------------------
+# Patterns on watch: candidate edges that only become 🔒 strong plays once they
+# have held up over enough weeks (NFL tracking started in week 13 of 2026).
+# ---------------------------------------------------------------------------
+def features(values, market, line):
+    """How this season's games compare with the line. values: this season, any order."""
+    if len(values) < 3:
+        return None
+    den = max(line, 25 if "Yards" in market else 1)
+    return {"ssn": round((sum(values) / len(values) - line) / den, 3),
+            "hr": round(sum(v > line for v in values) / len(values), 3), "n": len(values)}
+
+
+PATTERNS = [
+    {"id": "rec_over_avg", "side": "over", "markets": {"Receptions"}, "test": lambda f: f["ssn"] >= 0.10,
+     "label": "Receptions over when his season average is 10%+ above the line"},
+    {"id": "recyds_over_hr", "side": "over", "markets": {"Receiving Yards"}, "test": lambda f: f["hr"] >= 0.5,
+     "label": "Receiving yards over when he has cleared the line in half his games"},
+    {"id": "under_avg", "side": "under", "markets": None, "test": lambda f: f["ssn"] <= -0.10,
+     "label": "Under when his season average is 10%+ below the line"},
+    {"id": "rush_under_avg", "side": "under", "markets": {"Rush Yards"}, "test": lambda f: f["ssn"] < 0,
+     "label": "Rush yards under when his season average is below the line"},
+]
+PATTERN_MIN = {"props": 120, "weeks": 5, "pct": 58.0, "half": 55.0}
+
+
+def pattern_hits(feat, market):
+    return [p for p in PATTERNS if feat and (p["markets"] is None or market in p["markets"]) and p["test"](feat)]
+
+
+def pattern_record(history, group_key="week"):
+    """Record of each pattern's side (not Rallo's lean) on every graded prop."""
+    out = []
+    graded = [e for e in history.get("props", {}).values()
+              if e.get("kind") != "td" and e.get("feat") and e.get("result") in ("win", "loss")
+              and isinstance(e.get("actual"), (int, float)) and e["actual"] != e["line"]]
+    for p in PATTERNS:
+        hits = [e for e in graded if p in pattern_hits(e["feat"], e["stat"])]
+        won = lambda e: (e["actual"] > e["line"]) == (p["side"] == "over")
+        groups = sorted({e.get(group_key) for e in hits})
+        half = groups[: len(groups) // 2], groups[len(groups) // 2:]
+        rate = lambda es: round(100 * sum(map(won, es)) / len(es), 1) if es else None
+        first = rate([e for e in hits if e.get(group_key) in half[0]])
+        second = rate([e for e in hits if e.get(group_key) in half[1]])
+        w = sum(map(won, hits))
+        pct = rate(hits)
+        active = bool(len(hits) >= PATTERN_MIN["props"] and len(groups) >= PATTERN_MIN["weeks"] and pct >= PATTERN_MIN["pct"]
+                      and first is not None and second is not None and min(first, second) >= PATTERN_MIN["half"])
+        out.append({"id": p["id"], "label": p["label"], "side": p["side"], "wins": w, "losses": len(hits) - w, "pct": pct,
+                    "groups": len(groups), "first": first, "second": second, "active": active})
+    return out
+
+
+def apply_patterns(res, feat, market, ctx):
+    active = set(ctx.get("active_patterns") or [])
+    res["feat"] = feat
+    for p in pattern_hits(feat, market):
+        if p["id"] in active:
+            res.update({"lean": p["side"], "play": True, "strong": True, "conf": round(max(res["conf"], 0.60), 3)})
+            res["prob"] = round(res["conf"] if p["side"] == "over" else 1 - res["conf"], 3)
+            res["reasons"] = ["Proven pattern: " + p["label"]] + res["reasons"][:3]
+            break
+    return res

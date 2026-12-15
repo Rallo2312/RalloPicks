@@ -746,6 +746,20 @@ now_iso = now.isoformat()
 history_path = Path("data/nfl-prop-history.json")
 prop_history = json.loads(history_path.read_text()) if history_path.exists() else {"props": {}}
 calib = nfl_model.calibration(prop_history)
+# Backfill pattern features (season games before that week vs the line) for
+# props recorded before the pattern tracker existed.
+games_by_pid = {}
+for row in weekly_rows:
+    if row.get("season_type") in {"REG", "Regular", None, ""}:
+        games_by_pid.setdefault(row.get("player_id"), []).append(
+            (int(number(row.get("week"))), {f: number(row.get(c)) for f, c in nfl_model.DVP_FIELDS.items()}))
+for e in prop_history["props"].values():
+    if e.get("kind") != "td" and "feat" not in e and e.get("stat") in nfl_model.MARKETS:
+        vals = [nfl_model.market_value(g, e["stat"]) for w, g in games_by_pid.get(e["id"], []) if w < e["week_no"]]
+        e["feat"] = nfl_model.features(vals, e["stat"], e["line"])
+patterns = nfl_model.pattern_record(prop_history)
+active_patterns = [p["id"] for p in patterns if p["active"]]
+print("Patterns:", [(p["id"], p["wins"], p["losses"], p["groups"], p["active"]) for p in patterns])
 snapshot = []
 for player in players:
     found = next_game.get(player["team"])
@@ -753,7 +767,8 @@ for player in players:
         continue
     game, home, opp = found
     ctx = {"pos": player["position"], "opp": opp, "home": home, "odds": game.get("odds"),
-           "weather": game.get("weather"), "dvp": dvp["teams"], "league": dvp["league"], "calib": calib}
+           "weather": game.get("weather"), "dvp": dvp["teams"], "league": dvp["league"], "calib": calib,
+           "active_patterns": active_patterns}
     player["rallo"] = {}
     player["td"] = nfl_model.td_projection(player, usage, ctx)
     if player["td"] and game.get("date"):
@@ -779,6 +794,7 @@ for player in players:
                     "id": player["id"], "name": player["name"], "team": player["team"], "opp": opp,
                     "stat": market, "book": book, "line": number(line),
                     "proj": res["proj"], "prob": res["prob"], "lean": res["lean"], "conf": res["conf"], "play": res["play"], "raw": res["raw"],
+                    "feat": res.get("feat"), "strong": bool(res.get("strong")),
                 })
 nfl_model.record_props(prop_history, snapshot, now_iso)
 
@@ -806,6 +822,7 @@ nfl_model.settle_props(prop_history, prop_actual, now_iso)
 prop_history["props"] = {k: v for k, v in prop_history["props"].items() if k.startswith(f"{season}-")}
 history_path.write_text(json.dumps(prop_history, indent=1), encoding="utf-8")
 prop_record = nfl_model.summarize_props(prop_history)
+prop_record["patterns"] = nfl_model.pattern_record(prop_history)
 last_label = (prop_record.get("last") or {}).get("label")
 recent_plays = sorted(
     (e for e in prop_history["props"].values()

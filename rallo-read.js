@@ -64,8 +64,17 @@
         (stats ? '<div class="rr-row"><span>By stat</span>' + stats + '</div>' : '') +
         '<div class="rr-row"><span>By confidence</span>' + conf + '</div>' +
         (plays ? '<div class="rr-row"><span>' + (unit === 'week' ? 'Last week’s plays' : 'Last night’s plays') + '</span>' + plays + '</div>' : '') +
+        patternsHtml(rec.patterns) +
         '<p>⭐ plays (new rule from Dec 15): Rallo’s projection is at least 15% off the line, after correcting for how each stat has run this season, and that over/under side hasn’t been a loser this season. Breakeven on PrizePicks / Underdog pick’em is about 54–58% per pick depending on the entry, so plays need to stay above that line.</p>' +
       '</details></div>';
+  }
+
+  // Candidate edges being tracked; one becomes 🔒 once it has held up long enough.
+  function patternsHtml(list) {
+    if (!list || !list.length) return '';
+    return '<div class="rr-patterns"><b>🔬 Patterns on watch</b><small>Each one turns into a 🔒 strong play automatically once it has 120+ props over 5+ weeks, wins 58%+, and holds 55%+ in both the early and recent weeks.</small>' +
+      list.map(p => '<div class="rr-pat' + (p.active ? ' on' : '') + '"><span>' + esc(p.label) + '</span><b>' + (p.wins + p.losses ? p.wins + '-' + p.losses + ' <i>' + p.pct + '%</i>' : '—') + '</b><small>' +
+        (p.active ? '🔒 Active' : 'Watching · ' + Math.min(p.groups, 5) + ' of 5 weeks · ' + (p.wins + p.losses >= 120 ? 'enough props' : (p.wins + p.losses) + ' of 120 props') + (p.pct != null && p.pct < 58 ? ' · not winning enough' : '')) + '</small></div>').join('') + '</div>';
   }
 
   // Weather chip for outdoor NFL games.
