@@ -82,12 +82,24 @@
   // ---------- picks (shared with NFL) ----------
   const getPicks = () => { try { return JSON.parse(localStorage.getItem(PICKS_KEY) || '[]'); } catch (e) { return []; } };
   const setPicks = list => { localStorage.setItem(PICKS_KEY, JSON.stringify(list)); renderPicks(); renderTable(); };
+  function pickFromRow(r, side) {
+    return { key: r.key, gid: r.gid, side, name: r.name, stat: r.stat, statKey: r.statKey, line: r.line, matchup: r.matchup, sport: 'NBA', book: r.book, pid: r.id, gameDate: r.gameDate, ...RR().pickMeta(r) };
+  }
+  // Picks read from an uploaded slip: add new ones, set the side on ones already there.
+  function addPicks(found) {
+    const list = getPicks();
+    found.forEach(({ row, side }) => {
+      const i = list.findIndex(x => x.key === row.key && (x.gid || '') === (row.gid || ''));
+      if (i >= 0) list[i].side = side; else list.push(pickFromRow(row, side));
+    });
+    setPicks(list);
+  }
   function togglePick(key, side, gid) {
     const r = rows.find(x => x.key === key && (!gid || x.gid === gid)), list = getPicks();
     const i = list.findIndex(x => x.key === key && (x.gid || '') === (gid || r?.gid || ''));
     if (i >= 0 && list[i].side === side) list.splice(i, 1);
     else if (i >= 0) list[i].side = side;
-    else if (r) list.push({ key, gid: r.gid, side, name: r.name, stat: r.stat, statKey: r.statKey, line: r.line, matchup: r.matchup, sport: 'NBA', book: r.book, pid: r.id, gameDate: r.gameDate, ...RR().pickMeta(r) });
+    else if (r) list.push(pickFromRow(r, side));
     setPicks(list);
   }
   // Grade saved picks from the box scores (logs carry the game id).
@@ -270,9 +282,9 @@
     lab.innerHTML =
       '<nav class="nav app-main-nav" id="nbaLabNav"><button class="active" data-nba-view="projections">📋 Projections</button><button data-nba-view="slate">🗓 Tonight</button><button data-nba-view="players">🔎 Player Lab</button></nav>' +
       '<div id="nbaProjectionsView"><div class="rpp-shell">' +
-        '<aside class="rpp-side-col"><div class="rpp-builder"><div class="rpp-builder-title">Pick Builder <span class="rpp-badge" id="nbaRppPickCount">0</span></div><div id="nbaRppPicks"></div></div></aside>' +
+        '<aside class="rpp-side-col"><div class="rpp-builder"><div class="rpp-builder-title">Pick Builder <span class="rpp-badge" id="nbaRppPickCount">0</span></div><div class="rs-host rs-side" data-slip-sport="NBA"></div><div id="nbaRppPicks"></div></div></aside>' +
         '<div class="rpp-main"><div class="rpp-top"><h2>Projections</h2><span class="rpp-chip">🏀 NBA · Starters only</span><span class="rpp-updated" id="nbaRppUpdated"></span><span class="rpp-count" id="nbaRppCount"></span></div>' +
-          '<div id="nbaRppRecord"></div><div class="rpp-filters"><input id="nbaRppSearch" type="search" placeholder="Search for a player or team…" autocomplete="off"><select id="nbaRppBook" aria-label="Sportsbook"></select><select id="nbaRppGame" aria-label="Game"></select><select id="nbaRppStat" aria-label="Stat"></select><button type="button" class="rpp-plays-btn" id="nbaRppPlays" aria-pressed="false">⭐ Rallo plays</button></div>' +
+          '<div id="nbaRppRecord"></div><div class="rs-host rs-top" data-slip-sport="NBA"></div><div class="rpp-filters"><input id="nbaRppSearch" type="search" placeholder="Search for a player or team…" autocomplete="off"><select id="nbaRppBook" aria-label="Sportsbook"></select><select id="nbaRppGame" aria-label="Game"></select><select id="nbaRppStat" aria-label="Stat"></select><button type="button" class="rpp-plays-btn" id="nbaRppPlays" aria-pressed="false">⭐ Rallo plays</button></div>' +
           '<div class="rpp-table-wrap"><table class="rpp-table"><thead><tr><th data-sort="name" class="rpp-left">Player</th><th data-sort="line">Line</th><th data-sort="avg">Avg L10</th><th data-sort="diff">Diff</th><th data-sort="rallo" title="Rallo lean and how likely it is">Rallo</th><th data-sort="l5">L5</th><th data-sort="l10">L10</th><th data-sort="l15">L15</th><th data-sort="h2h">H2H</th><th data-sort="streak">Streak</th><th>Pick</th></tr></thead><tbody id="nbaRppBody"></tbody></table></div>' +
           '<p class="rpp-foot">Starters only: confirmed from the box score once a game tips off, otherwise projected from who started the team’s last game minus players listed out or doubtful. Hit rates show how often the player went <b>over</b> this line in his last 5, 10 and 15 games. H2H counts games against tonight’s opponent this season. <b>Rallo</b> is our lean for the posted line: per-minute production times expected minutes, adjusted for the opponent’s defense, the game total, rest (B2B = second night of a back-to-back) and injured teammates, plus blowout risk when the spread is 10+. ⭐ Rallo plays: the projection is at least 15% off the line and that over/under side has held up this season. 🔒 Strong plays: steals, threes and blocks unders where the player’s season average is 10%+ below the line. Those hit 61–67% in every stretch of this season. Tap a player for his chart. Research only, not betting advice.</p>' +
         '</div></div></div>' +
@@ -284,6 +296,7 @@
         '<div class="nba-lab-detail"><button type="button" class="pc-back" id="nbaLabBack">← All players</button><div id="nbaLabChart" class="pc-lab-panel"></div></div>' +
       '</div>';
     root.prepend(lab);
+    window.RalloSlip?.register('NBA', { rows: () => rows, add: addPicks, load: () => load() });
     leaders = window.RalloLeaderboard?.attach({ view: el('nbaProjectionsView'), rows: () => rows, onOpen: r => openPlayer(r.id, r.statKey, r.book) });
 
     lab.addEventListener('click', e => {

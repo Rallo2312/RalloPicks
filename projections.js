@@ -91,12 +91,24 @@
   // ---------- pick builder ----------
   const getPicks = () => { try { return JSON.parse(localStorage.getItem(PICKS_KEY) || '[]'); } catch (e) { return []; } };
   const setPicks = list => { localStorage.setItem(PICKS_KEY, JSON.stringify(list)); renderPicks(); renderTable(); };
+  function pickFromRow(r, side) {
+    return { key: r.key, gid: r.gid, side, name: r.name, stat: r.stat, line: r.line, matchup: r.matchup, sport: 'NFL', book: r.book, pid: r.id, week: r.week, gameDate: r.gameDate, ...RR().pickMeta(r) };
+  }
+  // Picks read from an uploaded slip: add new ones, set the side on ones already there.
+  function addPicks(found) {
+    const list = getPicks();
+    found.forEach(({ row, side }) => {
+      const i = list.findIndex(x => x.key === row.key && (x.gid || '') === (row.gid || ''));
+      if (i >= 0) list[i].side = side; else list.push(pickFromRow(row, side));
+    });
+    setPicks(list);
+  }
   function togglePick(key, side, gid) {
     const r = rows.find(x => x.key === key && (!gid || x.gid === gid));
     const list = getPicks(), i = list.findIndex(x => x.key === key && (x.gid || '') === (gid || r?.gid || ''));
     if (i >= 0 && list[i].side === side) list.splice(i, 1);
     else if (i >= 0) list[i].side = side;
-    else if (r) list.push({ key, gid: r.gid, side, name: r.name, stat: r.stat, line: r.line, matchup: r.matchup, sport: 'NFL', book: r.book, pid: r.id, week: r.week, gameDate: r.gameDate, ...RR().pickMeta(r) });
+    else if (r) list.push(pickFromRow(r, side));
     setPicks(list);
   }
   // Grade saved picks from the box scores once the week's stats are in.
@@ -213,10 +225,11 @@
     view.id = VIEW_ID; view.className = 'board'; view.style.display = 'none';
     view.innerHTML =
       '<div class="rpp-shell">' +
-        '<aside class="rpp-side-col"><div class="rpp-builder"><div class="rpp-builder-title">Pick Builder <span class="rpp-badge" id="rppPickCount">0</span></div><div id="rppPicks"></div></div></aside>' +
+        '<aside class="rpp-side-col"><div class="rpp-builder"><div class="rpp-builder-title">Pick Builder <span class="rpp-badge" id="rppPickCount">0</span></div><div class="rs-host rs-side" data-slip-sport="NFL"></div><div id="rppPicks"></div></div></aside>' +
         '<div class="rpp-main">' +
           '<div class="rpp-top"><h2>Projections</h2><span class="rpp-chip">🏈 NFL · Starters only</span><span class="rpp-updated" id="rppUpdated"></span><span class="rpp-count" id="rppCount"></span></div>' +
           '<div id="rppRecord"></div>' +
+          '<div class="rs-host rs-top" data-slip-sport="NFL"></div>' +
           '<div class="rpp-filters">' +
             '<input id="rppSearch" type="search" placeholder="Search for a player or team…" autocomplete="off">' +
             '<select id="rppBook" aria-label="Sportsbook"></select>' +
@@ -260,6 +273,7 @@
     el('rppBook').addEventListener('change', e => { ui.book = e.target.value; ui.stat = 'ALL'; renderFilters(); renderTable(); });
     el('rppStat').addEventListener('change', e => { ui.stat = e.target.value; renderTable(); });
     el('rppPos').addEventListener('change', e => { ui.pos = e.target.value; renderTable(); });
+    window.RalloSlip?.register('NFL', { rows: () => rows, add: addPicks, load: () => load() });
     el('rppPlays').addEventListener('click', e => { ui.plays = !ui.plays; e.currentTarget.classList.toggle('on', ui.plays); e.currentTarget.setAttribute('aria-pressed', ui.plays); renderTable(); });
 
     // The page has several older nav routers (one grabs clicks on desktop in the
