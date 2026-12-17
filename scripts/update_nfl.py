@@ -102,6 +102,12 @@ def normalized(value):
     return re.sub(r"[^a-z0-9]", "", str(value or "").lower())
 
 
+def name_key(value):
+    """Name for matching sportsbook players to the roster: PrizePicks and
+    Underdog often add Jr./Sr./III that the roster leaves off (or the reverse)."""
+    return normalized(re.sub(r"\s+(jr|sr|ii|iii|iv|v)\.?$", "", str(value or "").strip(), flags=re.I))
+
+
 def stat_map(entry):
     return {item.get("name"): item for item in entry.get("stats", [])}
 
@@ -679,7 +685,7 @@ pp_players = {
 # Starters win a name clash (two players with the same name).
 players_by_name = {}
 for player in sorted(players, key=lambda p: bool(p.get("starter"))):
-    players_by_name[normalized(player["name"])] = player
+    players_by_name[name_key(player["name"])] = player
 matched_players = set()
 unmatched_pp = {}
 for projection in prizepicks.get("data", []):
@@ -690,7 +696,7 @@ for projection in prizepicks.get("data", []):
         continue
     player_ref = projection.get("relationships", {}).get("new_player", {}).get("data") or {}
     pp_player = pp_players.get(player_ref.get("id"), {})
-    player = players_by_name.get(normalized(pp_player.get("display_name") or pp_player.get("name")))
+    player = players_by_name.get(name_key(pp_player.get("display_name") or pp_player.get("name")))
     stat_name = canonical_prop_name(attrs.get("stat_display_name") or attrs.get("stat_type"))
     line = attrs.get("line_score")
     if player and stat_name and line is not None:
@@ -713,7 +719,7 @@ from underdog import fetch_lines as fetch_underdog_lines
 
 underdog_feed, underdog_rows = fetch_underdog_lines("NFL")
 for name, display, line in underdog_rows:
-    player = players_by_name.get(normalized(name))
+    player = players_by_name.get(name_key(name))
     stat_name = canonical_prop_name(display)
     if player and stat_name and stat_name != "Fantasy Score":
         player["lines"].setdefault("Underdog", {})[stat_name] = line
