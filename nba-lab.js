@@ -195,7 +195,33 @@
         '<small>L10: ' + avg('pts') + ' PTS · ' + avg('reb') + ' REB · ' + avg('ast') + ' AST</small></span><span class="open-cue">OPEN ›</span></button>';
     }).join('') : '<div class="rpp-empty">' + (ui.labOnlyStarters && !q ? 'No starters posted for today yet. Turn off “Starting today” to search every player.' : 'No players match that search.') + '</div>';
   }
-  function renderAll() { renderFilters(); renderTable(); renderPicks(); renderLabList(); renderSlate(); }
+  function renderAll() { renderFilters(); renderTable(); renderPicks(); renderLabList(); renderSlate(); renderFb(); }
+
+  // ---------- first basket ----------
+  const odds = v => v == null ? '—' : (v > 0 ? '+' : '') + v;
+  function renderFb() {
+    const host = el('nbaFb'); if (!host) return;
+    if (error) { host.innerHTML = '<div class="rpp-empty">' + esc(error) + '</div>'; return; }
+    if (!data) { host.innerHTML = '<div class="rpp-empty">Loading…</div>'; return; }
+    const fb = data.first_basket || {}, games = fb.games || [];
+    const cal = (fb.calibration || []).map(c => '<span class="rr-chip">' + esc(c.label) + ': said ' + c.said + '% · scored ' + c.scored + '% (' + c.n + ')</span>').join('');
+    const intro = '<div class="nfb-intro"><p>Rallo’s chance for each starter to score the <b>first field goal</b>, and the <b>fair odds</b> for that chance. ' +
+      'Only bet it when your book pays <b>more</b> than the fair odds (e.g. fair +800, book +1000). Every first basket this season came from a starter, and the team that wins the tip scored first ' +
+      Math.round((fb.tip_scores_first || 0.6) * 100) + '% of the time.</p>' +
+      '<p class="nfb-warn">First basket is a long shot: even the top pick lands about 1 time in 7. Keep the stakes small.</p>' +
+      (cal ? '<div class="rr-pchips"><b>How Rallo first-basket % has held up:</b> ' + cal + '</div>' : '<small>Results tracking starts tonight.</small>') + '</div>';
+    if (!games.length) { host.innerHTML = intro + '<div class="rpp-empty">No games with confirmed starters yet. Starters firm up closer to tip-off.</div>'; return; }
+    host.innerHTML = intro + '<div class="nsl-grid">' + games.map(g => {
+      const t = g.teams || {}, a = t[g.away] || {}, h = t[g.home] || {};
+      const time = new Date(g.date).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      const tip = '<div class="nfb-tip"><span>🏀 Tip</span><b>' + esc(a.jumper || '?') + '</b> <small>(' + esc(a.jumper_record || '0-0') + ')</small> vs <b>' + esc(h.jumper || '?') + '</b> <small>(' + esc(h.jumper_record || '0-0') + ')</small>' +
+        '<div class="nfb-bars"><span style="width:' + Math.round((a.first || 0.5) * 100) + '%">' + esc(g.away) + ' ' + Math.round((a.first || 0.5) * 100) + '%</span><span>' + esc(g.home) + ' ' + Math.round((h.first || 0.5) * 100) + '%</span></div><small>chance each team scores first</small></div>';
+      const best = (g.players || [])[0];
+      const rows = (g.players || []).map(p => '<tr' + (p === best ? ' class="top"' : '') + '><td><button type="button" data-open="' + esc(p.id) + '">' + esc(p.name) + '</button> <small>' + esc(p.team) + '</small></td><td><b>' + (p.prob * 100).toFixed(1) + '%</b></td><td>' + odds(p.fair) + '</td><td>' + esc(p.fga) + '</td></tr>').join('');
+      return '<article class="nsl-game"><header><b>' + esc(g.label) + '</b><span>' + time + '</span></header>' + tip +
+        '<table class="nfb-table"><thead><tr><th>Starter</th><th>Rallo %</th><th>Fair odds</th><th>FGA</th></tr></thead><tbody>' + rows + '</tbody></table></article>';
+    }).join('') + '</div>';
+  }
 
   // ---------- tonight's slate ----------
   const spreadSize = s => { const n = parseFloat(String(s || '').split(' ').pop()); return isFinite(n) ? Math.abs(n) : null; };
@@ -271,6 +297,7 @@
     el('nbaProjectionsView').hidden = name !== 'projections';
     el('nbaPlayersView').hidden = name !== 'players';
     el('nbaSlateView').hidden = name !== 'slate';
+    el('nbaFbView').hidden = name !== 'fb';
     document.querySelectorAll('#nbaLabNav button').forEach(b => b.classList.toggle('active', b.dataset.nbaView === name));
     if (name === 'players' && !el('nbaLabChart').innerHTML) el('nbaPlayersView').classList.remove('pc-player-open');
   }
@@ -282,7 +309,7 @@
     const lab = document.createElement('section');
     lab.id = 'nbaLab';
     lab.innerHTML =
-      '<nav class="nav app-main-nav" id="nbaLabNav"><button class="active" data-nba-view="projections">📋 Projections</button><button data-nba-view="slate">🗓 Tonight</button><button data-nba-view="players">🔎 Player Lab</button></nav>' +
+      '<nav class="nav app-main-nav" id="nbaLabNav"><button class="active" data-nba-view="projections">📋 Projections</button><button data-nba-view="slate">🗓 Tonight</button><button data-nba-view="fb">🎯 First Basket</button><button data-nba-view="players">🔎 Player Lab</button></nav>' +
       '<div id="nbaProjectionsView"><div class="rpp-shell">' +
         '<aside class="rpp-side-col"><div class="rpp-builder"><div class="rpp-builder-title">Pick Builder <span class="rpp-badge" id="nbaRppPickCount">0</span></div><div class="rs-host rs-side" data-slip-sport="NBA"></div><div id="nbaRppPicks"></div></div></aside>' +
         '<div class="rpp-main"><div class="rpp-top"><h2>Projections</h2><span class="rpp-chip">🏀 NBA · Everyone with a line</span><span class="rpp-updated" id="nbaRppUpdated"></span><span class="rpp-count" id="nbaRppCount"></span></div>' +
@@ -291,6 +318,7 @@
           '<p class="rpp-foot">Every player with a posted line who isn’t ruled out; starters are marked. Starters are confirmed from the box score once a game tips off, otherwise projected from who started the team’s last game minus players listed out or doubtful. Hit rates show how often the player went <b>over</b> this line in his last 5, 10 and 15 games. H2H counts games against tonight’s opponent this season. <b>Rallo</b> is our lean for the posted line: per-minute production times expected minutes, adjusted for the opponent’s defense, the game total, rest (B2B = second night of a back-to-back) and injured teammates, plus blowout risk when the spread is 10+. ⭐ Rallo plays: the projection is at least 15% off the line and that over/under side has held up this season. 🔒 Strong plays: steals, threes and blocks unders where the player’s season average is 10%+ below the line. Those hit 61–67% in every stretch of this season. Tap a player for his chart. Research only, not betting advice.</p>' +
         '</div></div></div>' +
       '<div id="nbaSlateView" hidden><div class="rpp-top"><h2>Tonight’s games</h2><span class="rpp-updated">Spread, total, rest, who’s out and the best Rallo plays for each game</span></div><div id="nbaSlate" class="nsl-grid"></div></div>' +
+      '<div id="nbaFbView" hidden><div class="rpp-top"><h2>First Basket</h2><span class="rpp-updated">Who scores the first field goal of each game</span></div><div id="nbaFb"></div></div>' +
       '<div id="nbaPlayersView" hidden>' +
         '<div class="nba-lab-tools"><div class="rpp-top"><h2>NBA Player Lab</h2><span class="rpp-updated" id="nbaLabCount"></span></div>' +
           '<div class="nba-lab-search"><input id="nbaLabSearch" type="search" placeholder="Search a player or team — e.g. Wembanyama" autocomplete="off"><label class="nba-lab-toggle"><input type="checkbox" id="nbaLabStarters" checked> Starting today</label></div>' +

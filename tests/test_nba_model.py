@@ -46,3 +46,21 @@ def test_strong_under_for_low_count_lines():
     busy = [{"min": 30, "stl": 2} for _ in range(12)]
     assert "strong" not in strong_under(dict(res), busy, "Steals", 1.5)
     assert "strong" not in strong_under(dict(res), logs, "Points", 1.5)
+
+
+def test_first_basket_card():
+    import nba_model as nm
+    cache = {}
+    for i in range(20):    # A's center wins 15 of 20 tips; tip winner scores first 12 of 20
+        rows = [{"pid": "ac", "team": "A"}, {"pid": "bc", "team": "B"}]
+        tip_team = "A" if i < 15 else "B"
+        fg_team = tip_team if i < 12 else ("B" if tip_team == "A" else "A")
+        cache[str(i)] = {"rows": rows, "first": {"tip": {"jumpers": ["ac", "bc"], "team": tip_team}, "fg": {"pid": "x", "team": fg_team}}}
+    inputs = nm.first_basket_inputs(cache)
+    assert inputs["jumps"]["ac"] == (15, 20)
+    team = lambda t, c: [{"id": c, "name": c, "logs": [{"fga": 10}]}] + [{"id": f"{t}{k}", "name": f"{t}{k}", "logs": [{"fga": 20 if k == 1 else 5}]} for k in range(1, 5)]
+    card = nm.first_basket("A", "B", {"A": team("A", "ac"), "B": team("B", "bc")}, inputs, {"ac": "A Center"})
+    assert card["teams"]["A"]["tip"] > 0.6 and card["teams"]["A"]["first"] > 0.5
+    assert abs(sum(p["prob"] for p in card["players"]) - 1) < 0.01
+    assert card["players"][0]["id"] == "A1" and card["players"][0]["fair"] > 0
+    assert nm.first_basket("A", "B", {"A": team("A", "ac")[:3], "B": team("B", "bc")}, inputs, {}) is None

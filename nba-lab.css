@@ -73,3 +73,20 @@ html body:not(#sb-x) .nsl-plays button, html body:not(#sb-x) .nsl-all {
 .nsl-plays button small { color: var(--sb-muted, #8b93a1); }
 html body:not(#sb-x) .nsl-all { color: var(--sb-accent, #22d36b) !important; font-weight: 800 !important; text-align: center; }
 @media (max-width: 760px) { .nsl-grid { grid-template-columns: 1fr; } }
+
+/* First basket */
+#nbaFbView .rpp-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+#nbaFbView .rpp-top h2 { margin: 0; font-size: 24px; } #nbaFbView .rpp-updated { color: var(--sb-muted, #8b93a1); font-size: 12px; }
+.nfb-intro { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: var(--sb-surface, #14171c); border: 1px solid var(--sb-border, #262b35); font-size: 13px; display: grid; gap: 6px; }
+.nfb-intro p { margin: 0; line-height: 1.45; } .nfb-warn { color: #f5d38a; } .nfb-intro small { color: var(--sb-muted, #8b93a1); }
+.nfb-tip { display: grid; gap: 4px; font-size: 13px; } .nfb-tip > span { font-weight: 800; color: var(--sb-muted, #8b93a1); font-size: 12px; }
+.nfb-tip small { color: var(--sb-muted, #8b93a1); font-size: 11px; }
+.nfb-bars { display: flex; height: 22px; border-radius: 6px; overflow: hidden; font-size: 11px; font-weight: 800; }
+.nfb-bars span { display: flex; align-items: center; padding: 0 8px; white-space: nowrap; }
+.nfb-bars span:first-child { background: rgba(34, 211, 107, .22); } .nfb-bars span:last-child { flex: 1; justify-content: flex-end; background: rgba(110, 160, 255, .18); }
+.nfb-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.nfb-table th { text-align: left; color: var(--sb-muted, #8b93a1); font-size: 11px; font-weight: 800; padding: 4px 6px; }
+.nfb-table td { padding: 5px 6px; border-top: 1px solid var(--sb-border, #262b35); }
+.nfb-table tr.top td { background: rgba(34, 211, 107, .08); }
+html body:not(#sb-x) .nfb-table button { background: none !important; border: 0 !important; padding: 0 !important; color: var(--sb-text, #f2f4f7) !important; font-weight: 700 !important; cursor: pointer; font-size: 13px !important; }
+.nfb-table small { color: var(--sb-muted, #8b93a1); }

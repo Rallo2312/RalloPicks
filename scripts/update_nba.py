@@ -470,6 +470,39 @@ recent_plays = sorted((e for e in prop_history["props"].values()
                       key=lambda e: -e["conf"])[:40]
 print(f"Rallo NBA props: {len(snapshot)} leans; record {prop_record['all']} plays {prop_record['plays']}; rest {rest}")
 
+# 6c) First basket: tip-off odds + shot volume for today's projected starters.
+fb_inputs = nba_model.first_basket_inputs(cache["games"])
+fb_names = {p["id"]: p["name"] for p in out_players}
+fb_path = Path("data/nba-fb-history.json")
+fb_history = json.loads(fb_path.read_text()) if fb_path.exists() else {"picks": {}}
+first_basket = []
+for g in games:
+    home, away = (g.get("home") or {}).get("abbr"), (g.get("away") or {}).get("abbr")
+    if g.get("state") != "pre" or not home or not away:
+        continue
+    starters_by_team = {t: [p for p in out_players if p.get("team") == t and p.get("starter_today")] for t in (home, away)}
+    card = nba_model.first_basket(home, away, starters_by_team, fb_inputs, fb_names)
+    if not card:
+        continue
+    first_basket.append({"id": g["id"], "date": g.get("date"), "label": f"{away} @ {home}", "home": home, "away": away, **card})
+    for pl in card["players"]:
+        key = f"{today.isoformat()}|{g['id']}|{pl['id']}"
+        old = fb_history["picks"].get(key)
+        if old and old.get("game_start", "") <= now.isoformat():
+            continue          # frozen at tip-off
+        fb_history["picks"][key] = {"g": g["id"], "pid": pl["id"], "name": pl["name"], "team": pl["team"], "prob": pl["prob"],
+                                    "game_start": g.get("date") or "", "day": today.isoformat()}
+for e in fb_history["picks"].values():
+    if e.get("result"):
+        continue
+    fg = ((cache["games"].get(e["g"]) or {}).get("first") or {}).get("fg") or {}
+    if fg.get("pid"):
+        e["result"] = "hit" if fg["pid"] == e["pid"] else "miss"
+fb_history["picks"] = {k: v for k, v in fb_history["picks"].items() if v.get("day", "") >= SEASON_START.isoformat()}
+fb_path.write_text(json.dumps(fb_history, indent=1), encoding="utf-8")
+fb_calibration = nba_model.first_basket_calibration(fb_history)
+print(f"First basket: {len(first_basket)} games, tip-winner-scores-first {fb_inputs['q']:.3f}, calibration {fb_calibration}")
+
 # Line movement for today's slate (history resets each morning, Eastern).
 from line_history import update_line_history
 
@@ -484,6 +517,7 @@ out_players.sort(key=lambda p: (not p["starter_today"], p.get("team") or "", p["
 
 OUT.write_text(json.dumps({
     "updated_at": now.isoformat(), "date": today.isoformat(), "season": "2026-27",
+    "first_basket": {"games": first_basket, "calibration": fb_calibration, "tip_scores_first": round(fb_inputs["q"], 3)},
     "games": games, "defense": defense, "teams_ranked": len(defense), "prizepicks_feed": feed, "underdog_feed": ud_feed, "injury_feed": injury_status,
     "starters": len(starters), "league_def": league_def, "prop_record": prop_record,
     "recent_plays": [{k: e.get(k) for k in ("name", "team", "opp", "stat", "book", "line", "lean", "conf", "proj", "actual", "result")} for e in recent_plays],

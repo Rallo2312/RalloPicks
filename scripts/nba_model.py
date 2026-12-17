@@ -207,3 +207,80 @@ def strong_under(res, logs, market, line):
                 "play": True, "strong": True})
     res["reasons"] = [f"Season average {avg:.2f} vs line {line:g}: unders like this hit about 64% this season"] + res["reasons"][:3]
     return res
+
+
+# ---------------------------------------------------------------------------
+# First basket (first made field goal of the game)
+# Backtest, 335 games this season: every first field goal was by a starter; the
+# tip winner's team scored first 60.5% of the time; within a team, shot volume
+# helps only a little (sqrt of FGA beat equal shares; full FGA or past first
+# baskets did worse). Said 7.6/10.0/11.8/14.0% -> scored 8.8/9.0/11.6/14.1%.
+# ---------------------------------------------------------------------------
+def _fair(p):
+    return round(-100 * p / (1 - p)) if p >= 0.5 else round(100 * (1 - p) / p)
+
+
+def first_basket_inputs(cache_games):
+    """Jump-ball records per player and how often the tip winner scores first."""
+    jumps, jumper_count, tip = {}, {}, [0, 0]
+    for g in cache_games.values():
+        f = g.get("first") or {}
+        t = f.get("tip") or {}
+        if not t.get("team") or len(t.get("jumpers") or []) != 2:
+            continue
+        team_of = {r["pid"]: r["team"] for r in g["rows"]}
+        for pid in t["jumpers"]:
+            team = team_of.get(pid)
+            if team:
+                w, j = jumps.get(pid, (0, 0))
+                jumps[pid] = (w + (team == t["team"]), j + 1)
+                jumper_count.setdefault(team, {})[pid] = jumper_count.get(team, {}).get(pid, 0) + 1
+        if (f.get("fg") or {}).get("team"):
+            tip[1] += 1
+            tip[0] += f["fg"]["team"] == t["team"]
+    return {"jumps": jumps, "jumper_count": jumper_count, "q": (tip[0] + 30) / (tip[1] + 50)}
+
+
+def first_basket(home, away, starters, inputs, names):
+    """starters: {team: [player dicts with id, logs]}. Returns a game card or None."""
+    if any(len(starters.get(t) or []) < 5 for t in (home, away)):
+        return None
+    jumps, q = inputs["jumps"], inputs["q"]
+    jumper, rate = {}, {}
+    for t in (home, away):
+        counts = inputs["jumper_count"].get(t, {})
+        pid = max((p["id"] for p in starters[t][:5]), key=lambda x: (counts.get(x, 0), jumps.get(x, (0, 0))[1]))
+        w, j = jumps.get(pid, (0, 0))
+        jumper[t], rate[t] = pid, (w + 3) / (j + 6)
+    out = {"teams": {}, "players": []}
+    for t, o in ((home, away), (away, home)):
+        p_tip = rate[t] / (rate[t] + rate[o])
+        p_team = p_tip * q + (1 - p_tip) * (1 - q)
+        w, j = jumps.get(jumper[t], (0, 0))
+        out["teams"][t] = {"tip": round(p_tip, 3), "first": round(p_team, 3), "jumper": names.get(jumper[t]),
+                           "jumper_record": f"{w}-{j - w}"}
+        weights = {}
+        for p in starters[t][:5]:
+            fga = [num(g.get("fga")) for g in (p.get("logs") or [])[:10]]
+            weights[p["id"]] = ((sum(fga) / len(fga)) if fga else 8.0) ** 0.5
+        total = sum(weights.values())
+        for p in starters[t][:5]:
+            prob = p_team * weights[p["id"]] / total
+            out["players"].append({"id": p["id"], "name": p.get("name"), "team": t, "prob": round(prob, 4), "fair": _fair(prob),
+                                   "fga": round(weights[p["id"]] ** 2, 1)})
+    out["players"].sort(key=lambda x: -x["prob"])
+    return out
+
+
+FB_BUCKETS = (("Under 9%", 0, 0.09), ("9-11%", 0.09, 0.11), ("11-13%", 0.11, 0.13), ("13%+", 0.13, 1))
+
+
+def first_basket_calibration(history):
+    out = []
+    graded = [e for e in history.get("picks", {}).values() if e.get("result") in ("hit", "miss")]
+    for label, lo, hi in FB_BUCKETS:
+        b = [e for e in graded if lo <= e["prob"] < hi]
+        if b:
+            out.append({"label": label, "n": len(b), "said": round(100 * sum(e["prob"] for e in b) / len(b), 1),
+                        "scored": round(100 * sum(e["result"] == "hit" for e in b) / len(b), 1)})
+    return out
