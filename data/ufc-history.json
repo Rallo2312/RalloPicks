@@ -336,8 +336,8 @@
       "odds": 350.0,
       "name": "Charles Oliveira"
      },
-     "winner": null,
-     "method": null
+     "winner": "Diego Lopes",
+     "method": "KO"
     },
     {
      "comp": "401928327",
@@ -362,8 +362,8 @@
       "odds": 1100.0,
       "name": "Alex Pereira"
      },
-     "winner": null,
-     "method": null
+     "winner": "Alex Pereira",
+     "method": "KO"
     },
     {
      "comp": "401913651",
@@ -388,8 +388,8 @@
       "odds": 900.0,
       "name": "Brandon Moreno"
      },
-     "winner": null,
-     "method": null
+     "winner": "Brandon Moreno",
+     "method": "DEC"
     },
     {
      "comp": "401938585",
@@ -414,8 +414,8 @@
       "odds": 650.0,
       "name": "King Green"
      },
-     "winner": null,
-     "method": null
+     "winner": "Jared Gordon",
+     "method": "DEC"
     },
     {
      "comp": "401938150",
@@ -440,8 +440,8 @@
       "odds": 1100.0,
       "name": "Damian Pinas"
      },
-     "winner": null,
-     "method": null
+     "winner": "Damian Pinas",
+     "method": "KO"
     },
     {
      "comp": "401936138",
@@ -459,8 +459,8 @@
       "name": "Ethyn Ewing"
      },
      "method_value": null,
-     "winner": null,
-     "method": null
+     "winner": "Ethyn Ewing",
+     "method": "DEC"
     },
     {
      "comp": "401937587",
@@ -485,7 +485,7 @@
       "odds": 600.0,
       "name": "Chase Hooper"
      },
-     "winner": null,
+     "winner": "draw",
      "method": null
     },
     {
@@ -504,8 +504,8 @@
       "name": "Cody Haddon"
      },
      "method_value": null,
-     "winner": null,
-     "method": null
+     "winner": "Cody Haddon",
+     "method": "SUB"
     },
     {
      "comp": "401930356",
@@ -523,8 +523,8 @@
       "name": "Quentin Pasley"
      },
      "method_value": null,
-     "winner": null,
-     "method": null
+     "winner": "Junior Tafa",
+     "method": "KO"
     },
     {
      "comp": "401936998",
@@ -549,8 +549,8 @@
       "odds": 1000.0,
       "name": "Jacqueline Cavalcanti"
      },
-     "winner": null,
-     "method": null
+     "winner": "Michelle Montague",
+     "method": "SUB"
     },
     {
      "comp": "401938970",
@@ -575,8 +575,8 @@
       "odds": 350.0,
       "name": "John Yannis"
      },
-     "winner": null,
-     "method": null
+     "winner": "John Yannis",
+     "method": "DEC"
     },
     {
      "comp": "401938971",
@@ -601,8 +601,8 @@
       "odds": 2200.0,
       "name": "Angela Hill"
      },
-     "winner": null,
-     "method": null
+     "winner": "Angela Hill",
+     "method": "DEC"
     },
     {
      "comp": "401936140",
@@ -618,6 +618,286 @@
       "method": "KO",
       "prob": 0.282,
       "name": "Roque Concei\u00e7\u00e3o"
+     },
+     "method_value": null,
+     "winner": "Roque Concei\u00e7\u00e3o",
+     "method": "DEC"
+    }
+   ]
+  },
+  {
+   "id": "600062421",
+   "name": "UFC Fight Night: Rodriguez vs. Garcia",
+   "date": "2027-01-16",
+   "fights": [
+    {
+     "comp": "401932014",
+     "red": "Yair Rodriguez",
+     "blue": "Steve Garcia",
+     "pick": "Steve Garcia",
+     "confidence": 0.579,
+     "edge": 0.148,
+     "tag": "value_favorite",
+     "research_pick": "Steve Garcia",
+     "v": 2,
+     "market_pick": "Steve Garcia",
+     "method_pick": {
+      "side": "blue",
+      "method": "KO",
+      "prob": 0.33,
+      "name": "Steve Garcia"
+     },
+     "method_value": null,
+     "winner": null,
+     "method": null
+    },
+    {
+     "comp": "401934435",
+     "red": "Daniel Rodriguez",
+     "blue": "Roberto Soldi\u0107",
+     "pick": "Roberto Soldi\u0107",
+     "confidence": 0.7,
+     "edge": null,
+     "tag": null,
+     "research_pick": "Roberto Soldi\u0107",
+     "v": 2,
+     "market_pick": null,
+     "method_pick": {
+      "side": "blue",
+      "method": "KO",
+      "prob": 0.371,
+      "name": "Roberto Soldi\u0107"
+     },
+     "method_value": null,
+     "winner": null,
+     "method": null
+    },
+    {
+     "comp": "401936033",
+     "red": "Geoff Neal",
+     "blue": "Chris Curtis",
+     "pick": "Chris Curtis",
+     "confidence": 0.62,
+     "edge": null,
+     "tag": null,
+     "research_pick": "Chris Curtis",
+     "v": 2,
+     "market_pick": null,
+     "method_pick": {
+      "side": "blue",
+      "method": "DEC",
+      "prob": 0.268,
+      "name": "Chris Curtis"
+     },
+     "method_value": null,
+     "winner": null,
+     "method": null
+    },
+    {
+     "comp": "401934436",
+     "red": "Chidi Njokuani",
+     "blue": "Ignacio Bahamondes",
+     "pick": "Ignacio Bahamondes",
+     "confidence": 0.502,
+     "edge": null,
+     "tag": null,
+     "research_pick": "Ignacio Bahamondes",
+     "v": 2,
+     "market_pick": null,
+     "method_pick": {
+      "side": "red",
+      "method": "DEC",
+      "prob": 0.259,
+      "name": "Chidi Njokuani"
+     },
+     "method_value": null,
+     "winner": null,
+     "method": null
+    },
+    {
+     "comp": "401936034",
+     "red": "Ryan Spann",
+     "blue": "Louie Sutherland",
+     "pick": "Louie Sutherland",
+     "confidence": 0.629,
+     "edge": null,
+     "tag": null,
+     "research_pick": "Louie Sutherland",
+     "v": 2,
+     "market_pick": null,
+     "method_pick": {
+      "side": "blue",
+      "method": "KO",
+      "prob": 0.362,
+      "name": "Louie Sutherland"
+     },
+     "method_value": null,
+     "winner": null,
+     "method": null
+    },
+    {
+     "comp": "401932035",
+     "red": "Kennedy Nzechukwu",
+     "blue": "Elisha Ellison",
+     "pick": "Kennedy Nzechukwu",
+     "confidence": 0.705,
+     "edge": null,
+     "tag": "limited_data",
+     "research_pick": "Kennedy Nzechukwu",
+     "v": 2,
+     "market_pick": null,
+     "method_pick": {
+      "side": "red",
+      "method": "KO",
+      "prob": 0.428,
+      "name": "Kennedy Nzechukwu"
+     },
+     "method_value": null,
+     "winner": null,
+     "method": null
+    },
+    {
+     "comp": "401936035",
+     "red": "Gilbert Urbina",
+     "blue": "Robert Valentin",
+     "pick": "Gilbert Urbina",
+     "confidence": 0.573,
+     "edge": null,
+     "tag": null,
+     "research_pick": "Gilbert Urbina",
+     "v": 2,
+     "market_pick": null,
+     "method_pick": {
+      "side": "red",
+      "method": "KO",
+      "prob": 0.231,
+      "name": "Gilbert Urbina"
+     },
+     "method_value": null,
+     "winner": null,
+     "method": null
+    },
+    {
+     "comp": "401936036",
+     "red": "Alden Coria",
+     "blue": "Michael Aljarouj",
+     "pick": "Alden Coria",
+     "confidence": 0.736,
+     "edge": null,
+     "tag": null,
+     "research_pick": "Alden Coria",
+     "v": 2,
+     "market_pick": null,
+     "method_pick": {
+      "side": "red",
+      "method": "DEC",
+      "prob": 0.349,
+      "name": "Alden Coria"
+     },
+     "method_value": null,
+     "winner": null,
+     "method": null
+    },
+    {
+     "comp": "401936037",
+     "red": "Diego Ferreira",
+     "blue": "MarQuel Mederos",
+     "pick": "MarQuel Mederos",
+     "confidence": 0.502,
+     "edge": null,
+     "tag": null,
+     "research_pick": "MarQuel Mederos",
+     "v": 2,
+     "market_pick": null,
+     "method_pick": {
+      "side": "red",
+      "method": "DEC",
+      "prob": 0.258,
+      "name": "Diego Ferreira"
+     },
+     "method_value": null,
+     "winner": null,
+     "method": null
+    },
+    {
+     "comp": "401936038",
+     "red": "Magomed Zaynukov",
+     "blue": "Piero Guaylupo",
+     "pick": "Magomed Zaynukov",
+     "confidence": 0.685,
+     "edge": null,
+     "tag": null,
+     "research_pick": "Magomed Zaynukov",
+     "v": 2,
+     "market_pick": null,
+     "method_pick": {
+      "side": "red",
+      "method": "DEC",
+      "prob": 0.338,
+      "name": "Magomed Zaynukov"
+     },
+     "method_value": null,
+     "winner": null,
+     "method": null
+    },
+    {
+     "comp": "401936039",
+     "red": "John Garza",
+     "blue": "Toshiomi Kazama",
+     "pick": "John Garza",
+     "confidence": 0.618,
+     "edge": null,
+     "tag": null,
+     "research_pick": "John Garza",
+     "v": 2,
+     "market_pick": null,
+     "method_pick": {
+      "side": "red",
+      "method": "KO",
+      "prob": 0.287,
+      "name": "John Garza"
+     },
+     "method_value": null,
+     "winner": null,
+     "method": null
+    },
+    {
+     "comp": "401936040",
+     "red": "Steven Asplund",
+     "blue": "Gokhan Saricam",
+     "pick": "Steven Asplund",
+     "confidence": 0.632,
+     "edge": null,
+     "tag": "limited_data",
+     "research_pick": "Steven Asplund",
+     "v": 2,
+     "market_pick": null,
+     "method_pick": {
+      "side": "red",
+      "method": "KO",
+      "prob": 0.307,
+      "name": "Steven Asplund"
+     },
+     "method_value": null,
+     "winner": null,
+     "method": null
+    },
+    {
+     "comp": "401936041",
+     "red": "Sam Hughes",
+     "blue": "Karolina Kowalkiewicz",
+     "pick": "Sam Hughes",
+     "confidence": 0.591,
+     "edge": null,
+     "tag": null,
+     "research_pick": "Sam Hughes",
+     "v": 2,
+     "market_pick": null,
+     "method_pick": {
+      "side": "red",
+      "method": "DEC",
+      "prob": 0.312,
+      "name": "Sam Hughes"
      },
      "method_value": null,
      "winner": null,
@@ -643,6 +923,24 @@
     "401938585": "2026-12-08T03:38:44.861989+00:00",
     "401938971": "2026-12-08T03:38:44.861989+00:00",
     "401938970": "2026-12-08T20:33:57.248037+00:00"
+   }
+  },
+  "600062421": {
+   "first": "2026-12-17T05:13:14.409985+00:00",
+   "fights": {
+    "401932014": "2026-12-17T05:13:14.409985+00:00",
+    "401934435": "2026-12-17T05:13:14.409985+00:00",
+    "401936033": "2026-12-17T05:13:14.409985+00:00",
+    "401934436": "2026-12-17T05:13:14.409985+00:00",
+    "401936034": "2026-12-17T05:13:14.409985+00:00",
+    "401932035": "2026-12-17T05:13:14.409985+00:00",
+    "401936035": "2026-12-17T05:13:14.409985+00:00",
+    "401936036": "2026-12-17T05:13:14.409985+00:00",
+    "401936037": "2026-12-17T05:13:14.409985+00:00",
+    "401936038": "2026-12-17T05:13:14.409985+00:00",
+    "401936039": "2026-12-17T05:13:14.409985+00:00",
+    "401936040": "2026-12-17T05:13:14.409985+00:00",
+    "401936041": "2026-12-17T05:13:14.409985+00:00"
    }
   }
  }
