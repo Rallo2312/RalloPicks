@@ -196,6 +196,11 @@
     const host = document.getElementById('uflRoot'); if (!host) return;
     if (!data) { host.innerHTML = '<div class="rpp-empty">Loading the next UFC card…</div>'; return; }
     const fights = data.fights || [];
+    if (!data.event) {
+      host.innerHTML = '<section class="ufl-hero"><small>🥊 UFC FIGHT LAB</small><h2>No UFC card this week</h2><p>The next card shows up here as soon as ESPN posts it. Last card’s results and Rallo’s record are below.</p></section>' +
+        recordHtml() + resultsHtml();
+      return;
+    }
     const dogs = fights.filter(f => f.tag === 'value_underdog' || f.tag === 'fade_risk').length;
     const mvals = fights.filter(f => f.method_value).length;
     const list = fights.filter(f => filter === 'all' || (filter === 'dogs' && (f.tag === 'value_underdog' || f.tag === 'fade_risk')) || (filter === 'method' && f.method_value) || (filter === 'main' && f.order <= 5) || (filter === 'prelims' && f.order > 5));
@@ -214,7 +219,7 @@
       '<div class="ufl-grid">' + (list.length ? list.map(fightHtml).join('') : '<div class="rpp-empty">No fights match this filter.</div>') + '</div>' +
       resultsHtml() +
       (data.next_events?.length ? '<p class="ufl-note">Next up: ' + data.next_events.map(e => esc(e.name) + ' (' + esc(new Date(e.date + 'T12:00:00').toLocaleDateString([], { month: 'short', day: 'numeric' })) + ')').join(' · ') + '</p>' : '') +
-      '<p class="rpp-foot">Win chances come from Rallo’s stats model, not the sportsbook. Odds show the consensus moneyline' + (data.odds_source ? ' (' + esc(data.odds_source) + ')' : '') + ' with the vig removed. Research only, not betting advice.</p>';
+      '<p class="rpp-foot">Rallo win % = the odds moved toward Rallo’s fighter research (research alone is shown under each pick). Odds show the consensus moneyline' + (data.odds_source ? ' (' + esc(data.odds_source) + ')' : '') + ' with the vig removed. Research only, not betting advice.</p>';
   }
 
   function mount() {

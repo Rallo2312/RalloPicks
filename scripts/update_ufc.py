@@ -122,7 +122,7 @@ def stat_map(obj):
 
 
 def card_events(today):
-    board = fetch(SITE, {"dates": f"{today - dt.timedelta(days=1):%Y%m%d}-{today + dt.timedelta(days=28):%Y%m%d}"}, as_json=True)
+    board = fetch(SITE, {"dates": f"{today - dt.timedelta(days=10):%Y%m%d}-{today + dt.timedelta(days=60):%Y%m%d}"}, as_json=True)
     events = []
     for ev in board.get("events", []):
         comps = ev.get("competitions", [])
@@ -570,7 +570,16 @@ def main():
             settle(history, e)
     upcoming = [e for e in events if not e["done"]]
     if not upcoming:
-        raise SystemExit("No upcoming UFC event found")
+        # Off week (or holiday break): grade what finished, keep the record, show no card.
+        record = summarize(history)
+        HISTORY.write_text(json.dumps(history, indent=1), encoding="utf-8")
+        OUT.write_text(json.dumps({
+            "updated_at": now.isoformat(), "event": None, "next_events": [], "odds_source": None, "fights": [],
+            "record": record, "results": {},
+            "recent_results": [e for e in reversed(history["events"]) if any(f.get("winner") for f in e["fights"])][:3],
+        }, indent=1), encoding="utf-8")
+        print(f"No upcoming UFC card in the next 60 days; record {record}")
+        return
     event = upcoming[0]
     fights = card_fights(event)
     print(f"{event['name']} ({event['date'][:10]}): {len(fights)} fights")

@@ -681,3 +681,160 @@ def apply_patterns(res, feat, market, ctx):
             res["reasons"] = ["Proven pattern: " + p["label"]] + res["reasons"][:3]
             break
     return res
+
+
+# ---------- Who wins: market win % + team research ----------
+# 14-season backtest (2012-2025, 3,856 games): the de-vigged moneyline beat a
+# point-margin power rating (logloss 0.609 vs 0.651) and any blend of the two.
+# So the win % starts from the odds; research explains the game and flags upsets.
+WIN_K, WIN_HFA, WIN_CARRY, WIN_QB, WIN_SCALE = 0.20, 1.5, 0.67, 4.0, 0.145
+UPSET_GAP = 0.10
+
+
+def _ml_prob(x):
+    x = num(x, None)
+    if x is None or x == 0:
+        return None
+    return 100 / (x + 100) if x > 0 else -x / (-x + 100)
+
+
+def market_home_prob(home_ml, away_ml):
+    ih, ia = _ml_prob(home_ml), _ml_prob(away_ml)
+    return None if not ih or not ia else ih / (ih + ia)
+
+
+def _logit(p):
+    p = min(max(p, 0.01), 0.99)
+    return math.log(p / (1 - p))
+
+
+class PowerRatings:
+    """Walk-forward point-margin ratings with home field, rest and QB-change terms."""
+
+    def __init__(self):
+        self.rating, self.qb, self.qb_n, self.margins, self.season, self.active = {}, {}, {}, {}, None, set()
+
+    def _qb_pen(self, team, qb):
+        return WIN_QB if qb and self.qb.get(team) and qb != self.qb[team] and self.qb_n.get(team, 0) >= 3 else 0.0
+
+    def predict(self, row):
+        h, a = row["home_team"], row["away_team"]
+        season = row.get("season")
+        if season != self.season:   # new season: regress toward average
+            self.rating = {t: v * WIN_CARRY for t, v in self.rating.items()}
+            self.margins, self.active = {}, set()
+            self.season = season
+        self.active.update((h, a))
+        hfa = WIN_HFA if row.get("location", "Home") == "Home" else 0.0
+        rest = (num(row.get("home_rest"), 7) - num(row.get("away_rest"), 7)) * 0.15
+        qb_h, qb_a = self._qb_pen(h, row.get("home_qb_id")), self._qb_pen(a, row.get("away_qb_id"))
+        margin = self.rating.get(h, 0) - self.rating.get(a, 0) + hfa + rest - qb_h + qb_a
+        return {"margin": margin, "prob": 1 / (1 + math.exp(-WIN_SCALE * margin)), "hfa": hfa, "rest": rest,
+                "qb_home": qb_h, "qb_away": qb_a}
+
+    def update(self, row, pred):
+        h, a = row["home_team"], row["away_team"]
+        res = num(row.get("result"))
+        mov = max(-21, min(21, res - pred["margin"]))
+        self.rating[h] = self.rating.get(h, 0) + WIN_K * mov
+        self.rating[a] = self.rating.get(a, 0) - WIN_K * mov
+        self.margins.setdefault(h, []).append(res)
+        self.margins.setdefault(a, []).append(-res)
+        for t, q in ((h, row.get("home_qb_id")), (a, row.get("away_qb_id"))):
+            if q and q == self.qb.get(t):
+                self.qb_n[t] = self.qb_n.get(t, 0) + 1
+            elif q:
+                self.qb[t], self.qb_n[t] = q, 1
+
+
+def win_pct(market_home, week):
+    """Win % from the odds, with the two small edges that held in both halves of the backtest."""
+    if market_home is None:
+        return None
+    fav_home = market_home >= 0.5
+    z = _logit(market_home if fav_home else 1 - market_home)
+    if not fav_home:
+        z += 0.03            # road favorites beat their price by ~1.2%
+    if week >= 15:
+        z += 0.04            # late-season favorites beat their price by ~1.5%
+    p = 1 / (1 + math.exp(-z))
+    return p if fav_home else 1 - p
+
+
+def winner_card(row, pred, ratings, market_home, week, names):
+    """One game's who-wins card: pick, win %, research % and the reasons behind it."""
+    h, a = row["home_team"], row["away_team"]
+    p_home = win_pct(market_home, week)
+    research = pred["prob"]
+    if p_home is None:
+        p_home = research
+    pick = h if p_home >= 0.5 else a
+    p_pick = p_home if pick == h else 1 - p_home
+    r_pick = research if pick == h else 1 - research
+    m_pick = None if market_home is None else (market_home if pick == h else 1 - market_home)
+    dog = a if pick == h else h
+    order = sorted(ratings.active or ratings.rating, key=lambda t: -ratings.rating.get(t, 0))
+    rank = {t: i + 1 for i, t in enumerate(order)}
+    reasons, risks = [], []
+    def add(side_team, text):
+        (reasons if side_team == pick else risks).append(text)
+    if rank.get(h) and rank.get(a):
+        better = h if ratings.rating.get(h, 0) > ratings.rating.get(a, 0) else a
+        gap = abs(ratings.rating.get(h, 0) - ratings.rating.get(a, 0))
+        if gap >= 1.0:
+            add(better, f"{names.get(better, better)} is the stronger team by results: #{rank[better]} vs #{rank[a if better == h else h]} in Rallo power ratings")
+    for t in (h, a):
+        last3 = ratings.margins.get(t, [])[-3:]
+        if len(last3) == 3:
+            d = sum(last3) / 3
+            if d >= 7:
+                add(t, f"{names.get(t, t)} is hot: +{d:.0f} points per game over the last 3")
+            elif d <= -7:
+                add(h if t == a else a, f"{names.get(t, t)} is cold: {d:.0f} points per game over the last 3")
+    if pred["qb_home"]:
+        add(a, f"{names.get(h, h)} has a different QB starting ({row.get('home_qb_name') or 'backup'})")
+    if pred["qb_away"]:
+        add(h, f"{names.get(a, a)} has a different QB starting ({row.get('away_qb_name') or 'backup'})")
+    if abs(pred["rest"]) >= 0.45:
+        t = h if pred["rest"] > 0 else a
+        add(t, f"{names.get(t, t)} has {abs(num(row.get('home_rest'), 7) - num(row.get('away_rest'), 7)):.0f} more days of rest")
+    if pred["hfa"]:
+        add(h, f"{names.get(h, h)} at home")
+    tag = None
+    if m_pick is not None:
+        gap = r_pick - m_pick
+        if gap <= -UPSET_GAP:
+            tag = "upset_watch"
+        elif gap >= 0.05:
+            tag = "research_agrees"
+        if p_pick >= 0.75 and gap > -0.05:
+            tag = tag or "safe"
+    return {
+        "pick": pick, "dog": dog, "prob": round(p_pick, 3), "home_prob": round(p_home, 3),
+        "research": round(r_pick, 3), "market": None if m_pick is None else round(m_pick, 3),
+        "fair": fair_odds(p_pick), "tag": tag, "reasons": reasons[:3], "risks": risks[:2],
+    }
+
+
+def winner_backtest(predictions):
+    """Record of the pick (favorite) and of upset-watch dogs, from walk-forward predictions."""
+    def pay(o):
+        return o / 100 if o > 0 else 100 / -o
+    picks = {"wins": 0, "losses": 0}
+    upset = {"wins": 0, "losses": 0, "profit": 0.0}
+    for p in predictions:
+        if p["result"] == 0 or p["market"] is None:
+            continue
+        home_won = p["result"] > 0
+        fav_home = p["market"] >= 0.5
+        picks["wins" if fav_home == home_won else "losses"] += 1
+        r_fav = p["research"] if fav_home else 1 - p["research"]
+        m_fav = p["market"] if fav_home else 1 - p["market"]
+        if r_fav - m_fav <= -UPSET_GAP:
+            dog_won = fav_home != home_won
+            odds = p["away_ml"] if fav_home else p["home_ml"]
+            upset["wins" if dog_won else "losses"] += 1
+            upset["profit"] += pay(odds) if dog_won else -1
+    n = upset["wins"] + upset["losses"]
+    upset["roi"] = round(upset.pop("profit") / n, 3) if n else None
+    return {"picks": picks, "upset_watch": upset}

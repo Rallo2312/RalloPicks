@@ -271,6 +271,34 @@ for game in games:
         "over_price": total.get("price"),
     }
 
+# Who wins: walk every finished game in order (ratings only see the past),
+# then card this week's games from the odds plus that research.
+power = nfl_model.PowerRatings()
+win_preds, season_preds = [], []
+for row in sorted(schedule_rows, key=lambda r: (r.get("gameday") or "", r.get("gametime") or "", r.get("game_id") or "")):
+    if row.get("result") in (None, "") or not row.get("home_team"):
+        continue
+    pred = power.predict(row)
+    if row.get("game_type") == "REG" and int(number(row.get("season"))) >= 2012:
+        mk = nfl_model.market_home_prob(row.get("home_moneyline"), row.get("away_moneyline"))
+        entry = {"season": row.get("season"), "result": number(row.get("result")), "market": mk, "research": pred["prob"],
+                 "home_ml": number(row.get("home_moneyline"), None), "away_ml": number(row.get("away_moneyline"), None)}
+        if mk is not None:
+            (season_preds if row.get("season") == str(season) else win_preds).append(entry)
+    power.update(row, pred)
+rows_by_id = {row.get("game_id"): row for row in season_rows}
+team_names = {abbr: name for abbr, (name, _) in TEAM_INFO.items()}
+for game in games:
+    row = rows_by_id.get(game["id"])
+    if not row or game["status"] == "Final":
+        continue
+    odds = game.get("odds") or {}
+    mk = nfl_model.market_home_prob(odds.get("home_moneyline"), odds.get("away_moneyline"))
+    game["winner"] = nfl_model.winner_card(row, power.predict(row), power, mk, game["week"], team_names)
+win_record = {"history": nfl_model.winner_backtest(win_preds), "season": nfl_model.winner_backtest(season_preds),
+              "since": min((p["season"] for p in win_preds), default=None)}
+print(f"Who wins: {sum(1 for g in games if g.get('winner'))} games carded; record {win_record}")
+
 games.sort(key=lambda game: game.get("date") or "")
 
 # Keep the full remaining regular-season schedule separate from the near-term
@@ -869,6 +897,7 @@ OUT.write_text(json.dumps({
     "depth_chart": depth_status,
     "prop_record": prop_record,
     "td_calibration": nfl_model.td_calibration(prop_history),
+    "win_record": win_record,
     "recent_plays": [{k: e.get(k) for k in ("name", "team", "opp", "stat", "book", "line", "lean", "conf", "proj", "actual", "result")}
                      for e in recent_plays],
     "dvp_league": dvp["league"],
