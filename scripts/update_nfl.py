@@ -317,10 +317,13 @@ for row in roster_rows:
 # Keep players whose latest roster status is active. INA = a game-day inactive
 # for that week's game, still on the roster: he can play this week (current
 # injuries come from ESPN below). RES / CUT / DEV etc. can't.
+# Practice-squad and reserve players can be elevated or activated after the
+# roster file was published: keep them aside and only show them if a book posts a line.
+reserve_roster = {pid: row for pid, row in latest_roster.items() if row.get("status") in {"DEV", "RES"}}
 latest_roster = {pid: row for pid, row in latest_roster.items() if row.get("status") in {"ACT", "INA"}}
 
 players = []
-for player_id, row in latest_roster.items():
+for player_id, row in list(latest_roster.items()) + list(reserve_roster.items()):
     players.append({
         "id": player_id,
         "name": row.get("full_name") or row.get("football_name"),
