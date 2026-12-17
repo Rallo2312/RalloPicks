@@ -90,3 +90,6 @@ html body:not(#sb-x) .nsl-all { color: var(--sb-accent, #22d36b) !important; fon
 .nfb-table tr.top td { background: rgba(34, 211, 107, .08); }
 html body:not(#sb-x) .nfb-table button { background: none !important; border: 0 !important; padding: 0 !important; color: var(--sb-text, #f2f4f7) !important; font-weight: 700 !important; cursor: pointer; font-size: 13px !important; }
 .nfb-table small { color: var(--sb-muted, #8b93a1); }
+#nbaLab #nbaLabNav { overflow-x: auto; scrollbar-width: none; } #nbaLab #nbaLabNav::-webkit-scrollbar { display: none; }
+#nbaLab #nbaLabNav button { flex: 0 0 auto; white-space: nowrap; }
+.nfb-tip b { white-space: nowrap; }
