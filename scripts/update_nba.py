@@ -135,6 +135,9 @@ def parse_box(event, summary):
     return rows
 
 
+FIRST_VERSION = 2   # bump to re-read every game's opening plays
+
+
 def parse_first(event, summary, rows):
     """Opening tip and first field goal from ESPN play-by-play.
     {"tip": {"jumpers": [pid, pid], "team": abbr that won it}, "fg": {"pid", "team"}, "pts": {...}}"""
@@ -142,11 +145,11 @@ def parse_first(event, summary, rows):
     abbr_of = {t["id"]: t.get("abbr") for t in teams.values()}
     team_of_pid = {r["pid"]: r["team"] for r in rows}
     team_of_name = {normalized(r["name"]): r["team"] for r in rows}
-    out = {}
+    out = {"v": FIRST_VERSION}
     for play in summary.get("plays") or []:
         kind = ((play.get("type") or {}).get("text") or "").lower()
         ids = [str((x.get("athlete") or {}).get("id")) for x in play.get("participants") or [] if (x.get("athlete") or {}).get("id")]
-        if "tip" not in out and "jump ball" in kind:
+        if "tip" not in out and kind.replace(" ", "") == "jumpball":
             text = play.get("text") or ""
             m = re.search(r"\(([^)]+?) gains possession\)", text)
             winner = team_of_name.get(normalized(m.group(1))) if m else None
@@ -194,9 +197,9 @@ while day < today:
             print(f"Skipping {key}: {error}")
     day += dt.timedelta(days=1)
 # Backfill tip / first basket for games cached before we tracked them (a batch per run).
-missing = sorted((gid for gid, g in cache["games"].items() if "first" not in g), key=lambda gid: cache["games"][gid]["date"], reverse=True)
+missing = sorted((gid for gid, g in cache["games"].items() if (g.get("first") or {}).get("v") != FIRST_VERSION), key=lambda gid: cache["games"][gid]["date"], reverse=True)
 filled = 0
-for gid in missing[:160]:
+for gid in missing[:250]:
     try:
         summary = get_json(f"{ESPN}/summary", {"event": gid})
         event = {"competitions": (summary.get("header") or {}).get("competitions") or []}
