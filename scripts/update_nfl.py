@@ -681,6 +681,7 @@ players_by_name = {}
 for player in sorted(players, key=lambda p: bool(p.get("starter"))):
     players_by_name[normalized(player["name"])] = player
 matched_players = set()
+unmatched_pp = {}
 for projection in prizepicks.get("data", []):
     attrs = projection.get("attributes", {})
     if attrs.get("status") not in (None, "", "pre_game"):
@@ -695,8 +696,11 @@ for projection in prizepicks.get("data", []):
     if player and stat_name and line is not None:
         player["lines"]["PrizePicks"][stat_name] = number(line)
         matched_players.add(player["id"])
+    elif not player and line is not None:
+        unmatched_pp[pp_player.get("display_name") or pp_player.get("name")] = pp_player.get("position")
 feed_status["projection_count"] = len(prizepicks.get("data", []))
 feed_status["matched_players"] = len(matched_players)
+print(f"PrizePicks NFL players not on the board: {len(unmatched_pp)} {sorted(unmatched_pp.items(), key=str)[:80]}")
 feed_status["line_count"] = sum(len(player["lines"].get("PrizePicks", {})) for player in players)
 print(
     "PrizePicks NFL feed: "
