@@ -505,6 +505,18 @@ def method_block(red, blue, p_red, weight_class, lines, thin):
     }
 
 
+RESEARCH_WEIGHT = 0.3   # pure stats went 7/14, favorites 9/14: research nudges the market, it doesn't replace it
+
+
+def blend(market, research, weight=RESEARCH_WEIGHT):
+    """Win probability from the de-vigged market moved toward the research model in log-odds."""
+    if market is None:
+        return research
+    lo = lambda p: math.log(min(max(p, 0.02), 0.98) / (1 - min(max(p, 0.02), 0.98)))
+    z = lo(market) + weight * (lo(research) - lo(market))
+    return 1 / (1 + math.exp(-z))
+
+
 def implied(american):
     if american is None:
         return None
@@ -598,11 +610,14 @@ def main():
                 sources.add((lines.get(red["id"]) or {}).get("book") or "ESPN")
         ir, ib = implied(line_red), implied(line_blue)
         market_red = ir / (ir + ib) if ir and ib else None      # vig removed
+        research_red = p_red
+        p_red = blend(market_red, research_red)       # final win %: market + research, not research alone
         pick = "red" if p_red >= 0.5 else "blue"
         p_pick = p_red if pick == "red" else 1 - p_red
+        research_pick = research_red if pick == "red" else 1 - research_red
         market_pick = None if market_red is None else (market_red if pick == "red" else 1 - market_red)
         underdog = None if market_red is None else ("red" if market_red < 0.5 else "blue")
-        edge = None if market_pick is None else p_pick - market_pick
+        edge = None if market_pick is None else research_pick - market_pick
         sign = 1 if pick == "red" else -1
         ranked = sorted(fs, key=lambda f: -sign * f["score"])
         reasons = [f["why_red" if pick == "red" else "why_blue"] for f in ranked if sign * f["score"] > 0.04][:3]
@@ -612,19 +627,20 @@ def main():
         if thin:
             tag = "limited_data"     # the model can't judge a fighter it has barely seen: no value call
         elif market_pick is not None:
-            if pick == underdog and edge >= 0.05:
-                tag = "value_underdog"
-            elif pick != underdog and edge >= 0.05:
+            if pick == underdog:
+                tag = "value_underdog"      # research was strong enough to flip the market favorite
+            elif edge >= 0.05:
                 tag = "value_favorite"
-            elif edge <= -0.12:
-                tag = "fade_risk"
+            elif edge <= -0.10:
+                tag = "fade_risk"           # research likes the underdog more than the price says
         opens = {k: (lines.get(fighters[s["id"]]["id"]) or {}).get("open") for k, s in zip(("red", "blue"), fight["sides"])}
         out_fights.append({
             "order": order, "comp": fight["id"], "segment": "Main card" if fight["main_card"] else "Prelims",
             "weight_class": fight["weight_class"],  "five_rounds": fight["five_rounds"],
-            "red": public_fighter(red, line_red, books_red, p_red, market_red, opens["red"]),
-            "blue": public_fighter(blue, line_blue, books_blue, 1 - p_red, None if market_red is None else 1 - market_red, opens["blue"]),
-            "pick": pick, "confidence": round(p_pick, 3), "edge": None if edge is None else round(edge, 3),
+            "red": public_fighter(red, line_red, books_red, p_red, market_red, opens["red"], research_red),
+            "blue": public_fighter(blue, line_blue, books_blue, 1 - p_red, None if market_red is None else 1 - market_red, opens["blue"], 1 - research_red),
+            "pick": pick, "confidence": round(p_pick, 3), "research": round(research_pick, 3),
+            "market": None if market_pick is None else round(market_pick, 3), "edge": None if edge is None else round(edge, 3),
             "underdog": underdog, "tag": tag, "reasons": reasons, "risk": risk, "notes": fight_notes(fight, seen, event_day),
             "factors": [{k: f[k] for k in ("key", "value", "weight", "score")} for f in fs],
             **method_block(red, blue, p_red, fight["weight_class"], lines, thin),
@@ -639,6 +655,7 @@ def main():
     if not started or not ev["fights"]:
         ev["fights"] = [{"comp": fight["id"], "red": f["red"]["name"], "blue": f["blue"]["name"],
                          "pick": f[f["pick"]]["name"], "confidence": f["confidence"], "edge": f["edge"], "tag": f["tag"],
+                         "research_pick": f["red"]["name"] if (f["red"]["research_prob"] or 0) >= 0.5 else f["blue"]["name"], "v": 2,
                          "market_pick": None if f["red"]["market_prob"] is None else (f["red"]["name"] if f["red"]["market_prob"] >= 0.5 else f["blue"]["name"]),
                          "method_pick": f["method_pick"], "method_value": f.get("method_value"),
                          "winner": None, "method": None} for fight, f in zip(fights, out_fights)]
@@ -725,7 +742,7 @@ def fight_notes(fight, seen, event_day):
     return notes
 
 
-def public_fighter(f, line, books, model_prob, market_prob, opening=None):
+def public_fighter(f, line, books, model_prob, market_prob, opening=None, research_prob=None):
     return {
         "id": f["id"], "name": f["name"], "nickname": f.get("nickname"), "record": f.get("record"),
         "height": f.get("height"), "reach": f.get("reach"), "stance": f.get("stance"), "dob": f.get("dob"),
@@ -736,6 +753,7 @@ def public_fighter(f, line, books, model_prob, market_prob, opening=None):
         "streak": streak(f.get("history", [])), "last5": f.get("history", [])[:5], "notes": f.get("notes") or [],
         "sample_minutes": f.get("recent_minutes"),
         "odds": line, "odds_open": opening, "books": books, "model_prob": round(model_prob, 3),
+        "research_prob": None if research_prob is None else round(research_prob, 3),
         "market_prob": None if market_prob is None else round(market_prob, 3),
     }
 
@@ -750,8 +768,11 @@ def summarize(history):
         wins = sum(1 for f in items if f["pick"] == f["winner"])
         return {"wins": wins, "losses": len(items) - wins}
     priced = [f for f in settled if f.get("market_pick")]
+    v2 = [f for f in settled if f.get("v") == 2]
     return {
         "all": rec(settled),
+        "blended": rec(v2),
+        "research_only": rec([{**f, "pick": f["research_pick"]} for f in v2 if f.get("research_pick")]),
         "value_underdogs": rec([f for f in settled if f.get("tag") == "value_underdog"]),
         "market_favorites": rec([{**f, "pick": f["market_pick"]} for f in priced]),
         "strong": rec([f for f in settled if (f.get("confidence") or 0) >= 0.65]),

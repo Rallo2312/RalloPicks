@@ -11,9 +11,9 @@
   const open = new Set();
 
   const TAGS = {
-    value_underdog: ['🐶 Value underdog', 'dog', 'The model gives the underdog a better chance than the odds do.'],
-    value_favorite: ['✓ Value favorite', 'fav', 'The model is even more confident in the favorite than the odds are.'],
-    fade_risk: ['⚠ Odds disagree', 'risk', 'The odds strongly favor the other fighter. Lower confidence.'],
+    value_underdog: ['🐶 Upset pick', 'dog', 'The research is strong enough to pick the underdog even after weighing the odds.'],
+    value_favorite: ['✓ Research agrees', 'fav', 'The fighter research backs the favorite even more than the odds do.'],
+    fade_risk: ['⚠ Upset risk', 'risk', 'The favorite is the pick, but the research likes the underdog more than the price says.'],
     limited_data: ['📉 Limited UFC data', 'thin', 'One fighter has under 10 minutes of recent UFC fight time, so the model leans on averages. No value call.']
   };
 
@@ -115,7 +115,8 @@
 
   function fightHtml(f) {
     const tag = TAGS[f.tag], pickF = f[f.pick];
-    const edge = f.edge == null ? '' : '<span class="ufl-edge ' + (f.edge >= 0 ? 'up' : 'down') + '">' + (f.edge >= 0 ? '+' : '') + Math.round(f.edge * 100) + ' pts vs odds</span>';
+    const edge = f.edge == null ? '' : '<span class="ufl-edge ' + (f.edge >= 0 ? 'up' : 'down') + '" title="Research-only win % minus the odds">Research ' + (f.edge >= 0 ? '+' : '') + Math.round(f.edge * 100) + ' pts vs odds</span>';
+    const split = f.research == null ? '' : '<p class="ufl-split">Rallo ' + pct(f.confidence) + ' · Research alone ' + pct(f.research) + (f.market != null ? ' · Odds ' + pct(f.market) : '') + '</p>';
     const conf = f.confidence >= 0.65 ? 'Strong' : f.confidence >= 0.56 ? 'Lean' : 'Toss-up';
     const isOpen = open.has(f.order), winner = (data.results || {})[f.comp];
     const result = !winner ? '' : ['draw', 'nc'].includes(winner) ? '<b class="ufl-result">' + esc(winner.toUpperCase()) + '</b>'
@@ -126,7 +127,7 @@
       fighterRow(f.red, 'red', f) + fighterRow(f.blue, 'blue', f) +
       '<div class="ufl-bar" title="Rallo model win chance"><i style="width:' + Math.round(f.red.model_prob * 100) + '%"></i>' +
         (f.red.market_prob != null ? '<u style="left:' + Math.round(f.red.market_prob * 100) + '%" title="Odds: ' + pct(f.red.market_prob) + '"></u>' : '') + '</div>' +
-      '<div class="ufl-pick"><span>RALLO PICK</span><b>' + esc(pickF.name) + '</b><em>' + pct(f.confidence) + ' · ' + conf + '</em>' + edge + '</div>' +
+      '<div class="ufl-pick"><span>WHO WINS</span><b>' + esc(pickF.name) + '</b><em>' + pct(f.confidence) + ' · ' + conf + '</em>' + edge + '</div>' + split +
       (f.reasons?.length ? '<ul class="ufl-why">' + f.reasons.map(r => '<li>' + esc(r) + '</li>').join('') + '</ul>' : '') +
       (f.risk ? '<p class="ufl-risk"><b>Risk:</b> ' + esc(f.risk) + '</p>' : '') +
       notesHtml(f) +
@@ -170,8 +171,10 @@
       return '<div title="' + esc(hint) + '"><span>' + label + '</span><b>' + (n ? x.wins + '-' + x.losses : '—') + '</b><small>' + (n ? Math.round(x.wins / n * 100) + '% hit' : 'starts after this card') + '</small></div>';
     };
     return '<div class="ufl-record">' +
-      cell('Rallo picks', r.all, 'Every model pick, settled after each event.') +
-      cell('Value underdogs', r.value_underdogs, 'Underdogs the model liked more than the odds did.') +
+      cell('Who wins (new)', r.blended, 'Research + odds picks, from this card on.') +
+      cell('Research only', r.research_only, 'Same fights, picking with fighter stats alone.') +
+      cell('Old stats-only', r.all, 'Earlier picks made from fighter stats only.') +
+      cell('Upset picks', r.value_underdogs, 'Underdogs Rallo picked to win.') +
       cell('Strong picks (65%+)', r.strong, 'Model picks at 65% or higher.') +
       cell('Odds favorites', r.market_favorites, 'How the betting favorite did in the same fights, for comparison.') +
       cell('Method picks', r.methods, 'Right fighter and right method (KO/TKO, submission or decision).') +
@@ -193,9 +196,9 @@
     const host = document.getElementById('uflRoot'); if (!host) return;
     if (!data) { host.innerHTML = '<div class="rpp-empty">Loading the next UFC card…</div>'; return; }
     const fights = data.fights || [];
-    const dogs = fights.filter(f => f.tag === 'value_underdog').length;
+    const dogs = fights.filter(f => f.tag === 'value_underdog' || f.tag === 'fade_risk').length;
     const mvals = fights.filter(f => f.method_value).length;
-    const list = fights.filter(f => filter === 'all' || (filter === 'dogs' && f.tag === 'value_underdog') || (filter === 'method' && f.method_value) || (filter === 'main' && f.order <= 5) || (filter === 'prelims' && f.order > 5));
+    const list = fights.filter(f => filter === 'all' || (filter === 'dogs' && (f.tag === 'value_underdog' || f.tag === 'fade_risk')) || (filter === 'method' && f.method_value) || (filter === 'main' && f.order <= 5) || (filter === 'prelims' && f.order > 5));
     const when = new Date(data.event.date.length > 10 ? data.event.date : data.event.date + 'T12:00:00');
     const day = when.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' }) + (data.event.date.length > 10 ? ' · ' + when.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '');
     const mins = Math.round((Date.now() - Date.parse(data.updated_at)) / 60000);
@@ -203,9 +206,9 @@
       '<section class="ufl-hero"><small>🥊 UFC FIGHT LAB</small><h2>' + esc(data.event.name) + '</h2>' +
         '<p>' + esc(day) + (data.event.location ? ' · ' + esc(data.event.location) : '') + ' · ' + fights.length + ' fights' +
         (Number.isFinite(mins) ? ' · Updated ' + (mins < 60 ? mins + ' min' : Math.round(mins / 60) + ' hr') + ' ago' : '') + '</p>' +
-        '<p class="ufl-how">Rallo picks winners from <b>fighter stats only</b>: striking and takedown numbers against this opponent, recent form, KO losses, reach, age and experience. The odds are added afterwards. When the model rates an underdog higher than the odds do, it’s flagged <b class="ufl-tag dog">🐶 Value underdog</b>.</p></section>' +
+        '<p class="ufl-how"><b>Who wins</b> = research + odds. Rallo studies each fight (striking and takedowns against this opponent, recent form, KO losses, reach, age, experience, cardio) and moves the betting odds toward what the research says. It doesn’t just take the favorite: when the research is strong enough it picks the underdog (<b class="ufl-tag dog">🐶 Upset pick</b>), and when it likes the dog but not enough, it warns you (<b class="ufl-tag risk">⚠ Upset risk</b>). Why both? On the first 2 cards, stats alone went 7/14 and the favorite went 9/14, so the odds carry real info too.</p></section>' +
       recordHtml() + myPicksHtml() +
-      '<div class="ufl-filters">' + [['all', 'All fights'], ['dogs', '🐶 Value underdogs (' + dogs + ')'], ['method', '💎 Method value (' + mvals + ')'], ['main', 'Main card'], ['prelims', 'Prelims']].map(([k, l]) =>
+      '<div class="ufl-filters">' + [['all', 'All fights'], ['dogs', '🐶 Upset watch (' + dogs + ')'], ['method', '💎 Method value (' + mvals + ')'], ['main', 'Main card'], ['prelims', 'Prelims']].map(([k, l]) =>
         '<button data-ufl-filter="' + k + '" class="' + (filter === k ? 'on' : '') + '">' + l + '</button>').join('') + '</div>' +
       (!data.odds_source ? '<p class="ufl-note">Odds aren’t posted for this card yet, so picks show without the odds comparison.</p>' : '') +
       '<div class="ufl-grid">' + (list.length ? list.map(fightHtml).join('') : '<div class="rpp-empty">No fights match this filter.</div>') + '</div>' +

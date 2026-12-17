@@ -140,3 +140,4 @@ html body:not(#sb-x) #uflRoot .ufl-more { margin-top: 10px; background: transpar
 #ufcResearchLayout .ufl-minepick.win { border-color: rgba(34, 211, 107, .55); color: #9af0bd; }
 #ufcResearchLayout .ufl-minepick.loss { border-color: rgba(255, 92, 92, .5); color: #ffb0b0; }
 #ufcResearchLayout .ufl-minepick button { border: 0; background: none; color: var(--sb-muted, #8b93a1); cursor: pointer; font-size: 12px; padding: 0 4px; }
+html body:not(#sb-x) .ufl-split { margin: 4px 0 0 !important; font-size: 12px !important; color: var(--sb-muted, #9aa3b2) !important; }
