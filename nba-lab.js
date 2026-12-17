@@ -44,7 +44,9 @@
   function buildRows() {
     const byMarket = Object.fromEntries(Object.entries(stats()).map(([k, d]) => [d.market, k]));
     const out = [];
-    (data?.players || []).filter(p => p.starter_today).forEach(p => {
+    // Starters plus anyone else with a posted line who isn't ruled out.
+    const ruledOut = /\b(out|doubtful)\b/i;
+    (data?.players || []).filter(p => p.starter_today || ((Object.keys(p.lines || {}).length || Object.keys(p.ud_lines || {}).length) && !ruledOut.test(p.injury || ''))).forEach(p => {
       const g = gameFor(p.team); if (!g) return;
       const opp = opponent(p.team, g), logs = p.logs || [];
       [['PrizePicks', p.lines || {}, p.ud_lines || {}], ['Underdog', p.ud_lines || {}, p.lines || {}]].forEach(([book, lines, other]) => Object.entries(lines).forEach(([market, line]) => {
@@ -55,7 +57,7 @@
         for (const v of vals) { const over = v > line; if (!streak) streak = over ? 1 : -1; else if ((streak > 0) === over) streak += over ? 1 : -1; else break; }
         out.push({
           key: 'NBA|' + p.id + '|' + market + (book === 'PrizePicks' ? '' : '|UD'), book, otherLine: other[market] ?? null, ...lineMove(p, book, market), id: p.id, name: p.name, pos: p.pos, team: p.team, headshot: p.headshot,
-          confirmed: p.starter_confirmed, matchup: matchup(p.team, g), gameLabel: matchup(g.away?.abbr, g), gameDate: g.date, gid: g.id,
+          confirmed: p.starter_confirmed, starter: !!p.starter_today, matchup: matchup(p.team, g), gameLabel: matchup(g.away?.abbr, g), gameDate: g.date, gid: g.id,
           stat: market, statKey: key, line: Number(line), rallo: p.rallo?.[book + '|' + market] || null, rest: restOf(g, p.team), oppRest: restOf(g, opp), avg, diff: avg == null ? null : avg - line,
           l5: rate(vals, line, 5), l10: rate(vals, line, 10), l15: rate(vals, line, 15),
           h2h: rate(logs.filter(x => x.o === opp).map(x => value(x, key)), line, 99), streak
@@ -151,7 +153,7 @@
       const side = picks.get(r.key + '@' + r.gid);
       return '<tr><td class="rpp-player" data-open="' + esc(r.id) + '" data-stat="' + esc(r.statKey) + '" data-book="' + esc(r.book) + '"><div class="rpp-player-in"><span class="rpp-face">' + (r.headshot ? '<img src="' + esc(r.headshot) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '<b>' + initials(r.name) + '</b></span>' +
         '<div><div class="rpp-name">' + esc(r.name) + ' <span class="rpp-pos">(' + esc(r.pos || '') + ')</span> <span class="rpp-match">' + esc(r.matchup) + '</span>' + restChip(r.rest) + '</div>' +
-        '<div class="rpp-sub">' + esc(fmt(r.line)) + ' ' + esc(r.stat) + otherLineHtml(r) + ' · ' + (r.confirmed ? '✓ Confirmed starter' : '◷ Projected starter') + '</div></div></div></td>' +
+        '<div class="rpp-sub">' + esc(fmt(r.line)) + ' ' + esc(r.stat) + otherLineHtml(r) + ' · ' + (!r.starter ? '🪑 Bench' : r.confirmed ? '✓ Confirmed starter' : '◷ Projected starter') + '</div></div></div></td>' +
         '<td class="rpp-num rpp-line">' + esc(fmt(r.line)) + moveTag(r) + '</td><td class="rpp-num">' + fmt(r.avg) + '</td>' +
         '<td class="rpp-num ' + (r.diff == null ? '' : r.diff > 0 ? 'rpp-pos-diff' : 'rpp-neg-diff') + '">' + (r.diff == null ? '—' : (r.diff > 0 ? '+' : '') + fmt(r.diff)) + '</td>' +
         (RR() ? RR().cell(r) : '<td></td>') +
@@ -283,10 +285,10 @@
       '<nav class="nav app-main-nav" id="nbaLabNav"><button class="active" data-nba-view="projections">📋 Projections</button><button data-nba-view="slate">🗓 Tonight</button><button data-nba-view="players">🔎 Player Lab</button></nav>' +
       '<div id="nbaProjectionsView"><div class="rpp-shell">' +
         '<aside class="rpp-side-col"><div class="rpp-builder"><div class="rpp-builder-title">Pick Builder <span class="rpp-badge" id="nbaRppPickCount">0</span></div><div class="rs-host rs-side" data-slip-sport="NBA"></div><div id="nbaRppPicks"></div></div></aside>' +
-        '<div class="rpp-main"><div class="rpp-top"><h2>Projections</h2><span class="rpp-chip">🏀 NBA · Starters only</span><span class="rpp-updated" id="nbaRppUpdated"></span><span class="rpp-count" id="nbaRppCount"></span></div>' +
+        '<div class="rpp-main"><div class="rpp-top"><h2>Projections</h2><span class="rpp-chip">🏀 NBA · Everyone with a line</span><span class="rpp-updated" id="nbaRppUpdated"></span><span class="rpp-count" id="nbaRppCount"></span></div>' +
           '<div id="nbaRppRecord"></div><div class="rs-host rs-top" data-slip-sport="NBA"></div><div class="rpp-filters"><input id="nbaRppSearch" type="search" placeholder="Search for a player or team…" autocomplete="off"><select id="nbaRppBook" aria-label="Sportsbook"></select><select id="nbaRppGame" aria-label="Game"></select><select id="nbaRppStat" aria-label="Stat"></select><button type="button" class="rpp-plays-btn" id="nbaRppPlays" aria-pressed="false">⭐ Rallo plays</button></div>' +
           '<div class="rpp-table-wrap"><table class="rpp-table"><thead><tr><th data-sort="name" class="rpp-left">Player</th><th data-sort="line">Line</th><th data-sort="avg">Avg L10</th><th data-sort="diff">Diff</th><th data-sort="rallo" title="Rallo lean and how likely it is">Rallo</th><th data-sort="l5">L5</th><th data-sort="l10">L10</th><th data-sort="l15">L15</th><th data-sort="h2h">H2H</th><th data-sort="streak">Streak</th><th>Pick</th></tr></thead><tbody id="nbaRppBody"></tbody></table></div>' +
-          '<p class="rpp-foot">Starters only: confirmed from the box score once a game tips off, otherwise projected from who started the team’s last game minus players listed out or doubtful. Hit rates show how often the player went <b>over</b> this line in his last 5, 10 and 15 games. H2H counts games against tonight’s opponent this season. <b>Rallo</b> is our lean for the posted line: per-minute production times expected minutes, adjusted for the opponent’s defense, the game total, rest (B2B = second night of a back-to-back) and injured teammates, plus blowout risk when the spread is 10+. ⭐ Rallo plays: the projection is at least 15% off the line and that over/under side has held up this season. 🔒 Strong plays: steals, threes and blocks unders where the player’s season average is 10%+ below the line. Those hit 61–67% in every stretch of this season. Tap a player for his chart. Research only, not betting advice.</p>' +
+          '<p class="rpp-foot">Every player with a posted line who isn’t ruled out; starters are marked. Starters are confirmed from the box score once a game tips off, otherwise projected from who started the team’s last game minus players listed out or doubtful. Hit rates show how often the player went <b>over</b> this line in his last 5, 10 and 15 games. H2H counts games against tonight’s opponent this season. <b>Rallo</b> is our lean for the posted line: per-minute production times expected minutes, adjusted for the opponent’s defense, the game total, rest (B2B = second night of a back-to-back) and injured teammates, plus blowout risk when the spread is 10+. ⭐ Rallo plays: the projection is at least 15% off the line and that over/under side has held up this season. 🔒 Strong plays: steals, threes and blocks unders where the player’s season average is 10%+ below the line. Those hit 61–67% in every stretch of this season. Tap a player for his chart. Research only, not betting advice.</p>' +
         '</div></div></div>' +
       '<div id="nbaSlateView" hidden><div class="rpp-top"><h2>Tonight’s games</h2><span class="rpp-updated">Spread, total, rest, who’s out and the best Rallo plays for each game</span></div><div id="nbaSlate" class="nsl-grid"></div></div>' +
       '<div id="nbaPlayersView" hidden>' +

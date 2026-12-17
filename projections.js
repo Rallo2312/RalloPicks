@@ -54,9 +54,11 @@
     const open = Number(pts[0][1]);
     return { move: Math.round((Number(pts[pts.length - 1][1]) - open) * 10) / 10, open };
   }
+  // Backups stay on the board when PrizePicks or Underdog has a line on them.
+  const hasLine = p => Object.values(p.lines || {}).some(l => l && Object.keys(l).length);
   function buildRows(data) {
     const games = nextGames(data), out = [];
-    const starters = (data.players || []).filter(p => data.depth_chart?.status !== 'available' || p.starter);
+    const starters = (data.players || []).filter(p => data.depth_chart?.status !== 'available' || p.starter || hasLine(p));
     starters.forEach(p => {
       const game = games.get(p.team);
       if (!game) return; // no upcoming game this week (bye or already played)
@@ -78,7 +80,7 @@
         out.push({
           key: p.id + '|' + stat + (book === 'PrizePicks' ? '' : '|UD'), book, otherLine: p.lines?.[book === 'PrizePicks' ? 'Underdog' : 'PrizePicks']?.[stat] ?? null, ...lineMove(p, book, stat), id: p.id, name: p.name, pos: p.position, team: p.team, headshot: p.headshot,
           opp: game.opp, matchup: game.home ? p.team + ' vs ' + game.opp : p.team + ' @ ' + game.opp,
-          gameLabel: game.label, gameDate: game.date, weather: game.weather, week: game.week, gid: 'W' + game.week, promoted: p.promoted_for || null, stat, line: Number(line), rallo: p.rallo?.[book + '|' + stat] || null,
+          gameLabel: game.label, gameDate: game.date, weather: game.weather, week: game.week, gid: 'W' + game.week, promoted: p.promoted_for || null, backup: p.starter === false, stat, line: Number(line), rallo: p.rallo?.[book + '|' + stat] || null,
           avg, diff: avg == null ? null : avg - line,
           l5: hitRate(values, line, 5), l10: hitRate(values, line, 10), l15: hitRate(values, line, 15),
           h2h: hitRate(h2hGames.map(g => valueOf(g, field)), line, 99), streak, games: values.length
@@ -175,7 +177,7 @@
         '<td class="rpp-player" data-key="' + esc(r.key) + '" title="Open player chart"><div class="rpp-player-in">' +
           '<span class="rpp-face">' + (r.headshot ? '<img src="' + esc(r.headshot) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '<b>' + esc(r.name.split(' ').map(s => s[0]).join('').slice(0, 2)) + '</b></span>' +
           '<div><div class="rpp-name">' + esc(r.name) + ' <span class="rpp-pos">(' + esc(r.pos) + ')</span> <span class="rpp-match">' + esc(r.matchup) + '</span>' + (RR()?.wxChip(r.weather) || '') + '</div>' +
-          '<div class="rpp-sub">' + esc(fmt(r.line)) + ' ' + esc(r.stat) + otherLineHtml(r) + '</div>' + (r.promoted ? '<div class="rpp-sub rr-up" title="Ruled out on the latest injury report or inactives list">⬆ Starting for ' + esc(r.promoted.join(', ')) + '</div>' : '') + '</div></div></td>' +
+          '<div class="rpp-sub">' + esc(fmt(r.line)) + ' ' + esc(r.stat) + otherLineHtml(r) + '</div>' + (r.backup ? '<div class="rpp-sub" title="Not a starter on the depth chart: role and snaps can swing">🪑 Backup</div>' : '') + (r.promoted ? '<div class="rpp-sub rr-up" title="Ruled out on the latest injury report or inactives list">⬆ Starting for ' + esc(r.promoted.join(', ')) + '</div>' : '') + '</div></div></td>' +
         '<td class="rpp-num rpp-line">' + esc(fmt(r.line)) + moveTag(r) + '</td>' +
         '<td class="rpp-num">' + fmt(r.avg) + '</td>' +
         '<td class="rpp-num ' + (r.diff == null ? '' : r.diff > 0 ? 'rpp-pos-diff' : 'rpp-neg-diff') + '">' + (r.diff == null ? '—' : (r.diff > 0 ? '+' : '') + fmt(r.diff)) + '</td>' +
@@ -184,7 +186,7 @@
         '<td class="rpp-pick"><button class="rpp-side' + (side === 'under' ? ' on' : '') + '" data-pick="' + esc(r.key) + '" data-gid="' + esc(r.gid) + '" data-side="under">Under</button>' +
         '<button class="rpp-side' + (side === 'over' ? ' on' : '') + '" data-pick="' + esc(r.key) + '" data-gid="' + esc(r.gid) + '" data-side="over">Over</button></td>' +
       '</tr>';
-    }).join('') : '<tr><td colspan="12" class="rpp-empty">' + (rows.some(r => r.book === ui.book) ? 'No starter props match these filters.' : 'No ' + esc(ui.book) + ' lines posted for this week yet.') + '</td></tr>';
+    }).join('') : '<tr><td colspan="12" class="rpp-empty">' + (rows.some(r => r.book === ui.book) ? 'No props match these filters.' : 'No ' + esc(ui.book) + ' lines posted for this week yet.') + '</td></tr>';
     document.querySelectorAll('#' + VIEW_ID + ' th[data-sort]').forEach(th => {
       th.classList.toggle('on', th.dataset.sort === ui.sort);
       th.dataset.dir = th.dataset.sort === ui.sort ? (ui.dir > 0 ? 'asc' : 'desc') : '';
@@ -227,7 +229,7 @@
       '<div class="rpp-shell">' +
         '<aside class="rpp-side-col"><div class="rpp-builder"><div class="rpp-builder-title">Pick Builder <span class="rpp-badge" id="rppPickCount">0</span></div><div class="rs-host rs-side" data-slip-sport="NFL"></div><div id="rppPicks"></div></div></aside>' +
         '<div class="rpp-main">' +
-          '<div class="rpp-top"><h2>Projections</h2><span class="rpp-chip">🏈 NFL · Starters only</span><span class="rpp-updated" id="rppUpdated"></span><span class="rpp-count" id="rppCount"></span></div>' +
+          '<div class="rpp-top"><h2>Projections</h2><span class="rpp-chip">🏈 NFL · Everyone with a line</span><span class="rpp-updated" id="rppUpdated"></span><span class="rpp-count" id="rppCount"></span></div>' +
           '<div id="rppRecord"></div>' +
           '<div class="rs-host rs-top" data-slip-sport="NFL"></div>' +
           '<div class="rpp-filters">' +
@@ -345,7 +347,7 @@
     const teams = rawData.teams || [], soon = Date.now() + 8 * 864e5, best = new Map(), all = [];
     // Rallo TD % when the data has it; otherwise the older relative score.
     const val = r => r.p.td ? r.p.td.prob * 100 : r.score;
-    (rawData.players || []).filter(p => rawData.depth_chart?.status !== 'available' || p.starter).forEach(p => {
+    (rawData.players || []).filter(p => rawData.depth_chart?.status !== 'available' || p.starter || hasLine(p)).forEach(p => {
       const game = gamesByTeam.get(p.team);
       if (!game || Date.parse(game.date) > soon) return;
       const t = tdScore(p, game, teams);

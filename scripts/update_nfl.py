@@ -392,15 +392,21 @@ if espn_raw:
 missing = {pid for ids in (depth_order or {}).values() for pid in ids if pid not in latest_roster and pid in any_name}
 if depth_starters:
     chosen = nfl_model.pick_starters(depth_order, ruled_out | missing, STARTER_DEPTH) if espn_injuries is not None else {pid: {"rank": r, "for": []} for pid, r in depth_starters.items()}
-    players = [player for player in players if player["id"] in chosen]
+    # Keep everyone who isn't ruled out: backups with a PrizePicks/Underdog line
+    # stay on the board (players with no line and no starting job drop out after
+    # the lines are matched).
+    players = [player for player in players if player["id"] not in ruled_out]
     for player in players:
+        if player["id"] not in chosen:
+            player["starter"] = False
+            continue
         player["starter"] = True
         player["depth_rank"] = chosen[player["id"]]["rank"]
         if chosen[player["id"]]["for"]:
             player["promoted_for"] = [any_name.get(pid) or "the starter" for pid in chosen[player["id"]]["for"]]
         if espn_injuries and espn_injuries.get(normalized(player["name"])):
             player["injury"] = espn_injuries[normalized(player["name"])]
-    depth_status = {"status": "available", "updated_at": depth_updated, "starters": len(players),
+    depth_status = {"status": "available", "updated_at": depth_updated, "starters": sum(1 for p in players if p["starter"]),
                     "ruled_out": len(ruled_out & set(depth_starters)), "inactives_feed": espn_injuries is not None}
 print(f"Depth chart: {depth_status}")
 
@@ -670,7 +676,10 @@ pp_players = {
     for item in prizepicks.get("included", [])
     if item.get("type") == "new_player"
 }
-players_by_name = {normalized(player["name"]): player for player in players}
+# Starters win a name clash (two players with the same name).
+players_by_name = {}
+for player in sorted(players, key=lambda p: bool(p.get("starter"))):
+    players_by_name[normalized(player["name"])] = player
 matched_players = set()
 for projection in prizepicks.get("data", []):
     attrs = projection.get("attributes", {})
@@ -706,6 +715,10 @@ for name, display, line in underdog_rows:
         player["lines"].setdefault("Underdog", {})[stat_name] = line
 underdog_feed["matched_lines"] = sum(len(player["lines"].get("Underdog", {})) for player in players)
 print(f"Underdog NFL feed: {underdog_feed}")
+if depth_starters:
+    players = [p for p in players if p.get("starter") or any(p["lines"].get(b) for b in p["lines"])]
+    print(f"Board: {sum(1 for p in players if p.get('starter'))} starters + "
+          f"{sum(1 for p in players if not p.get('starter'))} backups with a line")
 # ---------- Line movement ----------
 # Each run appends a line when it changes, so the first entry is the opening line
 # seen by the site. History older than 7 days is dropped (lines are weekly).

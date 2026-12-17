@@ -376,7 +376,9 @@ calib = nba_model.calibration(prop_history)
 snapshot = []
 for p in out_players:
     found = game_for.get(p.get("team"))
-    if not found or not p.get("starter_today"):
+    # Starters, plus bench players with a posted line who aren't ruled out.
+    has_line = bool(p.get("lines") or p.get("ud_lines"))
+    if not found or not (p.get("starter_today") or (has_line and not RULED_OUT.search(p.get("injury") or ""))):
         continue
     g, opp = found
     if g.get("state") == "post":
