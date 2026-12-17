@@ -135,6 +135,32 @@ def parse_box(event, summary):
     return rows
 
 
+def parse_first(event, summary, rows):
+    """Opening tip and first field goal from ESPN play-by-play.
+    {"tip": {"jumpers": [pid, pid], "team": abbr that won it}, "fg": {"pid", "team"}, "pts": {...}}"""
+    teams = game_teams(event)
+    abbr_of = {t["id"]: t.get("abbr") for t in teams.values()}
+    team_of_pid = {r["pid"]: r["team"] for r in rows}
+    team_of_name = {normalized(r["name"]): r["team"] for r in rows}
+    out = {}
+    for play in summary.get("plays") or []:
+        kind = ((play.get("type") or {}).get("text") or "").lower()
+        ids = [str((x.get("athlete") or {}).get("id")) for x in play.get("participants") or [] if (x.get("athlete") or {}).get("id")]
+        if "tip" not in out and "jump ball" in kind:
+            text = play.get("text") or ""
+            m = re.search(r"\(([^)]+?) gains possession\)", text)
+            winner = team_of_name.get(normalized(m.group(1))) if m else None
+            out["tip"] = {"jumpers": ids[:2], "team": winner}
+        if play.get("scoringPlay"):
+            team = abbr_of.get(str((play.get("team") or {}).get("id"))) or (team_of_pid.get(ids[0]) if ids else None)
+            hit = {"pid": ids[0] if ids else None, "team": team}
+            out.setdefault("pts", hit)
+            if (play.get("scoreValue") or 0) >= 2 or "free throw" not in kind:
+                out["fg"] = hit
+                break
+    return out
+
+
 now = dt.datetime.now(dt.timezone.utc)
 today = now.astimezone(EASTERN).date()
 cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
@@ -158,7 +184,8 @@ while day < today:
                 if event["id"] in cache["games"]:
                     continue
                 summary = get_json(f"{ESPN}/summary", {"event": event["id"]})
-                cache["games"][event["id"]] = {"date": key, "rows": parse_box(event, summary)}
+                rows = parse_box(event, summary)
+                cache["games"][event["id"]] = {"date": key, "rows": rows, "first": parse_first(event, summary, rows)}
                 fetched += 1
                 time.sleep(0.15)
             if all_final:
@@ -166,6 +193,23 @@ while day < today:
         except (urllib.error.URLError, TimeoutError, ValueError) as error:
             print(f"Skipping {key}: {error}")
     day += dt.timedelta(days=1)
+# Backfill tip / first basket for games cached before we tracked them (a batch per run).
+missing = sorted((gid for gid, g in cache["games"].items() if "first" not in g), key=lambda gid: cache["games"][gid]["date"], reverse=True)
+filled = 0
+for gid in missing[:160]:
+    try:
+        summary = get_json(f"{ESPN}/summary", {"event": gid})
+        event = {"competitions": (summary.get("header") or {}).get("competitions") or []}
+        cache["games"][gid]["first"] = parse_first(event, summary, cache["games"][gid]["rows"])
+        filled += 1
+        if filled == 1:
+            print("First-basket probe:", gid, cache["games"][gid]["first"],
+                  [(p.get("type", {}).get("text"), p.get("text"), p.get("scoringPlay"), p.get("scoreValue")) for p in (summary.get("plays") or [])[:4]])
+        time.sleep(0.15)
+    except (urllib.error.URLError, TimeoutError, ValueError) as error:
+        print(f"First-basket backfill {gid}: {error}")
+        break
+print(f"First basket: backfilled {filled}, {len(missing) - filled} games still to fill")
 cache["dates_done"] = sorted(dates_done)
 print(f"Box scores: fetched {fetched} new, {len(cache['games'])} cached")
 
