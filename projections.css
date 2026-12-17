@@ -171,3 +171,30 @@ html body:not(#sb-x) .rlb-item:hover { background: var(--sb-surface-2, #1b1f26) 
 #rpTdBoard .rptd-score b { width: 40px; }
 #rpTdBoard .rptd-fair { font-weight: 800; }
 #rpTdBoard .rlb-mode { display: inline-flex; }
+/* NFL Who Wins */
+html body:not(#sb-x) .rpw-how { font-size: 13px !important; color: var(--sb-muted, #9aa3b2) !important; margin: 4px 0 12px !important; line-height: 1.45 !important; }
+html body:not(#sb-x) .rpw-record { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 8px !important; margin-bottom: 12px !important; }
+html body:not(#sb-x) .rpw-record > div { background: var(--sb-card, #111a2b) !important; border: 1px solid rgba(255,255,255,.08) !important; border-radius: 12px !important; padding: 10px !important; }
+html body:not(#sb-x) .rpw-record span { display: block !important; font-size: 11px !important; color: var(--sb-muted, #9aa3b2) !important; }
+html body:not(#sb-x) .rpw-record b { display: block !important; font-size: 18px !important; margin-top: 3px !important; }
+html body:not(#sb-x) .rpw-record b small, html body:not(#sb-x) .rpw-record > div > small { font-size: 11px !important; color: var(--sb-muted, #9aa3b2) !important; font-weight: 600 !important; }
+html body:not(#sb-x) .rpw-filters { margin-bottom: 12px !important; flex-wrap: wrap !important; }
+html body:not(#sb-x) .rpw-grid { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)) !important; gap: 10px !important; }
+html body:not(#sb-x) .rpw-card { background: var(--sb-card, #111a2b) !important; border: 1px solid rgba(255,255,255,.08) !important; border-radius: 14px !important; padding: 12px !important; }
+html body:not(#sb-x) .rpw-card.is-upset { border-color: rgba(255,176,32,.45) !important; }
+html body:not(#sb-x) .rpw-meta { display: flex !important; justify-content: space-between !important; align-items: center !important; gap: 8px !important; font-size: 12px !important; color: var(--sb-muted, #9aa3b2) !important; }
+html body:not(#sb-x) .rpw-tag { font-size: 11px !important; font-weight: 800 !important; padding: 3px 8px !important; border-radius: 999px !important; white-space: nowrap !important; }
+html body:not(#sb-x) .rpw-tag.risk { background: rgba(255,176,32,.14) !important; color: #ffc65c !important; }
+html body:not(#sb-x) .rpw-tag.fav { background: rgba(34,211,107,.14) !important; color: #5fe39a !important; }
+html body:not(#sb-x) .rpw-tag.safe { background: rgba(90,160,255,.15) !important; color: #8fbcff !important; }
+html body:not(#sb-x) .rpw-bar { display: flex !important; align-items: center !important; gap: 8px !important; margin: 10px 0 !important; font-size: 12px !important; font-weight: 700 !important; }
+html body:not(#sb-x) .rpw-bar i { flex: 1 !important; height: 8px !important; border-radius: 99px !important; background: rgba(90,160,255,.55) !important; overflow: hidden !important; display: block !important; }
+html body:not(#sb-x) .rpw-bar u { display: block !important; height: 100% !important; background: var(--sb-accent, #22d36b) !important; }
+html body:not(#sb-x) .rpw-pick { display: flex !important; align-items: baseline !important; gap: 8px !important; flex-wrap: wrap !important; }
+html body:not(#sb-x) .rpw-pick span { font-size: 11px !important; font-weight: 800 !important; color: var(--sb-muted, #9aa3b2) !important; letter-spacing: .06em !important; }
+html body:not(#sb-x) .rpw-pick b { font-size: 17px !important; }
+html body:not(#sb-x) .rpw-pick em { font-style: normal !important; font-size: 13px !important; color: var(--sb-accent, #22d36b) !important; font-weight: 700 !important; }
+html body:not(#sb-x) .rpw-split { margin: 3px 0 6px !important; font-size: 12px !important; color: var(--sb-muted, #9aa3b2) !important; }
+html body:not(#sb-x) .rpw-why { margin: 6px 0 !important; padding-left: 18px !important; font-size: 13px !important; line-height: 1.4 !important; }
+html body:not(#sb-x) .rpw-risk { margin: 4px 0 0 !important; font-size: 12px !important; color: #ffc65c !important; }
+@media (max-width: 700px) { html body:not(#sb-x) .rpw-record { grid-template-columns: 1fr 1fr !important; } html body:not(#sb-x) .rpw-grid { grid-template-columns: 1fr !important; } }

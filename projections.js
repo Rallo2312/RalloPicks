@@ -256,10 +256,13 @@
     nav.querySelectorAll('button[data-nfl-view]').forEach(b => {
       if (REMOVED_VIEWS.includes(b.dataset.nflView)) b.remove();
       if (b.dataset.nflView === 'research') b.textContent = '🏈 Anytime TD';
+      if (b.dataset.nflView === 'moneyline') b.textContent = '🏆 Who Wins';
     });
+    const wins = nav.querySelector('[data-nfl-view="moneyline"]');
+    if (wins) nav.insertBefore(wins, nav.querySelector('[data-nfl-view="players"]'));
     const players = nav.querySelector('[data-nfl-view="players"]'), research = nav.querySelector('[data-nfl-view="research"]');
     if (players && research) nav.insertBefore(players, research);
-    mountTdBoard();
+    mountTdBoard(); mountWinBoard();
 
     view.addEventListener('click', e => {
       const pick = e.target.closest('[data-pick]'); if (pick) return togglePick(pick.dataset.pick, pick.dataset.side, pick.dataset.gid);
@@ -285,7 +288,7 @@
       if (!b) return;
       userPicked = true;
       if (b.dataset.nflView === 'projections') { e.preventDefault(); e.stopImmediatePropagation(); showProjections(); }
-      else { hideProjections(); if (b.dataset.nflView === 'research') setTimeout(renderTdBoard, 0); }
+      else { hideProjections(); if (b.dataset.nflView === 'research') setTimeout(renderTdBoard, 0); if (b.dataset.nflView === 'moneyline') setTimeout(renderWinBoard, 0); }
     }, true);
 
     const original = window.switchNflView;
@@ -295,6 +298,7 @@
         hideProjections();
         const r = original.apply(this, arguments);
         if (name === 'research') setTimeout(renderTdBoard, 0);
+        if (name === 'moneyline') setTimeout(renderWinBoard, 0);
         return r;
       };
     }
@@ -327,7 +331,7 @@
   }
 
   // ---------- Anytime TD board: the top TD candidate on each team ----------
-  const REMOVED_VIEWS = ['home', 'ranks', 'board', 'moneyline', 'standings'];
+  const REMOVED_VIEWS = ['home', 'ranks', 'board', 'standings'];
   const clampN = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   function tdScore(p, game, teams) {
     const opp = teams.find(t => t.abbr === game.opp || t.id === game.opp);
@@ -357,6 +361,58 @@
       if (!cur || val(row) > val(cur)) best.set(p.team, row);
     });
     return (tdUi.all ? all.filter(r => r.p.td) : [...best.values()]).sort((a, b) => val(b) - val(a)).slice(0, 60);
+  }
+  // ---------- Who Wins: odds + team research for every game this week ----------
+  const WIN_TAGS = {
+    upset_watch: ['⚠ Upset watch', 'risk', 'Rallo’s team research likes the underdog a lot more than the odds do.'],
+    research_agrees: ['✓ Research agrees', 'fav', 'The team research backs this pick even more than the odds do.'],
+    safe: ['🔒 Safest', 'safe', 'Big favorite and the research doesn’t disagree.']
+  };
+  const winUi = { filter: 'all' };
+  function mountWinBoard() {
+    const view = el('nflMoneylineView'); if (!view || el('rpWinBoard')) return;
+    [...view.children].forEach(c => c.style.setProperty('display', 'none', 'important'));
+    const board = document.createElement('div');
+    board.id = 'rpWinBoard';
+    view.prepend(board);
+    board.addEventListener('click', e => { const b = e.target.closest('[data-win-filter]'); if (b) { winUi.filter = b.dataset.winFilter; renderWinBoard(); } });
+  }
+  function winRec(x) { const n = x ? x.wins + x.losses : 0; return n ? x.wins + '-' + x.losses + ' <small>(' + Math.round(x.wins / n * 100) + '%)</small>' : '—'; }
+  function renderWinBoard() {
+    const board = el('rpWinBoard'); if (!board) return;
+    if (!meta.ready) { board.innerHTML = '<div class="rpp-empty">Loading…</div>'; load().then(renderWinBoard); return; }
+    const all = (rawData.games || []).filter(g => g.winner);
+    const list = all.filter(g => winUi.filter === 'all' || g.winner.tag === winUi.filter).sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+    const wr = rawData.win_record || {}, hs = wr.history || {}, ss = wr.season || {};
+    const ups = hs.upset_watch || {}, roi = ups.roi == null ? '' : ' · ' + (ups.roi >= 0 ? '+' : '') + Math.round(ups.roi * 100) + '% return on the moneyline';
+    const pct = v => v == null ? '—' : Math.round(v * 100) + '%';
+    const nameOf = (g, t) => (g.home.abbr === t ? g.home : g.away).name || t;
+    const card = g => {
+      const w = g.winner, tag = WIN_TAGS[w.tag], dog = nameOf(g, w.dog);
+      const homeW = Math.round(w.home_prob * 100);
+      const when = g.date ? new Date(g.date).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' }) : '';
+      return '<article class="rpw-card' + (w.tag === 'upset_watch' ? ' is-upset' : '') + '">' +
+        '<div class="rpw-meta"><span>' + esc(g.short_name) + ' · ' + esc(when) + '</span>' + (tag ? '<b class="rpw-tag ' + tag[1] + '" title="' + esc(tag[2]) + '">' + tag[0] + '</b>' : '') + '</div>' +
+        '<div class="rpw-bar"><span>' + esc(g.away.abbr) + ' ' + (100 - homeW) + '%</span><i><u style="width:' + (100 - homeW) + '%"></u></i><span>' + homeW + '% ' + esc(g.home.abbr) + '</span></div>' +
+        '<div class="rpw-pick"><span>WHO WINS</span><b>' + esc(nameOf(g, w.pick)) + '</b><em>' + pct(w.prob) + ' · fair ' + fairOdds(w.fair) + '</em></div>' +
+        '<p class="rpw-split">Research alone ' + pct(w.research) + (w.market != null ? ' · Odds ' + pct(w.market) : '') + '</p>' +
+        (w.reasons.length ? '<ul class="rpw-why">' + w.reasons.map(r => '<li>' + esc(r) + '</li>').join('') + '</ul>' : '') +
+        (w.tag === 'upset_watch' ? '<p class="rpw-risk"><b>Upset case for ' + esc(dog) + ':</b> ' + esc(w.risks.join(' · ') || 'the research rates them higher than the odds do') + '</p>'
+          : w.risks.length ? '<p class="rpw-risk"><b>Risk:</b> ' + esc(w.risks.join(' · ')) + '</p>' : '') +
+        '</article>';
+    };
+    const n = k => all.filter(g => g.winner.tag === k).length;
+    board.innerHTML = '<div class="rpp-top"><h2>🏆 Who Wins</h2><span class="rpp-updated">' + all.length + ' games</span></div>' +
+      '<p class="rpw-how"><b>How Rallo picks:</b> we tested a team-research model (power ratings from every result, last-3 form, QB changes, rest, home field) on ' + ((hs.picks?.wins || 0) + (hs.picks?.losses || 0)).toLocaleString() + ' games since ' + esc(wr.since || '2012') + '. The betting odds beat it on their own, so the win % starts from the odds (vig removed, plus small edges that held up: road and late-season favorites). The research then explains each game and flags <b class="rpw-tag risk">⚠ Upset watch</b> when it strongly likes the underdog.</p>' +
+      '<div class="rpw-record">' +
+        '<div><span>Favorites since ' + esc(wr.since || '2012') + '</span><b>' + winRec(hs.picks) + '</b></div>' +
+        '<div><span>Rallo picks this season</span><b>' + winRec(ss.picks) + '</b></div>' +
+        '<div title="Underdogs the research liked 10+ points more than the odds"><span>Upset watch dogs (history)</span><b>' + winRec(ups) + '</b><small>' + esc(roi.replace(' · ', '')) + '</small></div>' +
+        '<div><span>Upset watch this season</span><b>' + winRec(ss.upset_watch) + '</b></div></div>' +
+      '<div class="rlb-mode rpw-filters">' + [['all', 'All games'], ['upset_watch', '⚠ Upset watch (' + n('upset_watch') + ')'], ['safe', '🔒 Safest (' + n('safe') + ')'], ['research_agrees', '✓ Research agrees (' + n('research_agrees') + ')']]
+        .map(([k, l]) => '<button data-win-filter="' + k + '" class="' + (winUi.filter === k ? 'on' : '') + '">' + l + '</button>').join('') + '</div>' +
+      '<div class="rpw-grid">' + (list.length ? list.map(card).join('') : '<div class="rpp-empty">' + (all.length ? 'No games match this filter.' : 'No games on the board yet this week.') + '</div>') + '</div>' +
+      '<p class="rpp-foot">Upset-watch dogs win about as often as their payout needs, roughly break-even over time, so they’re a heads-up, not a lock. <b>Fair</b> = the odds that match Rallo’s win %. Research only, not betting advice.</p>';
   }
   const tdUi = { all: false };
   const fairOdds = v => v == null ? '—' : (v > 0 ? '+' : '') + v;
@@ -485,6 +541,6 @@
     return loading;
   }
 
-  window.RalloProjections = { buildRows, hitRate, openDrawer, tdRows, renderTdBoard }; // exposed for tests
+  window.RalloProjections = { buildRows, hitRate, openDrawer, tdRows, renderTdBoard, renderWinBoard }; // exposed for tests
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();

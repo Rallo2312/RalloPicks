@@ -127,3 +127,27 @@ def test_pattern_needs_enough_weeks():
     res = m.apply_patterns({"proj": 3, "prob": 0.45, "lean": "under", "conf": 0.55, "play": False, "reasons": []},
                            {"ssn": 0.2, "hr": 0.7, "n": 9}, "Receptions", {"active_patterns": ["rec_over_avg"]})
     assert res["strong"] and res["lean"] == "over" and res["conf"] == 0.6
+
+
+def test_who_wins_starts_from_odds_and_flags_upsets():
+    import nfl_model as m
+    P = m.PowerRatings()
+    base = {"season": "2026", "game_type": "REG", "location": "Home", "home_rest": "7", "away_rest": "7"}
+    for i in range(6):   # AAA keeps crushing everyone
+        row = {**base, "home_team": "AAA", "away_team": f"T{i}", "result": "20", "gameday": f"2026-10-0{i+1}"}
+        P.update(row, P.predict(row))
+    game = {**base, "home_team": "BBB", "away_team": "AAA", "home_moneyline": "-150", "away_moneyline": "130"}
+    mk = m.market_home_prob("-150", "130")
+    card = m.winner_card(game, P.predict(game), P, mk, 10, {})
+    assert card["pick"] == "BBB" and abs(card["prob"] - mk) < 0.02   # odds decide the pick
+    assert card["tag"] == "upset_watch" and card["research"] < 0.5   # research flags the dog
+    assert any("AAA" in r for r in card["risks"])
+
+
+def test_winner_backtest_counts():
+    import nfl_model as m
+    preds = [{"result": 7, "market": 0.7, "research": 0.4, "home_ml": -230, "away_ml": 190},
+             {"result": -3, "market": 0.6, "research": 0.65, "home_ml": -150, "away_ml": 130}]
+    r = m.winner_backtest(preds)
+    assert r["picks"] == {"wins": 1, "losses": 1}
+    assert r["upset_watch"]["wins"] == 0 and r["upset_watch"]["losses"] == 1
