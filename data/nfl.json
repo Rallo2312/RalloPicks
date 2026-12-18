@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T00:31:22.673953+00:00",
+  "updated_at": "2026-12-18T01:00:19.714202+00:00",
   "season": 2026,
   "games": [
     {
@@ -62,7 +62,7 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": 473,
+        "home_moneyline": 474,
         "away_moneyline": -650,
         "home_spread": 11.5,
         "spread_price": -111,
@@ -261,8 +261,8 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": -149,
-        "away_moneyline": 126,
+        "home_moneyline": -152,
+        "away_moneyline": 128,
         "home_spread": -3.0,
         "spread_price": -103,
         "total": 41.5,
@@ -574,8 +574,8 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": -210,
-        "away_moneyline": 175,
+        "home_moneyline": -206,
+        "away_moneyline": 172,
         "home_spread": -4.5,
         "spread_price": -102,
         "total": 44.5,
@@ -907,10 +907,10 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": 155,
-        "away_moneyline": -185,
+        "home_moneyline": 165,
+        "away_moneyline": -196,
         "home_spread": 3.5,
-        "spread_price": -115,
+        "spread_price": -108,
         "total": 41.5,
         "over_price": -110
       }
@@ -2252,10 +2252,10 @@
   ],
   "prizepicks_feed": {
     "status": "available",
-    "updated_at": "2026-12-18T00:31:22.673953+00:00",
-    "projection_count": 7953,
-    "matched_players": 237,
-    "line_count": 539
+    "updated_at": "2026-12-18T01:00:19.714202+00:00",
+    "projection_count": 8075,
+    "matched_players": 241,
+    "line_count": 543
   },
   "underdog_feed": {
     "status": "available",
@@ -9032,10 +9032,10 @@
         "PrizePicks": {
           "Pass Yards": 211.5,
           "Pass Attempts": 33.5,
-          "Rush Yards": 1.5
+          "Rush Yards": 0.5
         },
         "Underdog": {
-          "Pass Yards": 213.5,
+          "Pass Yards": 205.5,
           "Pass TDs": 1.5,
           "Rush Yards": 1.5,
           "Pass Attempts": 33.5
@@ -9209,6 +9209,10 @@
           [
             "2026-12-15T05:06+00:00",
             1.5
+          ],
+          [
+            "2026-12-18T01:00+00:00",
+            0.5
           ]
         ],
         "Underdog|Pass Yards": [
@@ -9231,6 +9235,10 @@
           [
             "2026-12-16T21:42+00:00",
             213.5
+          ],
+          [
+            "2026-12-18T01:00+00:00",
+            205.5
           ]
         ],
         "Underdog|Pass TDs": [
@@ -9296,39 +9304,39 @@
           }
         },
         "PrizePicks|Rush Yards": {
-          "proj": 2.1,
-          "prob": 0.631,
+          "proj": 1.5,
+          "prob": 0.7,
           "lean": "over",
-          "conf": 0.631,
-          "edge": 0.6,
+          "conf": 0.7,
+          "edge": 1.0,
           "reasons": [
             "Team expected to score 18.0 (O/U 41.5)",
             "Adjusted +0.64 for how this stat has run vs Rallo this season"
           ],
           "play": false,
           "side_rate": 0.492,
-          "raw": 1.5,
+          "raw": 0.9,
           "feat": {
-            "ssn": -0.02,
+            "ssn": 0.02,
             "hr": 0.333,
             "n": 3
           }
         },
         "Underdog|Pass Yards": {
-          "proj": 229.7,
-          "prob": 0.534,
+          "proj": 224.7,
+          "prob": 0.541,
           "lean": "over",
-          "conf": 0.534,
-          "edge": 16.2,
+          "conf": 0.541,
+          "edge": 19.2,
           "reasons": [
             "Soft matchup: WAS allows 256.2 to QBs (rank 30/32)",
             "Team expected to score 18.0 (O/U 41.5)"
           ],
           "play": false,
           "side_rate": 0.547,
-          "raw": 227.5,
+          "raw": 222.5,
           "feat": {
-            "ssn": -0.215,
+            "ssn": -0.184,
             "hr": 0.667,
             "n": 3
           }
@@ -23001,13 +23009,13 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Pass Yards": 224.5,
+          "Pass Yards": 223.5,
           "Pass Attempts": 32.5,
           "Rush Yards": 25.5,
           "Fantasy Score": 16.5
         },
         "Underdog": {
-          "Pass Yards": 220.5,
+          "Pass Yards": 224.5,
           "Pass TDs": 1.5,
           "Rush Yards": 24.5,
           "Pass Attempts": 32.5
@@ -23528,6 +23536,10 @@
           [
             "2026-12-18T00:31+00:00",
             224.5
+          ],
+          [
+            "2026-12-18T01:00+00:00",
+            223.5
           ]
         ],
         "PrizePicks|Pass Attempts": [
@@ -23588,6 +23600,10 @@
           [
             "2026-12-17T18:24+00:00",
             220.5
+          ],
+          [
+            "2026-12-18T01:00+00:00",
+            224.5
           ]
         ],
         "Underdog|Pass TDs": [
@@ -23623,19 +23639,19 @@
       },
       "rallo": {
         "PrizePicks|Pass Yards": {
-          "proj": 214.0,
-          "prob": 0.476,
+          "proj": 213.8,
+          "prob": 0.478,
           "lean": "under",
-          "conf": 0.524,
-          "edge": -10.5,
+          "conf": 0.522,
+          "edge": -9.7,
           "reasons": [
             "Without Tre Harris: 238.0 in 2 games"
           ],
           "play": false,
           "side_rate": 0.453,
-          "raw": 211.8,
+          "raw": 211.6,
           "feat": {
-            "ssn": -0.142,
+            "ssn": -0.138,
             "hr": 0.25,
             "n": 12
           }
@@ -23679,19 +23695,19 @@
           }
         },
         "Underdog|Pass Yards": {
-          "proj": 213.3,
-          "prob": 0.484,
+          "proj": 214.0,
+          "prob": 0.476,
           "lean": "under",
-          "conf": 0.516,
-          "edge": -7.2,
+          "conf": 0.524,
+          "edge": -10.5,
           "reasons": [
             "Without Tre Harris: 238.0 in 2 games"
           ],
           "play": false,
           "side_rate": 0.453,
-          "raw": 211.1,
+          "raw": 211.8,
           "feat": {
-            "ssn": -0.126,
+            "ssn": -0.142,
             "hr": 0.25,
             "n": 12
           }
@@ -26872,7 +26888,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Pass Yards": 213.5,
+          "Pass Yards": 214.5,
           "Pass Attempts": 30.5,
           "Fantasy Score": 14.5,
           "Rush Yards": 12.5
@@ -27216,6 +27232,10 @@
           [
             "2026-12-18T00:31+00:00",
             213.5
+          ],
+          [
+            "2026-12-18T01:00+00:00",
+            214.5
           ]
         ],
         "PrizePicks|Pass Attempts": [
@@ -27279,17 +27299,17 @@
       },
       "rallo": {
         "PrizePicks|Pass Yards": {
-          "proj": 210.7,
-          "prob": 0.494,
+          "proj": 210.9,
+          "prob": 0.492,
           "lean": "under",
-          "conf": 0.506,
-          "edge": -2.8,
+          "conf": 0.508,
+          "edge": -3.6,
           "reasons": [],
           "play": false,
           "side_rate": 0.453,
-          "raw": 208.5,
+          "raw": 208.7,
           "feat": {
-            "ssn": -0.084,
+            "ssn": -0.088,
             "hr": 0.556,
             "n": 9
           }
@@ -33501,7 +33521,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Pass Yards": 218.5,
+          "Pass Yards": 216.5,
           "Pass Attempts": 30.5,
           "Rush Yards": 27.5,
           "Fantasy Score": 17.5
@@ -33742,6 +33762,10 @@
           [
             "2026-12-18T00:31+00:00",
             218.5
+          ],
+          [
+            "2026-12-18T01:00+00:00",
+            216.5
           ]
         ],
         "PrizePicks|Pass Attempts": [
@@ -33829,18 +33853,18 @@
       },
       "rallo": {
         "PrizePicks|Pass Yards": {
-          "proj": 213.1,
-          "prob": 0.488,
+          "proj": 212.6,
+          "prob": 0.491,
           "lean": "under",
-          "conf": 0.512,
-          "edge": -5.4,
+          "conf": 0.509,
+          "edge": -3.9,
           "reasons": [],
           "play": false,
           "side_rate": 0.453,
-          "raw": 210.9,
+          "raw": 210.4,
           "feat": {
-            "ssn": -0.157,
-            "hr": 0.364,
+            "ssn": -0.149,
+            "hr": 0.455,
             "n": 11
           }
         },
@@ -42707,7 +42731,7 @@
         "Underdog": {
           "Rush Yards": 42.5,
           "Receiving Yards": 6.5,
-          "Rush + Rec Yards": 51.5,
+          "Rush + Rec Yards": 52.5,
           "Receptions": 1.5
         }
       },
@@ -43255,6 +43279,10 @@
           [
             "2026-12-18T00:31+00:00",
             51.5
+          ],
+          [
+            "2026-12-18T01:00+00:00",
+            52.5
           ]
         ],
         "Underdog|Receptions": [
@@ -43346,20 +43374,20 @@
           }
         },
         "Underdog|Rush + Rec Yards": {
-          "proj": 70.5,
-          "prob": 0.586,
+          "proj": 70.8,
+          "prob": 0.582,
           "lean": "over",
-          "conf": 0.586,
-          "edge": 19.0,
+          "conf": 0.582,
+          "edge": 18.3,
           "reasons": [
             "Tough matchup: BUF allows 117.1 to RBs (rank 7/32)",
             "Team expected to score 26.8 (O/U 56.5)"
           ],
           "play": false,
           "side_rate": 0.466,
-          "raw": 71.6,
+          "raw": 71.9,
           "feat": {
-            "ssn": 0.383,
+            "ssn": 0.357,
             "hr": 0.625,
             "n": 8
           }
@@ -58934,7 +58962,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Rush Yards": 55.5,
+          "Rush Yards": 54.5,
           "Fantasy Score": 11.0,
           "Receiving Yards": 9.5
         },
@@ -59268,6 +59296,10 @@
           [
             "2026-12-18T00:31+00:00",
             55.5
+          ],
+          [
+            "2026-12-18T01:00+00:00",
+            54.5
           ]
         ],
         "PrizePicks|Fantasy Score": [
@@ -59377,11 +59409,11 @@
       },
       "rallo": {
         "PrizePicks|Rush Yards": {
-          "proj": 50.4,
-          "prob": 0.457,
+          "proj": 50.2,
+          "prob": 0.463,
           "lean": "under",
-          "conf": 0.543,
-          "edge": -5.1,
+          "conf": 0.537,
+          "edge": -4.3,
           "reasons": [
             "Trending up: 79.0 last 5 vs 64.6 season",
             "Without Tre Harris: 35.0 in 2 games",
@@ -59389,9 +59421,9 @@
           ],
           "play": false,
           "side_rate": 0.508,
-          "raw": 49.8,
+          "raw": 49.6,
           "feat": {
-            "ssn": 0.059,
+            "ssn": 0.078,
             "hr": 0.462,
             "n": 13
           }
@@ -61090,7 +61122,9 @@
         }
       ],
       "lines": {
-        "PrizePicks": {},
+        "PrizePicks": {
+          "Rush Yards": 60.5
+        },
         "Underdog": {}
       },
       "starter": true,
@@ -61589,8 +61623,35 @@
           }
         ]
       },
-      "line_moves": {},
-      "rallo": {},
+      "line_moves": {
+        "PrizePicks|Rush Yards": [
+          [
+            "2026-12-18T01:00+00:00",
+            60.5
+          ]
+        ]
+      },
+      "rallo": {
+        "PrizePicks|Rush Yards": {
+          "proj": 59.9,
+          "prob": 0.495,
+          "lean": "under",
+          "conf": 0.505,
+          "edge": -0.6,
+          "reasons": [
+            "Soft matchup: GB allows 115.3 to RBs (rank 30/32)",
+            "Team expected to score 14.5 (O/U 42.5)"
+          ],
+          "play": false,
+          "side_rate": 0.508,
+          "raw": 59.3,
+          "feat": {
+            "ssn": 0.059,
+            "hr": 0.636,
+            "n": 11
+          }
+        }
+      },
       "td": {
         "prob": 0.452,
         "fair": 121,
@@ -74709,9 +74770,9 @@
           "Fantasy Score": 20.0
         },
         "Underdog": {
-          "Rush Yards": 61.5,
+          "Rush Yards": 62.5,
           "Receiving Yards": 33.5,
-          "Rush + Rec Yards": 101.5,
+          "Rush + Rec Yards": 100.5,
           "Receptions": 3.5,
           "Targets": 5.5
         }
@@ -75290,6 +75351,10 @@
           [
             "2026-12-17T18:24+00:00",
             61.5
+          ],
+          [
+            "2026-12-18T01:00+00:00",
+            62.5
           ]
         ],
         "Underdog|Receiving Yards": [
@@ -75322,6 +75387,10 @@
           [
             "2026-12-18T00:31+00:00",
             101.5
+          ],
+          [
+            "2026-12-18T01:00+00:00",
+            100.5
           ]
         ],
         "Underdog|Receptions": [
@@ -75378,20 +75447,20 @@
           }
         },
         "Underdog|Rush Yards": {
-          "proj": 75.6,
-          "prob": 0.587,
+          "proj": 75.7,
+          "prob": 0.582,
           "lean": "over",
-          "conf": 0.587,
-          "edge": 14.1,
+          "conf": 0.582,
+          "edge": 13.2,
           "reasons": [
             "Team expected to score 30.0 (O/U 50.5)"
           ],
           "play": false,
           "side_rate": 0.492,
-          "raw": 75.0,
+          "raw": 75.1,
           "feat": {
-            "ssn": -0.016,
-            "hr": 0.615,
+            "ssn": -0.031,
+            "hr": 0.538,
             "n": 13
           }
         },
@@ -75417,19 +75486,19 @@
           }
         },
         "Underdog|Rush + Rec Yards": {
-          "proj": 121.3,
-          "prob": 0.577,
+          "proj": 121.2,
+          "prob": 0.58,
           "lean": "over",
-          "conf": 0.577,
-          "edge": 19.8,
+          "conf": 0.58,
+          "edge": 20.7,
           "reasons": [
             "Team expected to score 30.0 (O/U 50.5)"
           ],
           "play": false,
           "side_rate": 0.466,
-          "raw": 122.4,
+          "raw": 122.3,
           "feat": {
-            "ssn": 0.013,
+            "ssn": 0.023,
             "hr": 0.385,
             "n": 13
           }
@@ -75741,7 +75810,7 @@
           "Rush Yards": 34.5
         },
         "Underdog": {
-          "Rush Yards": 33.5,
+          "Rush Yards": 32.5,
           "Receiving Yards": 0.5,
           "Rush + Rec Yards": 36.5,
           "Receptions": 0.5
@@ -75790,6 +75859,10 @@
           [
             "2026-12-18T00:31+00:00",
             33.5
+          ],
+          [
+            "2026-12-18T01:00+00:00",
+            32.5
           ]
         ],
         "Underdog|Receiving Yards": [
@@ -75839,19 +75912,19 @@
           }
         },
         "Underdog|Rush Yards": {
-          "proj": 50.8,
-          "prob": 0.651,
+          "proj": 50.2,
+          "prob": 0.656,
           "lean": "over",
-          "conf": 0.651,
-          "edge": 17.3,
+          "conf": 0.656,
+          "edge": 17.7,
           "reasons": [
             "Team expected to score 30.0 (O/U 50.5)"
           ],
           "play": false,
           "side_rate": 0.492,
-          "raw": 50.2,
+          "raw": 49.6,
           "feat": {
-            "ssn": 0.031,
+            "ssn": 0.063,
             "hr": 0.462,
             "n": 13
           }
@@ -76122,10 +76195,10 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Receiving Yards": 5.5
+          "Receiving Yards": 4.5
         },
         "Underdog": {
-          "Receiving Yards": 5.5,
+          "Receiving Yards": 4.5,
           "Receptions": 0.5
         }
       },
@@ -76600,12 +76673,20 @@
           [
             "2026-12-17T04:58+00:00",
             5.5
+          ],
+          [
+            "2026-12-18T01:00+00:00",
+            4.5
           ]
         ],
         "Underdog|Receiving Yards": [
           [
             "2026-12-17T04:58+00:00",
             5.5
+          ],
+          [
+            "2026-12-18T01:00+00:00",
+            4.5
           ]
         ],
         "Underdog|Receptions": [
@@ -76617,11 +76698,11 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 10.1,
-          "prob": 0.6,
+          "proj": 9.8,
+          "prob": 0.614,
           "lean": "over",
-          "conf": 0.6,
-          "edge": 4.6,
+          "conf": 0.614,
+          "edge": 5.3,
           "reasons": [
             "Trending down: 7.0 last 5 vs 11.1 season",
             "Tough matchup: LAC allows 26.5 to RBs (rank 6/32)",
@@ -76630,19 +76711,19 @@
           ],
           "play": true,
           "side_rate": 0.591,
-          "raw": 7.6,
+          "raw": 7.3,
           "feat": {
-            "ssn": 0.224,
+            "ssn": 0.264,
             "hr": 0.667,
             "n": 9
           }
         },
         "Underdog|Receiving Yards": {
-          "proj": 10.1,
-          "prob": 0.6,
+          "proj": 9.8,
+          "prob": 0.614,
           "lean": "over",
-          "conf": 0.6,
-          "edge": 4.6,
+          "conf": 0.614,
+          "edge": 5.3,
           "reasons": [
             "Trending down: 7.0 last 5 vs 11.1 season",
             "Tough matchup: LAC allows 26.5 to RBs (rank 6/32)",
@@ -76651,9 +76732,9 @@
           ],
           "play": true,
           "side_rate": 0.591,
-          "raw": 7.6,
+          "raw": 7.3,
           "feat": {
-            "ssn": 0.224,
+            "ssn": 0.264,
             "hr": 0.667,
             "n": 9
           }
@@ -77359,7 +77440,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Rush Yards": 23.5,
+          "Rush Yards": 21.5,
           "Receiving Yards": 10.5
         },
         "Underdog": {}
@@ -77443,6 +77524,10 @@
           [
             "2026-12-18T00:31+00:00",
             23.5
+          ],
+          [
+            "2026-12-18T01:00+00:00",
+            21.5
           ]
         ],
         "PrizePicks|Receiving Yards": [
@@ -79385,7 +79470,7 @@
           "Rush Yards": 17.5,
           "Receiving Yards": 11.5,
           "Rush + Rec Yards": 33.5,
-          "Receptions": 1.5
+          "Receptions": 2.5
         }
       },
       "starter": false,
@@ -79513,6 +79598,10 @@
           [
             "2026-12-17T04:58+00:00",
             1.5
+          ],
+          [
+            "2026-12-18T01:00+00:00",
+            2.5
           ]
         ]
       },
@@ -79613,21 +79702,21 @@
           }
         },
         "Underdog|Receptions": {
-          "proj": 2.4,
-          "prob": 0.693,
+          "proj": 2.9,
+          "prob": 0.586,
           "lean": "over",
-          "conf": 0.693,
-          "edge": 0.9,
+          "conf": 0.586,
+          "edge": 0.4,
           "reasons": [
             "Soft matchup: ATL allows 5.2 to RBs (rank 29/32)",
             "Adjusted +0.22 for how this stat has run vs Rallo this season"
           ],
           "play": true,
           "side_rate": 0.56,
-          "raw": 2.2,
+          "raw": 2.7,
           "feat": {
-            "ssn": 0.133,
-            "hr": 0.6,
+            "ssn": -0.32,
+            "hr": 0.1,
             "n": 10
           }
         }
@@ -79840,14 +79929,14 @@
       "lines": {
         "PrizePicks": {
           "Rush Yards": 60.5,
-          "Receiving Yards": 6.5,
+          "Receiving Yards": 2.5,
           "Rush TDs": 0.5
         },
         "Underdog": {
           "Rush Yards": 60.5,
-          "Receiving Yards": 6.5,
-          "Rush + Rec Yards": 69.5,
-          "Receptions": 1.5
+          "Receiving Yards": 2.5,
+          "Rush + Rec Yards": 67.5,
+          "Receptions": 0.5
         }
       },
       "starter": true,
@@ -80373,6 +80462,10 @@
           [
             "2026-12-17T18:24+00:00",
             6.5
+          ],
+          [
+            "2026-12-18T01:00+00:00",
+            2.5
           ]
         ],
         "PrizePicks|Rush TDs": [
@@ -80415,6 +80508,10 @@
           [
             "2026-12-17T18:24+00:00",
             6.5
+          ],
+          [
+            "2026-12-18T01:00+00:00",
+            2.5
           ]
         ],
         "Underdog|Rush + Rec Yards": [
@@ -80433,12 +80530,20 @@
           [
             "2026-12-18T00:31+00:00",
             69.5
+          ],
+          [
+            "2026-12-18T01:00+00:00",
+            67.5
           ]
         ],
         "Underdog|Receptions": [
           [
             "2026-12-15T05:06+00:00",
             1.5
+          ],
+          [
+            "2026-12-18T01:00+00:00",
+            0.5
           ]
         ]
       },
@@ -80463,21 +80568,21 @@
           }
         },
         "PrizePicks|Receiving Yards": {
-          "proj": 10.3,
-          "prob": 0.57,
+          "proj": 9.5,
+          "prob": 0.625,
           "lean": "over",
-          "conf": 0.57,
-          "edge": 3.8,
+          "conf": 0.625,
+          "edge": 7.0,
           "reasons": [
             "Soft matchup: ATL allows 40.6 to RBs (rank 28/32)",
             "Adjusted +2.51 for how this stat has run vs Rallo this season"
           ],
           "play": true,
           "side_rate": 0.591,
-          "raw": 7.8,
+          "raw": 7.0,
           "feat": {
-            "ssn": 0.069,
-            "hr": 0.333,
+            "ssn": 0.229,
+            "hr": 0.778,
             "n": 9
           }
         },
@@ -80521,58 +80626,58 @@
           }
         },
         "Underdog|Receiving Yards": {
-          "proj": 10.3,
-          "prob": 0.57,
+          "proj": 9.5,
+          "prob": 0.625,
           "lean": "over",
-          "conf": 0.57,
-          "edge": 3.8,
+          "conf": 0.625,
+          "edge": 7.0,
           "reasons": [
             "Soft matchup: ATL allows 40.6 to RBs (rank 28/32)",
             "Adjusted +2.51 for how this stat has run vs Rallo this season"
           ],
           "play": true,
           "side_rate": 0.591,
-          "raw": 7.8,
+          "raw": 7.0,
           "feat": {
-            "ssn": 0.069,
-            "hr": 0.333,
+            "ssn": 0.229,
+            "hr": 0.778,
             "n": 9
           }
         },
         "Underdog|Rush + Rec Yards": {
-          "proj": 71.0,
-          "prob": 0.51,
+          "proj": 70.7,
+          "prob": 0.521,
           "lean": "over",
-          "conf": 0.51,
-          "edge": 1.5,
+          "conf": 0.521,
+          "edge": 3.2,
           "reasons": [
             "Soft matchup: ATL allows 150.1 to RBs (rank 28/32)"
           ],
           "play": false,
           "side_rate": 0.466,
-          "raw": 72.1,
+          "raw": 71.8,
           "feat": {
-            "ssn": -0.111,
+            "ssn": -0.085,
             "hr": 0.333,
             "n": 9
           }
         },
         "Underdog|Receptions": {
-          "proj": 1.5,
-          "prob": 0.502,
+          "proj": 1.3,
+          "prob": 0.675,
           "lean": "over",
-          "conf": 0.502,
-          "edge": 0.0,
+          "conf": 0.675,
+          "edge": 0.8,
           "reasons": [
             "Soft matchup: ATL allows 5.2 to RBs (rank 29/32)",
             "Adjusted +0.22 for how this stat has run vs Rallo this season"
           ],
-          "play": false,
+          "play": true,
           "side_rate": 0.56,
-          "raw": 1.3,
+          "raw": 1.1,
           "feat": {
-            "ssn": -0.185,
-            "hr": 0.333,
+            "ssn": 0.722,
+            "hr": 0.889,
             "n": 9
           }
         }
@@ -80584,6 +80689,796 @@
         "share": 0.302,
         "reasons": [
           "30% of team touches \u00b7 6 TDs in 9 games",
+          "Soft TD matchup: ATL allows 1.40 RB TDs a game (avg 0.90)"
+        ]
+      }
+    },
+    {
+      "id": "00-0037256",
+      "name": "Rachaad White",
+      "team": "WAS",
+      "position": "RB",
+      "jersey": "1",
+      "status": "ACT",
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/wtdhs50gcl2p6vngsnre",
+      "college": "Arizona State; Mt. San Antonio; Kearney State",
+      "experience": 4,
+      "season": {
+        "games": 12,
+        "pass_yards": 0.0,
+        "pass_tds": 0.0,
+        "rush_yards": 308.0,
+        "rush_tds": 1.0,
+        "receptions": 21.0,
+        "targets": 26.0,
+        "rec_yards": 142.0,
+        "rec_tds": 2.0
+      },
+      "recent": [
+        {
+          "week": 14,
+          "opponent": "HOU",
+          "pass_yards": 0.0,
+          "pass_tds": 0.0,
+          "pass_attempts": 0.0,
+          "rush_yards": 21.0,
+          "rush_tds": 0.0,
+          "rush_attempts": 5.0,
+          "receptions": 1.0,
+          "targets": 1.0,
+          "rec_yards": 4.0,
+          "rec_tds": 0.0,
+          "fantasy": 3.5,
+          "target_share": 5.9,
+          "team": "WAS",
+          "carry_share": 13.9,
+          "snap_pct": 21
+        },
+        {
+          "week": 13,
+          "opponent": "TEN",
+          "pass_yards": 0.0,
+          "pass_tds": 0.0,
+          "pass_attempts": 0.0,
+          "rush_yards": 0.0,
+          "rush_tds": 0.0,
+          "rush_attempts": 0.0,
+          "receptions": 0.0,
+          "targets": 0.0,
+          "rec_yards": 0.0,
+          "rec_tds": 0.0,
+          "fantasy": 0.0,
+          "target_share": 0.0,
+          "team": "WAS",
+          "carry_share": 0.0,
+          "snap_pct": 9
+        },
+        {
+          "week": 12,
+          "opponent": "ARI",
+          "pass_yards": 0.0,
+          "pass_tds": 0.0,
+          "pass_attempts": 0.0,
+          "rush_yards": 12.0,
+          "rush_tds": 0.0,
+          "rush_attempts": 4.0,
+          "receptions": 1.0,
+          "targets": 2.0,
+          "rec_yards": 4.0,
+          "rec_tds": 0.0,
+          "fantasy": 2.6,
+          "target_share": 6.7,
+          "team": "WAS",
+          "carry_share": 13.3,
+          "snap_pct": 26
+        },
+        {
+          "week": 11,
+          "opponent": "CIN",
+          "pass_yards": 0.0,
+          "pass_tds": 0.0,
+          "pass_attempts": 0.0,
+          "rush_yards": 0.0,
+          "rush_tds": 0.0,
+          "rush_attempts": 0.0,
+          "receptions": 0.0,
+          "targets": 0.0,
+          "rec_yards": 0.0,
+          "rec_tds": 0.0,
+          "fantasy": 0.0,
+          "target_share": 0.0,
+          "team": "WAS",
+          "carry_share": 0.0,
+          "snap_pct": 22
+        },
+        {
+          "week": 10,
+          "opponent": "NYG",
+          "pass_yards": 0.0,
+          "pass_tds": 0.0,
+          "pass_attempts": 0.0,
+          "rush_yards": 47.0,
+          "rush_tds": 0.0,
+          "rush_attempts": 11.0,
+          "receptions": 1.0,
+          "targets": 2.0,
+          "rec_yards": 5.0,
+          "rec_tds": 0.0,
+          "fantasy": 6.2,
+          "target_share": 6.1,
+          "team": "WAS",
+          "carry_share": 33.3,
+          "snap_pct": 52
+        },
+        {
+          "week": 9,
+          "opponent": "LA",
+          "pass_yards": 0.0,
+          "pass_tds": 0.0,
+          "pass_attempts": 0.0,
+          "rush_yards": 28.0,
+          "rush_tds": 0.0,
+          "rush_attempts": 7.0,
+          "receptions": 2.0,
+          "targets": 3.0,
+          "rec_yards": 41.0,
+          "rec_tds": 0.0,
+          "fantasy": 8.9,
+          "target_share": 8.8,
+          "team": "WAS",
+          "carry_share": 36.8,
+          "snap_pct": 56
+        },
+        {
+          "week": 8,
+          "opponent": "PHI",
+          "pass_yards": 0.0,
+          "pass_tds": 0.0,
+          "pass_attempts": 0.0,
+          "rush_yards": 55.0,
+          "rush_tds": 1.0,
+          "rush_attempts": 11.0,
+          "receptions": 2.0,
+          "targets": 3.0,
+          "rec_yards": 5.0,
+          "rec_tds": 0.0,
+          "fantasy": 14.0,
+          "target_share": 11.1,
+          "team": "WAS",
+          "carry_share": 42.3,
+          "snap_pct": 47
+        },
+        {
+          "week": 6,
+          "opponent": "SF",
+          "pass_yards": 0.0,
+          "pass_tds": 0.0,
+          "pass_attempts": 0.0,
+          "rush_yards": 27.0,
+          "rush_tds": 0.0,
+          "rush_attempts": 7.0,
+          "receptions": 4.0,
+          "targets": 5.0,
+          "rec_yards": 30.0,
+          "rec_tds": 1.0,
+          "fantasy": 15.7,
+          "target_share": 14.3,
+          "team": "WAS",
+          "carry_share": 41.2,
+          "snap_pct": 69
+        },
+        {
+          "week": 5,
+          "opponent": "NYG",
+          "pass_yards": 0.0,
+          "pass_tds": 0.0,
+          "pass_attempts": 0.0,
+          "rush_yards": 18.0,
+          "rush_tds": 0.0,
+          "rush_attempts": 7.0,
+          "receptions": 1.0,
+          "targets": 1.0,
+          "rec_yards": 2.0,
+          "rec_tds": 0.0,
+          "fantasy": 3.0,
+          "target_share": 4.3,
+          "team": "WAS",
+          "carry_share": 23.3,
+          "snap_pct": 60
+        },
+        {
+          "week": 3,
+          "opponent": "SEA",
+          "pass_yards": 0.0,
+          "pass_tds": 0.0,
+          "pass_attempts": 0.0,
+          "rush_yards": 35.0,
+          "rush_tds": 0.0,
+          "rush_attempts": 8.0,
+          "receptions": 1.0,
+          "targets": 1.0,
+          "rec_yards": 6.0,
+          "rec_tds": 1.0,
+          "fantasy": 11.1,
+          "target_share": 3.3,
+          "team": "WAS",
+          "carry_share": 25.0,
+          "snap_pct": 43
+        },
+        {
+          "week": 2,
+          "opponent": "DAL",
+          "pass_yards": 0.0,
+          "pass_tds": 0.0,
+          "pass_attempts": 0.0,
+          "rush_yards": 43.0,
+          "rush_tds": 0.0,
+          "rush_attempts": 7.0,
+          "receptions": 6.0,
+          "targets": 6.0,
+          "rec_yards": 40.0,
+          "rec_tds": 0.0,
+          "fantasy": 14.3,
+          "target_share": 17.6,
+          "team": "WAS",
+          "carry_share": 21.9,
+          "snap_pct": 52
+        },
+        {
+          "week": 1,
+          "opponent": "PHI",
+          "pass_yards": 0.0,
+          "pass_tds": 0.0,
+          "pass_attempts": 0.0,
+          "rush_yards": 22.0,
+          "rush_tds": 0.0,
+          "rush_attempts": 7.0,
+          "receptions": 2.0,
+          "targets": 2.0,
+          "rec_yards": 5.0,
+          "rec_tds": 0.0,
+          "fantasy": 4.7,
+          "target_share": 6.9,
+          "team": "WAS",
+          "carry_share": 21.9,
+          "snap_pct": 41
+        }
+      ],
+      "lines": {
+        "PrizePicks": {
+          "Rush Yards": 11.5
+        },
+        "Underdog": {}
+      },
+      "starter": false,
+      "teammates_out": [],
+      "previous_season": {
+        "season": 2025,
+        "games": 17,
+        "pass_yards": 0.0,
+        "pass_tds": 0.0,
+        "rush_yards": 572.0,
+        "rush_tds": 4.0,
+        "receptions": 40.0,
+        "targets": 45.0,
+        "rec_yards": 218.0,
+        "rec_tds": 0.0,
+        "recent": [
+          {
+            "week": 18,
+            "opponent": "CAR",
+            "pass_yards": 0.0,
+            "pass_tds": 0.0,
+            "pass_attempts": 0.0,
+            "rush_yards": 23.0,
+            "rush_tds": 0.0,
+            "rush_attempts": 7.0,
+            "receptions": 2.0,
+            "targets": 2.0,
+            "rec_yards": 18.0,
+            "rec_tds": 0.0
+          },
+          {
+            "week": 17,
+            "opponent": "MIA",
+            "pass_yards": 0.0,
+            "pass_tds": 0.0,
+            "pass_attempts": 0.0,
+            "rush_yards": 10.0,
+            "rush_tds": 0.0,
+            "rush_attempts": 2.0,
+            "receptions": 2.0,
+            "targets": 2.0,
+            "rec_yards": 7.0,
+            "rec_tds": 0.0
+          },
+          {
+            "week": 16,
+            "opponent": "CAR",
+            "pass_yards": 0.0,
+            "pass_tds": 0.0,
+            "pass_attempts": 0.0,
+            "rush_yards": 45.0,
+            "rush_tds": 0.0,
+            "rush_attempts": 5.0,
+            "receptions": 2.0,
+            "targets": 2.0,
+            "rec_yards": 15.0,
+            "rec_tds": 0.0
+          },
+          {
+            "week": 15,
+            "opponent": "ATL",
+            "pass_yards": 0.0,
+            "pass_tds": 0.0,
+            "pass_attempts": 0.0,
+            "rush_yards": 20.0,
+            "rush_tds": 0.0,
+            "rush_attempts": 1.0,
+            "receptions": 1.0,
+            "targets": 1.0,
+            "rec_yards": 6.0,
+            "rec_tds": 0.0
+          },
+          {
+            "week": 14,
+            "opponent": "NO",
+            "pass_yards": 0.0,
+            "pass_tds": 0.0,
+            "pass_attempts": 0.0,
+            "rush_yards": 53.0,
+            "rush_tds": 0.0,
+            "rush_attempts": 11.0,
+            "receptions": 1.0,
+            "targets": 2.0,
+            "rec_yards": 2.0,
+            "rec_tds": 0.0
+          },
+          {
+            "week": 13,
+            "opponent": "ARI",
+            "pass_yards": 0.0,
+            "pass_tds": 0.0,
+            "pass_attempts": 0.0,
+            "rush_yards": 7.0,
+            "rush_tds": 0.0,
+            "rush_attempts": 2.0,
+            "receptions": 3.0,
+            "targets": 3.0,
+            "rec_yards": 22.0,
+            "rec_tds": 0.0
+          },
+          {
+            "week": 12,
+            "opponent": "LA",
+            "pass_yards": 0.0,
+            "pass_tds": 0.0,
+            "pass_attempts": 0.0,
+            "rush_yards": 38.0,
+            "rush_tds": 0.0,
+            "rush_attempts": 7.0,
+            "receptions": 1.0,
+            "targets": 1.0,
+            "rec_yards": 4.0,
+            "rec_tds": 0.0
+          },
+          {
+            "week": 11,
+            "opponent": "BUF",
+            "pass_yards": 0.0,
+            "pass_tds": 0.0,
+            "pass_attempts": 0.0,
+            "rush_yards": 51.0,
+            "rush_tds": 0.0,
+            "rush_attempts": 10.0,
+            "receptions": 2.0,
+            "targets": 3.0,
+            "rec_yards": 11.0,
+            "rec_tds": 0.0
+          },
+          {
+            "week": 10,
+            "opponent": "NE",
+            "pass_yards": 0.0,
+            "pass_tds": 0.0,
+            "pass_attempts": 0.0,
+            "rush_yards": 38.0,
+            "rush_tds": 0.0,
+            "rush_attempts": 10.0,
+            "receptions": 5.0,
+            "targets": 5.0,
+            "rec_yards": 16.0,
+            "rec_tds": 0.0
+          },
+          {
+            "week": 8,
+            "opponent": "NO",
+            "pass_yards": 0.0,
+            "pass_tds": 0.0,
+            "pass_attempts": 0.0,
+            "rush_yards": 35.0,
+            "rush_tds": 0.0,
+            "rush_attempts": 13.0,
+            "receptions": 2.0,
+            "targets": 2.0,
+            "rec_yards": 26.0,
+            "rec_tds": 0.0
+          },
+          {
+            "week": 7,
+            "opponent": "DET",
+            "pass_yards": 0.0,
+            "pass_tds": 0.0,
+            "pass_attempts": 0.0,
+            "rush_yards": 38.0,
+            "rush_tds": 0.0,
+            "rush_attempts": 10.0,
+            "receptions": 4.0,
+            "targets": 6.0,
+            "rec_yards": 6.0,
+            "rec_tds": 0.0
+          },
+          {
+            "week": 6,
+            "opponent": "SF",
+            "pass_yards": 0.0,
+            "pass_tds": 0.0,
+            "pass_attempts": 0.0,
+            "rush_yards": 65.0,
+            "rush_tds": 1.0,
+            "rush_attempts": 17.0,
+            "receptions": 3.0,
+            "targets": 3.0,
+            "rec_yards": 21.0,
+            "rec_tds": 0.0
+          },
+          {
+            "week": 5,
+            "opponent": "SEA",
+            "pass_yards": 0.0,
+            "pass_tds": 0.0,
+            "pass_attempts": 0.0,
+            "rush_yards": 41.0,
+            "rush_tds": 2.0,
+            "rush_attempts": 14.0,
+            "receptions": 4.0,
+            "targets": 4.0,
+            "rec_yards": 30.0,
+            "rec_tds": 0.0
+          },
+          {
+            "week": 4,
+            "opponent": "PHI",
+            "pass_yards": 0.0,
+            "pass_tds": 0.0,
+            "pass_attempts": 0.0,
+            "rush_yards": 17.0,
+            "rush_tds": 0.0,
+            "rush_attempts": 6.0,
+            "receptions": 4.0,
+            "targets": 5.0,
+            "rec_yards": 29.0,
+            "rec_tds": 0.0
+          },
+          {
+            "week": 3,
+            "opponent": "NYJ",
+            "pass_yards": 0.0,
+            "pass_tds": 0.0,
+            "pass_attempts": 0.0,
+            "rush_yards": 12.0,
+            "rush_tds": 0.0,
+            "rush_attempts": 5.0,
+            "receptions": 1.0,
+            "targets": 1.0,
+            "rec_yards": 2.0,
+            "rec_tds": 0.0
+          },
+          {
+            "week": 2,
+            "opponent": "HOU",
+            "pass_yards": 0.0,
+            "pass_tds": 0.0,
+            "pass_attempts": 0.0,
+            "rush_yards": 65.0,
+            "rush_tds": 1.0,
+            "rush_attempts": 10.0,
+            "receptions": 2.0,
+            "targets": 2.0,
+            "rec_yards": 1.0,
+            "rec_tds": 0.0
+          },
+          {
+            "week": 1,
+            "opponent": "ATL",
+            "pass_yards": 0.0,
+            "pass_tds": 0.0,
+            "pass_attempts": 0.0,
+            "rush_yards": 14.0,
+            "rush_tds": 0.0,
+            "rush_attempts": 2.0,
+            "receptions": 1.0,
+            "targets": 1.0,
+            "rec_yards": 2.0,
+            "rec_tds": 0.0
+          }
+        ],
+        "game_log": [
+          {
+            "week": 18,
+            "opponent": "CAR",
+            "pass_yards": 0.0,
+            "pass_tds": 0.0,
+            "pass_attempts": 0.0,
+            "rush_yards": 23.0,
+            "rush_tds": 0.0,
+            "rush_attempts": 7.0,
+            "receptions": 2.0,
+            "targets": 2.0,
+            "rec_yards": 18.0,
+            "rec_tds": 0.0
+          },
+          {
+            "week": 17,
+            "opponent": "MIA",
+            "pass_yards": 0.0,
+            "pass_tds": 0.0,
+            "pass_attempts": 0.0,
+            "rush_yards": 10.0,
+            "rush_tds": 0.0,
+            "rush_attempts": 2.0,
+            "receptions": 2.0,
+            "targets": 2.0,
+            "rec_yards": 7.0,
+            "rec_tds": 0.0
+          },
+          {
+            "week": 16,
+            "opponent": "CAR",
+            "pass_yards": 0.0,
+            "pass_tds": 0.0,
+            "pass_attempts": 0.0,
+            "rush_yards": 45.0,
+            "rush_tds": 0.0,
+            "rush_attempts": 5.0,
+            "receptions": 2.0,
+            "targets": 2.0,
+            "rec_yards": 15.0,
+            "rec_tds": 0.0
+          },
+          {
+            "week": 15,
+            "opponent": "ATL",
+            "pass_yards": 0.0,
+            "pass_tds": 0.0,
+            "pass_attempts": 0.0,
+            "rush_yards": 20.0,
+            "rush_tds": 0.0,
+            "rush_attempts": 1.0,
+            "receptions": 1.0,
+            "targets": 1.0,
+            "rec_yards": 6.0,
+            "rec_tds": 0.0
+          },
+          {
+            "week": 14,
+            "opponent": "NO",
+            "pass_yards": 0.0,
+            "pass_tds": 0.0,
+            "pass_attempts": 0.0,
+            "rush_yards": 53.0,
+            "rush_tds": 0.0,
+            "rush_attempts": 11.0,
+            "receptions": 1.0,
+            "targets": 2.0,
+            "rec_yards": 2.0,
+            "rec_tds": 0.0
+          },
+          {
+            "week": 13,
+            "opponent": "ARI",
+            "pass_yards": 0.0,
+            "pass_tds": 0.0,
+            "pass_attempts": 0.0,
+            "rush_yards": 7.0,
+            "rush_tds": 0.0,
+            "rush_attempts": 2.0,
+            "receptions": 3.0,
+            "targets": 3.0,
+            "rec_yards": 22.0,
+            "rec_tds": 0.0
+          },
+          {
+            "week": 12,
+            "opponent": "LA",
+            "pass_yards": 0.0,
+            "pass_tds": 0.0,
+            "pass_attempts": 0.0,
+            "rush_yards": 38.0,
+            "rush_tds": 0.0,
+            "rush_attempts": 7.0,
+            "receptions": 1.0,
+            "targets": 1.0,
+            "rec_yards": 4.0,
+            "rec_tds": 0.0
+          },
+          {
+            "week": 11,
+            "opponent": "BUF",
+            "pass_yards": 0.0,
+            "pass_tds": 0.0,
+            "pass_attempts": 0.0,
+            "rush_yards": 51.0,
+            "rush_tds": 0.0,
+            "rush_attempts": 10.0,
+            "receptions": 2.0,
+            "targets": 3.0,
+            "rec_yards": 11.0,
+            "rec_tds": 0.0
+          },
+          {
+            "week": 10,
+            "opponent": "NE",
+            "pass_yards": 0.0,
+            "pass_tds": 0.0,
+            "pass_attempts": 0.0,
+            "rush_yards": 38.0,
+            "rush_tds": 0.0,
+            "rush_attempts": 10.0,
+            "receptions": 5.0,
+            "targets": 5.0,
+            "rec_yards": 16.0,
+            "rec_tds": 0.0
+          },
+          {
+            "week": 8,
+            "opponent": "NO",
+            "pass_yards": 0.0,
+            "pass_tds": 0.0,
+            "pass_attempts": 0.0,
+            "rush_yards": 35.0,
+            "rush_tds": 0.0,
+            "rush_attempts": 13.0,
+            "receptions": 2.0,
+            "targets": 2.0,
+            "rec_yards": 26.0,
+            "rec_tds": 0.0
+          },
+          {
+            "week": 7,
+            "opponent": "DET",
+            "pass_yards": 0.0,
+            "pass_tds": 0.0,
+            "pass_attempts": 0.0,
+            "rush_yards": 38.0,
+            "rush_tds": 0.0,
+            "rush_attempts": 10.0,
+            "receptions": 4.0,
+            "targets": 6.0,
+            "rec_yards": 6.0,
+            "rec_tds": 0.0
+          },
+          {
+            "week": 6,
+            "opponent": "SF",
+            "pass_yards": 0.0,
+            "pass_tds": 0.0,
+            "pass_attempts": 0.0,
+            "rush_yards": 65.0,
+            "rush_tds": 1.0,
+            "rush_attempts": 17.0,
+            "receptions": 3.0,
+            "targets": 3.0,
+            "rec_yards": 21.0,
+            "rec_tds": 0.0
+          },
+          {
+            "week": 5,
+            "opponent": "SEA",
+            "pass_yards": 0.0,
+            "pass_tds": 0.0,
+            "pass_attempts": 0.0,
+            "rush_yards": 41.0,
+            "rush_tds": 2.0,
+            "rush_attempts": 14.0,
+            "receptions": 4.0,
+            "targets": 4.0,
+            "rec_yards": 30.0,
+            "rec_tds": 0.0
+          },
+          {
+            "week": 4,
+            "opponent": "PHI",
+            "pass_yards": 0.0,
+            "pass_tds": 0.0,
+            "pass_attempts": 0.0,
+            "rush_yards": 17.0,
+            "rush_tds": 0.0,
+            "rush_attempts": 6.0,
+            "receptions": 4.0,
+            "targets": 5.0,
+            "rec_yards": 29.0,
+            "rec_tds": 0.0
+          },
+          {
+            "week": 3,
+            "opponent": "NYJ",
+            "pass_yards": 0.0,
+            "pass_tds": 0.0,
+            "pass_attempts": 0.0,
+            "rush_yards": 12.0,
+            "rush_tds": 0.0,
+            "rush_attempts": 5.0,
+            "receptions": 1.0,
+            "targets": 1.0,
+            "rec_yards": 2.0,
+            "rec_tds": 0.0
+          },
+          {
+            "week": 2,
+            "opponent": "HOU",
+            "pass_yards": 0.0,
+            "pass_tds": 0.0,
+            "pass_attempts": 0.0,
+            "rush_yards": 65.0,
+            "rush_tds": 1.0,
+            "rush_attempts": 10.0,
+            "receptions": 2.0,
+            "targets": 2.0,
+            "rec_yards": 1.0,
+            "rec_tds": 0.0
+          },
+          {
+            "week": 1,
+            "opponent": "ATL",
+            "pass_yards": 0.0,
+            "pass_tds": 0.0,
+            "pass_attempts": 0.0,
+            "rush_yards": 14.0,
+            "rush_tds": 0.0,
+            "rush_attempts": 2.0,
+            "receptions": 1.0,
+            "targets": 1.0,
+            "rec_yards": 2.0,
+            "rec_tds": 0.0
+          }
+        ]
+      },
+      "line_moves": {
+        "PrizePicks|Rush Yards": [
+          [
+            "2026-12-18T01:00+00:00",
+            11.5
+          ]
+        ]
+      },
+      "rallo": {
+        "PrizePicks|Rush Yards": {
+          "proj": 35.0,
+          "prob": 0.7,
+          "lean": "over",
+          "conf": 0.7,
+          "edge": 23.5,
+          "reasons": [
+            "Soft matchup: ATL allows 109.5 to RBs (rank 28/32)"
+          ],
+          "play": false,
+          "side_rate": 0.492,
+          "raw": 34.4,
+          "feat": {
+            "ssn": 0.567,
+            "hr": 0.833,
+            "n": 12
+          }
+        }
+      },
+      "td": {
+        "prob": 0.428,
+        "fair": 133,
+        "exp": 0.62,
+        "share": 0.216,
+        "reasons": [
+          "22% of team touches \u00b7 3 TDs in 8 games",
           "Soft TD matchup: ATL allows 1.40 RB TDs a game (avg 0.90)"
         ]
       }
@@ -83413,7 +84308,9 @@
         }
       ],
       "lines": {
-        "PrizePicks": {},
+        "PrizePicks": {
+          "Receiving Yards": 11.5
+        },
         "Underdog": {}
       },
       "starter": true,
@@ -83434,8 +84331,35 @@
         "recent": [],
         "game_log": []
       },
-      "line_moves": {},
-      "rallo": {},
+      "line_moves": {
+        "PrizePicks|Receiving Yards": [
+          [
+            "2026-12-18T01:00+00:00",
+            11.5
+          ]
+        ]
+      },
+      "rallo": {
+        "PrizePicks|Receiving Yards": {
+          "proj": 15.2,
+          "prob": 0.612,
+          "lean": "over",
+          "conf": 0.612,
+          "edge": 3.7,
+          "reasons": [
+            "Team expected to score 18.0 (O/U 41.5)",
+            "Adjusted +2.51 for how this stat has run vs Rallo this season"
+          ],
+          "play": false,
+          "side_rate": 0.591,
+          "raw": 12.7,
+          "feat": {
+            "ssn": -0.06,
+            "hr": 0.4,
+            "n": 10
+          }
+        }
+      },
       "td": {
         "prob": 0.136,
         "fair": 634,
@@ -104338,7 +105262,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Receiving Yards": 12.5,
+          "Receiving Yards": 13.5,
           "Fantasy Score": 3.5
         },
         "Underdog": {
@@ -104771,6 +105695,10 @@
           [
             "2026-12-18T00:31+00:00",
             12.5
+          ],
+          [
+            "2026-12-18T01:00+00:00",
+            13.5
           ]
         ],
         "PrizePicks|Fantasy Score": [
@@ -104798,21 +105726,21 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 17.0,
-          "prob": 0.535,
+          "proj": 17.2,
+          "prob": 0.529,
           "lean": "over",
-          "conf": 0.535,
-          "edge": 4.5,
+          "conf": 0.529,
+          "edge": 3.7,
           "reasons": [
             "Trending down: 11.8 last 5 vs 22.1 season",
             "Tough matchup: MIN allows 127.8 to WRs (rank 6/32)",
             "Adjusted +2.51 for how this stat has run vs Rallo this season"
           ],
-          "play": true,
+          "play": false,
           "side_rate": 0.591,
-          "raw": 14.5,
+          "raw": 14.7,
           "feat": {
-            "ssn": 0.383,
+            "ssn": 0.343,
             "hr": 0.417,
             "n": 12
           }
@@ -136936,7 +137864,7 @@
           "Receiving Yards": 9.5
         },
         "Underdog": {
-          "Receiving Yards": 9.5,
+          "Receiving Yards": 11.5,
           "Receptions": 1.5
         }
       },
@@ -137239,6 +138167,10 @@
           [
             "2026-12-18T00:31+00:00",
             9.5
+          ],
+          [
+            "2026-12-18T01:00+00:00",
+            11.5
           ]
         ],
         "Underdog|Receptions": [
@@ -137270,11 +138202,11 @@
           }
         },
         "Underdog|Receiving Yards": {
-          "proj": 7.5,
-          "prob": 0.378,
+          "proj": 8.3,
+          "prob": 0.33,
           "lean": "under",
-          "conf": 0.622,
-          "edge": -2.0,
+          "conf": 0.67,
+          "edge": -3.2,
           "reasons": [
             "Tough matchup: SEA allows 101.2 to WRs (rank 1/32)",
             "Team expected to score 13.5 (O/U 38.5)",
@@ -137282,9 +138214,9 @@
           ],
           "play": false,
           "side_rate": 0.409,
-          "raw": 5.0,
+          "raw": 5.8,
           "feat": {
-            "ssn": 0.212,
+            "ssn": 0.132,
             "hr": 0.4,
             "n": 5
           }
@@ -149774,7 +150706,9 @@
         }
       ],
       "lines": {
-        "PrizePicks": {},
+        "PrizePicks": {
+          "Receiving Yards": 43.5
+        },
         "Underdog": {}
       },
       "starter": true,
@@ -149795,8 +150729,35 @@
         "recent": [],
         "game_log": []
       },
-      "line_moves": {},
-      "rallo": {},
+      "line_moves": {
+        "PrizePicks|Receiving Yards": [
+          [
+            "2026-12-18T01:00+00:00",
+            43.5
+          ]
+        ]
+      },
+      "rallo": {
+        "PrizePicks|Receiving Yards": {
+          "proj": 51.0,
+          "prob": 0.559,
+          "lean": "over",
+          "conf": 0.559,
+          "edge": 7.5,
+          "reasons": [
+            "Trending up: 55.0 last 5 vs 43.6 season",
+            "Adjusted +2.51 for how this stat has run vs Rallo this season"
+          ],
+          "play": true,
+          "side_rate": 0.591,
+          "raw": 48.5,
+          "feat": {
+            "ssn": 0.003,
+            "hr": 0.364,
+            "n": 11
+          }
+        }
+      },
       "td": {
         "prob": 0.197,
         "fair": 407,
@@ -161372,7 +162333,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Receiving Yards": 8.5,
+          "Receiving Yards": 7.5,
           "Fantasy Score": 3.0
         },
         "Underdog": {
@@ -161767,6 +162728,10 @@
           [
             "2026-12-17T18:24+00:00",
             8.5
+          ],
+          [
+            "2026-12-18T01:00+00:00",
+            7.5
           ]
         ],
         "PrizePicks|Fantasy Score": [
@@ -161790,20 +162755,20 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 14.6,
-          "prob": 0.614,
+          "proj": 14.4,
+          "prob": 0.628,
           "lean": "over",
-          "conf": 0.614,
-          "edge": 6.1,
+          "conf": 0.628,
+          "edge": 6.9,
           "reasons": [
             "Team expected to score 26.2 (O/U 45.5)",
             "Adjusted +2.51 for how this stat has run vs Rallo this season"
           ],
           "play": true,
           "side_rate": 0.591,
-          "raw": 12.1,
+          "raw": 11.9,
           "feat": {
-            "ssn": 0.113,
+            "ssn": 0.153,
             "hr": 0.556,
             "n": 9
           }
@@ -171137,7 +172102,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Receiving Yards": 21.5,
+          "Receiving Yards": 22.5,
           "Fantasy Score": 6.0
         },
         "Underdog": {
@@ -171514,6 +172479,10 @@
           [
             "2026-12-18T00:31+00:00",
             21.5
+          ],
+          [
+            "2026-12-18T01:00+00:00",
+            22.5
           ]
         ],
         "PrizePicks|Fantasy Score": [
@@ -171559,19 +172528,19 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 28.9,
-          "prob": 0.58,
+          "proj": 29.1,
+          "prob": 0.573,
           "lean": "over",
-          "conf": 0.58,
-          "edge": 7.4,
+          "conf": 0.573,
+          "edge": 6.6,
           "reasons": [
             "Adjusted +2.51 for how this stat has run vs Rallo this season"
           ],
           "play": true,
           "side_rate": 0.591,
-          "raw": 26.4,
+          "raw": 26.6,
           "feat": {
-            "ssn": 0.14,
+            "ssn": 0.1,
             "hr": 0.5,
             "n": 6
           }
@@ -184091,7 +185060,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Receiving Yards": 54.5,
+          "Receiving Yards": 53.5,
           "Fantasy Score": 12.5
         },
         "Underdog": {
@@ -184456,6 +185425,10 @@
           [
             "2026-12-18T00:31+00:00",
             54.5
+          ],
+          [
+            "2026-12-18T01:00+00:00",
+            53.5
           ]
         ],
         "PrizePicks|Fantasy Score": [
@@ -184501,11 +185474,11 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 65.4,
-          "prob": 0.579,
+          "proj": 65.3,
+          "prob": 0.584,
           "lean": "over",
-          "conf": 0.579,
-          "edge": 10.9,
+          "conf": 0.584,
+          "edge": 11.8,
           "reasons": [
             "Soft matchup: LAC allows 66.0 to TEs (rank 29/32)",
             "Team expected to score 30.0 (O/U 50.5)",
@@ -184513,9 +185486,9 @@
           ],
           "play": true,
           "side_rate": 0.591,
-          "raw": 62.9,
+          "raw": 62.8,
           "feat": {
-            "ssn": 0.022,
+            "ssn": 0.041,
             "hr": 0.692,
             "n": 13
           }
@@ -187939,7 +188912,7 @@
         },
         "Underdog": {
           "Receiving Yards": 38.5,
-          "Receptions": 4.5,
+          "Receptions": 3.5,
           "Targets": 6.5
         }
       },
@@ -188486,6 +189459,10 @@
           [
             "2026-12-16T21:42+00:00",
             4.5
+          ],
+          [
+            "2026-12-18T01:00+00:00",
+            3.5
           ]
         ],
         "Underdog|Targets": [
@@ -188533,20 +189510,20 @@
           }
         },
         "Underdog|Receptions": {
-          "proj": 4.0,
-          "prob": 0.426,
-          "lean": "under",
-          "conf": 0.574,
-          "edge": -0.5,
+          "proj": 3.8,
+          "prob": 0.542,
+          "lean": "over",
+          "conf": 0.542,
+          "edge": 0.3,
           "reasons": [
             "Adjusted +0.22 for how this stat has run vs Rallo this season"
           ],
           "play": false,
-          "side_rate": 0.44,
-          "raw": 3.8,
+          "side_rate": 0.56,
+          "raw": 3.6,
           "feat": {
-            "ssn": -0.192,
-            "hr": 0.182,
+            "ssn": 0.039,
+            "hr": 0.545,
             "n": 11
           }
         }
