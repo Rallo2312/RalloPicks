@@ -144,17 +144,64 @@
     ps.forEach(p => { const n = new Array(d.length + 1).fill(0); d.forEach((v, k) => { n[k] += v * (1 - p); n[k + 1] += v * p; }); d = n; });
     return d;
   }
-  function entryValue(ps) {
-    const n = ps.length, d = hitDist(ps), out = { all: d[n] };
+  // ---------- correlated picks (NFL) ----------
+  // How often two props go over together, measured on 2022-26 weekly stats
+  // (each player vs his own season-to-date median). phi > 0: they hit together.
+  const CORR = {"self|RB RRY|RB RY": 0.675, "self|TE REC|TE RECY": 0.525, "self|WR REC|WR RECY": 0.52, "self|RB REC|RB RECY": 0.508, "self|QB PA|QB PY": 0.413, "self|RB RECY|RB RRY": 0.309, "same|QB PY|WR RECY": 0.281, "same|QB PY|WR REC": 0.205, "same|QB PA|RB REC": 0.199, "same|QB PY|RB RECY": 0.197, "same|QB PA|TE REC": 0.192, "same|QB PY|TE RECY": 0.184, "same|QB PY|TE REC": 0.178, "same|QB PY|RB REC": 0.174, "same|QB PA|WR REC": 0.174, "same|QB PA|TE RECY": 0.166, "self|RB REC|RB RRY": 0.164, "same|QB PA|RB RY": -0.153, "same|QB PA|RB RECY": 0.143, "same|RB REC|RB REC": 0.14, "same|RB RY|RB RY": 0.138, "same|QB PA|WR RECY": 0.124, "opp|RB RY|RB RY": -0.106, "same|QB PY|RB RY": -0.102, "same|QB PA|RB RRY": -0.081, "same|RB REC|RB RY": -0.077, "same|RB RY|TE REC": -0.077, "opp|RB RRY|RB RY": -0.073, "opp|QB PY|QB PY": 0.07, "same|RB RRY|RB RY": 0.07, "same|RB REC|RB RECY": 0.068, "opp|QB PY|WR RECY": 0.066, "opp|QB PA|RB REC": -0.065, "opp|RB RRY|RB RRY": -0.064, "opp|QB PA|WR RECY": 0.062, "same|RB RRY|TE REC": -0.059, "opp|QB PY|WR REC": 0.055, "same|RB RECY|RB RY": -0.054, "opp|RB REC|TE RECY": -0.054, "self|RB REC|RB RY": -0.052, "opp|QB PY|QB RY": -0.05, "opp|RB REC|RB RY": 0.049, "same|RB RECY|RB RECY": 0.049, "opp|RB RY|WR RECY": -0.048, "same|RB RRY|WR REC": -0.048, "opp|TE RECY|TE RECY": 0.045, "opp|QB PA|WR REC": 0.043, "same|TE REC|WR REC": 0.043, "same|RB RRY|RB RRY": 0.042, "self|QB PA|QB RY": 0.04, "opp|QB RY|RB REC": 0.04};
+  const STAT_CODE = { 'Pass Yards': 'PY', 'Pass Attempts': 'PA', 'Rush Yards': 'RY', 'Receiving Yards': 'RECY', 'Receptions': 'REC', 'Rush + Rec Yards': 'RRY' };
+  function pairCorr(a, b) {
+    if (a.sport !== 'NFL' || b.sport !== 'NFL' || !a.pos || !b.pos || !a.team || !b.team) return 0;
+    const ca = STAT_CODE[a.stat], cb = STAT_CODE[b.stat]; if (!ca || !cb) return 0;
+    const same = a.pid && a.pid === b.pid;
+    const rel = same ? 'self' : a.team === b.team ? 'same' : (a.opp === b.team || b.opp === a.team) ? 'opp' : null;
+    if (!rel) return 0;
+    const ka = a.pos + ' ' + ca, kb = b.pos + ' ' + cb;
+    const phi = CORR[rel + '|' + (ka < kb ? ka + '|' + kb : kb + '|' + ka)] || 0;
+    return (a.side === b.side ? 1 : -1) * phi;
+  }
+  function corrMatrix(list) {
+    return list.map((a, i) => list.map((b, j) => i === j ? 1 : Math.sin(Math.PI / 2 * pairCorr(a, b))));
+  }
+  function cholesky(R) {
+    const n = R.length, L = R.map(() => new Array(n).fill(0));
+    for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) {
+      let s = R[i][j]; for (let k = 0; k < j; k++) s -= L[i][k] * L[j][k];
+      if (i === j) { if (s <= 1e-9) return null; L[i][i] = Math.sqrt(s); } else L[i][j] = s / L[j][j];
+    }
+    return L;
+  }
+  const invNorm = p => { // Acklam's approximation
+    const a = [-39.6968302866538, 220.946098424521, -275.928510446969, 138.357751867269, -30.6647980661472, 2.50662827745924], b = [-54.4760987982241, 161.585836858041, -155.698979859887, 66.8013118877197, -13.2806815528857], c = [-0.00778489400243029, -0.322396458041136, -2.40075827716184, -2.54973253934373, 4.37466414146497, 2.93816398269878], d = [0.00778469570904146, 0.32246712907004, 2.445134137143, 3.75440866190742];
+    if (p < 0.02425) { const q = Math.sqrt(-2 * Math.log(p)); return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+    if (p > 1 - 0.02425) return -invNorm(1 - p);
+    const q = p - 0.5, r = q * q; return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+  };
+  function hitDistCorr(ps, R) {
+    const n = ps.length, L = R && R.some((row, i) => row.some((v, j) => i !== j && v)) ? cholesky(R) : null;
+    if (!L) return hitDist(ps);
+    let seed = 12345; const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return (((t ^ (t >>> 14)) >>> 0) + 0.5) / 4294967296; };
+    const gauss = () => Math.sqrt(-2 * Math.log(rnd())) * Math.cos(2 * Math.PI * rnd());
+    const cut = ps.map(invNorm), d = new Array(n + 1).fill(0), N = 40000;
+    for (let s = 0; s < N; s++) {
+      const z = []; for (let i = 0; i < n; i++) z.push(gauss());
+      let k = 0;
+      for (let i = 0; i < n; i++) { let x = 0; for (let j = 0; j <= i; j++) x += L[i][j] * z[j]; if (x < cut[i]) k++; }
+      d[k]++;
+    }
+    return d.map(v => v / N);
+  }
+  function entryValue(ps, R) {
+    const n = ps.length, d = R ? hitDistCorr(ps, R) : hitDist(ps), out = { all: d[n] };
     if (POWER[n]) out.power = d[n] * POWER[n];
     if (FLEX[n]) out.flex = Object.entries(FLEX[n]).reduce((s, [k, m]) => s + d[k] * m, 0);
     return out;
   }
-  function bestEntry(ps) {
-    const sorted = ps.slice().sort((a, b) => b - a);
+  function bestEntry(ps, R) {
+    const order = ps.map((p, i) => i).sort((a, b) => ps[b] - ps[a]);
     let best = null;
-    for (let n = 2; n <= Math.min(6, sorted.length); n++) {
-      const v = entryValue(sorted.slice(0, n));
+    for (let n = 2; n <= Math.min(6, order.length); n++) {
+      const idx = order.slice(0, n);
+      const v = entryValue(idx.map(i => ps[i]), R ? idx.map(i => idx.map(j => R[i][j])) : null);
       [['Power', v.power], ['Flex', v.flex]].forEach(([type, ev]) => { if (ev != null && (!best || ev > best.ev)) best = { n, type, ev }; });
     }
     return best;
@@ -163,7 +210,14 @@
   function entryOdds(list) {
     const open = list.filter(p => !p.result && !(p.gameDate && Date.parse(p.gameDate) < Date.now()));
     if (open.length < 2) return open.length ? '<div class="rr-entry"><b>🎯 Entry odds</b><span>Add at least one more pick to see your chances.</span></div>' : '';
-    const ps = open.map(pickChance), n = ps.length, v = entryValue(ps), best = bestEntry(ps);
+    const ps = open.map(pickChance), n = ps.length, R = corrMatrix(open), v = entryValue(ps, R), best = bestEntry(ps, R);
+    const indep = hitDist(ps)[n], links = [];
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+      const c = pairCorr(open[i], open[j]); if (Math.abs(c) < 0.08) continue;
+      const last = p => esc(p.name.split(' ').slice(-1)[0]);
+      links.push('<span class="rr-chip ' + (c > 0 ? 'good' : 'bad') + '" title="Measured on 2022-26 games">' + (c > 0 ? '🔗 ' : '⚠ ') + last(open[i]) + ' ' + esc(open[i].side) + ' + ' + last(open[j]) + ' ' + esc(open[j].side) + (c > 0 ? ': tend to hit together' : ': work against each other') + '</span>');
+    }
+    const corrHtml = links.length ? '<div class="rr-pchips rr-links">' + links.join('') + '</div><small>With these pairs, your chance all hit is ' + (v.all >= indep ? 'higher' : 'lower') + ' than if the picks were unrelated (' + Math.round(indep * 1000) / 10 + '% → ' + Math.round(v.all * 1000) / 10 + '%).</small>' : '';
     const line = (label, ev) => ev == null ? '' : '<div class="rr-ev' + (ev >= 1 ? ' good' : ' bad') + '"><span>' + label + '</span><b>' + money(ev) + '</b><small>back per $1, on average</small></div>';
     const verdict = !best || best.ev < 1
       ? 'None of these entries is expected to make money. Swap your weakest picks for 🔒 or ⭐ plays with a 💰 better line.'
@@ -174,9 +228,9 @@
       '<div class="rr-all">Chance all ' + n + ' hit: <b>' + (v.all * 100 < 1 ? (v.all * 100).toFixed(1) : Math.round(v.all * 100)) + '%</b></div>' +
       '<div class="rr-evs">' + line('Power · all must hit', v.power) + line('Flex · pays with a miss', v.flex) + '</div>' +
       (n > 6 ? '<small>PrizePicks entries max out at 6 picks.</small>' : '') +
-      '<p>' + verdict + '</p><div class="rr-pchips">' + chips + '</div>' +
+      '<p>' + verdict + '</p><div class="rr-pchips">' + chips + '</div>' + corrHtml +
       '<small>Hit chances are from how picks like these have done: 🔒 strong plays about 62%, ⭐ plays about 57%, other Rallo leans about 51%, against Rallo about 49%; ±2% for a better or worse line. Standard PrizePicks payouts; promos and your state can change them.</small></div>';
   }
 
-  window.RalloRead = { isPlay, rank, lineEdge, pickMeta, pickChance, entryValue, bestEntry, cell, box, recordHtml, wxChip, wxText, PLAY, pickId, grade, pickCard, slipSummary };
+  window.RalloRead = { isPlay, rank, lineEdge, pickMeta, pickChance, entryValue, bestEntry, pairCorr, corrMatrix, hitDistCorr, cell, box, recordHtml, wxChip, wxText, PLAY, pickId, grade, pickCard, slipSummary };
 })();

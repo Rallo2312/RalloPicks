@@ -123,3 +123,4 @@ html body:not(#sb-x) .rs-side button.on { color: #06210f !important; background:
 .rs-host.rs-top { display: none; }
 @media (max-width: 980px) { .rs-host.rs-top { display: block; } .rs-host.rs-side { display: none; } }
 html body:not(#sb-x) .rs-goto { background: none !important; border: 0 !important; color: var(--sb-accent, #22d36b) !important; font-weight: 800 !important; padding: 2px 0 !important; cursor: pointer; text-align: left; }
+html body:not(#sb-x) .rr-rest { color: #ff8a5c !important; font-weight: 800 !important; }

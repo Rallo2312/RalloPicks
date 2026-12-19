@@ -151,3 +151,25 @@ def test_winner_backtest_counts():
     r = m.winner_backtest(preds)
     assert r["picks"] == {"wins": 1, "losses": 1}
     assert r["upset_watch"]["wins"] == 0 and r["upset_watch"]["losses"] == 1
+
+
+def test_rest_level():
+    import nfl_model as m
+    assert m.rest_level(18, 18, 0.30) == "likely"
+    assert m.rest_level(18, 18, 0.12) == "risk"
+    assert m.rest_level(18, 18, 0.02) is None
+    assert m.rest_level(17, 18, 0.30) == "risk"
+    assert m.rest_level(17, 18, 0.15) is None
+    assert m.rest_level(10, 18, 0.40) is None
+
+
+def test_first_td_card_sums_and_excludes_out_players():
+    import nfl_model as m
+    hist = {"AAA": [{"p1": [15, 2, 4, 1], "p2": [1, 8, 2, 1], "out": [10, 0, 5, 2]}] * 6,
+            "BBB": [{"q1": [12, 3, 3, 1]}] * 6}
+    game = {"home": {"abbr": "AAA"}, "away": {"abbr": "BBB"}, "odds": {"total": 47, "home_spread": -7}}
+    card = m.first_td(game, hist, {"AAA": {"p1", "p2"}, "BBB": {"q1"}}, {})
+    ids = [p["id"] for p in card["players"]]
+    assert "out" not in ids and ids[0] in ("p1", "q1")
+    assert card["teams"]["AAA"] > 0.5                       # favorite scores first more often
+    assert sum(p["prob"] for p in card["players"]) < 1.0

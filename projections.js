@@ -78,7 +78,7 @@
           else break;
         }
         out.push({
-          key: p.id + '|' + stat + (book === 'PrizePicks' ? '' : '|UD'), book, otherLine: p.lines?.[book === 'PrizePicks' ? 'Underdog' : 'PrizePicks']?.[stat] ?? null, ...lineMove(p, book, stat), id: p.id, name: p.name, pos: p.position, team: p.team, headshot: p.headshot,
+          key: p.id + '|' + stat + (book === 'PrizePicks' ? '' : '|UD'), book, otherLine: p.lines?.[book === 'PrizePicks' ? 'Underdog' : 'PrizePicks']?.[stat] ?? null, ...lineMove(p, book, stat), id: p.id, name: p.name, pos: p.position, team: p.team, headshot: p.headshot, rest: p.rest || null,
           opp: game.opp, matchup: game.home ? p.team + ' vs ' + game.opp : p.team + ' @ ' + game.opp,
           gameLabel: game.label, gameDate: game.date, weather: game.weather, week: game.week, gid: 'W' + game.week, promoted: p.promoted_for || null, backup: p.starter === false, stat, line: Number(line), rallo: p.rallo?.[book + '|' + stat] || null,
           avg, diff: avg == null ? null : avg - line,
@@ -94,7 +94,7 @@
   const getPicks = () => { try { return JSON.parse(localStorage.getItem(PICKS_KEY) || '[]'); } catch (e) { return []; } };
   const setPicks = list => { localStorage.setItem(PICKS_KEY, JSON.stringify(list)); renderPicks(); renderTable(); };
   function pickFromRow(r, side) {
-    return { key: r.key, gid: r.gid, side, name: r.name, stat: r.stat, line: r.line, matchup: r.matchup, sport: 'NFL', book: r.book, pid: r.id, week: r.week, gameDate: r.gameDate, ...RR().pickMeta(r) };
+    return { key: r.key, gid: r.gid, side, name: r.name, stat: r.stat, line: r.line, matchup: r.matchup, sport: 'NFL', pos: r.pos, team: r.team, opp: r.opp, book: r.book, pid: r.id, week: r.week, gameDate: r.gameDate, ...RR().pickMeta(r) };
   }
   // Picks read from an uploaded slip: add new ones, set the side on ones already there.
   function addPicks(found) {
@@ -177,7 +177,7 @@
         '<td class="rpp-player" data-key="' + esc(r.key) + '" title="Open player chart"><div class="rpp-player-in">' +
           '<span class="rpp-face">' + (r.headshot ? '<img src="' + esc(r.headshot) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '<b>' + esc(r.name.split(' ').map(s => s[0]).join('').slice(0, 2)) + '</b></span>' +
           '<div><div class="rpp-name">' + esc(r.name) + ' <span class="rpp-pos">(' + esc(r.pos) + ')</span> <span class="rpp-match">' + esc(r.matchup) + '</span>' + (RR()?.wxChip(r.weather) || '') + '</div>' +
-          '<div class="rpp-sub">' + esc(fmt(r.line)) + ' ' + esc(r.stat) + otherLineHtml(r) + '</div>' + (r.backup ? '<div class="rpp-sub" title="Not a starter on the depth chart: role and snaps can swing">🪑 Backup</div>' : '') + (r.promoted ? '<div class="rpp-sub rr-up" title="Ruled out on the latest injury report or inactives list">⬆ Starting for ' + esc(r.promoted.join(', ')) + '</div>' : '') + '</div></div></td>' +
+          '<div class="rpp-sub">' + esc(fmt(r.line)) + ' ' + esc(r.stat) + otherLineHtml(r) + '</div>' + (r.backup ? '<div class="rpp-sub" title="Not a starter on the depth chart: role and snaps can swing">🪑 Backup</div>' : '') + (r.rest ? '<div class="rpp-sub rr-rest" title="' + (r.rest === 'likely' ? 'Final week and the odds rate his team far below its results. Since 2015, starters in this spot put up about 24% of their usual numbers.' : 'The odds rate his team below its results this late in the season. Starters may play less.') + '">' + (r.rest === 'likely' ? '🛑 Likely resting' : '⚠ Rest risk') + '</div>' : '') + (r.promoted ? '<div class="rpp-sub rr-up" title="Ruled out on the latest injury report or inactives list">⬆ Starting for ' + esc(r.promoted.join(', ')) + '</div>' : '') + '</div></div></td>' +
         '<td class="rpp-num rpp-line">' + esc(fmt(r.line)) + moveTag(r) + '</td>' +
         '<td class="rpp-num">' + fmt(r.avg) + '</td>' +
         '<td class="rpp-num ' + (r.diff == null ? '' : r.diff > 0 ? 'rpp-pos-diff' : 'rpp-neg-diff') + '">' + (r.diff == null ? '—' : (r.diff > 0 ? '+' : '') + fmt(r.diff)) + '</td>' +
@@ -255,7 +255,7 @@
     // NFL keeps three tabs: Projections, Player Lab and Anytime TD (the old Research tab).
     nav.querySelectorAll('button[data-nfl-view]').forEach(b => {
       if (REMOVED_VIEWS.includes(b.dataset.nflView)) b.remove();
-      if (b.dataset.nflView === 'research') b.textContent = '🏈 Anytime TD';
+      if (b.dataset.nflView === 'research') b.textContent = '🏈 TD Picks';
       if (b.dataset.nflView === 'moneyline') b.textContent = '🏆 Who Wins';
     });
     const wins = nav.querySelector('[data-nfl-view="moneyline"]');
@@ -396,6 +396,7 @@
         '<div class="rpw-bar"><span>' + esc(g.away.abbr) + ' ' + (100 - homeW) + '%</span><i><u style="width:' + (100 - homeW) + '%"></u></i><span>' + homeW + '% ' + esc(g.home.abbr) + '</span></div>' +
         '<div class="rpw-pick"><span>WHO WINS</span><b>' + esc(nameOf(g, w.pick)) + '</b><em>' + pct(w.prob) + ' · fair ' + fairOdds(w.fair) + '</em></div>' +
         '<p class="rpw-split">Research alone ' + pct(w.research) + (w.market != null ? ' · Odds ' + pct(w.market) : '') + '</p>' +
+        (g.rest && Object.keys(g.rest).length ? '<p class="rpw-risk">' + Object.entries(g.rest).map(([t, l]) => (l === 'likely' ? '🛑 ' + esc(t) + ' likely resting starters' : '⚠ ' + esc(t) + ' rest risk')).join(' · ') + ': player overs on them are traps.</p>' : '') +
         (w.reasons.length ? '<ul class="rpw-why">' + w.reasons.map(r => '<li>' + esc(r) + '</li>').join('') + '</ul>' : '') +
         (w.tag === 'upset_watch' ? '<p class="rpw-risk"><b>Upset case for ' + esc(dog) + ':</b> ' + esc(w.risks.join(' · ') || 'the research rates them higher than the odds do') + '</p>'
           : w.risks.length ? '<p class="rpw-risk"><b>Risk:</b> ' + esc(w.risks.join(' · ')) + '</p>' : '') +
@@ -414,7 +415,7 @@
       '<div class="rpw-grid">' + (list.length ? list.map(card).join('') : '<div class="rpp-empty">' + (all.length ? 'No games match this filter.' : 'No games on the board yet this week.') + '</div>') + '</div>' +
       '<p class="rpp-foot">Upset-watch dogs win about as often as their payout needs, roughly break-even over time, so they’re a heads-up, not a lock. <b>Fair</b> = the odds that match Rallo’s win %. Research only, not betting advice.</p>';
   }
-  const tdUi = { all: false };
+  const tdUi = { all: false, first: false };
   const fairOdds = v => v == null ? '—' : (v > 0 ? '+' : '') + v;
   function tdCalibration() {
     const c = rawData?.td_calibration || [];
@@ -425,17 +426,42 @@
     const view = el('nflResearchView'); if (!view || el('rpTdBoard')) return;
     const board = document.createElement('div');
     board.id = 'rpTdBoard';
-    board.innerHTML = '<div class="rpp-top"><h2>Anytime TD</h2><div class="rlb-mode"><button data-td-mode="best" class="on">Best on each team</button><button data-td-mode="all">All players</button></div><span class="rpp-updated" id="rptdUpdated"></span></div>' +
+    board.innerHTML = '<div class="rpp-top"><h2>TD Picks</h2><div class="rlb-mode"><button data-td-mode="best" class="on">Best on each team</button><button data-td-mode="all">All players</button><button data-td-mode="first">🥇 First TD</button></div><span class="rpp-updated" id="rptdUpdated"></span></div>' +
       '<div class="rr-row rptd-cal" id="rptdCal"></div>' +
       '<div class="rpp-table-wrap"><table class="rpp-table rptd-table"><thead><tr><th>#</th><th class="rpp-left">Player</th><th>Game</th><th title="Rallo’s chance he scores a rushing or receiving TD">Rallo TD %</th><th title="Odds that match Rallo’s chance. A book paying more than this is value.">Fair odds</th><th>TD games L10</th><th>Season TDs</th><th>Touches / game</th></tr></thead><tbody id="rptdBody"><tr><td colspan="8" class="rpp-empty">Loading…</td></tr></tbody></table></div>' +
       '<p class="rpp-foot"><b>Rallo TD %</b> = the chance he scores a rushing or receiving TD in his next game. It starts from how many TDs his team should score (from the game total and spread), times his share of the team’s carries and targets (recent games count more) and of its TDs, adjusted for what this defense allows to his position. <b>Fair odds</b> are the odds that match that chance: if your book pays more (e.g. +200 when fair is +150), it’s a value bet. Tested on weeks 5–12: players we’d rate around 40% scored 38% of the time. Tap a player to see his TD history.</p>';
-    board.addEventListener('click', e => { const b = e.target.closest('[data-td-mode]'); if (!b) return; tdUi.all = b.dataset.tdMode === 'all'; board.querySelectorAll('[data-td-mode]').forEach(x => x.classList.toggle('on', x === b)); renderTdBoard(); });
+    board.addEventListener('click', e => { const b = e.target.closest('[data-td-mode]'); if (!b) return; tdUi.all = b.dataset.tdMode === 'all'; tdUi.first = b.dataset.tdMode === 'first'; board.querySelectorAll('[data-td-mode]').forEach(x => x.classList.toggle('on', x === b)); renderTdBoard(); });
+    const ftd = document.createElement('div'); ftd.id = 'rpFtd'; ftd.hidden = true; board.appendChild(ftd);
     view.prepend(board);
     board.addEventListener('click', e => { const r = e.target.closest('[data-td-player]'); if (r) openDrawer(r.dataset.tdPlayer, 'tds'); });
+  }
+  function renderFirstTd() {
+    const host = el('rpFtd'), ft = rawData.first_td || {}, games = ft.games || [], cal = ft.calibration || {};
+    const pct = v => (Math.round(v * 1000) / 10) + '%';
+    const when = d => new Date(d).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+    const top = cal.top_pick || {}, topN = (top.wins || 0) + (top.losses || 0);
+    const calHtml = (cal.buckets || []).length
+      ? '<span>How Rallo First TD % has held up:</span>' + cal.buckets.map(b => '<span class="rr-chip">' + esc(b.label) + ': said ' + b.said + '% · scored ' + b.scored + '% <i>(' + b.n + ')</i></span>').join('') + (topN ? '<span class="rr-chip">Top pick: ' + top.wins + '-' + top.losses + '</span>' : '')
+      : '<span>Tested on 775 games (2024–26): players we rated ~11% scored first 11.2% of the time; ~20% → 23%. Live tracking starts with this week’s games.</span>';
+    el('rptdUpdated').textContent = games.length + ' games';
+    host.innerHTML = '<div class="rr-row rptd-cal">' + calHtml + '</div>' +
+      (games.length ? '<div class="rpw-grid">' + games.slice().sort((a, b) => a.date.localeCompare(b.date)).map(g => {
+        const ph = g.teams[g.home] || 0.5, hw = Math.round(ph * 100);
+        return '<article class="rpw-card"><div class="rpw-meta"><span>' + esc(g.short_name) + ' · ' + esc(when(g.date)) + '</span></div>' +
+          '<div class="rpw-bar" title="Chance each team scores the first TD"><span>' + esc(g.away) + ' ' + (100 - hw) + '%</span><i><u style="width:' + (100 - hw) + '%"></u></i><span>' + hw + '% ' + esc(g.home) + '</span></div>' +
+          '<table class="rpftd-table"><thead><tr><th class="rpp-left">Player</th><th>Rallo</th><th title="Odds that match Rallo’s chance. A book paying more is value.">Fair</th><th title="Red-zone touches (inside the 10) and TDs over his team’s last 6 games">RZ / TD L6</th></tr></thead><tbody>' +
+          g.players.slice(0, 8).map(p => '<tr data-td-player="' + esc(p.id) + '"><td class="rpp-left"><b>' + esc(p.name) + '</b> <span class="rpp-sub">' + esc(p.team) + '</span></td><td><b>' + pct(p.prob) + '</b></td><td class="rptd-fair">' + fairOdds(p.fair) + '</td><td>' + p.rz + ' / ' + p.tds + '</td></tr>').join('') +
+          '</tbody></table></article>';
+      }).join('') + '</div>' : '<div class="rpp-empty">First TD picks show up once this week’s games are in the data.</div>') +
+      '<p class="rpp-foot"><b>Rallo First TD %</b> = chance his team scores the game’s first TD (from the odds: the team expected to score more is more likely to score first) × his share of the team’s scoring chances over its last 6 games (red-zone carries and targets inside the 10, TDs, and all touches). Players ruled out are removed and their share goes to teammates. Defense and special-teams TDs take about 4%. <b>Fair</b> odds: if your book pays more (e.g. +900 when fair is +650), it’s a value bet. Long shots: even the top pick only scores first about 1 game in 7.</p>';
   }
   function renderTdBoard() {
     const body = el('rptdBody'); if (!body) return;
     if (!meta.ready) { load().then(renderTdBoard); return; }
+    const ftdHost = el('rpFtd'), wrap = body.closest('.rpp-table-wrap'), cal0 = el('rptdCal'), foot = wrap?.nextElementSibling;
+    [wrap, cal0, foot].forEach(x => { if (x) x.hidden = !!tdUi.first; });
+    if (ftdHost) ftdHost.hidden = !tdUi.first;
+    if (tdUi.first) return renderFirstTd();
     const rows = tdRows();
     el('rptdUpdated').textContent = rows.length + (tdUi.all ? ' players' : ' teams');
     el('rptdCal').innerHTML = tdCalibration();

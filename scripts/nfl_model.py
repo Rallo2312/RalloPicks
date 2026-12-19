@@ -369,6 +369,10 @@ def project(player, market, line, ctx):
     # Thin samples lean on the posted line (the market knows the role too)
     proj = line + (proj - line) * sample / (sample + 4)
     proj = apply_bias(proj, market, ctx, reasons)
+    rest = ctx.get("rest")
+    if rest:
+        proj *= REST_FACTOR[rest]
+        reasons.insert(0, REST_TEXT[rest])
 
     # Probability of the over
     if market in COUNT_MARKETS:
@@ -386,7 +390,11 @@ def project(player, market, line, ctx):
         "conf": round(max(p, 1 - p), 3), "edge": round(proj - line, 1), "reasons": reasons[:4],
     }, line, market, ctx)
     season_vals = [market_value(g, market) for g in player.get("recent") or [] if g.get("week") is not None]
-    return apply_patterns(res, features(season_vals, market, line), market, ctx)
+    res = apply_patterns(res, features(season_vals, market, line), market, ctx)
+    if rest == "likely":      # final-week rest spot: 93% of starters went under (2015-25)
+        res.update({"lean": "under", "play": True, "strong": True, "conf": max(res["conf"], 0.75), "prob": min(res["prob"], 0.25),
+                    "reasons": [REST_TEXT[rest]] + [r for r in res["reasons"] if r != REST_TEXT[rest]][:3]})
+    return res
 
 
 # ---------------------------------------------------------------------------
@@ -683,6 +691,26 @@ def apply_patterns(res, feat, market, ctx):
     return res
 
 
+# ---------- Late-season rest ----------
+# 2015-25 final week: when the odds rated a team 25+ pts below its power rating,
+# its starters produced 24% of their normal output (93% under, 64% sat).
+# 10-25 pts below: ~55-60% of normal. Week before the final: only 25+ pts matters (64%).
+REST_FACTOR = {"likely": 0.4, "risk": 0.75}
+REST_TEXT = {"likely": "🛑 Likely resting starters: the odds rate this team far below its results in the last week",
+             "risk": "⚠ Rest risk: the odds rate this team below its results late in the season"}
+
+
+def rest_level(week, last_week, gap):
+    """gap = research win % minus market win % for this team."""
+    if gap is None:
+        return None
+    if week == last_week:
+        return "likely" if gap >= 0.25 else "risk" if gap >= 0.10 else None
+    if week == last_week - 1 and gap >= 0.25:
+        return "risk"
+    return None
+
+
 # ---------- Who wins: market win % + team research ----------
 # 14-season backtest (2012-2025, 3,856 games): the de-vigged moneyline beat a
 # point-margin power rating (logloss 0.609 vs 0.651) and any blend of the two.
@@ -838,3 +866,109 @@ def winner_backtest(predictions):
     n = upset["wins"] + upset["losses"]
     upset["roi"] = round(upset.pop("profit") / n, 3) if n else None
     return {"picks": picks, "upset_watch": upset}
+
+
+# ---------- First TD scorer ----------
+# Backtest 2024-26 (775 games): team-scores-first from the implied team totals,
+# player share from his last 6 team games: red-zone touches (inside the 10)
+# + TDs + 0.2 x all carries/targets, compressed by ^0.8. Calibration held
+# from 1% to 20% (said 10.9% -> scored 11.2%; said 20% -> 23%).
+FTD_GAMES, FTD_W_OPP, FTD_POW, FTD_ALPHA, FTD_OTHER, FTD_K = 6, 0.2, 0.8, 1.0, 0.04, 0.08
+
+
+def ftd_tables(pbp_rows):
+    """From play-by-play: each team's games in order as {pid: [carries, targets, rz, tds]},
+    player names, and each game's first TD scorer."""
+    games, order = {}, []
+    for r in pbp_rows:
+        if r.get("season_type") not in ("REG", "POST"):
+            continue
+        gid = r.get("game_id")
+        if gid not in games:
+            games[gid] = {"home": r.get("home_team"), "away": r.get("away_team"), "date": r.get("game_date"), "plays": []}
+            order.append(gid)
+        games[gid]["plays"].append(r)
+    team_games, names, first = {}, {}, {}
+    for gid in sorted(order, key=lambda g: (games[g]["date"] or "", g)):
+        g = games[gid]
+        stats = {}
+        for r in sorted(g["plays"], key=lambda r: num(r.get("order_sequence") or r.get("play_id"))):
+            if r.get("two_point_attempt") == "1":
+                continue
+            if r.get("touchdown") == "1" and r.get("td_player_id") and gid not in first:
+                first[gid] = {"pid": r["td_player_id"], "name": r.get("td_player_name"), "team": r.get("td_team")}
+            rz = num(r.get("yardline_100"), 99) <= 10
+            for idx, col, ncol in ((0, "rusher_player_id", "rusher_player_name"), (1, "receiver_player_id", "receiver_player_name")):
+                pid = r.get(col)
+                if pid and r.get("qb_kneel") != "1":
+                    s = stats.setdefault(pid, [r.get("posteam"), [0, 0, 0, 0]])
+                    s[1][idx] += 1
+                    s[1][2] += rz
+                    names[pid] = r.get(ncol) or names.get(pid)
+            td = r.get("td_player_id")
+            if r.get("touchdown") == "1" and td in stats and r.get("return_touchdown") != "1":
+                stats[td][1][3] += 1
+        for t in (g["home"], g["away"]):
+            team_games.setdefault(t, []).append({pid: s for pid, (team, s) in stats.items() if team == t})
+    return team_games, names, first, {gid: {"home": g["home"], "away": g["away"], "date": g["date"]} for gid, g in games.items()}
+
+
+def ftd_team_prob(odds, home):
+    """Chance this team scores the game's first TD, from the implied team totals."""
+    total, spread = num((odds or {}).get("total"), 44.0), -num((odds or {}).get("home_spread"), 0.0)
+    th, ta = (total + spread) / 2, (total - spread) / 2
+    p_home = 1 / (1 + math.exp(-FTD_K * (th - ta)))
+    return p_home if home else 1 - p_home
+
+
+def ftd_shares(team_hist, allowed):
+    """Each player's share of his team's first-TD chances, renormalized over the players still available."""
+    agg = {}
+    for gm in team_hist[-FTD_GAMES:]:
+        for pid, s in gm.items():
+            agg[pid] = agg.get(pid, 0.0) + s[2] + s[3] + FTD_W_OPP * (s[0] + s[1])
+    agg = {pid: v ** FTD_POW for pid, v in agg.items() if v > 0 and pid in allowed}
+    tot = sum(agg.values()) + FTD_ALPHA
+    return {pid: v / tot for pid, v in agg.items()}, agg
+
+
+def first_td(game, team_games, allowed_by_team, names, limit=8):
+    """First TD card for one game: team chances and the top players on each side."""
+    out = {"teams": {}, "players": []}
+    for side, home in (("home", True), ("away", False)):
+        team = game[side]["abbr"]
+        pt = ftd_team_prob(game.get("odds"), home)
+        shares, raw = ftd_shares(team_games.get(team, []), allowed_by_team.get(team, set()))
+        out["teams"][team] = round(pt, 3)
+        recent = team_games.get(team, [])[-FTD_GAMES:]
+        for pid, sh in shares.items():
+            p = pt * (1 - FTD_OTHER) * sh
+            rz = sum(g.get(pid, [0, 0, 0, 0])[2] for g in recent)
+            tds = sum(g.get(pid, [0, 0, 0, 0])[3] for g in recent)
+            out["players"].append({"id": pid, "name": names.get(pid, pid), "team": team, "prob": round(p, 4),
+                                   "fair": fair_odds(p), "rz": rz, "tds": tds, "games": len(recent)})
+    out["players"].sort(key=lambda x: -x["prob"])
+    out["players"] = [p for p in out["players"] if p["prob"] >= 0.01][:limit * 2]
+    return out
+
+
+FTD_BUCKETS = [(0.0, 0.04, "Under 4%"), (0.04, 0.08, "4-8%"), (0.08, 0.12, "8-12%"), (0.12, 1.0, "12%+")]
+
+
+def ftd_calibration(history):
+    """How Rallo first-TD % has held up, by bucket, over graded games."""
+    rows = []
+    for g in history.get("games", {}).values():
+        if not g.get("actual"):
+            continue
+        for pid, p in g["players"].items():
+            rows.append((p, pid == g["actual"]))
+    out = []
+    for lo, hi, label in FTD_BUCKETS:
+        b = [(p, y) for p, y in rows if lo <= p < hi]
+        if len(b) >= 20:
+            out.append({"label": label, "said": round(100 * sum(p for p, _ in b) / len(b), 1),
+                        "scored": round(100 * sum(y for _, y in b) / len(b), 1), "n": len(b)})
+    top = [g for g in history.get("games", {}).values() if g.get("actual") and g["players"]]
+    hits = sum(1 for g in top if max(g["players"], key=g["players"].get) == g["actual"])
+    return {"buckets": out, "top_pick": {"wins": hits, "losses": len(top) - hits}}

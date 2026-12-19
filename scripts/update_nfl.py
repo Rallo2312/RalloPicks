@@ -1,5 +1,6 @@
 import datetime as dt
 import csv
+import gzip
 import io
 import json
 import os
@@ -294,7 +295,13 @@ for game in games:
         continue
     odds = game.get("odds") or {}
     mk = nfl_model.market_home_prob(odds.get("home_moneyline"), odds.get("away_moneyline"))
-    game["winner"] = nfl_model.winner_card(row, power.predict(row), power, mk, game["week"], team_names)
+    pred = power.predict(row)
+    game["winner"] = nfl_model.winner_card(row, pred, power, mk, game["week"], team_names)
+    if mk is not None:
+        last_week = max(int(number(r.get("week"))) for r in season_rows)
+        rest = {row["home_team"]: nfl_model.rest_level(game["week"], last_week, pred["prob"] - mk),
+                row["away_team"]: nfl_model.rest_level(game["week"], last_week, mk - pred["prob"])}
+        game["rest"] = {t: lvl for t, lvl in rest.items() if lvl}
 win_record = {"history": nfl_model.winner_backtest(win_preds), "season": nfl_model.winner_backtest(season_preds),
               "since": min((p["season"] for p in win_preds), default=None)}
 print(f"Who wins: {sum(1 for g in games if g.get('winner'))} games carded; record {win_record}")
@@ -822,9 +829,15 @@ for player in players:
     game, home, opp = found
     ctx = {"pos": player["position"], "opp": opp, "home": home, "odds": game.get("odds"),
            "weather": game.get("weather"), "dvp": dvp["teams"], "league": dvp["league"], "calib": calib,
-           "active_patterns": active_patterns}
+           "active_patterns": active_patterns, "rest": (game.get("rest") or {}).get(player["team"])}
     player["rallo"] = {}
     player["td"] = nfl_model.td_projection(player, usage, ctx)
+    if player["td"] and ctx["rest"]:
+        prob = player["td"]["prob"] * nfl_model.REST_FACTOR[ctx["rest"]]
+        player["td"].update({"prob": round(prob, 3), "fair": nfl_model.fair_odds(prob),
+                             "reasons": [nfl_model.REST_TEXT[ctx["rest"]]] + (player["td"].get("reasons") or [])[:3]})
+    if ctx["rest"]:
+        player["rest"] = ctx["rest"]
     if player["td"] and game.get("date"):
         snapshot.append({
             "key": f"{season}-W{game['week']}|{player['id']}|Anytime TD|Rallo", "kind": "td",
@@ -887,9 +900,64 @@ print(f"Rallo props: {len(snapshot)} leans this run; record {prop_record['all']}
 position_order = {"QB": 0, "RB": 1, "WR": 2, "TE": 3}
 players.sort(key=lambda player: (position_order[player["position"]], player["team"], player["name"] or ""))
 
+# First TD scorer: player shares from play-by-play (red-zone touches, TDs, volume
+# over the team's last 6 games), team chance from the odds. Frozen at kickoff, graded from pbp.
+PBP_KEEP = ("game_id", "season_type", "home_team", "away_team", "game_date", "order_sequence", "play_id", "posteam",
+            "two_point_attempt", "touchdown", "td_player_id", "td_player_name", "td_team", "return_touchdown",
+            "yardline_100", "rusher_player_id", "rusher_player_name", "receiver_player_id", "receiver_player_name", "qb_kneel")
+
+
+def load_pbp(year):
+    url = f"https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_{year}.csv.gz"
+    req = urllib.request.Request(url, headers={"User-Agent": "RalloPicks/1.0"})
+    with urllib.request.urlopen(req, timeout=120) as response:
+        data = response.read()
+    with gzip.open(io.BytesIO(data), "rt", encoding="utf-8", newline="") as fh:
+        return [{k: r.get(k) for k in PBP_KEEP} for r in csv.DictReader(fh)]
+
+
+ftd_path = Path("data/nfl-ftd-history.json")
+ftd_history = json.loads(ftd_path.read_text()) if ftd_path.exists() else {"games": {}}
+first_td_block = {"games": [], "calibration": nfl_model.ftd_calibration(ftd_history)}
+try:
+    pbp_rows = load_pbp(season)
+    if not pbp_rows or max(int(number(r.get("game_date", "")[5:7] or 0)) for r in pbp_rows[-50:]) in (9, 10):
+        pbp_rows = load_pbp(season - 1) + pbp_rows     # early season: lean on last year too
+    team_games, pbp_names, first_scorers, _ = nfl_model.ftd_tables(pbp_rows)
+    allowed_by_team = {}
+    for pid, row in latest_roster.items():
+        if pid not in ruled_out:
+            allowed_by_team.setdefault(row.get("team"), set()).add(pid)
+    full_names = {pid: row.get("full_name") or row.get("football_name") for pid, row in latest_roster.items()}
+    for gid, g in ftd_history["games"].items():     # grade finished games
+        if not g.get("actual") and gid in first_scorers:
+            g["actual"] = first_scorers[gid]["pid"]
+            g["actual_name"] = full_names.get(g["actual"]) or first_scorers[gid]["name"]
+    for game in games:
+        if game["status"] == "Final" or not game.get("date"):
+            continue
+        card = nfl_model.first_td(game, team_games, allowed_by_team, pbp_names)
+        for p in card["players"]:
+            p["name"] = full_names.get(p["id"]) or p["name"]
+        card.update({"id": game["id"], "short_name": game["short_name"], "date": game["date"],
+                     "home": game["home"]["abbr"], "away": game["away"]["abbr"]})
+        first_td_block["games"].append(card)
+        started = dt.datetime.fromisoformat(game["date"].replace("Z", "+00:00")) <= now
+        if not started:
+            ftd_history["games"][game["id"]] = {"date": game["date"][:10], "players": {p["id"]: p["prob"] for p in card["players"]},
+                                                 "names": {p["id"]: p["name"] for p in card["players"]}}
+    cutoff = (now - dt.timedelta(days=400)).date().isoformat()
+    ftd_history["games"] = {k: v for k, v in ftd_history["games"].items() if v.get("date", "") >= cutoff}
+    ftd_path.write_text(json.dumps(ftd_history), encoding="utf-8")
+    first_td_block["calibration"] = nfl_model.ftd_calibration(ftd_history)
+    print(f"First TD: {len(first_td_block['games'])} games carded, {len(pbp_rows)} plays, calibration {first_td_block['calibration']}")
+except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
+    print(f"First TD skipped: {exc}")
+
 OUT.write_text(json.dumps({
     "updated_at": now.isoformat(),
     "season": season,
+    "first_td": first_td_block,
     "games": games,
     "remaining_weeks": remaining_weeks,
     "prizepicks_feed": feed_status,

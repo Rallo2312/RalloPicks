@@ -198,3 +198,10 @@ html body:not(#sb-x) .rpw-split { margin: 3px 0 6px !important; font-size: 12px 
 html body:not(#sb-x) .rpw-why { margin: 6px 0 !important; padding-left: 18px !important; font-size: 13px !important; line-height: 1.4 !important; }
 html body:not(#sb-x) .rpw-risk { margin: 4px 0 0 !important; font-size: 12px !important; color: #ffc65c !important; }
 @media (max-width: 700px) { html body:not(#sb-x) .rpw-record { grid-template-columns: 1fr 1fr !important; } html body:not(#sb-x) .rpw-grid { grid-template-columns: 1fr !important; } }
+/* NFL First TD */
+html body:not(#sb-x) #rpFtd[hidden], html body:not(#sb-x) #rpTdBoard [hidden] { display: none !important; }
+html body:not(#sb-x) .rpftd-table { width: 100% !important; border-collapse: collapse !important; font-size: 13px !important; margin-top: 6px !important; }
+html body:not(#sb-x) .rpftd-table th { font-size: 11px !important; color: var(--sb-muted, #9aa3b2) !important; font-weight: 700 !important; text-align: right !important; padding: 4px 6px !important; }
+html body:not(#sb-x) .rpftd-table td { text-align: right !important; padding: 6px !important; border-top: 1px solid rgba(255,255,255,.06) !important; }
+html body:not(#sb-x) .rpftd-table .rpp-left { text-align: left !important; }
+html body:not(#sb-x) .rpftd-table tr[data-td-player] { cursor: pointer !important; }
