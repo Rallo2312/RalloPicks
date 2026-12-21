@@ -1,60 +1,50 @@
 {
-  "updated_at": "2026-12-21T02:42:07.544273+00:00",
+  "updated_at": "2026-12-21T03:21:06.328129+00:00",
   "season": 2026,
   "first_td": {
     "games": [
       {
         "teams": {
-          "MIN": 0.57,
-          "DET": 0.43
+          "MIN": 0.43,
+          "DET": 0.57
         },
         "players": [
-          {
-            "id": "00-0033293",
-            "name": "Aaron Jones",
-            "team": "MIN",
-            "prob": 0.1569,
-            "fair": 537,
-            "rz": 8,
-            "tds": 4,
-            "games": 6
-          },
           {
             "id": "00-0039139",
             "name": "Jahmyr Gibbs",
             "team": "DET",
-            "prob": 0.1554,
-            "fair": 544,
+            "prob": 0.2056,
+            "fair": 386,
             "rz": 17,
             "tds": 9,
+            "games": 6
+          },
+          {
+            "id": "00-0033293",
+            "name": "Aaron Jones",
+            "team": "MIN",
+            "prob": 0.1186,
+            "fair": 743,
+            "rz": 8,
+            "tds": 4,
             "games": 6
           },
           {
             "id": "00-0037525",
             "name": "Jordan Mason",
             "team": "MIN",
-            "prob": 0.1549,
-            "fair": 545,
+            "prob": 0.1171,
+            "fair": 754,
             "rz": 6,
             "tds": 3,
-            "games": 6
-          },
-          {
-            "id": "00-0035229",
-            "name": "T.J. Hockenson",
-            "team": "MIN",
-            "prob": 0.0708,
-            "fair": 1311,
-            "rz": 2,
-            "tds": 1,
             "games": 6
           },
           {
             "id": "00-0036963",
             "name": "Amon-Ra St. Brown",
             "team": "DET",
-            "prob": 0.0689,
-            "fair": 1352,
+            "prob": 0.0912,
+            "fair": 997,
             "rz": 4,
             "tds": 4,
             "games": 6
@@ -63,38 +53,28 @@
             "id": "00-0037240",
             "name": "Jameson Williams",
             "team": "DET",
-            "prob": 0.0568,
-            "fair": 1662,
+            "prob": 0.0751,
+            "fair": 1232,
             "rz": 4,
             "tds": 3,
             "games": 6
           },
           {
-            "id": "00-0040506",
-            "name": "Myles Price",
+            "id": "00-0035229",
+            "name": "T.J. Hockenson",
             "team": "MIN",
-            "prob": 0.04,
-            "fair": 2400,
-            "rz": 1,
+            "prob": 0.0535,
+            "fair": 1768,
+            "rz": 2,
             "tds": 1,
-            "games": 6
-          },
-          {
-            "id": "00-0040154",
-            "name": "Tai Felton",
-            "team": "MIN",
-            "prob": 0.04,
-            "fair": 2400,
-            "rz": 0,
-            "tds": 0,
             "games": 6
           },
           {
             "id": "00-0039065",
             "name": "Sam LaPorta",
             "team": "DET",
-            "prob": 0.0392,
-            "fair": 2449,
+            "prob": 0.0519,
+            "fair": 1827,
             "rz": 2,
             "tds": 1,
             "games": 6
@@ -103,48 +83,48 @@
             "id": "00-0040669",
             "name": "Isaac TeSlaa",
             "team": "DET",
-            "prob": 0.0337,
-            "fair": 2870,
+            "prob": 0.0445,
+            "fair": 2145,
             "rz": 3,
             "tds": 2,
-            "games": 6
-          },
-          {
-            "id": "00-0038994",
-            "name": "Jordan Addison",
-            "team": "MIN",
-            "prob": 0.0269,
-            "fair": 3619,
-            "rz": 0,
-            "tds": 0,
             "games": 6
           },
           {
             "id": "00-0033106",
             "name": "Jared Goff",
             "team": "DET",
-            "prob": 0.0256,
-            "fair": 3804,
+            "prob": 0.0339,
+            "fair": 2851,
             "rz": 1,
             "tds": 1,
             "games": 6
           },
           {
-            "id": "00-0029604",
-            "name": "Kirk Cousins",
+            "id": "00-0040506",
+            "name": "Myles Price",
             "team": "MIN",
-            "prob": 0.0172,
-            "fair": 5719,
+            "prob": 0.0302,
+            "fair": 3208,
+            "rz": 1,
+            "tds": 1,
+            "games": 6
+          },
+          {
+            "id": "00-0040154",
+            "name": "Tai Felton",
+            "team": "MIN",
+            "prob": 0.0302,
+            "fair": 3208,
             "rz": 0,
             "tds": 0,
             "games": 6
           },
           {
-            "id": "00-0040509",
-            "name": "Ben Yurosek",
+            "id": "00-0038994",
+            "name": "Jordan Addison",
             "team": "MIN",
-            "prob": 0.0118,
-            "fair": 8376,
+            "prob": 0.0203,
+            "fair": 4821,
             "rz": 0,
             "tds": 0,
             "games": 6
@@ -153,9 +133,29 @@
             "id": "00-0034270",
             "name": "Tyler Conklin",
             "team": "DET",
-            "prob": 0.0106,
-            "fair": 9302,
+            "prob": 0.0141,
+            "fair": 7006,
             "rz": 1,
+            "tds": 0,
+            "games": 6
+          },
+          {
+            "id": "00-0029604",
+            "name": "Kirk Cousins",
+            "team": "MIN",
+            "prob": 0.013,
+            "fair": 7600,
+            "rz": 0,
+            "tds": 0,
+            "games": 6
+          },
+          {
+            "id": "00-0036754",
+            "name": "Brock Wright",
+            "team": "DET",
+            "prob": 0.0102,
+            "fair": 9729,
+            "rz": 0,
             "tds": 0,
             "games": 6
           }
@@ -687,16 +687,16 @@
       },
       {
         "teams": {
-          "DEN": 0.43,
-          "BUF": 0.57
+          "DEN": 0.44,
+          "BUF": 0.56
         },
         "players": [
           {
             "id": "00-0037248",
             "name": "James Cook",
             "team": "BUF",
-            "prob": 0.1494,
-            "fair": 569,
+            "prob": 0.1469,
+            "fair": 581,
             "rz": 13,
             "tds": 6,
             "games": 6
@@ -705,8 +705,8 @@
             "id": "00-0041496",
             "name": "Jonah Coleman",
             "team": "DEN",
-            "prob": 0.1209,
-            "fair": 727,
+            "prob": 0.1236,
+            "fair": 709,
             "rz": 10,
             "tds": 7,
             "games": 6
@@ -715,8 +715,8 @@
             "id": "00-0034827",
             "name": "DJ Moore",
             "team": "BUF",
-            "prob": 0.0781,
-            "fair": 1180,
+            "prob": 0.0768,
+            "fair": 1203,
             "rz": 6,
             "tds": 5,
             "games": 6
@@ -725,8 +725,8 @@
             "id": "00-0034857",
             "name": "Josh Allen",
             "team": "BUF",
-            "prob": 0.0724,
-            "fair": 1280,
+            "prob": 0.0712,
+            "fair": 1305,
             "rz": 8,
             "tds": 3,
             "games": 6
@@ -735,8 +735,8 @@
             "id": "00-0037261",
             "name": "Khalil Shakir",
             "team": "BUF",
-            "prob": 0.0627,
-            "fair": 1494,
+            "prob": 0.0616,
+            "fair": 1522,
             "rz": 3,
             "tds": 3,
             "games": 6
@@ -745,8 +745,8 @@
             "id": "00-0040134",
             "name": "Pat Bryant",
             "team": "DEN",
-            "prob": 0.0557,
-            "fair": 1695,
+            "prob": 0.057,
+            "fair": 1655,
             "rz": 3,
             "tds": 5,
             "games": 6
@@ -755,8 +755,8 @@
             "id": "00-0035537",
             "name": "Ty Johnson",
             "team": "BUF",
-            "prob": 0.0375,
-            "fair": 2564,
+            "prob": 0.0369,
+            "fair": 2611,
             "rz": 4,
             "tds": 0,
             "games": 6
@@ -765,8 +765,8 @@
             "id": "00-0036613",
             "name": "Jaylen Waddle",
             "team": "DEN",
-            "prob": 0.0349,
-            "fair": 2767,
+            "prob": 0.0357,
+            "fair": 2703,
             "rz": 1,
             "tds": 1,
             "games": 6
@@ -775,8 +775,8 @@
             "id": "00-0038933",
             "name": "Dalton Kincaid",
             "team": "BUF",
-            "prob": 0.0345,
-            "fair": 2799,
+            "prob": 0.0339,
+            "fair": 2850,
             "rz": 2,
             "tds": 1,
             "games": 6
@@ -785,8 +785,8 @@
             "id": "00-0034348",
             "name": "Courtland Sutton",
             "team": "DEN",
-            "prob": 0.0297,
-            "fair": 3266,
+            "prob": 0.0304,
+            "fair": 3191,
             "rz": 1,
             "tds": 1,
             "games": 6
@@ -795,8 +795,8 @@
             "id": "00-0033881",
             "name": "Evan Engram",
             "team": "DEN",
-            "prob": 0.0297,
-            "fair": 3266,
+            "prob": 0.0304,
+            "fair": 3191,
             "rz": 2,
             "tds": 1,
             "games": 6
@@ -805,8 +805,8 @@
             "id": "00-0040730",
             "name": "RJ Harvey",
             "team": "DEN",
-            "prob": 0.029,
-            "fair": 3342,
+            "prob": 0.0297,
+            "fair": 3266,
             "rz": 0,
             "tds": 1,
             "games": 6
@@ -815,8 +815,8 @@
             "id": "00-0039901",
             "name": "Keon Coleman",
             "team": "BUF",
-            "prob": 0.0282,
-            "fair": 3444,
+            "prob": 0.0277,
+            "fair": 3507,
             "rz": 1,
             "tds": 1,
             "games": 6
@@ -825,8 +825,8 @@
             "id": "00-0035689",
             "name": "Dawson Knox",
             "team": "BUF",
-            "prob": 0.0241,
-            "fair": 4048,
+            "prob": 0.0237,
+            "fair": 4121,
             "rz": 2,
             "tds": 0,
             "games": 6
@@ -835,8 +835,8 @@
             "id": "00-0039732",
             "name": "Bo Nix",
             "team": "DEN",
-            "prob": 0.0222,
-            "fair": 4406,
+            "prob": 0.0227,
+            "fair": 4305,
             "rz": 2,
             "tds": 0,
             "games": 6
@@ -845,8 +845,8 @@
             "id": "00-0036422",
             "name": "Adam Trautman",
             "team": "DEN",
-            "prob": 0.0208,
-            "fair": 4717,
+            "prob": 0.0212,
+            "fair": 4609,
             "rz": 1,
             "tds": 1,
             "games": 6
@@ -1369,16 +1369,16 @@
       },
       {
         "teams": {
-          "ATL": 0.45,
-          "TB": 0.55
+          "ATL": 0.44,
+          "TB": 0.56
         },
         "players": [
           {
             "id": "00-0039361",
             "name": "Bucky Irving",
             "team": "TB",
-            "prob": 0.1623,
-            "fair": 516,
+            "prob": 0.1652,
+            "fair": 505,
             "rz": 15,
             "tds": 6,
             "games": 6
@@ -1387,8 +1387,8 @@
             "id": "00-0038542",
             "name": "Bijan Robinson",
             "team": "ATL",
-            "prob": 0.1473,
-            "fair": 579,
+            "prob": 0.1441,
+            "fair": 594,
             "rz": 11,
             "tds": 4,
             "games": 6
@@ -1397,8 +1397,8 @@
             "id": "00-0041048",
             "name": "Ted Hurst III",
             "team": "TB",
-            "prob": 0.0657,
-            "fair": 1422,
+            "prob": 0.0669,
+            "fair": 1395,
             "rz": 4,
             "tds": 4,
             "games": 6
@@ -1407,8 +1407,8 @@
             "id": "00-0037238",
             "name": "Drake London",
             "team": "ATL",
-            "prob": 0.0641,
-            "fair": 1460,
+            "prob": 0.0627,
+            "fair": 1495,
             "rz": 3,
             "tds": 2,
             "games": 6
@@ -1417,8 +1417,8 @@
             "id": "00-0040129",
             "name": "Emeka Egbuka",
             "team": "TB",
-            "prob": 0.0537,
-            "fair": 1761,
+            "prob": 0.0547,
+            "fair": 1728,
             "rz": 3,
             "tds": 1,
             "games": 6
@@ -1427,8 +1427,8 @@
             "id": "00-0038951",
             "name": "Sean Tucker",
             "team": "TB",
-            "prob": 0.0514,
-            "fair": 1845,
+            "prob": 0.0523,
+            "fair": 1811,
             "rz": 3,
             "tds": 2,
             "games": 6
@@ -1437,8 +1437,8 @@
             "id": "00-0038129",
             "name": "Cade Otton",
             "team": "TB",
-            "prob": 0.0483,
-            "fair": 1971,
+            "prob": 0.0492,
+            "fair": 1934,
             "rz": 2,
             "tds": 1,
             "games": 6
@@ -1447,8 +1447,8 @@
             "id": "00-0036970",
             "name": "Kyle Pitts",
             "team": "ATL",
-            "prob": 0.0429,
-            "fair": 2231,
+            "prob": 0.042,
+            "fair": 2283,
             "rz": 1,
             "tds": 1,
             "games": 6
@@ -1457,8 +1457,8 @@
             "id": "00-0033921",
             "name": "Chris Godwin Jr.",
             "team": "TB",
-            "prob": 0.0335,
-            "fair": 2887,
+            "prob": 0.0341,
+            "fair": 2834,
             "rz": 2,
             "tds": 0,
             "games": 6
@@ -1467,8 +1467,8 @@
             "id": "00-0041044",
             "name": "Zachariah Branch",
             "team": "ATL",
-            "prob": 0.0313,
-            "fair": 3096,
+            "prob": 0.0306,
+            "fair": 3168,
             "rz": 2,
             "tds": 1,
             "games": 6
@@ -1477,8 +1477,8 @@
             "id": "00-0034855",
             "name": "Baker Mayfield",
             "team": "TB",
-            "prob": 0.0291,
-            "fair": 3338,
+            "prob": 0.0296,
+            "fair": 3278,
             "rz": 1,
             "tds": 1,
             "games": 6
@@ -1487,8 +1487,8 @@
             "id": "00-0037741",
             "name": "Jahan Dotson",
             "team": "ATL",
-            "prob": 0.0255,
-            "fair": 3823,
+            "prob": 0.0249,
+            "fair": 3911,
             "rz": 0,
             "tds": 1,
             "games": 6
@@ -1497,8 +1497,8 @@
             "id": "00-0036429",
             "name": "Charlie Woerner",
             "team": "ATL",
-            "prob": 0.0246,
-            "fair": 3958,
+            "prob": 0.0241,
+            "fair": 4049,
             "rz": 2,
             "tds": 1,
             "games": 6
@@ -1507,8 +1507,8 @@
             "id": "00-0036463",
             "name": "Chris Blair",
             "team": "ATL",
-            "prob": 0.0246,
-            "fair": 3958,
+            "prob": 0.0241,
+            "fair": 4049,
             "rz": 2,
             "tds": 0,
             "games": 6
@@ -1517,8 +1517,8 @@
             "id": "00-0040237",
             "name": "Tez Johnson",
             "team": "TB",
-            "prob": 0.0236,
-            "fair": 4141,
+            "prob": 0.024,
+            "fair": 4066,
             "rz": 0,
             "tds": 0,
             "games": 6
@@ -1527,8 +1527,8 @@
             "id": "00-0039855",
             "name": "Jalen McMillan",
             "team": "TB",
-            "prob": 0.0217,
-            "fair": 4514,
+            "prob": 0.0221,
+            "fair": 4433,
             "rz": 0,
             "tds": 1,
             "games": 6
@@ -3496,29 +3496,28 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": -196,
-        "away_moneyline": 146,
-        "home_spread": -3.5,
-        "spread_price": 109,
+        "home_moneyline": 164,
+        "away_moneyline": -221,
+        "home_spread": 3.5,
+        "spread_price": -123,
         "total": 43.5,
-        "over_price": -108
+        "over_price": -121
       },
       "winner": {
-        "pick": "MIN",
-        "dog": "DET",
-        "prob": 0.629,
-        "home_prob": 0.629,
-        "research": 0.389,
-        "market": 0.62,
-        "fair": -170,
+        "pick": "DET",
+        "dog": "MIN",
+        "prob": 0.661,
+        "home_prob": 0.339,
+        "research": 0.468,
+        "market": 0.645,
+        "fair": -195,
         "tag": "upset_watch",
         "reasons": [
-          "Minnesota Vikings is hot: +9 points per game over the last 3",
-          "Minnesota Vikings at home"
+          "Detroit Lions is the stronger team by results: #7 vs #10 in Rallo power ratings"
         ],
         "risks": [
-          "Detroit Lions is the stronger team by results: #7 vs #10 in Rallo power ratings",
-          "Minnesota Vikings has a different QB starting (Carson Wentz)"
+          "Minnesota Vikings is hot: +9 points per game over the last 3",
+          "Minnesota Vikings at home"
         ]
       },
       "rest": {},
@@ -3551,21 +3550,21 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": -591,
-        "away_moneyline": 441,
+        "home_moneyline": -620,
+        "away_moneyline": 455,
         "home_spread": -10.5,
         "spread_price": -110,
-        "total": 37.5,
-        "over_price": -101
+        "total": 36.5,
+        "over_price": -116
       },
       "winner": {
         "pick": "KC",
         "dog": "NE",
-        "prob": 0.828,
-        "home_prob": 0.828,
+        "prob": 0.833,
+        "home_prob": 0.833,
         "research": 0.704,
-        "market": 0.822,
-        "fair": -482,
+        "market": 0.827,
+        "fair": -497,
         "tag": "upset_watch",
         "reasons": [
           "Kansas City Chiefs is the stronger team by results: #5 vs #13 in Rallo power ratings",
@@ -3669,8 +3668,8 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": -205,
-        "away_moneyline": 171,
+        "home_moneyline": -203,
+        "away_moneyline": 170,
         "home_spread": -4.5,
         "spread_price": -105,
         "total": 48.5,
@@ -3679,11 +3678,11 @@
       "winner": {
         "pick": "CHI",
         "dog": "GB",
-        "prob": 0.655,
-        "home_prob": 0.655,
+        "prob": 0.653,
+        "home_prob": 0.653,
         "research": 0.696,
-        "market": 0.646,
-        "fair": -190,
+        "market": 0.644,
+        "fair": -188,
         "tag": "research_agrees",
         "reasons": [
           "Chicago Bears is the stronger team by results: #6 vs #11 in Rallo power ratings",
@@ -3728,22 +3727,22 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": 158,
-        "away_moneyline": -189,
-        "home_spread": 3.5,
-        "spread_price": -115,
+        "home_moneyline": 150,
+        "away_moneyline": -178,
+        "home_spread": 3.0,
+        "spread_price": -102,
         "total": 49.5,
         "over_price": -110
       },
       "winner": {
         "pick": "BUF",
         "dog": "DEN",
-        "prob": 0.644,
-        "home_prob": 0.356,
+        "prob": 0.632,
+        "home_prob": 0.368,
         "research": 0.67,
-        "market": 0.628,
-        "fair": -181,
-        "tag": null,
+        "market": 0.615,
+        "fair": -172,
+        "tag": "research_agrees",
         "reasons": [
           "Buffalo Bills is the stronger team by results: #4 vs #14 in Rallo power ratings"
         ],
@@ -3787,21 +3786,21 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": -230,
-        "away_moneyline": 191,
+        "home_moneyline": -229,
+        "away_moneyline": 190,
         "home_spread": -4.5,
         "spread_price": -110,
-        "total": 41.5,
-        "over_price": -103
+        "total": 40.5,
+        "over_price": -112
       },
       "winner": {
         "pick": "SEA",
         "dog": "LA",
-        "prob": 0.679,
-        "home_prob": 0.679,
+        "prob": 0.678,
+        "home_prob": 0.678,
         "research": 0.713,
-        "market": 0.67,
-        "fair": -211,
+        "market": 0.669,
+        "fair": -210,
         "tag": null,
         "reasons": [
           "Seattle Seahawks is the stronger team by results: #2 vs #9 in Rallo power ratings",
@@ -3951,21 +3950,21 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": 123,
-        "away_moneyline": -145,
-        "home_spread": 2.5,
-        "spread_price": -102,
+        "home_moneyline": 129,
+        "away_moneyline": -153,
+        "home_spread": 3.0,
+        "spread_price": -112,
         "total": 42.5,
         "over_price": -110
       },
       "winner": {
         "pick": "TB",
         "dog": "ATL",
-        "prob": 0.586,
-        "home_prob": 0.414,
+        "prob": 0.598,
+        "home_prob": 0.402,
         "research": 0.436,
-        "market": 0.569,
-        "fair": -142,
+        "market": 0.581,
+        "fair": -149,
         "tag": "upset_watch",
         "reasons": [
           "Atlanta Falcons is cold: -7 points per game over the last 3"
@@ -4149,21 +4148,21 @@
       },
       "odds": {
         "book": "DraftKings",
-        "home_moneyline": -152,
-        "away_moneyline": 129,
+        "home_moneyline": -160,
+        "away_moneyline": 135,
         "home_spread": -3.0,
-        "spread_price": -104,
+        "spread_price": -111,
         "total": 40.5,
         "over_price": -110
       },
       "winner": {
         "pick": "NYJ",
         "dog": "NE",
-        "prob": 0.59,
-        "home_prob": 0.59,
+        "prob": 0.601,
+        "home_prob": 0.601,
         "research": 0.451,
-        "market": 0.58,
-        "fair": -144,
+        "market": 0.591,
+        "fair": -151,
         "tag": "upset_watch",
         "reasons": [
           "New York Jets is hot: +10 points per game over the last 3",
@@ -5332,10 +5331,10 @@
   ],
   "prizepicks_feed": {
     "status": "available",
-    "updated_at": "2026-12-21T02:42:07.544273+00:00",
-    "projection_count": 1639,
+    "updated_at": "2026-12-21T03:21:06.328129+00:00",
+    "projection_count": 1637,
     "matched_players": 59,
-    "line_count": 108
+    "line_count": 109
   },
   "underdog_feed": {
     "status": "available",
@@ -12240,8 +12239,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.098,
-        "fair": 925,
+        "prob": 0.097,
+        "fair": 932,
         "exp": 0.07,
         "share": 0.078,
         "reasons": [
@@ -13741,17 +13740,17 @@
       },
       "rallo": {
         "PrizePicks|Pass Yards": {
-          "proj": 243.4,
-          "prob": 0.539,
+          "proj": 242.9,
+          "prob": 0.538,
           "lean": "over",
-          "conf": 0.539,
-          "edge": 19.9,
+          "conf": 0.538,
+          "edge": 19.4,
           "reasons": [
-            "Team expected to score 26.5 (O/U 49.5)"
+            "Team expected to score 26.2 (O/U 49.5)"
           ],
           "play": false,
-          "side_rate": 0.539,
-          "raw": 240.2,
+          "side_rate": 0.544,
+          "raw": 239.8,
           "feat": {
             "ssn": 0.079,
             "hr": 0.643,
@@ -13759,18 +13758,18 @@
           }
         },
         "PrizePicks|Rush Yards": {
-          "proj": 45.8,
+          "proj": 46.0,
           "prob": 0.543,
           "lean": "over",
           "conf": 0.543,
-          "edge": 6.3,
+          "edge": 6.5,
           "reasons": [
             "Soft matchup: DEN allows 21.4 to QBs (rank 29/32)",
-            "Team expected to score 26.5 (O/U 49.5)"
+            "Team expected to score 26.2 (O/U 49.5)"
           ],
           "play": false,
-          "side_rate": 0.494,
-          "raw": 46.3,
+          "side_rate": 0.486,
+          "raw": 46.1,
           "feat": {
             "ssn": -0.098,
             "hr": 0.429,
@@ -13778,17 +13777,17 @@
           }
         },
         "PrizePicks|Pass Attempts": {
-          "proj": 33.1,
-          "prob": 0.601,
+          "proj": 32.8,
+          "prob": 0.594,
           "lean": "over",
-          "conf": 0.601,
-          "edge": 3.6,
+          "conf": 0.594,
+          "edge": 3.3,
           "reasons": [
             "Soft matchup: DEN allows 34.6 to QBs (rank 26/32)",
-            "Team expected to score 26.5 (O/U 49.5)"
+            "Team expected to score 26.2 (O/U 49.5)"
           ],
           "play": false,
-          "side_rate": 0.517,
+          "side_rate": 0.492,
           "raw": 32.6,
           "feat": {
             "ssn": 0.007,
@@ -13798,17 +13797,18 @@
         },
         "PrizePicks|Pass TDs": {
           "proj": 2.2,
-          "prob": 0.582,
+          "prob": 0.585,
           "lean": "over",
-          "conf": 0.582,
+          "conf": 0.585,
           "edge": 0.7,
           "reasons": [
             "Trending up: 2.2 last 5 vs 1.7 season",
-            "Team expected to score 26.5 (O/U 49.5)"
+            "Team expected to score 26.2 (O/U 49.5)",
+            "Adjusted +0.07 for how this stat has run vs Rallo this season"
           ],
-          "play": false,
-          "side_rate": 0.488,
-          "raw": 2.2,
+          "play": true,
+          "side_rate": 0.517,
+          "raw": 2.1,
           "feat": {
             "ssn": 0.143,
             "hr": 0.5,
@@ -13817,14 +13817,14 @@
         }
       },
       "td": {
-        "prob": 0.332,
-        "fair": 201,
-        "exp": 0.43,
+        "prob": 0.33,
+        "fair": 203,
+        "exp": 0.42,
         "share": 0.213,
         "reasons": [
           "21% of team carries \u00b7 12 TDs in 14 games",
           "Tough TD matchup: DEN allows 0.10 QB TDs a game (avg 0.20)",
-          "Team expected to score 26.5"
+          "Team expected to score 26.2"
         ]
       }
     },
@@ -15391,8 +15391,8 @@
             "Weather: 15 mph wind"
           ],
           "play": false,
-          "side_rate": 0.539,
-          "raw": 253.0,
+          "side_rate": 0.544,
+          "raw": 253.1,
           "feat": {
             "ssn": 0.136,
             "hr": 0.727,
@@ -15400,17 +15400,17 @@
           }
         },
         "PrizePicks|Pass Attempts": {
-          "proj": 33.1,
-          "prob": 0.46,
+          "proj": 32.8,
+          "prob": 0.452,
           "lean": "under",
-          "conf": 0.54,
-          "edge": -1.4,
+          "conf": 0.548,
+          "edge": -1.7,
           "reasons": [
             "Team expected to score 26.5 (O/U 48.5)",
             "Weather: 15 mph wind"
           ],
           "play": false,
-          "side_rate": 0.483,
+          "side_rate": 0.508,
           "raw": 32.6,
           "feat": {
             "ssn": -0.059,
@@ -15419,17 +15419,17 @@
           }
         },
         "PrizePicks|Rush Yards": {
-          "proj": 23.1,
-          "prob": 0.496,
+          "proj": 23.5,
+          "prob": 0.5,
           "lean": "under",
-          "conf": 0.504,
-          "edge": -0.4,
+          "conf": 0.5,
+          "edge": -0.0,
           "reasons": [
             "Team expected to score 26.5 (O/U 48.5)",
             "Weather: 15 mph wind"
           ],
           "play": false,
-          "side_rate": 0.506,
+          "side_rate": 0.514,
           "raw": 23.6,
           "feat": {
             "ssn": -0.078,
@@ -18046,17 +18046,17 @@
       },
       "rallo": {
         "PrizePicks|Pass Yards": {
-          "proj": 251.3,
+          "proj": 251.7,
           "prob": 0.553,
           "lean": "over",
           "conf": 0.553,
-          "edge": 27.8,
+          "edge": 28.2,
           "reasons": [
             "Soft matchup: BUF allows 251.5 to QBs (rank 27/32)"
           ],
           "play": false,
-          "side_rate": 0.539,
-          "raw": 248.1,
+          "side_rate": 0.544,
+          "raw": 248.6,
           "feat": {
             "ssn": -0.034,
             "hr": 0.429,
@@ -18064,17 +18064,17 @@
           }
         },
         "PrizePicks|Pass Attempts": {
-          "proj": 37.4,
-          "prob": 0.621,
+          "proj": 37.3,
+          "prob": 0.617,
           "lean": "over",
-          "conf": 0.621,
-          "edge": 4.9,
+          "conf": 0.617,
+          "edge": 4.8,
           "reasons": [
             "Soft matchup: BUF allows 35.6 to QBs (rank 28/32)"
           ],
-          "play": true,
-          "side_rate": 0.517,
-          "raw": 36.9,
+          "play": false,
+          "side_rate": 0.492,
+          "raw": 37.1,
           "feat": {
             "ssn": 0.029,
             "hr": 0.5,
@@ -18082,17 +18082,16 @@
           }
         },
         "PrizePicks|Rush Yards": {
-          "proj": 9.1,
-          "prob": 0.413,
+          "proj": 9.5,
+          "prob": 0.417,
           "lean": "under",
-          "conf": 0.587,
-          "edge": -7.4,
+          "conf": 0.583,
+          "edge": -7.0,
           "reasons": [
-            "Trending down: 3.8 last 5 vs 9.6 season",
-            "Adjusted -0.46 for how this stat has run vs Rallo this season"
+            "Trending down: 3.8 last 5 vs 9.6 season"
           ],
           "play": true,
-          "side_rate": 0.506,
+          "side_rate": 0.514,
           "raw": 9.6,
           "feat": {
             "ssn": -0.274,
@@ -18102,16 +18101,16 @@
         },
         "PrizePicks|Pass TDs": {
           "proj": 1.6,
-          "prob": 0.48,
+          "prob": 0.485,
           "lean": "under",
-          "conf": 0.52,
+          "conf": 0.515,
           "edge": 0.1,
           "reasons": [
-            "Adjusted +0.05 for how this stat has run vs Rallo this season"
+            "Adjusted +0.07 for how this stat has run vs Rallo this season"
           ],
           "play": false,
-          "side_rate": 0.512,
-          "raw": 1.6,
+          "side_rate": 0.483,
+          "raw": 1.5,
           "feat": {
             "ssn": -0.095,
             "hr": 0.357,
@@ -18120,8 +18119,8 @@
         }
       },
       "td": {
-        "prob": 0.164,
-        "fair": 508,
+        "prob": 0.166,
+        "fair": 504,
         "exp": 0.16,
         "share": 0.136,
         "reasons": [
@@ -18902,9 +18901,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.134,
-        "fair": 644,
-        "exp": 0.12,
+        "prob": 0.15,
+        "fair": 566,
+        "exp": 0.14,
         "share": 0.122,
         "reasons": [
           "12% of team carries \u00b7 2 TDs in 13 games",
@@ -19669,16 +19668,16 @@
       },
       "rallo": {
         "PrizePicks|Pass Yards": {
-          "proj": 258.3,
+          "proj": 258.2,
           "prob": 0.518,
           "lean": "over",
           "conf": 0.518,
-          "edge": 9.8,
+          "edge": 9.7,
           "reasons": [
             "Weather: 15 mph wind"
           ],
           "play": false,
-          "side_rate": 0.539,
+          "side_rate": 0.544,
           "raw": 255.1,
           "feat": {
             "ssn": 0.114,
@@ -19687,16 +19686,16 @@
           }
         },
         "PrizePicks|Pass Attempts": {
-          "proj": 32.2,
-          "prob": 0.404,
+          "proj": 31.9,
+          "prob": 0.397,
           "lean": "under",
-          "conf": 0.596,
-          "edge": -3.3,
+          "conf": 0.603,
+          "edge": -3.6,
           "reasons": [
             "Weather: 15 mph wind"
           ],
           "play": false,
-          "side_rate": 0.483,
+          "side_rate": 0.508,
           "raw": 31.7,
           "feat": {
             "ssn": -0.006,
@@ -19706,17 +19705,17 @@
         },
         "PrizePicks|Pass TDs": {
           "proj": 1.8,
-          "prob": 0.523,
+          "prob": 0.527,
           "lean": "over",
-          "conf": 0.523,
+          "conf": 0.527,
           "edge": 0.3,
           "reasons": [
             "Weather: 15 mph wind",
-            "Adjusted +0.05 for how this stat has run vs Rallo this season"
+            "Adjusted +0.07 for how this stat has run vs Rallo this season"
           ],
           "play": false,
-          "side_rate": 0.488,
-          "raw": 1.8,
+          "side_rate": 0.517,
+          "raw": 1.7,
           "feat": {
             "ssn": 0.381,
             "hr": 0.786,
@@ -20472,16 +20471,16 @@
       },
       "rallo": {
         "PrizePicks|Pass Yards": {
-          "proj": 249.2,
+          "proj": 249.1,
           "prob": 0.534,
           "lean": "over",
           "conf": 0.534,
-          "edge": 17.7,
+          "edge": 17.6,
           "reasons": [
             "Weather: rain 64%"
           ],
           "play": false,
-          "side_rate": 0.539,
+          "side_rate": 0.544,
           "raw": 246.0,
           "feat": {
             "ssn": 0.151,
@@ -20490,17 +20489,17 @@
           }
         },
         "PrizePicks|Pass Attempts": {
-          "proj": 36.7,
-          "prob": 0.505,
-          "lean": "over",
-          "conf": 0.505,
-          "edge": 0.2,
+          "proj": 36.5,
+          "prob": 0.499,
+          "lean": "under",
+          "conf": 0.501,
+          "edge": -0.0,
           "reasons": [
             "Weather: rain 64%"
           ],
           "play": false,
-          "side_rate": 0.517,
-          "raw": 36.2,
+          "side_rate": 0.508,
+          "raw": 36.3,
           "feat": {
             "ssn": 0.023,
             "hr": 0.5,
@@ -20508,16 +20507,14 @@
           }
         },
         "PrizePicks|Rush Yards": {
-          "proj": 16.6,
-          "prob": 0.611,
+          "proj": 17.0,
+          "prob": 0.619,
           "lean": "over",
-          "conf": 0.611,
-          "edge": 4.1,
-          "reasons": [
-            "Adjusted -0.46 for how this stat has run vs Rallo this season"
-          ],
+          "conf": 0.619,
+          "edge": 4.5,
+          "reasons": [],
           "play": false,
-          "side_rate": 0.494,
+          "side_rate": 0.486,
           "raw": 17.1,
           "feat": {
             "ssn": 0.08,
@@ -20527,18 +20524,18 @@
         },
         "PrizePicks|Pass TDs": {
           "proj": 1.8,
-          "prob": 0.519,
+          "prob": 0.523,
           "lean": "over",
-          "conf": 0.519,
+          "conf": 0.523,
           "edge": 0.3,
           "reasons": [
             "Soft matchup: PHI allows 1.7 to QBs (rank 25/32)",
             "Weather: rain 64%",
-            "Adjusted +0.05 for how this stat has run vs Rallo this season"
+            "Adjusted +0.07 for how this stat has run vs Rallo this season"
           ],
           "play": false,
-          "side_rate": 0.488,
-          "raw": 1.8,
+          "side_rate": 0.517,
+          "raw": 1.7,
           "feat": {
             "ssn": 0.286,
             "hr": 0.571,
@@ -22415,18 +22412,18 @@
       },
       "rallo": {
         "PrizePicks|Pass Yards": {
-          "proj": 250.6,
-          "prob": 0.544,
+          "proj": 249.0,
+          "prob": 0.541,
           "lean": "over",
-          "conf": 0.544,
-          "edge": 23.1,
+          "conf": 0.541,
+          "edge": 21.5,
           "reasons": [
             "Soft matchup: NE allows 248.4 to QBs (rank 26/32)",
             "Weather: 20 mph wind"
           ],
           "play": false,
-          "side_rate": 0.539,
-          "raw": 247.4,
+          "side_rate": 0.544,
+          "raw": 245.9,
           "feat": {
             "ssn": 0.163,
             "hr": 0.692,
@@ -22434,17 +22431,17 @@
           }
         },
         "PrizePicks|Pass Attempts": {
-          "proj": 32.3,
-          "prob": 0.464,
+          "proj": 31.8,
+          "prob": 0.451,
           "lean": "under",
-          "conf": 0.536,
-          "edge": -1.2,
+          "conf": 0.549,
+          "edge": -1.7,
           "reasons": [
             "Weather: 20 mph wind"
           ],
           "play": false,
-          "side_rate": 0.483,
-          "raw": 31.8,
+          "side_rate": 0.508,
+          "raw": 31.6,
           "feat": {
             "ssn": 0.017,
             "hr": 0.462,
@@ -22452,18 +22449,17 @@
           }
         },
         "PrizePicks|Rush Yards": {
-          "proj": 13.2,
-          "prob": 0.642,
+          "proj": 13.5,
+          "prob": 0.648,
           "lean": "over",
-          "conf": 0.642,
-          "edge": 5.7,
+          "conf": 0.648,
+          "edge": 6.0,
           "reasons": [
-            "Weather: 20 mph wind",
-            "Adjusted -0.46 for how this stat has run vs Rallo this season"
+            "Weather: 20 mph wind"
           ],
           "play": false,
-          "side_rate": 0.494,
-          "raw": 13.7,
+          "side_rate": 0.486,
+          "raw": 13.6,
           "feat": {
             "ssn": 0.162,
             "hr": 0.615,
@@ -22478,10 +22474,10 @@
           "edge": 0.2,
           "reasons": [
             "Weather: 20 mph wind",
-            "Adjusted +0.05 for how this stat has run vs Rallo this season"
+            "Adjusted +0.07 for how this stat has run vs Rallo this season"
           ],
           "play": false,
-          "side_rate": 0.488,
+          "side_rate": 0.517,
           "raw": 1.6,
           "feat": {
             "ssn": 0.231,
@@ -22490,18 +22486,18 @@
           }
         },
         "Underdog|Pass Yards": {
-          "proj": 250.7,
-          "prob": 0.542,
+          "proj": 249.1,
+          "prob": 0.539,
           "lean": "over",
-          "conf": 0.542,
-          "edge": 22.2,
+          "conf": 0.539,
+          "edge": 20.6,
           "reasons": [
             "Soft matchup: NE allows 248.4 to QBs (rank 26/32)",
             "Weather: 20 mph wind"
           ],
           "play": false,
-          "side_rate": 0.539,
-          "raw": 247.5,
+          "side_rate": 0.544,
+          "raw": 246.0,
           "feat": {
             "ssn": 0.158,
             "hr": 0.692,
@@ -22516,10 +22512,10 @@
           "edge": 0.2,
           "reasons": [
             "Weather: 20 mph wind",
-            "Adjusted +0.05 for how this stat has run vs Rallo this season"
+            "Adjusted +0.07 for how this stat has run vs Rallo this season"
           ],
           "play": false,
-          "side_rate": 0.488,
+          "side_rate": 0.517,
           "raw": 1.6,
           "feat": {
             "ssn": 0.231,
@@ -22528,18 +22524,17 @@
           }
         },
         "Underdog|Rush Yards": {
-          "proj": 13.0,
-          "prob": 0.66,
+          "proj": 13.3,
+          "prob": 0.665,
           "lean": "over",
-          "conf": 0.66,
-          "edge": 6.5,
+          "conf": 0.665,
+          "edge": 6.8,
           "reasons": [
-            "Weather: 20 mph wind",
-            "Adjusted -0.46 for how this stat has run vs Rallo this season"
+            "Weather: 20 mph wind"
           ],
           "play": false,
-          "side_rate": 0.494,
-          "raw": 13.5,
+          "side_rate": 0.486,
+          "raw": 13.4,
           "feat": {
             "ssn": 0.202,
             "hr": 0.615,
@@ -22547,17 +22542,17 @@
           }
         },
         "Underdog|Pass Attempts": {
-          "proj": 32.3,
-          "prob": 0.464,
+          "proj": 31.8,
+          "prob": 0.451,
           "lean": "under",
-          "conf": 0.536,
-          "edge": -1.2,
+          "conf": 0.549,
+          "edge": -1.7,
           "reasons": [
             "Weather: 20 mph wind"
           ],
           "play": false,
-          "side_rate": 0.483,
-          "raw": 31.8,
+          "side_rate": 0.508,
+          "raw": 31.6,
           "feat": {
             "ssn": 0.017,
             "hr": 0.462,
@@ -22566,8 +22561,8 @@
         }
       },
       "td": {
-        "prob": 0.156,
-        "fair": 543,
+        "prob": 0.153,
+        "fair": 552,
         "exp": 0.15,
         "share": 0.109,
         "reasons": [
@@ -22865,7 +22860,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Pass Yards": 205.5,
+          "Pass Yards": 202.5,
           "Pass Attempts": 32.5
         },
         "Underdog": {}
@@ -23370,6 +23365,10 @@
           [
             "2026-12-21T02:42+00:00",
             205.5
+          ],
+          [
+            "2026-12-21T03:21+00:00",
+            202.5
           ]
         ],
         "PrizePicks|Pass Attempts": [
@@ -23381,37 +23380,39 @@
       },
       "rallo": {
         "PrizePicks|Pass Yards": {
-          "proj": 186.3,
-          "prob": 0.451,
+          "proj": 184.4,
+          "prob": 0.453,
           "lean": "under",
-          "conf": 0.549,
-          "edge": -19.2,
+          "conf": 0.547,
+          "edge": -18.1,
           "reasons": [
             "Trending down: 186.2 last 5 vs 236.1 season",
-            "Tough matchup: SEA allows 180.0 to QBs (rank 1/32)"
+            "Tough matchup: SEA allows 180.0 to QBs (rank 1/32)",
+            "Team expected to score 18.0 (O/U 40.5)"
           ],
           "play": false,
-          "side_rate": 0.461,
-          "raw": 183.1,
+          "side_rate": 0.456,
+          "raw": 181.3,
           "feat": {
-            "ssn": 0.149,
+            "ssn": 0.166,
             "hr": 0.571,
             "n": 14
           }
         },
         "PrizePicks|Pass Attempts": {
-          "proj": 29.4,
-          "prob": 0.44,
+          "proj": 28.9,
+          "prob": 0.431,
           "lean": "under",
-          "conf": 0.56,
-          "edge": -3.1,
+          "conf": 0.569,
+          "edge": -3.6,
           "reasons": [
             "Trending down: 26.6 last 5 vs 34.2 season",
-            "Tough matchup: SEA allows 30.6 to QBs (rank 6/32)"
+            "Tough matchup: SEA allows 30.6 to QBs (rank 6/32)",
+            "Team expected to score 18.0 (O/U 40.5)"
           ],
           "play": false,
-          "side_rate": 0.483,
-          "raw": 28.9,
+          "side_rate": 0.508,
+          "raw": 28.7,
           "feat": {
             "ssn": 0.053,
             "hr": 0.429,
@@ -23420,8 +23421,8 @@
         }
       },
       "td": {
-        "prob": 0.069,
-        "fair": 1351,
+        "prob": 0.068,
+        "fair": 1369,
         "exp": 0.04,
         "share": 0.054,
         "reasons": [
@@ -24991,6 +24992,15 @@
       "depth_rank": 1,
       "teammates_out": [
         {
+          "id": "00-0036322",
+          "name": "Justin Jefferson",
+          "pos": "WR",
+          "status": "Out",
+          "weeks": [
+            4
+          ]
+        },
+        {
           "id": "00-0032950",
           "name": "Carson Wentz",
           "pos": "QB",
@@ -25005,15 +25015,6 @@
             12,
             13,
             14
-          ]
-        },
-        {
-          "id": "00-0036322",
-          "name": "Justin Jefferson",
-          "pos": "WR",
-          "status": "Out",
-          "weeks": [
-            4
           ]
         }
       ],
@@ -25316,9 +25317,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.161,
-        "fair": 521,
-        "exp": 0.16,
+        "prob": 0.144,
+        "fair": 596,
+        "exp": 0.13,
         "share": 0.125,
         "reasons": [
           "12% of team carries \u00b7 0 TDs in 5 games"
@@ -25471,7 +25472,7 @@
           "Pass TDs": 0.5
         },
         "Underdog": {
-          "Pass Yards": 159.5,
+          "Pass Yards": 160.5,
           "Pass TDs": 0.5,
           "Rush Yards": 15.5,
           "Pass Attempts": 29.5
@@ -25614,6 +25615,10 @@
           [
             "2026-12-20T17:43+00:00",
             159.5
+          ],
+          [
+            "2026-12-21T03:21+00:00",
+            160.5
           ]
         ],
         "Underdog|Pass TDs": [
@@ -25653,19 +25658,19 @@
       },
       "rallo": {
         "PrizePicks|Pass Yards": {
-          "proj": 153.8,
+          "proj": 153.7,
           "prob": 0.473,
           "lean": "under",
           "conf": 0.527,
-          "edge": -8.7,
+          "edge": -8.8,
           "reasons": [
             "Without Drake Maye: 205.3 in 3 games",
             "Tough matchup: KC allows 202.2 to QBs (rank 3/32)",
-            "Team expected to score 13.5 (O/U 37.5)",
+            "Team expected to score 13.0 (O/U 36.5)",
             "Weather: 20 mph wind"
           ],
           "play": false,
-          "side_rate": 0.461,
+          "side_rate": 0.456,
           "raw": 150.6,
           "feat": {
             "ssn": -0.233,
@@ -25674,17 +25679,17 @@
           }
         },
         "PrizePicks|Pass Attempts": {
-          "proj": 25.5,
-          "prob": 0.374,
+          "proj": 25.2,
+          "prob": 0.365,
           "lean": "under",
-          "conf": 0.626,
-          "edge": -3.5,
+          "conf": 0.635,
+          "edge": -3.8,
           "reasons": [
-            "Team expected to score 13.5 (O/U 37.5)",
+            "Team expected to score 13.0 (O/U 36.5)",
             "Weather: 20 mph wind"
           ],
           "play": false,
-          "side_rate": 0.483,
+          "side_rate": 0.508,
           "raw": 25.0,
           "feat": {
             "ssn": -0.356,
@@ -25693,18 +25698,17 @@
           }
         },
         "PrizePicks|Rush Yards": {
-          "proj": 14.8,
-          "prob": 0.486,
+          "proj": 15.2,
+          "prob": 0.493,
           "lean": "under",
-          "conf": 0.514,
-          "edge": -0.7,
+          "conf": 0.507,
+          "edge": -0.3,
           "reasons": [
-            "Team expected to score 13.5 (O/U 37.5)",
-            "Weather: 20 mph wind",
-            "Adjusted -0.46 for how this stat has run vs Rallo this season"
+            "Team expected to score 13.0 (O/U 36.5)",
+            "Weather: 20 mph wind"
           ],
           "play": false,
-          "side_rate": 0.506,
+          "side_rate": 0.514,
           "raw": 15.3,
           "feat": {
             "ssn": -0.173,
@@ -25713,20 +25717,20 @@
           }
         },
         "PrizePicks|Pass TDs": {
-          "proj": 0.7,
-          "prob": 0.513,
+          "proj": 0.8,
+          "prob": 0.518,
           "lean": "over",
-          "conf": 0.513,
-          "edge": 0.2,
+          "conf": 0.518,
+          "edge": 0.3,
           "reasons": [
             "Tough matchup: KC allows 0.7 to QBs (rank 1/32)",
-            "Team expected to score 13.5 (O/U 37.5)",
+            "Team expected to score 13.0 (O/U 36.5)",
             "Weather: 20 mph wind",
-            "Adjusted +0.05 for how this stat has run vs Rallo this season"
+            "Adjusted +0.07 for how this stat has run vs Rallo this season"
           ],
           "play": false,
-          "side_rate": 0.488,
-          "raw": 0.6,
+          "side_rate": 0.517,
+          "raw": 0.7,
           "feat": {
             "ssn": 0.333,
             "hr": 0.5,
@@ -25734,41 +25738,41 @@
           }
         },
         "Underdog|Pass Yards": {
-          "proj": 152.3,
-          "prob": 0.477,
+          "proj": 152.7,
+          "prob": 0.476,
           "lean": "under",
-          "conf": 0.523,
-          "edge": -7.2,
+          "conf": 0.524,
+          "edge": -7.8,
           "reasons": [
             "Without Drake Maye: 205.3 in 3 games",
             "Tough matchup: KC allows 202.2 to QBs (rank 3/32)",
-            "Team expected to score 13.5 (O/U 37.5)",
+            "Team expected to score 13.0 (O/U 36.5)",
             "Weather: 20 mph wind"
           ],
           "play": false,
-          "side_rate": 0.461,
-          "raw": 149.1,
+          "side_rate": 0.456,
+          "raw": 149.6,
           "feat": {
-            "ssn": -0.218,
+            "ssn": -0.223,
             "hr": 0.5,
             "n": 6
           }
         },
         "Underdog|Pass TDs": {
-          "proj": 0.7,
-          "prob": 0.513,
+          "proj": 0.8,
+          "prob": 0.518,
           "lean": "over",
-          "conf": 0.513,
-          "edge": 0.2,
+          "conf": 0.518,
+          "edge": 0.3,
           "reasons": [
             "Tough matchup: KC allows 0.7 to QBs (rank 1/32)",
-            "Team expected to score 13.5 (O/U 37.5)",
+            "Team expected to score 13.0 (O/U 36.5)",
             "Weather: 20 mph wind",
-            "Adjusted +0.05 for how this stat has run vs Rallo this season"
+            "Adjusted +0.07 for how this stat has run vs Rallo this season"
           ],
           "play": false,
-          "side_rate": 0.488,
-          "raw": 0.6,
+          "side_rate": 0.517,
+          "raw": 0.7,
           "feat": {
             "ssn": 0.333,
             "hr": 0.5,
@@ -25776,18 +25780,17 @@
           }
         },
         "Underdog|Rush Yards": {
-          "proj": 14.8,
-          "prob": 0.486,
+          "proj": 15.2,
+          "prob": 0.493,
           "lean": "under",
-          "conf": 0.514,
-          "edge": -0.7,
+          "conf": 0.507,
+          "edge": -0.3,
           "reasons": [
-            "Team expected to score 13.5 (O/U 37.5)",
-            "Weather: 20 mph wind",
-            "Adjusted -0.46 for how this stat has run vs Rallo this season"
+            "Team expected to score 13.0 (O/U 36.5)",
+            "Weather: 20 mph wind"
           ],
           "play": false,
-          "side_rate": 0.506,
+          "side_rate": 0.514,
           "raw": 15.3,
           "feat": {
             "ssn": -0.173,
@@ -25796,18 +25799,18 @@
           }
         },
         "Underdog|Pass Attempts": {
-          "proj": 25.7,
-          "prob": 0.367,
+          "proj": 25.5,
+          "prob": 0.358,
           "lean": "under",
-          "conf": 0.633,
-          "edge": -3.8,
+          "conf": 0.642,
+          "edge": -4.0,
           "reasons": [
-            "Team expected to score 13.5 (O/U 37.5)",
+            "Team expected to score 13.0 (O/U 36.5)",
             "Weather: 20 mph wind"
           ],
           "play": false,
-          "side_rate": 0.483,
-          "raw": 25.2,
+          "side_rate": 0.508,
+          "raw": 25.3,
           "feat": {
             "ssn": -0.367,
             "hr": 0.167,
@@ -25816,8 +25819,8 @@
         }
       },
       "td": {
-        "prob": 0.107,
-        "fair": 838,
+        "prob": 0.104,
+        "fair": 860,
         "exp": 0.08,
         "share": 0.14,
         "reasons": [
@@ -27962,17 +27965,17 @@
       },
       "rallo": {
         "PrizePicks|Pass Yards": {
-          "proj": 189.5,
+          "proj": 189.4,
           "prob": 0.492,
           "lean": "under",
           "conf": 0.508,
-          "edge": -3.0,
+          "edge": -3.1,
           "reasons": [
             "Team expected to score 14.5 (O/U 37.5)",
             "Weather: rain 64%"
           ],
           "play": false,
-          "side_rate": 0.461,
+          "side_rate": 0.456,
           "raw": 186.3,
           "feat": {
             "ssn": -0.269,
@@ -27981,17 +27984,17 @@
           }
         },
         "PrizePicks|Pass Attempts": {
-          "proj": 34.3,
-          "prob": 0.466,
+          "proj": 34.0,
+          "prob": 0.459,
           "lean": "under",
-          "conf": 0.534,
-          "edge": -1.2,
+          "conf": 0.541,
+          "edge": -1.5,
           "reasons": [
             "Team expected to score 14.5 (O/U 37.5)",
             "Weather: rain 64%"
           ],
           "play": false,
-          "side_rate": 0.483,
+          "side_rate": 0.508,
           "raw": 33.8,
           "feat": {
             "ssn": -0.279,
@@ -28172,7 +28175,7 @@
       },
       "starter": true,
       "depth_rank": 1,
-      "injury": "Active",
+      "injury": "Questionable",
       "teammates_out": [],
       "previous_season": {
         "season": 2025,
@@ -28577,8 +28580,9 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Pass Yards": 223.5,
-          "Pass Attempts": 30.5
+          "Pass Yards": 220.5,
+          "Pass Attempts": 31.5,
+          "Pass TDs": 1.5
         },
         "Underdog": {}
       },
@@ -29082,54 +29086,87 @@
           [
             "2026-12-21T02:42+00:00",
             223.5
+          ],
+          [
+            "2026-12-21T03:21+00:00",
+            220.5
           ]
         ],
         "PrizePicks|Pass Attempts": [
           [
             "2026-12-21T02:42+00:00",
             30.5
+          ],
+          [
+            "2026-12-21T03:21+00:00",
+            31.5
+          ]
+        ],
+        "PrizePicks|Pass TDs": [
+          [
+            "2026-12-21T03:21+00:00",
+            1.5
           ]
         ]
       },
       "rallo": {
         "PrizePicks|Pass Yards": {
-          "proj": 206.7,
-          "prob": 0.461,
+          "proj": 204.8,
+          "prob": 0.463,
           "lean": "under",
-          "conf": 0.539,
-          "edge": -16.8,
+          "conf": 0.537,
+          "edge": -15.7,
           "reasons": [
             "Tough matchup: LA allows 206.3 to QBs (rank 4/32)"
           ],
           "play": false,
-          "side_rate": 0.461,
-          "raw": 203.5,
+          "side_rate": 0.456,
+          "raw": 201.7,
           "feat": {
-            "ssn": -0.072,
-            "hr": 0.364,
+            "ssn": -0.06,
+            "hr": 0.455,
             "n": 11
           }
         },
         "PrizePicks|Pass Attempts": {
-          "proj": 27.4,
-          "prob": 0.435,
+          "proj": 27.1,
+          "prob": 0.41,
           "lean": "under",
-          "conf": 0.565,
-          "edge": -3.1,
+          "conf": 0.59,
+          "edge": -4.4,
           "reasons": [],
           "play": false,
-          "side_rate": 0.483,
+          "side_rate": 0.508,
           "raw": 26.9,
           "feat": {
-            "ssn": -0.112,
+            "ssn": -0.14,
             "hr": 0.273,
+            "n": 11
+          }
+        },
+        "PrizePicks|Pass TDs": {
+          "proj": 1.7,
+          "prob": 0.503,
+          "lean": "over",
+          "conf": 0.503,
+          "edge": 0.2,
+          "reasons": [
+            "Tough matchup: LA allows 1.0 to QBs (rank 4/32)",
+            "Adjusted +0.07 for how this stat has run vs Rallo this season"
+          ],
+          "play": false,
+          "side_rate": 0.517,
+          "raw": 1.6,
+          "feat": {
+            "ssn": 0.152,
+            "hr": 0.545,
             "n": 11
           }
         }
       },
       "td": {
-        "prob": 0.09,
-        "fair": 1006,
+        "prob": 0.089,
+        "fair": 1020,
         "exp": 0.06,
         "share": 0.046,
         "reasons": [
@@ -30440,8 +30477,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.17,
-        "fair": 487,
+        "prob": 0.172,
+        "fair": 483,
         "exp": 0.17,
         "share": 0.129,
         "reasons": [
@@ -33323,9 +33360,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.515,
-        "fair": -106,
-        "exp": 0.83,
+        "prob": 0.512,
+        "fair": -105,
+        "exp": 0.82,
         "share": 0.43,
         "reasons": [
           "43% of team touches \u00b7 9 TDs in 14 games"
@@ -34938,17 +34975,17 @@
       },
       "rallo": {
         "PrizePicks|Rush Yards": {
-          "proj": 105.7,
-          "prob": 0.577,
+          "proj": 105.6,
+          "prob": 0.576,
           "lean": "over",
-          "conf": 0.577,
-          "edge": 17.2,
+          "conf": 0.576,
+          "edge": 17.1,
           "reasons": [
-            "Team expected to score 26.5 (O/U 49.5)"
+            "Team expected to score 26.2 (O/U 49.5)"
           ],
           "play": false,
-          "side_rate": 0.494,
-          "raw": 106.2,
+          "side_rate": 0.486,
+          "raw": 105.7,
           "feat": {
             "ssn": 0.163,
             "hr": 0.714,
@@ -34956,19 +34993,19 @@
           }
         },
         "PrizePicks|Receiving Yards": {
-          "proj": 14.0,
-          "prob": 0.578,
+          "proj": 14.2,
+          "prob": 0.581,
           "lean": "over",
-          "conf": 0.578,
-          "edge": 5.5,
+          "conf": 0.581,
+          "edge": 5.7,
           "reasons": [
             "Trending down: 8.4 last 5 vs 10.9 season",
             "Soft matchup: DEN allows 44.1 to RBs (rank 32/32)",
-            "Team expected to score 26.5 (O/U 49.5)",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Team expected to score 26.2 (O/U 49.5)",
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
+          "side_rate": 0.569,
           "raw": 12.4,
           "feat": {
             "ssn": 0.094,
@@ -34978,14 +35015,14 @@
         }
       },
       "td": {
-        "prob": 0.545,
-        "fair": -120,
-        "exp": 0.91,
+        "prob": 0.542,
+        "fair": -119,
+        "exp": 0.9,
         "share": 0.41,
         "reasons": [
           "41% of team touches \u00b7 14 TDs in 14 games",
           "Tough TD matchup: DEN allows 0.70 RB TDs a game (avg 0.90)",
-          "Team expected to score 26.5"
+          "Team expected to score 26.2"
         ]
       }
     },
@@ -36516,11 +36553,11 @@
       },
       "rallo": {
         "PrizePicks|Rush Yards": {
-          "proj": 52.5,
-          "prob": 0.563,
+          "proj": 52.8,
+          "prob": 0.566,
           "lean": "over",
-          "conf": 0.563,
-          "edge": 7.0,
+          "conf": 0.566,
+          "edge": 7.3,
           "reasons": [
             "Trending down: 41.4 last 5 vs 57.8 season",
             "Without Colston Loveland: 30.0 in 2 games",
@@ -36528,8 +36565,8 @@
             "Team expected to score 26.5 (O/U 48.5)"
           ],
           "play": false,
-          "side_rate": 0.494,
-          "raw": 53.0,
+          "side_rate": 0.486,
+          "raw": 52.9,
           "feat": {
             "ssn": 0.271,
             "hr": 0.538,
@@ -36537,11 +36574,11 @@
           }
         },
         "PrizePicks|Receiving Yards": {
-          "proj": 22.3,
-          "prob": 0.566,
+          "proj": 22.5,
+          "prob": 0.567,
           "lean": "over",
-          "conf": 0.566,
-          "edge": 7.8,
+          "conf": 0.567,
+          "edge": 8.0,
           "reasons": [
             "Trending up: 29.0 last 5 vs 23.6 season",
             "Without Colston Loveland: 20.0 in 2 games",
@@ -36549,7 +36586,7 @@
             "Weather: 15 mph wind"
           ],
           "play": true,
-          "side_rate": 0.561,
+          "side_rate": 0.569,
           "raw": 20.7,
           "feat": {
             "ssn": 0.365,
@@ -37293,11 +37330,11 @@
       },
       "rallo": {
         "PrizePicks|Rush Yards": {
-          "proj": 62.9,
-          "prob": 0.591,
+          "proj": 63.2,
+          "prob": 0.592,
           "lean": "over",
-          "conf": 0.591,
-          "edge": 18.4,
+          "conf": 0.592,
+          "edge": 18.7,
           "reasons": [
             "Trending down: 42.4 last 5 vs 65.4 season",
             "Without Colston Loveland: 59.7 in 3 games",
@@ -37305,8 +37342,8 @@
             "Team expected to score 26.5 (O/U 48.5)"
           ],
           "play": false,
-          "side_rate": 0.494,
-          "raw": 63.4,
+          "side_rate": 0.486,
+          "raw": 63.3,
           "feat": {
             "ssn": 0.338,
             "hr": 0.556,
@@ -37314,20 +37351,20 @@
           }
         },
         "PrizePicks|Receiving Yards": {
-          "proj": 12.1,
-          "prob": 0.631,
+          "proj": 12.4,
+          "prob": 0.637,
           "lean": "over",
-          "conf": 0.631,
-          "edge": 4.6,
+          "conf": 0.637,
+          "edge": 4.9,
           "reasons": [
             "Without Colston Loveland: 13.3 in 3 games",
             "Team expected to score 26.5 (O/U 48.5)",
             "Weather: 15 mph wind",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
-          "raw": 10.5,
+          "side_rate": 0.569,
+          "raw": 10.6,
           "feat": {
             "ssn": 0.113,
             "hr": 0.667,
@@ -39793,7 +39830,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Rush Yards": 64.5,
+          "Rush Yards": 65.5,
           "Receiving Yards": 12.5
         },
         "Underdog": {}
@@ -39820,6 +39857,10 @@
           [
             "2026-12-21T02:42+00:00",
             64.5
+          ],
+          [
+            "2026-12-21T03:21+00:00",
+            65.5
           ]
         ],
         "PrizePicks|Receiving Yards": [
@@ -39831,37 +39872,37 @@
       },
       "rallo": {
         "PrizePicks|Rush Yards": {
-          "proj": 56.8,
+          "proj": 57.7,
           "prob": 0.436,
           "lean": "under",
           "conf": 0.564,
-          "edge": -7.7,
+          "edge": -7.8,
           "reasons": [
             "Tough matchup: BUF allows 79.6 to RBs (rank 7/32)"
           ],
           "play": false,
-          "side_rate": 0.506,
-          "raw": 57.3,
+          "side_rate": 0.514,
+          "raw": 57.8,
           "feat": {
-            "ssn": -0.217,
+            "ssn": -0.229,
             "hr": 0.2,
             "n": 10
           }
         },
         "PrizePicks|Receiving Yards": {
-          "proj": 23.0,
-          "prob": 0.619,
+          "proj": 23.3,
+          "prob": 0.622,
           "lean": "over",
-          "conf": 0.619,
-          "edge": 10.5,
+          "conf": 0.622,
+          "edge": 10.8,
           "reasons": [
             "Trending down: 20.2 last 5 vs 25.4 season",
             "Soft matchup: BUF allows 38.0 to RBs (rank 27/32)",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
-          "raw": 21.4,
+          "side_rate": 0.569,
+          "raw": 21.5,
           "feat": {
             "ssn": 0.416,
             "hr": 0.7,
@@ -39870,9 +39911,9 @@
         }
       },
       "td": {
-        "prob": 0.551,
-        "fair": -123,
-        "exp": 0.93,
+        "prob": 0.555,
+        "fair": -125,
+        "exp": 0.94,
         "share": 0.348,
         "reasons": [
           "35% of team touches \u00b7 9 TDs in 9 games"
@@ -40074,7 +40115,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Receiving Yards": 23.5,
+          "Receiving Yards": 24.5,
           "Rush Yards": 14.5
         },
         "Underdog": {}
@@ -40578,6 +40619,10 @@
           [
             "2026-12-21T02:42+00:00",
             23.5
+          ],
+          [
+            "2026-12-21T03:21+00:00",
+            24.5
           ]
         ],
         "PrizePicks|Rush Yards": [
@@ -40589,36 +40634,35 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 39.2,
-          "prob": 0.647,
+          "proj": 39.7,
+          "prob": 0.643,
           "lean": "over",
-          "conf": 0.647,
-          "edge": 15.7,
+          "conf": 0.643,
+          "edge": 15.2,
           "reasons": [
             "Soft matchup: BUF allows 38.0 to RBs (rank 27/32)",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
-          "raw": 37.6,
+          "side_rate": 0.569,
+          "raw": 37.9,
           "feat": {
-            "ssn": 0.709,
+            "ssn": 0.669,
             "hr": 0.778,
             "n": 9
           }
         },
         "PrizePicks|Rush Yards": {
-          "proj": 16.7,
-          "prob": 0.561,
+          "proj": 17.1,
+          "prob": 0.571,
           "lean": "over",
-          "conf": 0.561,
-          "edge": 2.2,
+          "conf": 0.571,
+          "edge": 2.6,
           "reasons": [
-            "Tough matchup: BUF allows 79.6 to RBs (rank 7/32)",
-            "Adjusted -0.46 for how this stat has run vs Rallo this season"
+            "Tough matchup: BUF allows 79.6 to RBs (rank 7/32)"
           ],
           "play": false,
-          "side_rate": 0.494,
+          "side_rate": 0.486,
           "raw": 17.2,
           "feat": {
             "ssn": 0.029,
@@ -40628,9 +40672,9 @@
         }
       },
       "td": {
-        "prob": 0.297,
-        "fair": 237,
-        "exp": 0.36,
+        "prob": 0.299,
+        "fair": 234,
+        "exp": 0.37,
         "share": 0.186,
         "reasons": [
           "19% of team touches \u00b7 1 TDs in 7 games"
@@ -41391,9 +41435,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.515,
-        "fair": -106,
-        "exp": 0.83,
+        "prob": 0.565,
+        "fair": -130,
+        "exp": 0.97,
         "share": 0.464,
         "reasons": [
           "46% of team touches \u00b7 19 TDs in 12 games",
@@ -41539,8 +41583,8 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Rush Yards": 54.5,
-          "Receiving Yards": 21.5
+          "Rush Yards": 53.5,
+          "Receiving Yards": 22.5
         },
         "Underdog": {}
       },
@@ -41988,49 +42032,57 @@
           [
             "2026-12-21T02:42+00:00",
             54.5
+          ],
+          [
+            "2026-12-21T03:21+00:00",
+            53.5
           ]
         ],
         "PrizePicks|Receiving Yards": [
           [
             "2026-12-21T02:42+00:00",
             21.5
+          ],
+          [
+            "2026-12-21T03:21+00:00",
+            22.5
           ]
         ]
       },
       "rallo": {
         "PrizePicks|Rush Yards": {
-          "proj": 58.4,
-          "prob": 0.532,
+          "proj": 58.5,
+          "prob": 0.541,
           "lean": "over",
-          "conf": 0.532,
-          "edge": 3.9,
+          "conf": 0.541,
+          "edge": 5.0,
           "reasons": [
             "Weather: 15 mph wind"
           ],
           "play": false,
-          "side_rate": 0.494,
-          "raw": 58.9,
+          "side_rate": 0.486,
+          "raw": 58.6,
           "feat": {
-            "ssn": -0.061,
+            "ssn": -0.044,
             "hr": 0.5,
             "n": 6
           }
         },
         "PrizePicks|Receiving Yards": {
-          "proj": 24.0,
-          "prob": 0.532,
+          "proj": 24.5,
+          "prob": 0.525,
           "lean": "over",
-          "conf": 0.532,
-          "edge": 2.5,
+          "conf": 0.525,
+          "edge": 2.0,
           "reasons": [
             "Weather: 15 mph wind",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": false,
-          "side_rate": 0.561,
-          "raw": 22.4,
+          "side_rate": 0.569,
+          "raw": 22.7,
           "feat": {
-            "ssn": -0.1,
+            "ssn": -0.14,
             "hr": 0.333,
             "n": 6
           }
@@ -42271,17 +42323,17 @@
       },
       "rallo": {
         "PrizePicks|Rush Yards": {
-          "proj": 19.6,
-          "prob": 0.502,
+          "proj": 19.9,
+          "prob": 0.51,
           "lean": "over",
-          "conf": 0.502,
-          "edge": 0.1,
+          "conf": 0.51,
+          "edge": 0.4,
           "reasons": [
             "Soft matchup: PHI allows 109.1 to RBs (rank 27/32)"
           ],
           "play": false,
-          "side_rate": 0.494,
-          "raw": 20.1,
+          "side_rate": 0.486,
+          "raw": 20.0,
           "feat": {
             "ssn": 0.273,
             "hr": 0.667,
@@ -43060,17 +43112,17 @@
       },
       "rallo": {
         "PrizePicks|Rush Yards": {
-          "proj": 39.8,
-          "prob": 0.582,
+          "proj": 40.1,
+          "prob": 0.585,
           "lean": "over",
-          "conf": 0.582,
-          "edge": 8.3,
+          "conf": 0.585,
+          "edge": 8.6,
           "reasons": [
             "Soft matchup: PHI allows 109.1 to RBs (rank 27/32)"
           ],
           "play": false,
-          "side_rate": 0.494,
-          "raw": 40.3,
+          "side_rate": 0.486,
+          "raw": 40.2,
           "feat": {
             "ssn": 0.211,
             "hr": 0.615,
@@ -43078,20 +43130,20 @@
           }
         },
         "PrizePicks|Receiving Yards": {
-          "proj": 14.6,
-          "prob": 0.479,
+          "proj": 14.9,
+          "prob": 0.485,
           "lean": "under",
-          "conf": 0.521,
-          "edge": -0.9,
+          "conf": 0.515,
+          "edge": -0.6,
           "reasons": [
             "Trending up: 17.6 last 5 vs 14.3 season",
             "Tough matchup: PHI allows 20.4 to RBs (rank 1/32)",
             "Weather: rain 64%",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": false,
-          "side_rate": 0.439,
-          "raw": 13.0,
+          "side_rate": 0.431,
+          "raw": 13.1,
           "feat": {
             "ssn": -0.048,
             "hr": 0.308,
@@ -45005,19 +45057,19 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 30.0,
+          "proj": 30.1,
           "prob": 0.697,
           "lean": "over",
           "conf": 0.697,
-          "edge": 16.5,
+          "edge": 16.6,
           "reasons": [
             "Soft matchup: NE allows 37.1 to RBs (rank 25/32)",
             "Weather: 20 mph wind",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
-          "raw": 28.4,
+          "side_rate": 0.569,
+          "raw": 28.3,
           "feat": {
             "ssn": 0.694,
             "hr": 0.692,
@@ -45025,17 +45077,17 @@
           }
         },
         "PrizePicks|Rush Yards": {
-          "proj": 41.0,
+          "proj": 41.1,
           "prob": 0.636,
           "lean": "over",
           "conf": 0.636,
-          "edge": 28.5,
+          "edge": 28.6,
           "reasons": [
             "Weather: 20 mph wind"
           ],
           "play": false,
-          "side_rate": 0.494,
-          "raw": 41.5,
+          "side_rate": 0.486,
+          "raw": 41.2,
           "feat": {
             "ssn": 0.703,
             "hr": 0.615,
@@ -45043,17 +45095,17 @@
           }
         },
         "Underdog|Rush Yards": {
-          "proj": 40.5,
+          "proj": 40.6,
           "prob": 0.638,
           "lean": "over",
           "conf": 0.638,
-          "edge": 29.0,
+          "edge": 29.1,
           "reasons": [
             "Weather: 20 mph wind"
           ],
           "play": false,
-          "side_rate": 0.494,
-          "raw": 41.0,
+          "side_rate": 0.486,
+          "raw": 40.7,
           "feat": {
             "ssn": 0.743,
             "hr": 0.615,
@@ -45061,19 +45113,19 @@
           }
         },
         "Underdog|Receiving Yards": {
-          "proj": 30.0,
+          "proj": 30.1,
           "prob": 0.697,
           "lean": "over",
           "conf": 0.697,
-          "edge": 16.5,
+          "edge": 16.6,
           "reasons": [
             "Soft matchup: NE allows 37.1 to RBs (rank 25/32)",
             "Weather: 20 mph wind",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
-          "raw": 28.4,
+          "side_rate": 0.569,
+          "raw": 28.3,
           "feat": {
             "ssn": 0.694,
             "hr": 0.692,
@@ -45081,18 +45133,18 @@
           }
         },
         "Underdog|Rush + Rec Yards": {
-          "proj": 62.6,
+          "proj": 62.4,
           "prob": 0.632,
           "lean": "over",
           "conf": 0.632,
-          "edge": 33.1,
+          "edge": 32.9,
           "reasons": [
             "Weather: 20 mph wind",
-            "Adjusted -1.85 for how this stat has run vs Rallo this season"
+            "Adjusted -1.66 for how this stat has run vs Rallo this season"
           ],
-          "play": false,
-          "side_rate": 0.494,
-          "raw": 64.5,
+          "play": true,
+          "side_rate": 0.5,
+          "raw": 64.1,
           "feat": {
             "ssn": 1.065,
             "hr": 0.615,
@@ -45101,16 +45153,16 @@
         },
         "Underdog|Receptions": {
           "proj": 2.6,
-          "prob": 0.666,
+          "prob": 0.667,
           "lean": "over",
-          "conf": 0.666,
+          "conf": 0.667,
           "edge": 1.1,
           "reasons": [
             "Weather: 20 mph wind",
-            "Adjusted +0.1 for how this stat has run vs Rallo this season"
+            "Adjusted +0.12 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.553,
+          "side_rate": 0.544,
           "raw": 2.5,
           "feat": {
             "ssn": 0.59,
@@ -45120,9 +45172,9 @@
         }
       },
       "td": {
-        "prob": 0.471,
-        "fair": 112,
-        "exp": 0.71,
+        "prob": 0.465,
+        "fair": 115,
+        "exp": 0.7,
         "share": 0.325,
         "reasons": [
           "32% of team touches \u00b7 4 TDs in 5 games"
@@ -45943,18 +45995,18 @@
       },
       "rallo": {
         "PrizePicks|Rush Yards": {
-          "proj": 84.2,
-          "prob": 0.484,
+          "proj": 84.0,
+          "prob": 0.483,
           "lean": "under",
-          "conf": 0.516,
-          "edge": -3.3,
+          "conf": 0.517,
+          "edge": -3.5,
           "reasons": [
             "Trending down: 65.2 last 5 vs 99.1 season",
             "Weather: 20 mph wind"
           ],
           "play": false,
-          "side_rate": 0.506,
-          "raw": 84.7,
+          "side_rate": 0.514,
+          "raw": 84.1,
           "feat": {
             "ssn": 0.133,
             "hr": 0.5,
@@ -45962,19 +46014,19 @@
           }
         },
         "PrizePicks|Receiving Yards": {
-          "proj": 23.5,
-          "prob": 0.576,
+          "proj": 23.6,
+          "prob": 0.577,
           "lean": "over",
-          "conf": 0.576,
-          "edge": 6.0,
+          "conf": 0.577,
+          "edge": 6.1,
           "reasons": [
             "Soft matchup: NE allows 37.1 to RBs (rank 25/32)",
             "Weather: 20 mph wind",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
-          "raw": 21.9,
+          "side_rate": 0.569,
+          "raw": 21.8,
           "feat": {
             "ssn": 0.212,
             "hr": 0.5,
@@ -45982,18 +46034,18 @@
           }
         },
         "Underdog|Rush Yards": {
-          "proj": 84.2,
-          "prob": 0.484,
+          "proj": 84.0,
+          "prob": 0.483,
           "lean": "under",
-          "conf": 0.516,
-          "edge": -3.3,
+          "conf": 0.517,
+          "edge": -3.5,
           "reasons": [
             "Trending down: 65.2 last 5 vs 99.1 season",
             "Weather: 20 mph wind"
           ],
           "play": false,
-          "side_rate": 0.506,
-          "raw": 84.7,
+          "side_rate": 0.514,
+          "raw": 84.1,
           "feat": {
             "ssn": 0.133,
             "hr": 0.5,
@@ -46001,19 +46053,19 @@
           }
         },
         "Underdog|Receiving Yards": {
-          "proj": 23.4,
-          "prob": 0.585,
+          "proj": 23.5,
+          "prob": 0.587,
           "lean": "over",
-          "conf": 0.585,
-          "edge": 6.9,
+          "conf": 0.587,
+          "edge": 7.0,
           "reasons": [
             "Soft matchup: NE allows 37.1 to RBs (rank 25/32)",
             "Weather: 20 mph wind",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
-          "raw": 21.8,
+          "side_rate": 0.569,
+          "raw": 21.7,
           "feat": {
             "ssn": 0.252,
             "hr": 0.5,
@@ -46021,18 +46073,18 @@
           }
         },
         "Underdog|Rush + Rec Yards": {
-          "proj": 93.5,
-          "prob": 0.425,
+          "proj": 93.2,
+          "prob": 0.423,
           "lean": "under",
-          "conf": 0.575,
-          "edge": -16.0,
+          "conf": 0.577,
+          "edge": -16.3,
           "reasons": [
             "Trending down: 91.8 last 5 vs 121.9 season",
             "Weather: 20 mph wind"
           ],
           "play": false,
-          "side_rate": 0.506,
-          "raw": 95.3,
+          "side_rate": 0.5,
+          "raw": 94.9,
           "feat": {
             "ssn": 0.113,
             "hr": 0.5,
@@ -46040,18 +46092,18 @@
           }
         },
         "Underdog|Receptions": {
-          "proj": 2.8,
-          "prob": 0.559,
+          "proj": 2.9,
+          "prob": 0.56,
           "lean": "over",
-          "conf": 0.559,
-          "edge": 0.3,
+          "conf": 0.56,
+          "edge": 0.4,
           "reasons": [
             "Weather: 20 mph wind",
-            "Adjusted +0.1 for how this stat has run vs Rallo this season"
+            "Adjusted +0.12 for how this stat has run vs Rallo this season"
           ],
-          "play": false,
-          "side_rate": 0.553,
-          "raw": 2.7,
+          "play": true,
+          "side_rate": 0.544,
+          "raw": 2.8,
           "feat": {
             "ssn": 0.28,
             "hr": 0.7,
@@ -46060,9 +46112,9 @@
         }
       },
       "td": {
-        "prob": 0.59,
-        "fair": -144,
-        "exp": 1.05,
+        "prob": 0.583,
+        "fair": -140,
+        "exp": 1.03,
         "share": 0.441,
         "reasons": [
           "44% of team touches \u00b7 12 TDs in 10 games"
@@ -46360,7 +46412,7 @@
       "lines": {
         "PrizePicks": {
           "Rush Yards": 65.5,
-          "Receiving Yards": 13.5
+          "Receiving Yards": 12.5
         },
         "Underdog": {}
       },
@@ -46870,22 +46922,27 @@
           [
             "2026-12-21T02:42+00:00",
             13.5
+          ],
+          [
+            "2026-12-21T03:21+00:00",
+            12.5
           ]
         ]
       },
       "rallo": {
         "PrizePicks|Rush Yards": {
-          "proj": 77.9,
-          "prob": 0.568,
+          "proj": 77.7,
+          "prob": 0.567,
           "lean": "over",
-          "conf": 0.568,
-          "edge": 12.4,
+          "conf": 0.567,
+          "edge": 12.2,
           "reasons": [
-            "Tough matchup: SEA allows 65.4 to RBs (rank 2/32)"
+            "Tough matchup: SEA allows 65.4 to RBs (rank 2/32)",
+            "Team expected to score 18.0 (O/U 40.5)"
           ],
           "play": false,
-          "side_rate": 0.494,
-          "raw": 78.4,
+          "side_rate": 0.486,
+          "raw": 77.8,
           "feat": {
             "ssn": 0.178,
             "hr": 0.571,
@@ -46894,28 +46951,29 @@
         },
         "PrizePicks|Receiving Yards": {
           "proj": 10.2,
-          "prob": 0.405,
+          "prob": 0.432,
           "lean": "under",
-          "conf": 0.595,
-          "edge": -3.3,
+          "conf": 0.568,
+          "edge": -2.3,
           "reasons": [
             "Tough matchup: SEA allows 26.6 to RBs (rank 7/32)",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Team expected to score 18.0 (O/U 40.5)",
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": false,
-          "side_rate": 0.439,
-          "raw": 8.6,
+          "side_rate": 0.431,
+          "raw": 8.4,
           "feat": {
-            "ssn": -0.069,
-            "hr": 0.357,
+            "ssn": -0.029,
+            "hr": 0.429,
             "n": 14
           }
         }
       },
       "td": {
-        "prob": 0.408,
-        "fair": 145,
-        "exp": 0.57,
+        "prob": 0.401,
+        "fair": 150,
+        "exp": 0.56,
         "share": 0.387,
         "reasons": [
           "39% of team touches \u00b7 5 TDs in 7 games",
@@ -47728,18 +47786,19 @@
       },
       "rallo": {
         "PrizePicks|Rush Yards": {
-          "proj": 33.2,
-          "prob": 0.605,
+          "proj": 33.3,
+          "prob": 0.606,
           "lean": "over",
-          "conf": 0.605,
-          "edge": 11.7,
+          "conf": 0.606,
+          "edge": 11.8,
           "reasons": [
             "Trending down: 30.4 last 5 vs 53.2 season",
-            "Tough matchup: SEA allows 65.4 to RBs (rank 2/32)"
+            "Tough matchup: SEA allows 65.4 to RBs (rank 2/32)",
+            "Team expected to score 18.0 (O/U 40.5)"
           ],
           "play": false,
-          "side_rate": 0.494,
-          "raw": 33.7,
+          "side_rate": 0.486,
+          "raw": 33.4,
           "feat": {
             "ssn": 1.269,
             "hr": 0.929,
@@ -47747,18 +47806,19 @@
           }
         },
         "PrizePicks|Receiving Yards": {
-          "proj": 14.7,
-          "prob": 0.492,
+          "proj": 14.9,
+          "prob": 0.493,
           "lean": "under",
-          "conf": 0.508,
-          "edge": -0.8,
+          "conf": 0.507,
+          "edge": -0.6,
           "reasons": [
             "Trending down: 8.8 last 5 vs 21.6 season",
             "Tough matchup: SEA allows 26.6 to RBs (rank 7/32)",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Team expected to score 18.0 (O/U 40.5)",
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": false,
-          "side_rate": 0.439,
+          "side_rate": 0.431,
           "raw": 13.1,
           "feat": {
             "ssn": 0.243,
@@ -47768,9 +47828,9 @@
         }
       },
       "td": {
-        "prob": 0.328,
-        "fair": 205,
-        "exp": 0.42,
+        "prob": 0.321,
+        "fair": 211,
+        "exp": 0.41,
         "share": 0.226,
         "reasons": [
           "23% of team touches \u00b7 9 TDs in 14 games",
@@ -50090,6 +50150,15 @@
       "depth_rank": 1,
       "teammates_out": [
         {
+          "id": "00-0036322",
+          "name": "Justin Jefferson",
+          "pos": "WR",
+          "status": "Out",
+          "weeks": [
+            4
+          ]
+        },
+        {
           "id": "00-0032950",
           "name": "Carson Wentz",
           "pos": "QB",
@@ -50104,15 +50173,6 @@
             12,
             13,
             14
-          ]
-        },
-        {
-          "id": "00-0036322",
-          "name": "Justin Jefferson",
-          "pos": "WR",
-          "status": "Out",
-          "weeks": [
-            4
           ]
         }
       ],
@@ -50583,9 +50643,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.444,
-        "fair": 125,
-        "exp": 0.65,
+        "prob": 0.399,
+        "fair": 151,
+        "exp": 0.55,
         "share": 0.264,
         "reasons": [
           "26% of team touches \u00b7 4 TDs in 8 games"
@@ -51911,20 +51971,20 @@
       },
       "rallo": {
         "PrizePicks|Rush Yards": {
-          "proj": 52.2,
-          "prob": 0.52,
+          "proj": 52.5,
+          "prob": 0.523,
           "lean": "over",
-          "conf": 0.52,
-          "edge": 2.7,
+          "conf": 0.523,
+          "edge": 3.0,
           "reasons": [
             "Without Drake Maye: 78.3 in 3 games",
             "Tough matchup: KC allows 81.0 to RBs (rank 8/32)",
-            "Team expected to score 13.5 (O/U 37.5)",
+            "Team expected to score 13.0 (O/U 36.5)",
             "Weather: 20 mph wind"
           ],
           "play": false,
-          "side_rate": 0.494,
-          "raw": 52.7,
+          "side_rate": 0.486,
+          "raw": 52.6,
           "feat": {
             "ssn": -0.009,
             "hr": 0.385,
@@ -51932,19 +51992,19 @@
           }
         },
         "PrizePicks|Receiving Yards": {
-          "proj": 18.4,
-          "prob": 0.499,
-          "lean": "under",
+          "proj": 18.6,
+          "prob": 0.501,
+          "lean": "over",
           "conf": 0.501,
-          "edge": -0.1,
+          "edge": 0.1,
           "reasons": [
             "Without Drake Maye: 18.7 in 3 games",
-            "Team expected to score 13.5 (O/U 37.5)",
+            "Team expected to score 13.0 (O/U 36.5)",
             "Weather: 20 mph wind",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": false,
-          "side_rate": 0.439,
+          "side_rate": 0.569,
           "raw": 16.8,
           "feat": {
             "ssn": 0.229,
@@ -51953,19 +52013,19 @@
           }
         },
         "Underdog|Rush Yards": {
-          "proj": 52.8,
-          "prob": 0.495,
+          "proj": 53.2,
+          "prob": 0.497,
           "lean": "under",
-          "conf": 0.505,
-          "edge": -0.7,
+          "conf": 0.503,
+          "edge": -0.3,
           "reasons": [
             "Without Drake Maye: 78.3 in 3 games",
             "Tough matchup: KC allows 81.0 to RBs (rank 8/32)",
-            "Team expected to score 13.5 (O/U 37.5)",
+            "Team expected to score 13.0 (O/U 36.5)",
             "Weather: 20 mph wind"
           ],
           "play": false,
-          "side_rate": 0.506,
+          "side_rate": 0.514,
           "raw": 53.3,
           "feat": {
             "ssn": -0.083,
@@ -51974,19 +52034,19 @@
           }
         },
         "Underdog|Receiving Yards": {
-          "proj": 18.4,
-          "prob": 0.499,
-          "lean": "under",
+          "proj": 18.6,
+          "prob": 0.501,
+          "lean": "over",
           "conf": 0.501,
-          "edge": -0.1,
+          "edge": 0.1,
           "reasons": [
             "Without Drake Maye: 18.7 in 3 games",
-            "Team expected to score 13.5 (O/U 37.5)",
+            "Team expected to score 13.0 (O/U 36.5)",
             "Weather: 20 mph wind",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": false,
-          "side_rate": 0.439,
+          "side_rate": 0.569,
           "raw": 16.8,
           "feat": {
             "ssn": 0.229,
@@ -51995,20 +52055,20 @@
           }
         },
         "Underdog|Rush + Rec Yards": {
-          "proj": 63.8,
-          "prob": 0.432,
+          "proj": 64.0,
+          "prob": 0.433,
           "lean": "under",
-          "conf": 0.568,
-          "edge": -11.7,
+          "conf": 0.567,
+          "edge": -11.5,
           "reasons": [
             "Without Drake Maye: 97.0 in 3 games",
             "Tough matchup: KC allows 113.6 to RBs (rank 8/32)",
-            "Team expected to score 13.5 (O/U 37.5)",
+            "Team expected to score 13.0 (O/U 36.5)",
             "Weather: 20 mph wind"
           ],
           "play": true,
-          "side_rate": 0.506,
-          "raw": 65.6,
+          "side_rate": 0.5,
+          "raw": 65.7,
           "feat": {
             "ssn": -0.029,
             "hr": 0.538,
@@ -52017,18 +52077,18 @@
         },
         "Underdog|Receptions": {
           "proj": 3.0,
-          "prob": 0.42,
+          "prob": 0.423,
           "lean": "under",
-          "conf": 0.58,
+          "conf": 0.577,
           "edge": -0.5,
           "reasons": [
             "Without Drake Maye: 4.0 in 3 games",
-            "Team expected to score 13.5 (O/U 37.5)",
+            "Team expected to score 13.0 (O/U 36.5)",
             "Weather: 20 mph wind",
-            "Adjusted +0.1 for how this stat has run vs Rallo this season"
+            "Adjusted +0.12 for how this stat has run vs Rallo this season"
           ],
           "play": false,
-          "side_rate": 0.447,
+          "side_rate": 0.456,
           "raw": 2.9,
           "feat": {
             "ssn": -0.143,
@@ -52038,9 +52098,9 @@
         }
       },
       "td": {
-        "prob": 0.279,
-        "fair": 259,
-        "exp": 0.33,
+        "prob": 0.271,
+        "fair": 269,
+        "exp": 0.32,
         "share": 0.318,
         "reasons": [
           "32% of team touches \u00b7 8 TDs in 13 games",
@@ -56081,9 +56141,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.416,
-        "fair": 140,
-        "exp": 0.59,
+        "prob": 0.41,
+        "fair": 144,
+        "exp": 0.58,
         "share": 0.4,
         "reasons": [
           "40% of team touches \u00b7 3 TDs in 7 games",
@@ -57468,9 +57528,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.648,
-        "fair": -184,
-        "exp": 1.26,
+        "prob": 0.651,
+        "fair": -186,
+        "exp": 1.28,
         "share": 0.422,
         "reasons": [
           "42% of team touches \u00b7 12 TDs in 13 games",
@@ -60430,8 +60490,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.233,
-        "fair": 330,
+        "prob": 0.23,
+        "fair": 334,
         "exp": 0.26,
         "share": 0.131,
         "reasons": [
@@ -61135,8 +61195,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.19,
-        "fair": 425,
+        "prob": 0.189,
+        "fair": 430,
         "exp": 0.2,
         "share": 0.07,
         "reasons": [
@@ -61399,8 +61459,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.188,
-        "fair": 432,
+        "prob": 0.186,
+        "fair": 437,
         "exp": 0.19,
         "share": 0.075,
         "reasons": [
@@ -63826,18 +63886,18 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 60.0,
-          "prob": 0.535,
+          "proj": 60.2,
+          "prob": 0.536,
           "lean": "over",
-          "conf": 0.535,
-          "edge": 5.5,
+          "conf": 0.536,
+          "edge": 5.7,
           "reasons": [
             "Tough matchup: DEN allows 119.1 to WRs (rank 3/32)",
-            "Team expected to score 26.5 (O/U 49.5)",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Team expected to score 26.2 (O/U 49.5)",
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": false,
-          "side_rate": 0.561,
+          "side_rate": 0.569,
           "raw": 58.4,
           "feat": {
             "ssn": 0.112,
@@ -63847,14 +63907,14 @@
         }
       },
       "td": {
-        "prob": 0.306,
-        "fair": 226,
+        "prob": 0.304,
+        "fair": 229,
         "exp": 0.38,
         "share": 0.106,
         "reasons": [
           "11% of team touches \u00b7 7 TDs in 11 games",
           "Tough TD matchup: DEN allows 0.70 WR TDs a game (avg 0.90)",
-          "Team expected to score 26.5"
+          "Team expected to score 26.2"
         ]
       }
     },
@@ -64500,19 +64560,19 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 22.1,
-          "prob": 0.518,
+          "proj": 22.3,
+          "prob": 0.52,
           "lean": "over",
-          "conf": 0.518,
-          "edge": 2.6,
+          "conf": 0.52,
+          "edge": 2.8,
           "reasons": [
             "Trending down: 13.2 last 5 vs 28.5 season",
             "Tough matchup: DEN allows 119.1 to WRs (rank 3/32)",
-            "Team expected to score 26.5 (O/U 49.5)",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Team expected to score 26.2 (O/U 49.5)",
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": false,
-          "side_rate": 0.561,
+          "side_rate": 0.569,
           "raw": 20.5,
           "feat": {
             "ssn": 0.358,
@@ -64522,14 +64582,14 @@
         }
       },
       "td": {
-        "prob": 0.176,
-        "fair": 469,
+        "prob": 0.175,
+        "fair": 473,
         "exp": 0.18,
         "share": 0.052,
         "reasons": [
           "5% of team touches \u00b7 4 TDs in 13 games",
           "Tough TD matchup: DEN allows 0.70 WR TDs a game (avg 0.90)",
-          "Team expected to score 26.5"
+          "Team expected to score 26.2"
         ]
       }
     },
@@ -65305,19 +65365,19 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 62.4,
+          "proj": 62.6,
           "prob": 0.623,
           "lean": "over",
           "conf": 0.623,
-          "edge": 18.9,
+          "edge": 19.1,
           "reasons": [
             "Trending up: 84.4 last 5 vs 61.4 season",
             "Tough matchup: DEN allows 119.1 to WRs (rank 3/32)",
-            "Team expected to score 26.5 (O/U 49.5)",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Team expected to score 26.2 (O/U 49.5)",
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
+          "side_rate": 0.569,
           "raw": 60.8,
           "feat": {
             "ssn": 0.412,
@@ -65327,14 +65387,14 @@
         }
       },
       "td": {
-        "prob": 0.222,
-        "fair": 351,
+        "prob": 0.22,
+        "fair": 354,
         "exp": 0.24,
         "share": 0.105,
         "reasons": [
           "11% of team touches \u00b7 4 TDs in 14 games",
           "Tough TD matchup: DEN allows 0.70 WR TDs a game (avg 0.90)",
-          "Team expected to score 26.5"
+          "Team expected to score 26.2"
         ]
       }
     },
@@ -67819,7 +67879,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Receiving Yards": 25.5
+          "Receiving Yards": 26.5
         },
         "Underdog": {}
       },
@@ -68280,16 +68340,20 @@
           [
             "2026-12-21T02:42+00:00",
             25.5
+          ],
+          [
+            "2026-12-21T03:21+00:00",
+            26.5
           ]
         ]
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 32.2,
-          "prob": 0.561,
+          "proj": 32.6,
+          "prob": 0.556,
           "lean": "over",
-          "conf": 0.561,
-          "edge": 6.7,
+          "conf": 0.556,
+          "edge": 6.1,
           "reasons": [
             "Without Colston Loveland: 36.3 in 3 games",
             "Tough matchup: GB allows 142.0 to WRs (rank 8/32)",
@@ -68297,10 +68361,10 @@
             "Weather: 15 mph wind"
           ],
           "play": true,
-          "side_rate": 0.561,
-          "raw": 30.6,
+          "side_rate": 0.569,
+          "raw": 30.8,
           "feat": {
-            "ssn": 0.213,
+            "ssn": 0.167,
             "hr": 0.429,
             "n": 14
           }
@@ -69060,11 +69124,11 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 58.7,
-          "prob": 0.509,
+          "proj": 58.9,
+          "prob": 0.511,
           "lean": "over",
-          "conf": 0.509,
-          "edge": 1.2,
+          "conf": 0.511,
+          "edge": 1.4,
           "reasons": [
             "Trending down: 48.4 last 5 vs 63.3 season",
             "Without Colston Loveland: 62.7 in 3 games",
@@ -69072,7 +69136,7 @@
             "Team expected to score 26.5 (O/U 48.5)"
           ],
           "play": false,
-          "side_rate": 0.561,
+          "side_rate": 0.569,
           "raw": 57.1,
           "feat": {
             "ssn": 0.101,
@@ -69384,7 +69448,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Receiving Yards": 60.5
+          "Receiving Yards": 61.5
         },
         "Underdog": {}
       },
@@ -69760,16 +69824,20 @@
           [
             "2026-12-21T02:42+00:00",
             60.5
+          ],
+          [
+            "2026-12-21T03:21+00:00",
+            61.5
           ]
         ]
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 81.9,
-          "prob": 0.62,
+          "proj": 82.3,
+          "prob": 0.616,
           "lean": "over",
-          "conf": 0.62,
-          "edge": 21.4,
+          "conf": 0.616,
+          "edge": 20.8,
           "reasons": [
             "Trending up: 85.2 last 5 vs 68.1 season",
             "Without Colston Loveland: 98.0 in 3 games",
@@ -69777,10 +69845,10 @@
             "Team expected to score 26.5 (O/U 48.5)"
           ],
           "play": true,
-          "side_rate": 0.561,
-          "raw": 80.3,
+          "side_rate": 0.569,
+          "raw": 80.5,
           "feat": {
-            "ssn": 0.126,
+            "ssn": 0.108,
             "hr": 0.5,
             "n": 14
           }
@@ -75369,7 +75437,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Receiving Yards": 19.5
+          "Receiving Yards": 20.5
         },
         "Underdog": {}
       },
@@ -75873,33 +75941,37 @@
           [
             "2026-12-21T02:42+00:00",
             19.5
+          ],
+          [
+            "2026-12-21T03:21+00:00",
+            20.5
           ]
         ]
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 27.9,
-          "prob": 0.605,
+          "proj": 28.3,
+          "prob": 0.599,
           "lean": "over",
-          "conf": 0.605,
-          "edge": 8.4,
+          "conf": 0.599,
+          "edge": 7.8,
           "reasons": [
             "Trending down: 18.0 last 5 vs 23.9 season",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
-          "raw": 26.3,
+          "side_rate": 0.569,
+          "raw": 26.5,
           "feat": {
-            "ssn": 0.177,
+            "ssn": 0.137,
             "hr": 0.462,
             "n": 13
           }
         }
       },
       "td": {
-        "prob": 0.191,
-        "fair": 422,
+        "prob": 0.193,
+        "fair": 418,
         "exp": 0.2,
         "share": 0.075,
         "reasons": [
@@ -76679,17 +76751,17 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 47.9,
-          "prob": 0.552,
+          "proj": 48.2,
+          "prob": 0.554,
           "lean": "over",
-          "conf": 0.552,
-          "edge": 7.4,
+          "conf": 0.554,
+          "edge": 7.7,
           "reasons": [
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
-          "raw": 46.3,
+          "side_rate": 0.569,
+          "raw": 46.4,
           "feat": {
             "ssn": -0.002,
             "hr": 0.429,
@@ -76698,8 +76770,8 @@
         }
       },
       "td": {
-        "prob": 0.238,
-        "fair": 320,
+        "prob": 0.24,
+        "fair": 317,
         "exp": 0.27,
         "share": 0.097,
         "reasons": [
@@ -77319,18 +77391,18 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 59.3,
-          "prob": 0.572,
+          "proj": 59.6,
+          "prob": 0.575,
           "lean": "over",
-          "conf": 0.572,
-          "edge": 9.8,
+          "conf": 0.575,
+          "edge": 10.1,
           "reasons": [
             "Trending up: 70.4 last 5 vs 54.1 season",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
-          "raw": 57.7,
+          "side_rate": 0.569,
+          "raw": 57.8,
           "feat": {
             "ssn": 0.093,
             "hr": 0.4,
@@ -77339,8 +77411,8 @@
         }
       },
       "td": {
-        "prob": 0.339,
-        "fair": 195,
+        "prob": 0.341,
+        "fair": 193,
         "exp": 0.44,
         "share": 0.088,
         "reasons": [
@@ -77625,7 +77697,7 @@
       },
       "starter": true,
       "depth_rank": 1,
-      "injury": "Active",
+      "injury": "Questionable",
       "teammates_out": [],
       "previous_season": {
         "season": 2025,
@@ -78122,9 +78194,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.25,
-        "fair": 301,
-        "exp": 0.29,
+        "prob": 0.281,
+        "fair": 256,
+        "exp": 0.34,
         "share": 0.127,
         "reasons": [
           "13% of team touches \u00b7 9 TDs in 13 games",
@@ -78802,9 +78874,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.096,
-        "fair": 946,
-        "exp": 0.07,
+        "prob": 0.105,
+        "fair": 849,
+        "exp": 0.08,
         "share": 0.034,
         "reasons": [
           "3% of team touches \u00b7 2 TDs in 12 games",
@@ -79584,9 +79656,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.218,
-        "fair": 359,
-        "exp": 0.24,
+        "prob": 0.245,
+        "fair": 308,
+        "exp": 0.28,
         "share": 0.095,
         "reasons": [
           "9% of team touches \u00b7 8 TDs in 13 games",
@@ -79884,7 +79956,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Receiving Yards": 70.5
+          "Receiving Yards": 71.5
         },
         "Underdog": {}
       },
@@ -80192,26 +80264,31 @@
           [
             "2026-12-21T02:42+00:00",
             70.5
+          ],
+          [
+            "2026-12-21T03:21+00:00",
+            71.5
           ]
         ]
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 74.3,
-          "prob": 0.522,
+          "proj": 74.7,
+          "prob": 0.518,
           "lean": "over",
-          "conf": 0.522,
-          "edge": 3.8,
+          "conf": 0.518,
+          "edge": 3.2,
           "reasons": [
             "Trending down: 61.8 last 5 vs 84.9 season",
             "Soft matchup: CHI allows 164.4 to WRs (rank 25/32)",
-            "Weather: 15 mph wind"
+            "Weather: 15 mph wind",
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": false,
-          "side_rate": 0.561,
-          "raw": 72.7,
+          "side_rate": 0.569,
+          "raw": 72.9,
           "feat": {
-            "ssn": 0.204,
+            "ssn": 0.187,
             "hr": 0.429,
             "n": 14
           }
@@ -80517,7 +80594,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Receiving Yards": 67.5
+          "Receiving Yards": 68.5
         },
         "Underdog": {}
       },
@@ -80937,25 +81014,30 @@
           [
             "2026-12-21T02:42+00:00",
             67.5
+          ],
+          [
+            "2026-12-21T03:21+00:00",
+            68.5
           ]
         ]
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 73.9,
-          "prob": 0.534,
+          "proj": 74.3,
+          "prob": 0.531,
           "lean": "over",
-          "conf": 0.534,
-          "edge": 6.4,
+          "conf": 0.531,
+          "edge": 5.8,
           "reasons": [
             "Soft matchup: CHI allows 164.4 to WRs (rank 25/32)",
-            "Weather: 15 mph wind"
+            "Weather: 15 mph wind",
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": false,
-          "side_rate": 0.561,
-          "raw": 72.3,
+          "side_rate": 0.569,
+          "raw": 72.5,
           "feat": {
-            "ssn": 0.228,
+            "ssn": 0.21,
             "hr": 0.643,
             "n": 14
           }
@@ -81172,6 +81254,7 @@
       },
       "starter": true,
       "depth_rank": 3,
+      "injury": "Active",
       "teammates_out": [],
       "previous_season": {
         "season": 2025,
@@ -81535,18 +81618,18 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 27.4,
-          "prob": 0.537,
+          "proj": 27.6,
+          "prob": 0.54,
           "lean": "over",
-          "conf": 0.537,
-          "edge": 2.9,
+          "conf": 0.54,
+          "edge": 3.1,
           "reasons": [
             "Soft matchup: CHI allows 164.4 to WRs (rank 25/32)",
             "Weather: 15 mph wind",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": false,
-          "side_rate": 0.561,
+          "side_rate": 0.569,
           "raw": 25.8,
           "feat": {
             "ssn": 0.149,
@@ -82168,19 +82251,19 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 43.5,
-          "prob": 0.626,
+          "proj": 43.7,
+          "prob": 0.627,
           "lean": "over",
-          "conf": 0.626,
-          "edge": 12.0,
+          "conf": 0.627,
+          "edge": 12.2,
           "reasons": [
             "Trending up: 45.4 last 5 vs 34.7 season",
             "Soft matchup: PHI allows 178.0 to WRs (rank 31/32)",
             "Weather: rain 64%",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
+          "side_rate": 0.569,
           "raw": 41.9,
           "feat": {
             "ssn": 0.016,
@@ -82906,17 +82989,18 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 67.4,
-          "prob": 0.576,
+          "proj": 67.6,
+          "prob": 0.577,
           "lean": "over",
-          "conf": 0.576,
-          "edge": 10.9,
+          "conf": 0.577,
+          "edge": 11.1,
           "reasons": [
             "Soft matchup: PHI allows 178.0 to WRs (rank 31/32)",
-            "Weather: rain 64%"
+            "Weather: rain 64%",
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
+          "side_rate": 0.569,
           "raw": 65.8,
           "feat": {
             "ssn": 0.14,
@@ -83142,20 +83226,20 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 42.8,
-          "prob": 0.594,
+          "proj": 43.1,
+          "prob": 0.595,
           "lean": "over",
-          "conf": 0.594,
-          "edge": 13.3,
+          "conf": 0.595,
+          "edge": 13.6,
           "reasons": [
             "Trending down: 41.0 last 5 vs 51.7 season",
             "Soft matchup: PHI allows 178.0 to WRs (rank 31/32)",
             "Weather: rain 64%",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
-          "raw": 41.2,
+          "side_rate": 0.569,
+          "raw": 41.3,
           "feat": {
             "ssn": 0.623,
             "hr": 0.625,
@@ -83945,19 +84029,19 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 36.9,
-          "prob": 0.601,
+          "proj": 37.2,
+          "prob": 0.604,
           "lean": "over",
-          "conf": 0.601,
-          "edge": 10.4,
+          "conf": 0.604,
+          "edge": 10.7,
           "reasons": [
             "Soft matchup: PHI allows 178.0 to WRs (rank 31/32)",
             "Weather: rain 64%",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
-          "raw": 35.3,
+          "side_rate": 0.569,
+          "raw": 35.4,
           "feat": {
             "ssn": 0.41,
             "hr": 0.643,
@@ -87516,19 +87600,19 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 25.9,
-          "prob": 0.613,
+          "proj": 26.0,
+          "prob": 0.615,
           "lean": "over",
-          "conf": 0.613,
-          "edge": 6.4,
+          "conf": 0.615,
+          "edge": 6.5,
           "reasons": [
             "Soft matchup: NE allows 166.4 to WRs (rank 27/32)",
             "Weather: 20 mph wind",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
-          "raw": 24.3,
+          "side_rate": 0.569,
+          "raw": 24.2,
           "feat": {
             "ssn": 0.027,
             "hr": 0.455,
@@ -87536,19 +87620,19 @@
           }
         },
         "Underdog|Receiving Yards": {
-          "proj": 26.4,
-          "prob": 0.603,
+          "proj": 26.5,
+          "prob": 0.605,
           "lean": "over",
-          "conf": 0.603,
-          "edge": 5.9,
+          "conf": 0.605,
+          "edge": 6.0,
           "reasons": [
             "Soft matchup: NE allows 166.4 to WRs (rank 27/32)",
             "Weather: 20 mph wind",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
-          "raw": 24.8,
+          "side_rate": 0.569,
+          "raw": 24.7,
           "feat": {
             "ssn": -0.013,
             "hr": 0.364,
@@ -87557,16 +87641,16 @@
         },
         "Underdog|Receptions": {
           "proj": 1.6,
-          "prob": 0.513,
+          "prob": 0.516,
           "lean": "over",
-          "conf": 0.513,
+          "conf": 0.516,
           "edge": 0.1,
           "reasons": [
             "Weather: 20 mph wind",
-            "Adjusted +0.1 for how this stat has run vs Rallo this season"
+            "Adjusted +0.12 for how this stat has run vs Rallo this season"
           ],
           "play": false,
-          "side_rate": 0.553,
+          "side_rate": 0.544,
           "raw": 1.5,
           "feat": {
             "ssn": -0.212,
@@ -87576,9 +87660,9 @@
         }
       },
       "td": {
-        "prob": 0.249,
-        "fair": 302,
-        "exp": 0.29,
+        "prob": 0.245,
+        "fair": 308,
+        "exp": 0.28,
         "share": 0.043,
         "reasons": [
           "4% of team touches \u00b7 2 TDs in 4 games",
@@ -88427,11 +88511,11 @@
           "reasons": [
             "Soft matchup: NE allows 166.4 to WRs (rank 27/32)",
             "Weather: 20 mph wind",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": false,
-          "side_rate": 0.439,
-          "raw": 36.6,
+          "side_rate": 0.431,
+          "raw": 36.4,
           "feat": {
             "ssn": 0.002,
             "hr": 0.429,
@@ -88447,11 +88531,11 @@
           "reasons": [
             "Soft matchup: NE allows 166.4 to WRs (rank 27/32)",
             "Weather: 20 mph wind",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": false,
-          "side_rate": 0.439,
-          "raw": 36.6,
+          "side_rate": 0.431,
+          "raw": 36.4,
           "feat": {
             "ssn": 0.002,
             "hr": 0.429,
@@ -88460,16 +88544,16 @@
         },
         "Underdog|Receptions": {
           "proj": 3.8,
-          "prob": 0.424,
+          "prob": 0.423,
           "lean": "under",
-          "conf": 0.576,
+          "conf": 0.577,
           "edge": -0.7,
           "reasons": [
             "Weather: 20 mph wind",
-            "Adjusted +0.1 for how this stat has run vs Rallo this season"
+            "Adjusted +0.12 for how this stat has run vs Rallo this season"
           ],
           "play": false,
-          "side_rate": 0.447,
+          "side_rate": 0.456,
           "raw": 3.7,
           "feat": {
             "ssn": -0.175,
@@ -88479,9 +88563,9 @@
         }
       },
       "td": {
-        "prob": 0.217,
-        "fair": 360,
-        "exp": 0.24,
+        "prob": 0.214,
+        "fair": 367,
+        "exp": 0.23,
         "share": 0.108,
         "reasons": [
           "11% of team touches \u00b7 0 TDs in 2 games",
@@ -89002,11 +89086,11 @@
           "reasons": [
             "Soft matchup: NE allows 166.4 to WRs (rank 27/32)",
             "Weather: 20 mph wind",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
-          "raw": 46.8,
+          "side_rate": 0.569,
+          "raw": 46.6,
           "feat": {
             "ssn": 0.516,
             "hr": 0.7,
@@ -89022,11 +89106,11 @@
           "reasons": [
             "Soft matchup: NE allows 166.4 to WRs (rank 27/32)",
             "Weather: 20 mph wind",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
-          "raw": 47.0,
+          "side_rate": 0.569,
+          "raw": 46.8,
           "feat": {
             "ssn": 0.473,
             "hr": 0.7,
@@ -89035,15 +89119,16 @@
         },
         "Underdog|Receptions": {
           "proj": 4.2,
-          "prob": 0.593,
+          "prob": 0.592,
           "lean": "over",
-          "conf": 0.593,
+          "conf": 0.592,
           "edge": 0.7,
           "reasons": [
-            "Weather: 20 mph wind"
+            "Weather: 20 mph wind",
+            "Adjusted +0.12 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.553,
+          "side_rate": 0.544,
           "raw": 4.1,
           "feat": {
             "ssn": 0.286,
@@ -89053,8 +89138,8 @@
         }
       },
       "td": {
-        "prob": 0.205,
-        "fair": 387,
+        "prob": 0.202,
+        "fair": 395,
         "exp": 0.22,
         "share": 0.084,
         "reasons": [
@@ -89791,20 +89876,20 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 24.4,
-          "prob": 0.586,
+          "proj": 24.5,
+          "prob": 0.587,
           "lean": "over",
-          "conf": 0.586,
-          "edge": 9.9,
+          "conf": 0.587,
+          "edge": 10.0,
           "reasons": [
             "Trending down: 18.6 last 5 vs 28.5 season",
             "Soft matchup: NE allows 166.4 to WRs (rank 27/32)",
             "Weather: 20 mph wind",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
-          "raw": 22.8,
+          "side_rate": 0.569,
+          "raw": 22.7,
           "feat": {
             "ssn": 0.562,
             "hr": 0.615,
@@ -89812,20 +89897,20 @@
           }
         },
         "Underdog|Receiving Yards": {
-          "proj": 24.4,
-          "prob": 0.586,
+          "proj": 24.5,
+          "prob": 0.587,
           "lean": "over",
-          "conf": 0.586,
-          "edge": 9.9,
+          "conf": 0.587,
+          "edge": 10.0,
           "reasons": [
             "Trending down: 18.6 last 5 vs 28.5 season",
             "Soft matchup: NE allows 166.4 to WRs (rank 27/32)",
             "Weather: 20 mph wind",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
-          "raw": 22.8,
+          "side_rate": 0.569,
+          "raw": 22.7,
           "feat": {
             "ssn": 0.562,
             "hr": 0.615,
@@ -89834,17 +89919,17 @@
         },
         "Underdog|Receptions": {
           "proj": 2.0,
-          "prob": 0.548,
+          "prob": 0.549,
           "lean": "over",
-          "conf": 0.548,
+          "conf": 0.549,
           "edge": 0.5,
           "reasons": [
             "Trending down: 1.0 last 5 vs 2.9 season",
             "Weather: 20 mph wind",
-            "Adjusted +0.1 for how this stat has run vs Rallo this season"
+            "Adjusted +0.12 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.553,
+          "side_rate": 0.544,
           "raw": 1.9,
           "feat": {
             "ssn": 0.949,
@@ -89854,8 +89939,8 @@
         }
       },
       "td": {
-        "prob": 0.165,
-        "fair": 505,
+        "prob": 0.163,
+        "fair": 514,
         "exp": 0.16,
         "share": 0.057,
         "reasons": [
@@ -90439,8 +90524,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.128,
-        "fair": 684,
+        "prob": 0.125,
+        "fair": 699,
         "exp": 0.11,
         "share": 0.069,
         "reasons": [
@@ -90892,8 +90977,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.073,
-        "fair": 1273,
+        "prob": 0.072,
+        "fair": 1290,
         "exp": 0.04,
         "share": 0.044,
         "reasons": [
@@ -91550,8 +91635,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.104,
-        "fair": 861,
+        "prob": 0.102,
+        "fair": 877,
         "exp": 0.08,
         "share": 0.019,
         "reasons": [
@@ -96830,6 +96915,15 @@
       "depth_rank": 1,
       "teammates_out": [
         {
+          "id": "00-0036322",
+          "name": "Justin Jefferson",
+          "pos": "WR",
+          "status": "Out",
+          "weeks": [
+            4
+          ]
+        },
+        {
           "id": "00-0032950",
           "name": "Carson Wentz",
           "pos": "QB",
@@ -96844,15 +96938,6 @@
             12,
             13,
             14
-          ]
-        },
-        {
-          "id": "00-0036322",
-          "name": "Justin Jefferson",
-          "pos": "WR",
-          "status": "Out",
-          "weeks": [
-            4
           ]
         }
       ],
@@ -97267,9 +97352,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.201,
-        "fair": 398,
-        "exp": 0.21,
+        "prob": 0.179,
+        "fair": 460,
+        "exp": 0.18,
         "share": 0.086,
         "reasons": [
           "9% of team touches \u00b7 1 TDs in 9 games"
@@ -97520,6 +97605,15 @@
       "injury": "Active",
       "teammates_out": [
         {
+          "id": "00-0036322",
+          "name": "Justin Jefferson",
+          "pos": "WR",
+          "status": "Out",
+          "weeks": [
+            4
+          ]
+        },
+        {
           "id": "00-0032950",
           "name": "Carson Wentz",
           "pos": "QB",
@@ -97534,15 +97628,6 @@
             12,
             13,
             14
-          ]
-        },
-        {
-          "id": "00-0036322",
-          "name": "Justin Jefferson",
-          "pos": "WR",
-          "status": "Out",
-          "weeks": [
-            4
           ]
         }
       ],
@@ -98013,9 +98098,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.277,
-        "fair": 261,
-        "exp": 0.33,
+        "prob": 0.246,
+        "fair": 306,
+        "exp": 0.28,
         "share": 0.06,
         "reasons": [
           "6% of team touches \u00b7 1 TDs in 3 games"
@@ -98225,6 +98310,15 @@
       "injury": "Active",
       "teammates_out": [
         {
+          "id": "00-0036322",
+          "name": "Justin Jefferson",
+          "pos": "WR",
+          "status": "Out",
+          "weeks": [
+            4
+          ]
+        },
+        {
           "id": "00-0032950",
           "name": "Carson Wentz",
           "pos": "QB",
@@ -98239,15 +98333,6 @@
             12,
             13,
             14
-          ]
-        },
-        {
-          "id": "00-0036322",
-          "name": "Justin Jefferson",
-          "pos": "WR",
-          "status": "Out",
-          "weeks": [
-            4
           ]
         }
       ],
@@ -98606,9 +98691,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.122,
-        "fair": 723,
-        "exp": 0.1,
+        "prob": 0.11,
+        "fair": 813,
+        "exp": 0.09,
         "share": 0.068,
         "reasons": [
           "7% of team touches \u00b7 0 TDs in 7 games"
@@ -99434,19 +99519,19 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 31.8,
-          "prob": 0.558,
+          "proj": 32.0,
+          "prob": 0.56,
           "lean": "over",
-          "conf": 0.558,
-          "edge": 8.3,
+          "conf": 0.56,
+          "edge": 8.5,
           "reasons": [
             "Tough matchup: KC allows 108.8 to WRs (rank 2/32)",
-            "Team expected to score 13.5 (O/U 37.5)",
+            "Team expected to score 13.0 (O/U 36.5)",
             "Weather: 20 mph wind",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
+          "side_rate": 0.569,
           "raw": 30.2,
           "feat": {
             "ssn": 0.854,
@@ -99455,19 +99540,19 @@
           }
         },
         "Underdog|Receiving Yards": {
-          "proj": 31.8,
-          "prob": 0.558,
+          "proj": 32.0,
+          "prob": 0.56,
           "lean": "over",
-          "conf": 0.558,
-          "edge": 8.3,
+          "conf": 0.56,
+          "edge": 8.5,
           "reasons": [
             "Tough matchup: KC allows 108.8 to WRs (rank 2/32)",
-            "Team expected to score 13.5 (O/U 37.5)",
+            "Team expected to score 13.0 (O/U 36.5)",
             "Weather: 20 mph wind",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
+          "side_rate": 0.569,
           "raw": 30.2,
           "feat": {
             "ssn": 0.854,
@@ -99477,18 +99562,18 @@
         },
         "Underdog|Receptions": {
           "proj": 2.4,
-          "prob": 0.484,
+          "prob": 0.486,
           "lean": "under",
-          "conf": 0.516,
+          "conf": 0.514,
           "edge": -0.1,
           "reasons": [
             "Without Drake Maye: 3.3 in 3 games",
             "Tough matchup: KC allows 9.0 to WRs (rank 1/32)",
-            "Team expected to score 13.5 (O/U 37.5)",
+            "Team expected to score 13.0 (O/U 36.5)",
             "Weather: 20 mph wind"
           ],
           "play": false,
-          "side_rate": 0.447,
+          "side_rate": 0.456,
           "raw": 2.3,
           "feat": {
             "ssn": 0.292,
@@ -99498,8 +99583,8 @@
         }
       },
       "td": {
-        "prob": 0.129,
-        "fair": 672,
+        "prob": 0.126,
+        "fair": 692,
         "exp": 0.11,
         "share": 0.084,
         "reasons": [
@@ -99989,19 +100074,19 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 14.8,
-          "prob": 0.634,
+          "proj": 15.0,
+          "prob": 0.636,
           "lean": "over",
-          "conf": 0.634,
-          "edge": 14.3,
+          "conf": 0.636,
+          "edge": 14.5,
           "reasons": [
             "Trending up: 31.8 last 5 vs 25.0 season",
             "Tough matchup: KC allows 108.8 to WRs (rank 2/32)",
-            "Team expected to score 13.5 (O/U 37.5)",
+            "Team expected to score 13.0 (O/U 36.5)",
             "Weather: 20 mph wind"
           ],
           "play": true,
-          "side_rate": 0.561,
+          "side_rate": 0.569,
           "raw": 13.2,
           "feat": {
             "ssn": 0.78,
@@ -100011,9 +100096,9 @@
         }
       },
       "td": {
-        "prob": 0.1,
-        "fair": 898,
-        "exp": 0.08,
+        "prob": 0.098,
+        "fair": 921,
+        "exp": 0.07,
         "share": 0.055,
         "reasons": [
           "6% of team touches \u00b7 2 TDs in 8 games",
@@ -100707,19 +100792,19 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 25.6,
-          "prob": 0.468,
+          "proj": 25.8,
+          "prob": 0.471,
           "lean": "under",
-          "conf": 0.532,
-          "edge": -2.9,
+          "conf": 0.529,
+          "edge": -2.7,
           "reasons": [
             "Without Drake Maye: 29.3 in 3 games",
             "Tough matchup: KC allows 108.8 to WRs (rank 2/32)",
-            "Team expected to score 13.5 (O/U 37.5)",
+            "Team expected to score 13.0 (O/U 36.5)",
             "Weather: 20 mph wind"
           ],
           "play": false,
-          "side_rate": 0.439,
+          "side_rate": 0.431,
           "raw": 24.0,
           "feat": {
             "ssn": 0.485,
@@ -100728,19 +100813,19 @@
           }
         },
         "Underdog|Receiving Yards": {
-          "proj": 25.4,
-          "prob": 0.477,
+          "proj": 25.6,
+          "prob": 0.479,
           "lean": "under",
-          "conf": 0.523,
-          "edge": -2.1,
+          "conf": 0.521,
+          "edge": -1.9,
           "reasons": [
             "Without Drake Maye: 29.3 in 3 games",
             "Tough matchup: KC allows 108.8 to WRs (rank 2/32)",
-            "Team expected to score 13.5 (O/U 37.5)",
+            "Team expected to score 13.0 (O/U 36.5)",
             "Weather: 20 mph wind"
           ],
           "play": false,
-          "side_rate": 0.439,
+          "side_rate": 0.431,
           "raw": 23.8,
           "feat": {
             "ssn": 0.539,
@@ -100749,20 +100834,20 @@
           }
         },
         "Underdog|Receptions": {
-          "proj": 2.5,
-          "prob": 0.507,
+          "proj": 2.6,
+          "prob": 0.51,
           "lean": "over",
-          "conf": 0.507,
-          "edge": 0.0,
+          "conf": 0.51,
+          "edge": 0.1,
           "reasons": [
             "Tough matchup: KC allows 9.0 to WRs (rank 1/32)",
-            "Team expected to score 13.5 (O/U 37.5)",
+            "Team expected to score 13.0 (O/U 36.5)",
             "Weather: 20 mph wind",
-            "Adjusted +0.1 for how this stat has run vs Rallo this season"
+            "Adjusted +0.12 for how this stat has run vs Rallo this season"
           ],
           "play": false,
-          "side_rate": 0.553,
-          "raw": 2.4,
+          "side_rate": 0.544,
+          "raw": 2.5,
           "feat": {
             "ssn": 0.467,
             "hr": 0.778,
@@ -100771,8 +100856,8 @@
         }
       },
       "td": {
-        "prob": 0.128,
-        "fair": 680,
+        "prob": 0.125,
+        "fair": 700,
         "exp": 0.11,
         "share": 0.091,
         "reasons": [
@@ -101488,19 +101573,19 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 34.0,
-          "prob": 0.539,
+          "proj": 34.2,
+          "prob": 0.54,
           "lean": "over",
-          "conf": 0.539,
-          "edge": 5.5,
+          "conf": 0.54,
+          "edge": 5.7,
           "reasons": [
             "Trending up: 54.6 last 5 vs 45.5 season",
             "Tough matchup: KC allows 108.8 to WRs (rank 2/32)",
-            "Team expected to score 13.5 (O/U 37.5)",
+            "Team expected to score 13.0 (O/U 36.5)",
             "Weather: 20 mph wind"
           ],
           "play": true,
-          "side_rate": 0.561,
+          "side_rate": 0.569,
           "raw": 32.4,
           "feat": {
             "ssn": 0.509,
@@ -101509,19 +101594,19 @@
           }
         },
         "Underdog|Receiving Yards": {
-          "proj": 33.8,
-          "prob": 0.544,
+          "proj": 34.0,
+          "prob": 0.546,
           "lean": "over",
-          "conf": 0.544,
-          "edge": 6.3,
+          "conf": 0.546,
+          "edge": 6.5,
           "reasons": [
             "Trending up: 54.6 last 5 vs 45.5 season",
             "Tough matchup: KC allows 108.8 to WRs (rank 2/32)",
-            "Team expected to score 13.5 (O/U 37.5)",
+            "Team expected to score 13.0 (O/U 36.5)",
             "Weather: 20 mph wind"
           ],
           "play": true,
-          "side_rate": 0.561,
+          "side_rate": 0.569,
           "raw": 32.2,
           "feat": {
             "ssn": 0.564,
@@ -101531,18 +101616,18 @@
         },
         "Underdog|Receptions": {
           "proj": 2.4,
-          "prob": 0.488,
+          "prob": 0.49,
           "lean": "under",
-          "conf": 0.512,
+          "conf": 0.51,
           "edge": -0.1,
           "reasons": [
             "Tough matchup: KC allows 9.0 to WRs (rank 1/32)",
-            "Team expected to score 13.5 (O/U 37.5)",
+            "Team expected to score 13.0 (O/U 36.5)",
             "Weather: 20 mph wind",
-            "Adjusted +0.1 for how this stat has run vs Rallo this season"
+            "Adjusted +0.12 for how this stat has run vs Rallo this season"
           ],
           "play": false,
-          "side_rate": 0.447,
+          "side_rate": 0.456,
           "raw": 2.3,
           "feat": {
             "ssn": -0.05,
@@ -101552,9 +101637,9 @@
         }
       },
       "td": {
-        "prob": 0.139,
-        "fair": 619,
-        "exp": 0.13,
+        "prob": 0.136,
+        "fair": 637,
+        "exp": 0.12,
         "share": 0.077,
         "reasons": [
           "8% of team touches \u00b7 2 TDs in 6 games",
@@ -107186,20 +107271,20 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 59.4,
-          "prob": 0.508,
+          "proj": 59.7,
+          "prob": 0.509,
           "lean": "over",
-          "conf": 0.508,
-          "edge": 1.9,
+          "conf": 0.509,
+          "edge": 2.2,
           "reasons": [
             "Without Dallas Goedert: 56.0 in 4 games",
             "Team expected to score 14.5 (O/U 37.5)",
             "Weather: rain 64%",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": false,
-          "side_rate": 0.561,
-          "raw": 57.8,
+          "side_rate": 0.569,
+          "raw": 57.9,
           "feat": {
             "ssn": 0.372,
             "hr": 0.667,
@@ -110034,17 +110119,17 @@
       "rallo": {
         "PrizePicks|Receiving Yards": {
           "proj": 26.0,
-          "prob": 0.577,
+          "prob": 0.578,
           "lean": "over",
-          "conf": 0.577,
+          "conf": 0.578,
           "edge": 5.5,
           "reasons": [
             "Tough matchup: LA allows 123.9 to WRs (rank 4/32)",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
-          "raw": 24.4,
+          "side_rate": 0.569,
+          "raw": 24.2,
           "feat": {
             "ssn": 0.237,
             "hr": 0.5,
@@ -110053,8 +110138,8 @@
         }
       },
       "td": {
-        "prob": 0.209,
-        "fair": 379,
+        "prob": 0.205,
+        "fair": 387,
         "exp": 0.22,
         "share": 0.05,
         "reasons": [
@@ -110863,17 +110948,17 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 102.6,
-          "prob": 0.533,
+          "proj": 102.1,
+          "prob": 0.531,
           "lean": "over",
-          "conf": 0.533,
-          "edge": 7.1,
+          "conf": 0.531,
+          "edge": 6.6,
           "reasons": [
             "Tough matchup: LA allows 123.9 to WRs (rank 4/32)"
           ],
           "play": false,
-          "side_rate": 0.561,
-          "raw": 101.0,
+          "side_rate": 0.569,
+          "raw": 100.3,
           "feat": {
             "ssn": 0.206,
             "hr": 0.714,
@@ -110882,9 +110967,9 @@
         }
       },
       "td": {
-        "prob": 0.408,
-        "fair": 145,
-        "exp": 0.57,
+        "prob": 0.402,
+        "fair": 149,
+        "exp": 0.56,
         "share": 0.134,
         "reasons": [
           "13% of team touches \u00b7 15 TDs in 14 games",
@@ -111683,18 +111768,18 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 17.9,
-          "prob": 0.48,
+          "proj": 18.1,
+          "prob": 0.482,
           "lean": "under",
-          "conf": 0.52,
-          "edge": -1.6,
+          "conf": 0.518,
+          "edge": -1.4,
           "reasons": [
             "Trending down: 9.4 last 5 vs 19.0 season",
             "Tough matchup: LA allows 123.9 to WRs (rank 4/32)",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": false,
-          "side_rate": 0.439,
+          "side_rate": 0.431,
           "raw": 16.3,
           "feat": {
             "ssn": -0.08,
@@ -111704,8 +111789,8 @@
         }
       },
       "td": {
-        "prob": 0.105,
-        "fair": 855,
+        "prob": 0.103,
+        "fair": 868,
         "exp": 0.08,
         "share": 0.041,
         "reasons": [
@@ -114241,8 +114326,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.108,
-        "fair": 827,
+        "prob": 0.109,
+        "fair": 820,
         "exp": 0.09,
         "share": 0.064,
         "reasons": [
@@ -114506,6 +114591,7 @@
       },
       "starter": true,
       "depth_rank": 1,
+      "injury": "Active",
       "teammates_out": [
         {
           "id": "00-0039361",
@@ -115012,8 +115098,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.257,
-        "fair": 289,
+        "prob": 0.259,
+        "fair": 285,
         "exp": 0.3,
         "share": 0.094,
         "reasons": [
@@ -115312,8 +115398,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.261,
-        "fair": 283,
+        "prob": 0.263,
+        "fair": 280,
         "exp": 0.31,
         "share": 0.078,
         "reasons": [
@@ -117947,6 +118033,7 @@
       },
       "starter": true,
       "depth_rank": 3,
+      "injury": "Active",
       "teammates_out": [],
       "previous_season": {
         "season": 2025,
@@ -119791,8 +119878,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.283,
-        "fair": 253,
+        "prob": 0.281,
+        "fair": 256,
         "exp": 0.34,
         "share": 0.084,
         "reasons": [
@@ -121243,20 +121330,20 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 46.4,
-          "prob": 0.601,
+          "proj": 46.5,
+          "prob": 0.602,
           "lean": "over",
-          "conf": 0.601,
-          "edge": 12.9,
+          "conf": 0.602,
+          "edge": 13.0,
           "reasons": [
             "Trending down: 31.2 last 5 vs 45.0 season",
             "Soft matchup: DEN allows 66.4 to TEs (rank 29/32)",
-            "Team expected to score 26.5 (O/U 49.5)",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Team expected to score 26.2 (O/U 49.5)",
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
-          "raw": 44.8,
+          "side_rate": 0.569,
+          "raw": 44.7,
           "feat": {
             "ssn": 0.343,
             "hr": 0.615,
@@ -121265,14 +121352,14 @@
         }
       },
       "td": {
-        "prob": 0.212,
-        "fair": 371,
+        "prob": 0.211,
+        "fair": 374,
         "exp": 0.23,
         "share": 0.063,
         "reasons": [
           "6% of team touches \u00b7 3 TDs in 13 games",
           "Soft TD matchup: DEN allows 0.60 TE TDs a game (avg 0.40)",
-          "Team expected to score 26.5"
+          "Team expected to score 26.2"
         ]
       }
     },
@@ -125137,7 +125224,7 @@
       ],
       "lines": {
         "PrizePicks": {
-          "Receiving Yards": 16.5
+          "Receiving Yards": 17.5
         },
         "Underdog": {}
       },
@@ -125613,33 +125700,37 @@
           [
             "2026-12-21T02:42+00:00",
             16.5
+          ],
+          [
+            "2026-12-21T03:21+00:00",
+            17.5
           ]
         ]
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 27.1,
-          "prob": 0.601,
+          "proj": 27.6,
+          "prob": 0.596,
           "lean": "over",
-          "conf": 0.601,
-          "edge": 10.6,
+          "conf": 0.596,
+          "edge": 10.1,
           "reasons": [
             "Trending up: 26.2 last 5 vs 21.4 season",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
-          "raw": 25.5,
+          "side_rate": 0.569,
+          "raw": 25.8,
           "feat": {
-            "ssn": 0.197,
-            "hr": 0.5,
+            "ssn": 0.157,
+            "hr": 0.429,
             "n": 14
           }
         }
       },
       "td": {
-        "prob": 0.122,
-        "fair": 718,
+        "prob": 0.123,
+        "fair": 712,
         "exp": 0.11,
         "share": 0.047,
         "reasons": [
@@ -126197,9 +126288,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.162,
-        "fair": 516,
-        "exp": 0.16,
+        "prob": 0.182,
+        "fair": 449,
+        "exp": 0.19,
         "share": 0.075,
         "reasons": [
           "8% of team touches \u00b7 4 TDs in 13 games",
@@ -127654,19 +127745,19 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 27.2,
-          "prob": 0.597,
+          "proj": 27.4,
+          "prob": 0.6,
           "lean": "over",
-          "conf": 0.597,
-          "edge": 5.7,
+          "conf": 0.6,
+          "edge": 5.9,
           "reasons": [
             "Trending down: 21.8 last 5 vs 34.6 season",
             "Tough matchup: PHI allows 44.8 to TEs (rank 7/32)",
             "Weather: rain 64%",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
+          "side_rate": 0.569,
           "raw": 25.6,
           "feat": {
             "ssn": 0.523,
@@ -129843,18 +129934,18 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 17.0,
-          "prob": 0.596,
+          "proj": 17.2,
+          "prob": 0.598,
           "lean": "over",
-          "conf": 0.596,
-          "edge": 6.5,
+          "conf": 0.598,
+          "edge": 6.7,
           "reasons": [
             "Tough matchup: NE allows 44.9 to TEs (rank 8/32)",
             "Weather: 20 mph wind",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
+          "side_rate": 0.569,
           "raw": 15.4,
           "feat": {
             "ssn": 0.469,
@@ -129863,18 +129954,18 @@
           }
         },
         "Underdog|Receiving Yards": {
-          "proj": 17.0,
-          "prob": 0.596,
+          "proj": 17.2,
+          "prob": 0.598,
           "lean": "over",
-          "conf": 0.596,
-          "edge": 6.5,
+          "conf": 0.598,
+          "edge": 6.7,
           "reasons": [
             "Tough matchup: NE allows 44.9 to TEs (rank 8/32)",
             "Weather: 20 mph wind",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
+          "side_rate": 0.569,
           "raw": 15.4,
           "feat": {
             "ssn": 0.469,
@@ -129883,18 +129974,18 @@
           }
         },
         "Underdog|Receptions": {
-          "proj": 1.7,
-          "prob": 0.559,
+          "proj": 1.8,
+          "prob": 0.561,
           "lean": "over",
-          "conf": 0.559,
-          "edge": 0.2,
+          "conf": 0.561,
+          "edge": 0.3,
           "reasons": [
             "Weather: 20 mph wind",
-            "Adjusted +0.1 for how this stat has run vs Rallo this season"
+            "Adjusted +0.12 for how this stat has run vs Rallo this season"
           ],
-          "play": false,
-          "side_rate": 0.553,
-          "raw": 1.6,
+          "play": true,
+          "side_rate": 0.544,
+          "raw": 1.7,
           "feat": {
             "ssn": 0.333,
             "hr": 0.692,
@@ -129903,8 +129994,8 @@
         }
       },
       "td": {
-        "prob": 0.096,
-        "fair": 937,
+        "prob": 0.095,
+        "fair": 950,
         "exp": 0.07,
         "share": 0.043,
         "reasons": [
@@ -130735,19 +130826,19 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 50.5,
-          "prob": 0.577,
+          "proj": 50.4,
+          "prob": 0.576,
           "lean": "over",
-          "conf": 0.577,
-          "edge": 9.0,
+          "conf": 0.576,
+          "edge": 8.9,
           "reasons": [
             "Tough matchup: NE allows 44.9 to TEs (rank 8/32)",
             "Weather: 20 mph wind",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
-          "raw": 48.9,
+          "side_rate": 0.569,
+          "raw": 48.6,
           "feat": {
             "ssn": 0.429,
             "hr": 0.769,
@@ -130755,19 +130846,19 @@
           }
         },
         "Underdog|Receiving Yards": {
-          "proj": 50.5,
-          "prob": 0.577,
+          "proj": 50.4,
+          "prob": 0.576,
           "lean": "over",
-          "conf": 0.577,
-          "edge": 9.0,
+          "conf": 0.576,
+          "edge": 8.9,
           "reasons": [
             "Tough matchup: NE allows 44.9 to TEs (rank 8/32)",
             "Weather: 20 mph wind",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
-          "raw": 48.9,
+          "side_rate": 0.569,
+          "raw": 48.6,
           "feat": {
             "ssn": 0.429,
             "hr": 0.769,
@@ -130776,16 +130867,16 @@
         },
         "Underdog|Receptions": {
           "proj": 3.9,
-          "prob": 0.544,
+          "prob": 0.543,
           "lean": "over",
-          "conf": 0.544,
+          "conf": 0.543,
           "edge": 0.4,
           "reasons": [
             "Weather: 20 mph wind",
-            "Adjusted +0.1 for how this stat has run vs Rallo this season"
+            "Adjusted +0.12 for how this stat has run vs Rallo this season"
           ],
           "play": false,
-          "side_rate": 0.553,
+          "side_rate": 0.544,
           "raw": 3.8,
           "feat": {
             "ssn": 0.209,
@@ -130795,9 +130886,9 @@
         }
       },
       "td": {
-        "prob": 0.251,
-        "fair": 299,
-        "exp": 0.29,
+        "prob": 0.247,
+        "fair": 305,
+        "exp": 0.28,
         "share": 0.107,
         "reasons": [
           "11% of team touches \u00b7 6 TDs in 12 games",
@@ -131380,9 +131471,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.123,
-        "fair": 713,
-        "exp": 0.11,
+        "prob": 0.121,
+        "fair": 728,
+        "exp": 0.1,
         "share": 0.059,
         "reasons": [
           "6% of team touches \u00b7 2 TDs in 12 games",
@@ -133293,6 +133384,15 @@
       "injury": "Active",
       "teammates_out": [
         {
+          "id": "00-0036322",
+          "name": "Justin Jefferson",
+          "pos": "WR",
+          "status": "Out",
+          "weeks": [
+            4
+          ]
+        },
+        {
           "id": "00-0032950",
           "name": "Carson Wentz",
           "pos": "QB",
@@ -133307,15 +133407,6 @@
             12,
             13,
             14
-          ]
-        },
-        {
-          "id": "00-0036322",
-          "name": "Justin Jefferson",
-          "pos": "WR",
-          "status": "Out",
-          "weeks": [
-            4
           ]
         }
       ],
@@ -133758,9 +133849,9 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.373,
-        "fair": 168,
-        "exp": 0.5,
+        "prob": 0.333,
+        "fair": 200,
+        "exp": 0.43,
         "share": 0.096,
         "reasons": [
           "10% of team touches \u00b7 4 TDs in 11 games",
@@ -134097,19 +134188,19 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 34.8,
-          "prob": 0.64,
+          "proj": 35.0,
+          "prob": 0.641,
           "lean": "over",
-          "conf": 0.64,
-          "edge": 17.3,
+          "conf": 0.641,
+          "edge": 17.5,
           "reasons": [
             "Without Drake Maye: 65.0 in 2 games",
-            "Team expected to score 13.5 (O/U 37.5)",
+            "Team expected to score 13.0 (O/U 36.5)",
             "Weather: 20 mph wind",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
+          "side_rate": 0.569,
           "raw": 33.2,
           "feat": {
             "ssn": 0.613,
@@ -134118,19 +134209,19 @@
           }
         },
         "Underdog|Receiving Yards": {
-          "proj": 35.1,
-          "prob": 0.635,
+          "proj": 35.3,
+          "prob": 0.636,
           "lean": "over",
-          "conf": 0.635,
-          "edge": 16.6,
+          "conf": 0.636,
+          "edge": 16.8,
           "reasons": [
             "Without Drake Maye: 65.0 in 2 games",
-            "Team expected to score 13.5 (O/U 37.5)",
+            "Team expected to score 13.0 (O/U 36.5)",
             "Weather: 20 mph wind",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
+          "side_rate": 0.569,
           "raw": 33.5,
           "feat": {
             "ssn": 0.573,
@@ -134140,18 +134231,18 @@
         },
         "Underdog|Receptions": {
           "proj": 2.2,
-          "prob": 0.452,
+          "prob": 0.455,
           "lean": "under",
-          "conf": 0.548,
+          "conf": 0.545,
           "edge": -0.3,
           "reasons": [
             "Without Drake Maye: 2.5 in 2 games",
             "Soft matchup: KC allows 6.3 to TEs (rank 29/32)",
-            "Team expected to score 13.5 (O/U 37.5)",
+            "Team expected to score 13.0 (O/U 36.5)",
             "Weather: 20 mph wind"
           ],
           "play": false,
-          "side_rate": 0.447,
+          "side_rate": 0.456,
           "raw": 2.1,
           "feat": {
             "ssn": -0.2,
@@ -134161,8 +134252,8 @@
         }
       },
       "td": {
-        "prob": 0.129,
-        "fair": 677,
+        "prob": 0.125,
+        "fair": 697,
         "exp": 0.11,
         "share": 0.052,
         "reasons": [
@@ -135017,18 +135108,18 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 33.3,
-          "prob": 0.591,
+          "proj": 33.5,
+          "prob": 0.594,
           "lean": "over",
-          "conf": 0.591,
-          "edge": 6.8,
+          "conf": 0.594,
+          "edge": 7.0,
           "reasons": [
-            "Team expected to score 13.5 (O/U 37.5)",
+            "Team expected to score 13.0 (O/U 36.5)",
             "Weather: 20 mph wind",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
+          "side_rate": 0.569,
           "raw": 31.7,
           "feat": {
             "ssn": 0.443,
@@ -135037,19 +135128,19 @@
           }
         },
         "Underdog|Receiving Yards": {
-          "proj": 33.4,
-          "prob": 0.58,
+          "proj": 33.7,
+          "prob": 0.583,
           "lean": "over",
-          "conf": 0.58,
-          "edge": 5.9,
+          "conf": 0.583,
+          "edge": 6.2,
           "reasons": [
-            "Team expected to score 13.5 (O/U 37.5)",
+            "Team expected to score 13.0 (O/U 36.5)",
             "Weather: 20 mph wind",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.561,
-          "raw": 31.8,
+          "side_rate": 0.569,
+          "raw": 31.9,
           "feat": {
             "ssn": 0.39,
             "hr": 0.769,
@@ -135058,18 +135149,18 @@
         },
         "Underdog|Receptions": {
           "proj": 3.0,
-          "prob": 0.569,
+          "prob": 0.572,
           "lean": "over",
-          "conf": 0.569,
+          "conf": 0.572,
           "edge": 0.5,
           "reasons": [
             "Soft matchup: KC allows 6.3 to TEs (rank 29/32)",
-            "Team expected to score 13.5 (O/U 37.5)",
+            "Team expected to score 13.0 (O/U 36.5)",
             "Weather: 20 mph wind",
-            "Adjusted +0.1 for how this stat has run vs Rallo this season"
+            "Adjusted +0.12 for how this stat has run vs Rallo this season"
           ],
           "play": true,
-          "side_rate": 0.553,
+          "side_rate": 0.544,
           "raw": 2.9,
           "feat": {
             "ssn": 0.354,
@@ -135079,9 +135170,9 @@
         }
       },
       "td": {
-        "prob": 0.139,
-        "fair": 620,
-        "exp": 0.13,
+        "prob": 0.135,
+        "fair": 639,
+        "exp": 0.12,
         "share": 0.063,
         "reasons": [
           "6% of team touches \u00b7 3 TDs in 12 games",
@@ -135364,6 +135455,7 @@
       },
       "starter": true,
       "depth_rank": 1,
+      "injury": "Active",
       "teammates_out": [
         {
           "id": "00-0040743",
@@ -139367,18 +139459,18 @@
       },
       "rallo": {
         "PrizePicks|Receiving Yards": {
-          "proj": 23.7,
-          "prob": 0.515,
+          "proj": 23.8,
+          "prob": 0.516,
           "lean": "over",
-          "conf": 0.515,
-          "edge": 1.2,
+          "conf": 0.516,
+          "edge": 1.3,
           "reasons": [
             "Tough matchup: LA allows 41.1 to TEs (rank 3/32)",
-            "Adjusted +1.59 for how this stat has run vs Rallo this season"
+            "Adjusted +1.83 for how this stat has run vs Rallo this season"
           ],
           "play": false,
-          "side_rate": 0.561,
-          "raw": 22.1,
+          "side_rate": 0.569,
+          "raw": 22.0,
           "feat": {
             "ssn": 0.063,
             "hr": 0.357,
@@ -139387,8 +139479,8 @@
         }
       },
       "td": {
-        "prob": 0.192,
-        "fair": 422,
+        "prob": 0.189,
+        "fair": 430,
         "exp": 0.2,
         "share": 0.071,
         "reasons": [
@@ -140755,8 +140847,8 @@
       "line_moves": {},
       "rallo": {},
       "td": {
-        "prob": 0.146,
-        "fair": 587,
+        "prob": 0.147,
+        "fair": 582,
         "exp": 0.14,
         "share": 0.073,
         "reasons": [
