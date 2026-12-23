@@ -124,3 +124,19 @@ html body:not(#sb-x) .rs-side button.on { color: #06210f !important; background:
 @media (max-width: 980px) { .rs-host.rs-top { display: block; } .rs-host.rs-side { display: none; } }
 html body:not(#sb-x) .rs-goto { background: none !important; border: 0 !important; color: var(--sb-accent, #22d36b) !important; font-weight: 800 !important; padding: 2px 0 !important; cursor: pointer; text-align: left; }
 html body:not(#sb-x) .rr-rest { color: #ff8a5c !important; font-weight: 800 !important; }
+/* Rallo 6 */
+html body:not(#sb-x) .rr-six { background: linear-gradient(135deg, rgba(34,211,107,.12), rgba(90,160,255,.08)) !important; border: 1px solid rgba(34,211,107,.35) !important; border-radius: 14px !important; padding: 14px !important; margin: 0 0 12px !important; }
+html body:not(#sb-x) .rr-six-head { display: flex !important; align-items: baseline !important; gap: 10px !important; flex-wrap: wrap !important; }
+html body:not(#sb-x) .rr-six-head b { font-size: 18px !important; }
+html body:not(#sb-x) .rr-six-head span { font-size: 12px !important; color: var(--sb-muted, #9aa3b2) !important; }
+html body:not(#sb-x) .rr-six ol { list-style: none !important; margin: 10px 0 !important; padding: 0 !important; display: grid !important; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)) !important; gap: 8px !important; }
+html body:not(#sb-x) .rr-six li { display: flex !important; gap: 8px !important; align-items: flex-start !important; background: rgba(0,0,0,.25) !important; border-radius: 10px !important; padding: 8px 10px !important; }
+html body:not(#sb-x) .rr-six-tag { font-size: 16px !important; line-height: 1.3 !important; }
+html body:not(#sb-x) .rr-six li b { font-size: 14px !important; }
+html body:not(#sb-x) .rr-six li em { font-style: normal !important; font-weight: 800 !important; font-size: 13px !important; }
+html body:not(#sb-x) .rr-six li em.up { color: var(--sb-accent, #22d36b) !important; }
+html body:not(#sb-x) .rr-six li em.down { color: #ff7a7a !important; }
+html body:not(#sb-x) .rr-six li small { display: block !important; font-size: 11px !important; color: var(--sb-muted, #9aa3b2) !important; margin-top: 2px !important; }
+html body:not(#sb-x) .rr-six-odds { display: flex !important; gap: 14px !important; flex-wrap: wrap !important; font-size: 13px !important; margin-bottom: 10px !important; }
+html body:not(#sb-x) .rr-six-add { background: var(--sb-accent, #22d36b) !important; color: #04140a !important; font-weight: 900 !important; border: 0 !important; border-radius: 10px !important; padding: 10px 14px !important; cursor: pointer !important; font-size: 14px !important; }
+html body:not(#sb-x) .rr-six-note { display: block !important; margin-top: 8px !important; font-size: 11px !important; color: var(--sb-muted, #9aa3b2) !important; }

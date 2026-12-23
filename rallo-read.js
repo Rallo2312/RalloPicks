@@ -232,5 +232,49 @@
       '<small>Hit chances are from how picks like these have done: 🔒 strong plays about 62%, ⭐ plays about 57%, other Rallo leans about 51%, against Rallo about 49%; ±2% for a better or worse line. Standard PrizePicks payouts; promos and your state can change them.</small></div>';
   }
 
-  window.RalloRead = { isPlay, rank, lineEdge, pickMeta, pickChance, entryValue, bestEntry, pairCorr, corrMatrix, hitDistCorr, cell, box, recordHtml, wxChip, wxText, PLAY, pickId, grade, pickCard, slipSummary };
+  // ---------- Rallo 6: the day's best 6-pick, built from the board ----------
+  // 🔒 strong plays first, then ⭐ plays by confidence. Starters only, one prop per
+  // player, at most 2 per game, games not started yet. NFL: skip pairs that work
+  // against each other. Starts with the next game day and adds later days if short.
+  function pickSix(rows, sport) {
+    const now = Date.now(), dayOf = d => new Date(d).toLocaleDateString();
+    const cands = rows.filter(r => r.book === 'PrizePicks' && r.rallo && isPlay(r.rallo) && r.gameDate && Date.parse(r.gameDate) > now
+      && (sport === 'NBA' ? r.starter : !r.backup) && !(r.rest && r.rallo.lean === 'over'))
+      .map(r => ({ r, s: (r.rallo.strong ? 1 : 0) + r.rallo.conf + (lineEdge(r) === 'better' ? 0.02 : lineEdge(r) === 'worse' ? -0.02 : 0) }))
+      .sort((a, b) => b.s - a.s);
+    const days = [...new Set(cands.map(c => c.r.gameDate).sort().map(dayOf))];
+    const pick = [], players = new Set(), perGame = {};
+    for (let d = 0; d < days.length && pick.length < 6; d++) {
+      for (const { r } of cands) {
+        if (pick.length >= 6) break;
+        if (days.indexOf(dayOf(r.gameDate)) > d || players.has(r.id)) continue;
+        const g = r.team && r.opp ? [r.team, r.opp].sort().join('-') : r.gid || r.gameLabel || r.matchup;
+        if ((perGame[g] || 0) >= 2) continue;
+        const asPick = { sport, pos: r.pos, team: r.team, opp: r.opp, stat: r.stat, side: r.rallo.lean, pid: r.id, name: r.name };
+        if (sport === 'NFL' && pick.some(x => pairCorr(asPick, x.asPick) < -0.05)) continue;
+        pick.push({ r, asPick }); players.add(r.id); perGame[g] = (perGame[g] || 0) + 1;
+      }
+    }
+    return pick;
+  }
+  function sixHtml(rows, sport, record) {
+    const six = pickSix(rows, sport);
+    if (six.length < 2) return '';
+    const metas = six.map(({ r }) => ({ ...pickMeta(r), side: r.rallo.lean, sport, pos: r.pos, team: r.team, opp: r.opp, stat: r.stat, pid: r.id, name: r.name }));
+    const ps = metas.map(pickChance), R = sport === 'NFL' ? corrMatrix(metas) : null, v = entryValue(ps, R), n = ps.length;
+    const fmtN = x => Number.isInteger(x) ? x : x.toFixed(1);
+    const when = d => new Date(d).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+    const rec = record && record.strong && (record.strong.wins + record.strong.losses) ? ' · 🔒 plays are ' + record.strong.wins + '-' + record.strong.losses + ' this season' : '';
+    const best = v.flex != null && v.power != null ? (v.flex >= v.power * 0.85 ? 'Flex' : 'Power') : v.power != null ? 'Power' : 'Flex';
+    return '<div class="rr-six"><div class="rr-six-head"><b>🎯 Rallo ' + n + '</b><span>Today’s best ' + n + '-pick, built from the board' + esc(rec) + '</span></div>' +
+      '<ol>' + six.map(({ r }, i) => '<li><span class="rr-six-tag">' + (r.rallo.strong ? '🔒' : '⭐') + '</span><div><b>' + esc(r.name) + '</b> <em class="' + (r.rallo.lean === 'over' ? 'up' : 'down') + '">' + (r.rallo.lean === 'over' ? 'Over' : 'Under') + ' ' + fmtN(r.line) + ' ' + esc(r.stat) + '</em>' +
+        '<small>' + esc(r.matchup || '') + ' · ' + esc(when(r.gameDate)) + ' · Rallo ' + r.rallo.proj + ' · ' + Math.round(ps[i] * 100) + '% hit rate for picks like this</small></div></li>').join('') + '</ol>' +
+      '<div class="rr-six-odds"><span>All ' + n + ' hit: <b>' + Math.round(v.all * 1000) / 10 + '%</b></span>' +
+        (v.power != null ? '<span>Power: <b>' + money(v.power) + '</b> back per $1</span>' : '') + (v.flex != null ? '<span>Flex: <b>' + money(v.flex) + '</b> back per $1</span>' : '') +
+        '<span>Play it as <b>' + best + '</b></span></div>' +
+      '<button type="button" class="rr-six-add" data-six-add="' + sport + '">➕ Add all ' + n + ' to my Pick Builder</button>' +
+      '<small class="rr-six-note">Rebuilt every time the data updates (injuries, starters, lines). If PrizePicks doesn’t offer one of these sides, swap it for the next ⭐ play on the board. Research only, not a guarantee.</small></div>';
+  }
+
+  window.RalloRead = { pickSix, sixHtml, isPlay, rank, lineEdge, pickMeta, pickChance, entryValue, bestEntry, pairCorr, corrMatrix, hitDistCorr, cell, box, recordHtml, wxChip, wxText, PLAY, pickId, grade, pickCard, slipSummary };
 })();

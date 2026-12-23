@@ -105,6 +105,11 @@
     });
     setPicks(list);
   }
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-six-add="NFL"]'); if (!b || !RR()) return;
+    addPicks(RR().pickSix(rows, 'NFL').map(({ r }) => ({ row: r, side: r.rallo.lean })));
+    b.textContent = '✓ Added to your Pick Builder';
+  });
   function togglePick(key, side, gid) {
     const r = rows.find(x => x.key === key && (!gid || x.gid === gid));
     const list = getPicks(), i = list.findIndex(x => x.key === key && (x.gid || '') === (gid || r?.gid || ''));
@@ -212,6 +217,7 @@
     el('rppGame').innerHTML = opt('ALL', 'All Games', ui.game) + games.map(g => opt(g, g, ui.game)).join('');
     el('rppUpdated').textContent = meta.updated ? 'Updated ' + ago(meta.updated) : '';
     const rec = el('rppRecord'); if (rec && RR()) rec.innerHTML = RR().recordHtml(rawData?.prop_record, 'week', rawData?.recent_plays);
+    const six = el('rppSix'); if (six && RR()) six.innerHTML = RR().sixHtml(rows, 'NFL', rawData?.prop_record);
   }
   function ago(iso) {
     const m = Math.round((Date.now() - Date.parse(iso)) / 60000);
@@ -230,7 +236,7 @@
         '<aside class="rpp-side-col"><div class="rpp-builder"><div class="rpp-builder-title">Pick Builder <span class="rpp-badge" id="rppPickCount">0</span></div><div class="rs-host rs-side" data-slip-sport="NFL"></div><div id="rppPicks"></div></div></aside>' +
         '<div class="rpp-main">' +
           '<div class="rpp-top"><h2>Projections</h2><span class="rpp-chip">🏈 NFL · Everyone with a line</span><span class="rpp-updated" id="rppUpdated"></span><span class="rpp-count" id="rppCount"></span></div>' +
-          '<div id="rppRecord"></div>' +
+          '<div id="rppSix"></div><div id="rppRecord"></div>' +
           '<div class="rs-host rs-top" data-slip-sport="NFL"></div>' +
           '<div class="rpp-filters">' +
             '<input id="rppSearch" type="search" placeholder="Search for a player or team…" autocomplete="off">' +

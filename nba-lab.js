@@ -96,6 +96,11 @@
     });
     setPicks(list);
   }
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-six-add="NBA"]'); if (!b || !RR()) return;
+    addPicks(RR().pickSix(rows, 'NBA').map(({ r }) => ({ row: r, side: r.rallo.lean })));
+    b.textContent = '✓ Added to your Pick Builder'; el('nbaRppPicks')?.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
+  });
   function togglePick(key, side, gid) {
     const r = rows.find(x => x.key === key && (!gid || x.gid === gid)), list = getPicks();
     const i = list.findIndex(x => x.key === key && (x.gid || '') === (gid || r?.gid || ''));
@@ -178,6 +183,7 @@
     el('nbaRppGame').innerHTML = opt('ALL', 'All Games', ui.game) + games.map(g => opt(g, g, ui.game)).join('');
     const m = Math.round((Date.now() - Date.parse(data.updated_at)) / 60000);
     const rec = el('nbaRppRecord'); if (rec && RR()) rec.innerHTML = RR().recordHtml(data?.prop_record, 'day', data?.recent_plays);
+    const six = el('nbaSix'); if (six && RR()) six.innerHTML = RR().sixHtml(rows, 'NBA', data?.prop_record);
     el('nbaRppUpdated').textContent = Number.isFinite(m) ? 'Updated ' + (m < 60 ? m + ' min ago' : Math.round(m / 60) + ' hr ago') : '';
   }
   function renderLabList() {
@@ -313,7 +319,7 @@
       '<div id="nbaProjectionsView"><div class="rpp-shell">' +
         '<aside class="rpp-side-col"><div class="rpp-builder"><div class="rpp-builder-title">Pick Builder <span class="rpp-badge" id="nbaRppPickCount">0</span></div><div class="rs-host rs-side" data-slip-sport="NBA"></div><div id="nbaRppPicks"></div></div></aside>' +
         '<div class="rpp-main"><div class="rpp-top"><h2>Projections</h2><span class="rpp-chip">🏀 NBA · Everyone with a line</span><span class="rpp-updated" id="nbaRppUpdated"></span><span class="rpp-count" id="nbaRppCount"></span></div>' +
-          '<div id="nbaRppRecord"></div><div class="rs-host rs-top" data-slip-sport="NBA"></div><div class="rpp-filters"><input id="nbaRppSearch" type="search" placeholder="Search for a player or team…" autocomplete="off"><select id="nbaRppBook" aria-label="Sportsbook"></select><select id="nbaRppGame" aria-label="Game"></select><select id="nbaRppStat" aria-label="Stat"></select><button type="button" class="rpp-plays-btn" id="nbaRppPlays" aria-pressed="false">⭐ Rallo plays</button></div>' +
+          '<div id="nbaSix"></div><div id="nbaRppRecord"></div><div class="rs-host rs-top" data-slip-sport="NBA"></div><div class="rpp-filters"><input id="nbaRppSearch" type="search" placeholder="Search for a player or team…" autocomplete="off"><select id="nbaRppBook" aria-label="Sportsbook"></select><select id="nbaRppGame" aria-label="Game"></select><select id="nbaRppStat" aria-label="Stat"></select><button type="button" class="rpp-plays-btn" id="nbaRppPlays" aria-pressed="false">⭐ Rallo plays</button></div>' +
           '<div class="rpp-table-wrap"><table class="rpp-table"><thead><tr><th data-sort="name" class="rpp-left">Player</th><th data-sort="line">Line</th><th data-sort="avg">Avg L10</th><th data-sort="diff">Diff</th><th data-sort="rallo" title="Rallo lean and how likely it is">Rallo</th><th data-sort="l5">L5</th><th data-sort="l10">L10</th><th data-sort="l15">L15</th><th data-sort="h2h">H2H</th><th data-sort="streak">Streak</th><th>Pick</th></tr></thead><tbody id="nbaRppBody"></tbody></table></div>' +
           '<p class="rpp-foot">Every player with a posted line who isn’t ruled out; starters are marked. Starters are confirmed from the box score once a game tips off, otherwise projected from who started the team’s last game minus players listed out or doubtful. Hit rates show how often the player went <b>over</b> this line in his last 5, 10 and 15 games. H2H counts games against tonight’s opponent this season. <b>Rallo</b> is our lean for the posted line: per-minute production times expected minutes, adjusted for the opponent’s defense, the game total, rest (B2B = second night of a back-to-back) and injured teammates, plus blowout risk when the spread is 10+. ⭐ Rallo plays: the projection is at least 15% off the line and that over/under side has held up this season. 🔒 Strong plays: steals, threes and blocks unders where the player’s season average is 10%+ below the line. Those hit 61–67% in every stretch of this season. Tap a player for his chart. Research only, not betting advice.</p>' +
         '</div></div></div>' +
