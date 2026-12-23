@@ -5,7 +5,7 @@ vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'rallo-read.js'), 'utf8'), ctx);
 const R = ctx.window.RalloRead, later = new Date(Date.now() + 3 * 3600e3).toISOString(), past = new Date(Date.now() - 3600e3).toISOString();
 const row = (id, team, opp, conf, extra = {}) => ({ id, name: 'P' + id, team, opp, pos: 'WR', stat: 'Receiving Yards', line: 40.5, book: 'PrizePicks', gameDate: later, gid: 'W17', starter: true,
-  rallo: { lean: 'over', conf, play: true, proj: 55, ...(extra.rallo || {}) }, ...extra });
+  ...extra, rallo: { lean: 'over', conf, play: true, proj: 55, ...(extra.rallo || {}) } });
 const rows = [
   row(1, 'AAA', 'BBB', 0.60, { rallo: { strong: true } }), row(2, 'AAA', 'BBB', 0.59), row(3, 'BBB', 'AAA', 0.65),
   row(4, 'CCC', 'DDD', 0.58), row(5, 'DDD', 'CCC', 0.57), row(6, 'EEE', 'FFF', 0.56), row(7, 'FFF', 'EEE', 0.55), row(8, 'GGG', 'HHH', 0.54),
