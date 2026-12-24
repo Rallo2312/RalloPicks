@@ -821,6 +821,8 @@ for e in prop_history["props"].values():
 patterns = nfl_model.pattern_record(prop_history)
 active_patterns = [p["id"] for p in patterns if p["active"]]
 print("Patterns:", [(p["id"], p["wins"], p["losses"], p["groups"], p["active"]) for p in patterns])
+import book_props
+book_odds = book_props.refresh("nfl", Path("data/book-props-nfl.json"), now, dt.timedelta(days=6))
 snapshot = []
 for player in players:
     found = next_game.get(player["team"])
@@ -852,6 +854,8 @@ for player in players:
             res = nfl_model.project(player, market, number(line), ctx)
             if not res:
                 continue
+            res = book_props.apply_books(res, book_props.consensus(book_props.lookup(book_odds, player["name"], market), number(line), market))
+            res = book_props.tag_move(res, (player.get("line_moves") or {}).get(f"{book}|{market}"))
             player["rallo"][f"{book}|{market}"] = res
             if game.get("date"):
                 snapshot.append({
@@ -862,6 +866,7 @@ for player in players:
                     "stat": market, "book": book, "line": number(line),
                     "proj": res["proj"], "prob": res["prob"], "lean": res["lean"], "conf": res["conf"], "play": res["play"], "raw": res["raw"],
                     "feat": res.get("feat"), "strong": bool(res.get("strong")),
+                    "bk": (res.get("books") or {}).get("ours"), "mv": (1 if res["move"]["ours"] else -1) if res.get("move") else 0,
                 })
 nfl_model.record_props(prop_history, snapshot, now_iso)
 

@@ -417,6 +417,20 @@ for g in games:
 for team, (g, opp) in game_for.items():
     g.setdefault("rest", {})[team] = rest.get(team)
 
+# Line movement for today's slate (history resets each morning, Eastern).
+from line_history import update_line_history
+
+previous_output = json.loads(OUT.read_text()) if OUT.exists() else {}
+day_start = dt.datetime.combine(today, dt.time(4), EASTERN)
+update_line_history(
+    out_players, previous_output.get("players", []), now,
+    current=lambda p: {**{f"PrizePicks|{m}": v for m, v in p["lines"].items()}, **{f"Underdog|{m}": v for m, v in p["ud_lines"].items()}},
+    keep=now - day_start,
+)
+
+import book_props
+book_odds = book_props.refresh("nba", Path("data/book-props-nba.json"), now, dt.timedelta(hours=30))
+
 history_path = Path("data/nba-prop-history.json")
 prop_history = json.loads(history_path.read_text()) if history_path.exists() else {"props": {}}
 calib = nba_model.calibration(prop_history)
@@ -439,12 +453,15 @@ for p in out_players:
             res = nba_model.project(p, market, float(line), ctx)
             if not res:
                 continue
+            res = book_props.apply_books(res, book_props.consensus(book_props.lookup(book_odds, p["name"], market), float(line), market))
+            res = book_props.tag_move(res, (p.get("line_moves") or {}).get(f"{book}|{market}"))
             p["rallo"][f"{book}|{market}"] = res
             snapshot.append({
                 "key": f"{today.isoformat()}|{p['id']}|{market}|{book}", "day": today.isoformat(), "g": g["id"],
                 "game_start": dt.datetime.fromisoformat(g["date"].replace("Z", "+00:00")).isoformat(),
                 "id": p["id"], "name": p["name"], "team": p["team"], "opp": opp, "stat": market, "book": book,
                 "line": float(line), "proj": res["proj"], "prob": res["prob"], "lean": res["lean"], "conf": res["conf"], "play": res["play"], "raw": res["raw"], "strong": bool(res.get("strong")),
+                "bk": (res.get("books") or {}).get("ours"), "mv": (1 if res["move"]["ours"] else -1) if res.get("move") else 0,
             })
 nba_model.record_props(prop_history, snapshot, now.isoformat())
 
@@ -503,16 +520,6 @@ fb_path.write_text(json.dumps(fb_history, indent=1), encoding="utf-8")
 fb_calibration = nba_model.first_basket_calibration(fb_history)
 print(f"First basket: {len(first_basket)} games, tip-winner-scores-first {fb_inputs['q']:.3f}, calibration {fb_calibration}")
 
-# Line movement for today's slate (history resets each morning, Eastern).
-from line_history import update_line_history
-
-previous_output = json.loads(OUT.read_text()) if OUT.exists() else {}
-day_start = dt.datetime.combine(today, dt.time(4), EASTERN)
-update_line_history(
-    out_players, previous_output.get("players", []), now,
-    current=lambda p: {**{f"PrizePicks|{m}": v for m, v in p["lines"].items()}, **{f"Underdog|{m}": v for m, v in p["ud_lines"].items()}},
-    keep=now - day_start,
-)
 out_players.sort(key=lambda p: (not p["starter_today"], p.get("team") or "", p["name"] or ""))
 
 OUT.write_text(json.dumps({

@@ -10,6 +10,7 @@ on:
       - "scripts/nfl_model.py"
       - "scripts/underdog.py"
       - "scripts/line_history.py"
+      - "scripts/book_props.py"
       - ".github/workflows/update-nba.yml"
   schedule:
     # Hourly from late morning to past midnight Eastern, so starters, lines
@@ -43,7 +44,7 @@ jobs:
         run: |
           git config user.name "rallopicks-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/nba.json data/nba-boxscores.json data/nba-prop-history.json data/nba-fb-history.json
+          git add data/nba.json data/nba-boxscores.json data/nba-prop-history.json data/nba-fb-history.json data/book-props-nba.json
           git diff --cached --quiet && exit 0
           git commit -m "Auto-update NBA data"
           for i in 1 2 3; do

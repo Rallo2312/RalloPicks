@@ -14,7 +14,8 @@
     const lower = Number(r.line) < Number(r.otherLine);
     return (x.lean === 'over') === lower ? 'better' : 'worse';
   }
-  const rank = (x, r) => !x ? -1 : (x.strong ? 0.5 : 0) + (isPlay(x) ? 1 : 0) + x.conf + (r && lineEdge(r) === 'better' ? 0.2 : r && lineEdge(r) === 'worse' ? -0.2 : 0);
+  const booksAgree = x => !!(x && x.books && x.books.agree);
+  const rank = (x, r) => !x ? -1 : (x.strong ? 0.5 : 0) + (isPlay(x) ? 1 : 0) + (booksAgree(x) ? 0.3 : 0) + x.conf + (r && lineEdge(r) === 'better' ? 0.2 : r && lineEdge(r) === 'worse' ? -0.2 : 0);
 
   // Table cell: "O 62%" + projection, green for over, red for under; ⭐ for plays.
   function cell(r) {
@@ -23,8 +24,10 @@
     const play = isPlay(x), le = lineEdge(r), other = r.book === 'PrizePicks' ? 'UD' : 'PP';
     const tag = le === 'better' ? '<small class="rr-line good" title="' + esc(other) + ' has ' + esc(r.otherLine) + ': this line is the better one for the ' + x.lean + '">💰 better line</small>'
       : le === 'worse' ? '<small class="rr-line bad" title="Take it on ' + esc(other) + ' at ' + esc(r.otherLine) + ' instead">' + esc(other) + ' ' + esc(r.otherLine) + ' is better</small>' : '';
+    const bk = x.books ? '<small class="rr-line ' + (x.books.agree ? 'good' : x.books.disagree ? 'bad' : '') + '" title="Sportsbooks (median of ' + x.books.n + ', vig removed) give the ' + x.lean + ' at this line ' + pct(x.books.ours) + '">' + (x.books.agree ? '📈 ' : '') + 'Books ' + pct(x.books.ours) + '</small>' : '';
+    const mv = x.move ? '<small class="rr-line ' + (x.move.ours ? 'good' : 'bad') + '" title="PrizePicks moved this line from ' + esc(x.move.from) + ' to ' + esc(x.move.to) + (x.move.ours ? ': toward Rallo’s side' : ': against Rallo’s side') + '">' + (x.move.ours ? '↗ Moving our way' : '↘ Moving against') + '</small>' : '';
     return '<td class="rpp-rallo ' + x.lean + (play ? ' play' : '') + '" title="Rallo projects ' + esc(x.proj) + (x.reasons && x.reasons.length ? ' · ' + esc(x.reasons.join(' · ')) : '') + '">' +
-      '<b>' + (x.strong ? '🔒 ' : play ? '⭐ ' : '') + (x.lean === 'over' ? 'O' : 'U') + ' ' + pct(x.conf) + '</b><small>proj ' + esc(x.proj) + (x.min ? ' · ' + Math.round(x.min) + 'm' : '') + '</small>' + tag + '</td>';
+      '<b>' + (x.strong ? '🔒 ' : play ? '⭐ ' : '') + (x.lean === 'over' ? 'O' : 'U') + ' ' + pct(x.conf) + '</b><small>proj ' + esc(x.proj) + (x.min ? ' · ' + Math.round(x.min) + 'm' : '') + '</small>' + tag + bk + mv + '</td>';
   }
 
   // Box inside the player chart for the selected market.
@@ -59,6 +62,7 @@
         '<div class="rr-cell' + tone(rec.all) + '"><span>Every lean</span><b>' + wl(rec.all) + '</b><small>overs ' + wl(rec.over) + ' · unders ' + wl(rec.under) + '</small></div>' +
         last +
         (rec.strong && (rec.strong.wins + rec.strong.losses) ? '<div class="rr-cell' + tone(rec.strong) + '"><span>🔒 Strong plays</span><b>' + wl(rec.strong) + '</b><small>since Dec 15</small></div>' : '') +
+        '<div class="rr-cell' + tone(rec.books_agree) + '"><span>📈 Books agree</span><b>' + (rec.books_agree && rec.books_agree.wins + rec.books_agree.losses ? wl(rec.books_agree) : 'New') + '</b><small>' + (rec.books_disagree && rec.books_disagree.wins + rec.books_disagree.losses ? 'books disagree ' + wl(rec.books_disagree) : 'sportsbook odds from Dec 24') + (rec.moving_ours && rec.moving_ours.wins + rec.moving_ours.losses ? ' · line moving our way ' + wl(rec.moving_ours) : '') + '</small></div>' +
       '</div>' +
       '<details class="rr-more"><summary>Accuracy by stat and confidence</summary>' +
         (stats ? '<div class="rr-row"><span>By stat</span>' + stats + '</div>' : '') +
@@ -240,7 +244,7 @@
     const now = Date.now(), dayOf = d => new Date(d).toLocaleDateString();
     const cands = rows.filter(r => r.book === 'PrizePicks' && r.rallo && isPlay(r.rallo) && r.gameDate && Date.parse(r.gameDate) > now
       && (sport === 'NBA' ? r.starter : !r.backup) && !(r.rest && r.rallo.lean === 'over'))
-      .map(r => ({ r, s: (r.rallo.strong ? 1 : 0) + r.rallo.conf + (lineEdge(r) === 'better' ? 0.02 : lineEdge(r) === 'worse' ? -0.02 : 0) }))
+      .map(r => ({ r, s: (r.rallo.strong ? 1 : 0) + (booksAgree(r.rallo) ? 0.5 : 0) + (r.rallo.move && r.rallo.move.ours ? 0.01 : 0) + r.rallo.conf + (lineEdge(r) === 'better' ? 0.02 : lineEdge(r) === 'worse' ? -0.02 : 0) }))
       .sort((a, b) => b.s - a.s);
     const days = [...new Set(cands.map(c => c.r.gameDate).sort().map(dayOf))];
     const pick = [], players = new Set(), perGame = {};
@@ -267,7 +271,7 @@
     const rec = record && record.strong && (record.strong.wins + record.strong.losses) ? ' · 🔒 plays are ' + record.strong.wins + '-' + record.strong.losses + ' this season' : '';
     const best = v.flex != null && v.power != null ? (v.flex >= v.power * 0.85 ? 'Flex' : 'Power') : v.power != null ? 'Power' : 'Flex';
     return '<div class="rr-six"><div class="rr-six-head"><b>🎯 Rallo ' + n + '</b><span>Today’s best ' + n + '-pick, built from the board' + esc(rec) + '</span></div>' +
-      '<ol>' + six.map(({ r }, i) => '<li><span class="rr-six-tag">' + (r.rallo.strong ? '🔒' : '⭐') + '</span><div><b>' + esc(r.name) + '</b> <em class="' + (r.rallo.lean === 'over' ? 'up' : 'down') + '">' + (r.rallo.lean === 'over' ? 'Over' : 'Under') + ' ' + fmtN(r.line) + ' ' + esc(r.stat) + '</em>' +
+      '<ol>' + six.map(({ r }, i) => '<li><span class="rr-six-tag">' + (r.rallo.strong ? '🔒' : '⭐') + '</span><div><b>' + esc(r.name) + '</b> <em class="' + (r.rallo.lean === 'over' ? 'up' : 'down') + '">' + (r.rallo.lean === 'over' ? 'Over' : 'Under') + ' ' + fmtN(r.line) + ' ' + esc(r.stat) + '</em>' + (booksAgree(r.rallo) ? ' <small class="rr-line good">📈 Books ' + pct(r.rallo.books.ours) + '</small>' : '') +
         '<small>' + esc(r.matchup || '') + ' · ' + esc(when(r.gameDate)) + ' · Rallo ' + r.rallo.proj + ' · ' + Math.round(ps[i] * 100) + '% hit rate for picks like this</small></div></li>').join('') + '</ol>' +
       '<div class="rr-six-odds"><span>All ' + n + ' hit: <b>' + Math.round(v.all * 1000) / 10 + '%</b></span>' +
         (v.power != null ? '<span>Power: <b>' + money(v.power) + '</b> back per $1</span>' : '') + (v.flex != null ? '<span>Flex: <b>' + money(v.flex) + '</b> back per $1</span>' : '') +
