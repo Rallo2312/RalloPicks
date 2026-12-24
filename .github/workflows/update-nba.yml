@@ -38,6 +38,9 @@ jobs:
           python-version: "3.12"
 
       - name: Update NBA games, starters, game logs and lines
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
         run: python scripts/update_nba.py
 
       - name: Save fresh NBA data

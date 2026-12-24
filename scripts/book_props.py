@@ -183,13 +183,135 @@ def plan(remaining, sport):
     return None, 0
 
 
+# ---------- SportsGameOdds (primary: higher free limits) ----------
+SGO_URL = "https://api.sportsgameodds.com/v2/events"
+SGO_LEAGUE = {"nba": "NBA", "nfl": "NFL"}
+SGO_STATS = {
+    "nba": {"points": "Points", "rebounds": "Rebounds", "assists": "Assists", "threePointersMade": "3-PT Made",
+            "points+rebounds+assists": "Pts+Rebs+Asts", "points+rebounds": "Pts+Rebs", "points+assists": "Pts+Asts",
+            "rebounds+assists": "Rebs+Asts", "blocks": "Blocks", "steals": "Steals", "blocks+steals": "Blks+Stls", "turnovers": "Turnovers"},
+    "nfl": {"receiving_yards": "Receiving Yards", "receiving_receptions": "Receptions", "rushing_yards": "Rush Yards",
+            "passing_yards": "Pass Yards", "passing_attempts": "Pass Attempts", "passing_touchdowns": "Pass TDs",
+            "rushing+receiving_yards": "Rush + Rec Yards", "receiving_targets": "Targets", "rushing_attempts": "Rush Attempts"},
+}
+SGO_HOURS = {"nba": 3, "nfl": 6}
+
+
+def _sgo_name(event, pid):
+    info = (event.get("players") or {}).get(pid) or {}
+    name = info.get("name") or " ".join(x for x in (info.get("firstName"), info.get("lastName")) if x)
+    if name:
+        return name
+    parts = str(pid).split("_")
+    return " ".join(parts[:-2] if len(parts) > 2 else parts).title()
+
+
+def parse_sgo(events, sport, now, horizon):
+    """SportsGameOdds events -> ({key: {"name", "books": {book: [line, over, under]}}}, unmapped statIDs)."""
+    props, unmapped = {}, {}
+    for ev in events:
+        try:
+            start = dt.datetime.fromisoformat(str((ev.get("status") or {}).get("startsAt")).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if not now - dt.timedelta(minutes=10) <= start <= now + horizon:
+            continue
+        odds = ev.get("odds") or {}
+        for oid, over in odds.items():
+            if over.get("periodID") != "game" or over.get("betTypeID") != "ou" or over.get("sideID") != "over":
+                continue
+            pid = over.get("statEntityID") or over.get("playerID")
+            if pid in (None, "all", "home", "away"):
+                continue
+            market = SGO_STATS[sport].get(over.get("statID"))
+            if not market:
+                unmapped[over.get("statID")] = unmapped.get(over.get("statID"), 0) + 1
+                continue
+            under = odds.get(oid[: -len("over")] + "under") if oid.endswith("over") else None
+            if not under:
+                continue
+            books = {}
+            ob, ub = over.get("byBookmaker") or {}, under.get("byBookmaker") or {}
+            for bk, o in ob.items():
+                u = ub.get(bk)
+                if not o or not u or not o.get("available", True) or not u.get("available", True):
+                    continue
+                try:
+                    lo, lu = float(o.get("overUnder")), float(u.get("overUnder"))
+                    po, pu = int(float(o["odds"])), int(float(u["odds"]))
+                except (KeyError, TypeError, ValueError):
+                    continue
+                if lo == lu and bk not in ("prizepicks", "underdog", "sleeper", "dabble", "betr"):
+                    books[bk] = [lo, po, pu]
+            if not books:
+                try:
+                    books["consensus"] = [float(over.get("fairOverUnder") or over.get("bookOverUnder")),
+                                          int(float(over["fairOdds"])), int(float(under["fairOdds"]))]
+                except (KeyError, TypeError, ValueError):
+                    continue
+            e = props.setdefault(f"{norm_name(_sgo_name(ev, pid))}|{market}", {"name": _sgo_name(ev, pid), "books": {}})
+            e["books"].update(books)
+    return props, unmapped
+
+
+def refresh_sgo(sport, cache, now, horizon, log=print):
+    key = os.environ.get("SPORTSGAMEODDS_API_KEY")
+    if not key:
+        return cache
+    last = cache.get("sgo_fetched_at")
+    if last and now - dt.datetime.fromisoformat(last) < dt.timedelta(hours=SGO_HOURS[sport]):
+        return cache
+    events, cursor = [], None
+    try:
+        for _ in range(4):
+            params = {"leagueID": SGO_LEAGUE[sport], "oddsAvailable": "true", "limit": 50}
+            if cursor:
+                params["cursor"] = cursor
+            req = urllib.request.Request(f"{SGO_URL}?{urllib.parse.urlencode(params)}", headers={"x-api-key": key, "User-Agent": "RalloPicks/1.0"})
+            with urllib.request.urlopen(req, timeout=45) as r:
+                page = json.load(r)
+            events += page.get("data") or []
+            cursor = page.get("nextCursor")
+            if not cursor:
+                break
+    except Exception as e:  # noqa: BLE001
+        log("Book props (SportsGameOdds) warning:", e)
+        return cache
+    props, unmapped = parse_sgo(events, sport, now, horizon)
+    log(f"Book props (SportsGameOdds): {len(props)} player props from {len(events)} events"
+        + (f"; unmapped stats {sorted(unmapped, key=unmapped.get, reverse=True)[:12]}" if unmapped else ""))
+    if props:
+        cache = {**cache, "sgo_fetched_at": now.isoformat(), "sgo_props": props}
+    return cache
+
+
+def merged(cache):
+    """Both sources, per prop: SportsGameOdds books plus Odds API books."""
+    out = {k: {"name": v["name"], "books": dict(v["books"])} for k, v in (cache.get("sgo_props") or {}).items()}
+    for k, v in (cache.get("props_oddsapi") or {}).items():
+        out.setdefault(k, {"name": v["name"], "books": {}})["books"].update(v["books"])
+    return out
+
+
 def refresh(sport, path, now, horizon, key=None, log=print):
-    """Load the cache and refresh it when due. horizon: timedelta of upcoming games to cover."""
+    """Load the cache, refresh each source when due, return {"props": merged}."""
     path = Path(path)
     cache = json.loads(path.read_text()) if path.exists() else {}
+    if "props" in cache and "props_oddsapi" not in cache:
+        cache["props_oddsapi"] = cache.pop("props")
+    cache = refresh_sgo(sport, cache, now, horizon, log)
+    cache = refresh_oddsapi(sport, cache, now, horizon, key, log)
+    path.write_text(json.dumps(cache, separators=(",", ":")), encoding="utf-8")
+    cache = {**cache, "props": merged(cache)}
+    log(f"Book props: {len(cache['props'])} props with sportsbook odds")
+    return cache
+
+
+def refresh_oddsapi(sport, cache, now, horizon, key=None, log=print):
+    """Load the cache and refresh it when due. horizon: timedelta of upcoming games to cover."""
     key = key or os.environ.get("ODDS_API_KEY")
     if not key:
-        log("Book props: no ODDS_API_KEY, using cached odds")
+        log("Book props (Odds API): no key, skipped")
         return cache
     hours, n_markets = plan(cache.get("remaining"), sport)
     last = cache.get("fetched_at")
@@ -241,8 +363,7 @@ def refresh(sport, path, now, horizon, key=None, log=print):
                 for name, (_, row) in best.items():
                     e = props.setdefault(f"{norm_name(name)}|{market}", {"name": name, "books": {}})
                     e["books"][book["key"]] = row
-    cache = {"fetched_at": now.isoformat(), "remaining": float(remaining) if remaining is not None else None,
-             "events": used, "markets": markets, "props": props}
-    path.write_text(json.dumps(cache, separators=(",", ":")), encoding="utf-8")
-    log(f"Book props: {len(props)} player props from {used} games, markets {markets}, {remaining} credits left")
+    cache = {**cache, "fetched_at": now.isoformat(), "remaining": float(remaining) if remaining is not None else None,
+             "events": used, "markets": markets, "props_oddsapi": props}
+    log(f"Book props (Odds API): {len(props)} player props from {used} games, markets {markets}, {remaining} credits left")
     return cache

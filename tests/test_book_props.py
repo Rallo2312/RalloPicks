@@ -34,3 +34,21 @@ def test_move_tag_and_names():
 def test_plan_saves_credits():
     assert bp.plan(100, "nba") == (None, 0)
     assert bp.plan(20000, "nfl")[1] == len(bp.MARKETS["nfl"])
+
+
+def test_parse_sgo_pairs_books_and_skips_dfs():
+    import datetime as dt
+    now = dt.datetime(2026, 12, 24, 18, tzinfo=dt.timezone.utc)
+    ev = {"status": {"startsAt": "2026-12-25T00:00:00Z"}, "players": {"JALEN_BRUNSON_1_NBA": {"name": "Jalen Brunson"}},
+          "odds": {
+              "points-JALEN_BRUNSON_1_NBA-game-ou-over": {"periodID": "game", "betTypeID": "ou", "sideID": "over", "statID": "points",
+                  "statEntityID": "JALEN_BRUNSON_1_NBA", "fairOdds": "-110", "fairOverUnder": "27.5",
+                  "byBookmaker": {"draftkings": {"odds": "-120", "overUnder": "27.5"}, "prizepicks": {"odds": "-137", "overUnder": "27.5"}}},
+              "points-JALEN_BRUNSON_1_NBA-game-ou-under": {"periodID": "game", "betTypeID": "ou", "sideID": "under", "statID": "points",
+                  "statEntityID": "JALEN_BRUNSON_1_NBA", "fairOdds": "110",
+                  "byBookmaker": {"draftkings": {"odds": "100", "overUnder": "27.5"}, "prizepicks": {"odds": "-137", "overUnder": "27.5"}}},
+          }}
+    props, unmapped = bp.parse_sgo([ev], "nba", now, dt.timedelta(hours=30))
+    e = props[bp.norm_name("Jalen Brunson") + "|Points"]
+    assert list(e["books"]) == ["draftkings"] and not unmapped
+    assert bp.consensus(e, 27.5, "Points")["p"] > 0.5
