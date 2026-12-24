@@ -869,6 +869,10 @@ for player in players:
                     "bk": (res.get("books") or {}).get("ours"), "mv": (1 if res["move"]["ours"] else -1) if res.get("move") else 0,
                 })
 nfl_model.record_props(prop_history, snapshot, now_iso)
+_bk = [r for pl in players for k, r in (pl.get("rallo") or {}).items() if k.startswith("PrizePicks")]
+print(f"Books: {sum(1 for r in _bk if r.get('books'))}/{len(_bk)} PrizePicks props matched, "
+      f"{sum(1 for r in _bk if (r.get('books') or {}).get('agree'))} agree, {sum(1 for r in _bk if (r.get('books') or {}).get('disagree'))} disagree, "
+      f"{sum(1 for r in _bk if r.get('play'))} plays, {sum(1 for r in _bk if r.get('move'))} line moves")
 
 stat_rows = {}
 for row in weekly_rows:
