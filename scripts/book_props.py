@@ -313,18 +313,20 @@ def refresh_oddsapi(sport, cache, now, horizon, key=None, log=print):
     if not key:
         log("Book props (Odds API): no key, skipped")
         return cache
-    hours, n_markets = plan(cache.get("remaining"), sport)
     last = cache.get("fetched_at")
-    if hours is None:
-        log(f"Book props: only {cache.get('remaining')} credits left, skipping to save them for game odds")
+    hours, _ = plan(cache.get("remaining"), sport)
+    if hours and last and now - dt.datetime.fromisoformat(last) < dt.timedelta(hours=hours):
+        log(f"Book props (Odds API): cache from {last} is fresh (refresh every {hours}h)")
         return cache
-    if last and now - dt.datetime.fromisoformat(last) < dt.timedelta(hours=hours):
-        log(f"Book props: cache from {last} is fresh (refresh every {hours}h)")
-        return cache
-    try:
+    try:   # the events list is free and reports the credits left
         events, remaining = _get(f"{BASE}/{SPORT_KEY[sport]}/events", {"apiKey": key})
     except Exception as e:  # noqa: BLE001
-        log("Book props warning:", e)
+        log("Book props (Odds API) warning:", e)
+        return cache
+    cache = {**cache, "remaining": float(remaining) if remaining is not None else cache.get("remaining")}
+    hours, n_markets = plan(cache["remaining"], sport)
+    if hours is None:
+        log(f"Book props (Odds API): only {remaining} credits left, skipped to save them for game odds")
         return cache
     markets = list(MARKETS[sport])[:n_markets]
     props, used = {}, 0
