@@ -1,0 +1,79 @@
+/* RalloPicks "Ticket" theme: black, electric yellow, tall condensed type.
+   Loaded after every other stylesheet; it only re-points the shared palette
+   and fonts, then styles headings, tabs and the Rallo 6 as a paper bet slip.
+   Green/red stay for over/under and hit/miss. */
+
+:root,
+html body:not(#sb-x),
+html body:not(#sb-x)[data-platform] {
+  --sb-bg: #0b0b0c !important;
+  --sb-surface: #141416 !important;
+  --sb-surface-2: #1a1a1d !important;
+  --sb-surface-3: #222225 !important;
+  --sb-border: #2a2a2d !important;
+  --sb-border-strong: #3a3a3e !important;
+  --sb-text: #f2f2f0 !important;
+  --sb-muted: #a3a39e !important;
+  --sb-accent: #f5e24b !important;
+  --sb-accent-ink: #0b0b0c !important;
+  --sb-accent-soft: rgba(245, 226, 75, .12) !important;
+  --sb-radius: 10px !important;
+  --sb-font: Barlow, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  --tk-cond: "Barlow Condensed", Barlow, ui-sans-serif, system-ui, sans-serif;
+  --tk-paper: #f4f1e6;
+  --tk-paper-ink: #121212;
+  --tk-paper-muted: #5e5a50;
+  --tk-paper-line: #cfc9b6;
+}
+
+/* Condensed, uppercase display type for headings, tabs and table headers */
+html body:not(#sb-x) :is(h1, h2, h3, .brand h1, .app-main-nav button, .nav button, #sportMLB, #sportNFL, #sportUFC, #sportNBA, thead th, .rpp-top h2, .rlb-mode button, .rr-six-head b, .ufl-pick span, .rpw-pick span, .ufl-tag, .rpw-tag) {
+  font-family: var(--tk-cond) !important;
+  letter-spacing: .04em !important;
+}
+html body:not(#sb-x) :is(h1, h2, .rpp-top h2, .app-main-nav button, .nav button, thead th, #sportMLB, #sportNFL, #sportUFC, #sportNBA) {
+  text-transform: uppercase !important;
+}
+html body:not(#sb-x) :is(h1, h2, h3) { font-weight: 800 !important; }
+html body:not(#sb-x) .rpp-top h2 { font-size: 32px !important; line-height: 1 !important; }
+html body:not(#sb-x) .brand h1 { font-size: 26px !important; font-weight: 800 !important; }
+html body:not(#sb-x) .brand h1 em { color: var(--sb-accent) !important; font-style: normal !important; }
+html body:not(#sb-x) .brand-logo { background: var(--sb-accent) !important; color: var(--sb-accent-ink) !important; border-radius: 8px !important; }
+html body:not(#sb-x) .brand-logo span { font-family: var(--tk-cond) !important; font-weight: 800 !important; color: var(--sb-accent-ink) !important; }
+html body:not(#sb-x) :is(.app-main-nav button, .nav button) { font-weight: 800 !important; font-size: 15px !important; }
+html body:not(#sb-x) thead th { font-size: 12px !important; font-weight: 700 !important; }
+
+/* Rallo 6: a paper bet slip with a torn edge */
+html body:not(#sb-x) .rr-six {
+  background: var(--tk-paper) !important; color: var(--tk-paper-ink) !important;
+  border: 0 !important; border-radius: 14px !important; padding: 0 !important; overflow: hidden !important;
+  box-shadow: none !important;
+}
+html body:not(#sb-x) .rr-six-head { padding: 14px 16px 10px !important; }
+html body:not(#sb-x) .rr-six-head b { font-size: 28px !important; font-weight: 800 !important; text-transform: uppercase !important; color: var(--tk-paper-ink) !important; }
+html body:not(#sb-x) .rr-six-head span { color: var(--tk-paper-muted) !important; font-size: 13px !important; }
+html body:not(#sb-x) .rr-six ol { margin: 0 !important; gap: 0 !important; counter-reset: tk !important; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)) !important; }
+html body:not(#sb-x) .rr-six li {
+  counter-increment: tk; background: transparent !important; border-radius: 0 !important;
+  border-top: 1px dashed var(--tk-paper-line) !important; padding: 10px 16px !important; gap: 10px !important;
+}
+html body:not(#sb-x) .rr-six li::before {
+  content: counter(tk); font-family: var(--tk-cond) !important; font-weight: 800; font-size: 20px; color: #a49f8e; width: 18px; flex: none;
+}
+html body:not(#sb-x) .rr-six li b { color: var(--tk-paper-ink) !important; font-size: 15px !important; }
+html body:not(#sb-x) .rr-six li em { font-family: var(--tk-cond) !important; font-size: 16px !important; letter-spacing: .02em !important; }
+html body:not(#sb-x) .rr-six li em.down { color: #b3261e !important; }
+html body:not(#sb-x) .rr-six li em.up { color: #0d7a3c !important; }
+html body:not(#sb-x) .rr-six li small { color: var(--tk-paper-muted) !important; }
+html body:not(#sb-x) .rr-six-odds {
+  margin: 0 !important; padding: 18px 16px 12px !important; color: var(--tk-paper-ink) !important;
+  background: radial-gradient(circle at 7px 0, var(--sb-bg) 6px, transparent 6.5px) 0 0 / 14px 14px repeat-x !important;
+  border-top: 1px dashed var(--tk-paper-line) !important;
+}
+html body:not(#sb-x) .rr-six-odds b { font-family: var(--tk-cond) !important; font-size: 20px !important; font-weight: 800 !important; }
+html body:not(#sb-x) .rr-six-add {
+  display: block !important; width: calc(100% - 32px) !important; margin: 0 16px !important; height: 50px !important;
+  background: var(--tk-paper-ink) !important; color: var(--sb-accent) !important; border-radius: 10px !important;
+  font-family: var(--tk-cond) !important; font-size: 19px !important; font-weight: 800 !important; letter-spacing: .06em !important; text-transform: uppercase !important;
+}
+html body:not(#sb-x) .rr-six-note { color: var(--tk-paper-muted) !important; padding: 0 16px 14px !important; }
