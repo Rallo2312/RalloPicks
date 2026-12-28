@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-28T09:56:38.727061+00:00",
+ "updated_at": "2026-12-28T23:51:41.420325+00:00",
  "event": {
   "id": "600062421",
   "name": "UFC Fight Night: Rodriguez vs. Garcia",
@@ -23,7 +23,7 @@
    "location": "Afterpay Arena, Sydney, Australia"
   }
  ],
- "odds_source": "DraftKings",
+ "odds_source": "DraftKings + The Odds API",
  "fights": [
   {
    "order": 1,
@@ -423,12 +423,12 @@
      }
     ],
     "sample_minutes": 56.7,
-    "odds": null,
+    "odds": 384.0,
     "odds_open": null,
-    "books": 0,
-    "model_prob": 0.3,
+    "books": 1,
+    "model_prob": 0.226,
     "research_prob": 0.3,
-    "market_prob": null
+    "market_prob": 0.199
    },
    "blue": {
     "id": "4274796",
@@ -511,20 +511,20 @@
     ],
     "notes": [],
     "sample_minutes": 15.0,
-    "odds": null,
+    "odds": -495.0,
     "odds_open": null,
-    "books": 0,
-    "model_prob": 0.7,
+    "books": 1,
+    "model_prob": 0.774,
     "research_prob": 0.7,
-    "market_prob": null
+    "market_prob": 0.801
    },
    "pick": "blue",
-   "confidence": 0.7,
+   "confidence": 0.774,
    "research": 0.7,
-   "market": null,
-   "edge": null,
-   "underdog": null,
-   "tag": null,
+   "market": 0.801,
+   "edge": -0.101,
+   "underdog": "red",
+   "tag": "fade_risk",
    "reasons": [
     "2.1 takedowns per 15 min at 65% vs a 65% takedown defense",
     "Strike differential +1.9 a minute vs opponent's +1.0",
@@ -580,48 +580,48 @@
     {
      "side": "red",
      "method": "KO",
-     "prob": 0.124,
+     "prob": 0.093,
      "odds": null
     },
     {
      "side": "red",
      "method": "SUB",
-     "prob": 0.044,
+     "prob": 0.033,
      "odds": null
     },
     {
      "side": "red",
      "method": "DEC",
-     "prob": 0.132,
+     "prob": 0.1,
      "odds": null
     },
     {
      "side": "blue",
      "method": "KO",
-     "prob": 0.371,
+     "prob": 0.409,
      "odds": null
     },
     {
      "side": "blue",
      "method": "SUB",
-     "prob": 0.085,
+     "prob": 0.094,
      "odds": null
     },
     {
      "side": "blue",
      "method": "DEC",
-     "prob": 0.244,
+     "prob": 0.27,
      "odds": null
     }
    ],
    "method_pick": {
     "side": "blue",
     "method": "KO",
-    "prob": 0.371,
+    "prob": 0.409,
     "name": "Roberto Soldi\u0107"
    },
    "method_value": null,
-   "distance": 0.376
+   "distance": 0.37
   },
   {
    "order": 3,
