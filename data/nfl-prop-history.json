@@ -60207,7 +60207,9 @@
    "line": 0.5,
    "lean": "over",
    "prob": 0.324,
-   "conf": 0.324
+   "conf": 0.324,
+   "actual": 1.0,
+   "result": "win"
   },
   "2026-W16|00-0035261|Anytime TD|Rallo": {
    "key": "2026-W16|00-0035261|Anytime TD|Rallo",
@@ -60637,7 +60639,9 @@
    "line": 0.5,
    "lean": "over",
    "prob": 0.231,
-   "conf": 0.231
+   "conf": 0.231,
+   "actual": 0.0,
+   "result": "loss"
   },
   "2026-W16|00-0036973|Anytime TD|Rallo": {
    "key": "2026-W16|00-0036973|Anytime TD|Rallo",
@@ -60929,7 +60933,9 @@
    "line": 0.5,
    "lean": "over",
    "prob": 0.429,
-   "conf": 0.429
+   "conf": 0.429,
+   "actual": 0.0,
+   "result": "loss"
   },
   "2026-W16|00-0038618|Anytime TD|Rallo": {
    "key": "2026-W16|00-0038618|Anytime TD|Rallo",
@@ -60984,7 +60990,9 @@
    "line": 0.5,
    "lean": "over",
    "prob": 0.163,
-   "conf": 0.163
+   "conf": 0.163,
+   "actual": 0.0,
+   "result": "loss"
   },
   "2026-W16|00-0039064|Anytime TD|Rallo": {
    "key": "2026-W16|00-0039064|Anytime TD|Rallo",
@@ -61506,7 +61514,9 @@
    "line": 0.5,
    "lean": "over",
    "prob": 0.661,
-   "conf": 0.661
+   "conf": 0.661,
+   "actual": 1.0,
+   "result": "win"
   },
   "2026-W16|00-0040743|Anytime TD|Rallo": {
    "key": "2026-W16|00-0040743|Anytime TD|Rallo",
@@ -61707,7 +61717,9 @@
    "line": 0.5,
    "lean": "over",
    "prob": 0.197,
-   "conf": 0.197
+   "conf": 0.197,
+   "actual": 0.0,
+   "result": "loss"
   },
   "2026-W16|00-0041132|Anytime TD|Rallo": {
    "key": "2026-W16|00-0041132|Anytime TD|Rallo",
@@ -62189,7 +62201,9 @@
    "line": 0.5,
    "lean": "over",
    "prob": 0.268,
-   "conf": 0.268
+   "conf": 0.268,
+   "actual": 0.0,
+   "result": "loss"
   },
   "2026-W16|00-0033110|Anytime TD|Rallo": {
    "key": "2026-W16|00-0033110|Anytime TD|Rallo",
@@ -62783,7 +62797,9 @@
    "line": 0.5,
    "lean": "over",
    "prob": 0.355,
-   "conf": 0.355
+   "conf": 0.355,
+   "actual": 0.0,
+   "result": "loss"
   },
   "2026-W16|00-0036554|Receiving Yards|PrizePicks": {
    "key": "2026-W16|00-0036554|Receiving Yards|PrizePicks",
@@ -62925,7 +62941,9 @@
    "line": 0.5,
    "lean": "over",
    "prob": 0.518,
-   "conf": 0.518
+   "conf": 0.518,
+   "actual": 0.0,
+   "result": "loss"
   },
   "2026-W16|00-0037247|Anytime TD|Rallo": {
    "key": "2026-W16|00-0037247|Anytime TD|Rallo",
@@ -62942,7 +62960,9 @@
    "line": 0.5,
    "lean": "over",
    "prob": 0.3,
-   "conf": 0.3
+   "conf": 0.3,
+   "actual": 2.0,
+   "result": "win"
   },
   "2026-W16|00-0037248|Rush Yards|PrizePicks": {
    "key": "2026-W16|00-0037248|Rush Yards|PrizePicks",
@@ -63625,7 +63645,9 @@
    "line": 0.5,
    "lean": "over",
    "prob": 0.179,
-   "conf": 0.179
+   "conf": 0.179,
+   "actual": 0.0,
+   "result": "loss"
   },
   "2026-W16|00-0039577|Anytime TD|Rallo": {
    "key": "2026-W16|00-0039577|Anytime TD|Rallo",
@@ -65606,7 +65628,9 @@
    },
    "strong": false,
    "bk": 0.497,
-   "mv": 1
+   "mv": 1,
+   "actual": 287.0,
+   "result": "win"
   },
   "2026-W16|00-0033077|Rush Yards|PrizePicks": {
    "key": "2026-W16|00-0033077|Rush Yards|PrizePicks",
@@ -65633,7 +65657,9 @@
    },
    "strong": false,
    "bk": 0.528,
-   "mv": 1
+   "mv": 1,
+   "actual": 4.0,
+   "result": "loss"
   },
   "2026-W16|00-0033106|Pass Yards|PrizePicks": {
    "key": "2026-W16|00-0033106|Pass Yards|PrizePicks",
@@ -65647,19 +65673,19 @@
    "stat": "Pass Yards",
    "book": "PrizePicks",
    "line": 257.5,
-   "proj": 267.8,
-   "prob": 0.507,
+   "proj": 267.9,
+   "prob": 0.51,
    "lean": "over",
-   "conf": 0.507,
+   "conf": 0.51,
    "play": false,
-   "raw": 273.5,
+   "raw": 273.6,
    "feat": {
     "ssn": 0.037,
     "hr": 0.714,
     "n": 14
    },
    "strong": false,
-   "bk": 0.5,
+   "bk": 0.505,
    "mv": 0
   },
   "2026-W16|00-0033106|Rush Yards|PrizePicks": {
@@ -65675,9 +65701,9 @@
    "book": "PrizePicks",
    "line": 1.5,
    "proj": 4.7,
-   "prob": 0.719,
+   "prob": 0.715,
    "lean": "over",
-   "conf": 0.719,
+   "conf": 0.715,
    "play": false,
    "raw": 5.3,
    "feat": {
@@ -65686,7 +65712,7 @@
     "n": 14
    },
    "strong": false,
-   "bk": 0.758,
+   "bk": 0.751,
    "mv": 0
   },
   "2026-W16|00-0033110|Receiving Yards|PrizePicks": {
@@ -67260,7 +67286,9 @@
    },
    "strong": false,
    "bk": 0.5,
-   "mv": 1
+   "mv": 1,
+   "actual": 41.0,
+   "result": "loss"
   },
   "2026-W16|00-0034975|Anytime TD|Rallo": {
    "key": "2026-W16|00-0034975|Anytime TD|Rallo",
@@ -68422,7 +68450,9 @@
    },
    "strong": false,
    "bk": 0.505,
-   "mv": 1
+   "mv": 1,
+   "actual": 79.0,
+   "result": "win"
   },
   "2026-W16|00-0036223|Rush Yards|PrizePicks": {
    "key": "2026-W16|00-0036223|Rush Yards|PrizePicks",
@@ -69222,7 +69252,9 @@
    },
    "strong": false,
    "bk": 0.499,
-   "mv": 0
+   "mv": 0,
+   "actual": 72.0,
+   "result": "loss"
   },
   "2026-W16|00-0036410|Receiving Yards|PrizePicks": {
    "key": "2026-W16|00-0036410|Receiving Yards|PrizePicks",
@@ -70197,7 +70229,9 @@
    },
    "strong": false,
    "bk": 0.498,
-   "mv": -1
+   "mv": -1,
+   "actual": 42.0,
+   "result": "loss"
   },
   "2026-W16|00-0036997|Receiving Yards|PrizePicks": {
    "key": "2026-W16|00-0036997|Receiving Yards|PrizePicks",
@@ -70224,7 +70258,9 @@
    },
    "strong": false,
    "bk": 0.499,
-   "mv": 1
+   "mv": 1,
+   "actual": 7.0,
+   "result": "loss"
   },
   "2026-W16|00-0037228|Rush Yards|PrizePicks": {
    "key": "2026-W16|00-0037228|Rush Yards|PrizePicks",
@@ -70454,7 +70490,9 @@
    },
    "strong": false,
    "bk": 0.51,
-   "mv": 1
+   "mv": 1,
+   "actual": 93.0,
+   "result": "win"
   },
   "2026-W16|00-0037248|Rush Yards|Underdog": {
    "key": "2026-W16|00-0037248|Rush Yards|Underdog",
@@ -71377,9 +71415,9 @@
    "book": "PrizePicks",
    "line": 52.5,
    "proj": 49.2,
-   "prob": 0.502,
+   "prob": 0.509,
    "lean": "under",
-   "conf": 0.502,
+   "conf": 0.509,
    "play": false,
    "raw": 48.5,
    "feat": {
@@ -71388,7 +71426,7 @@
     "n": 14
    },
    "strong": false,
-   "bk": 0.482,
+   "bk": 0.47,
    "mv": 1
   },
   "2026-W16|00-0037840|Rush Yards|Underdog": {
@@ -72150,7 +72188,9 @@
    },
    "strong": false,
    "bk": 0.495,
-   "mv": -1
+   "mv": -1,
+   "actual": 4.0,
+   "result": "win"
   },
   "2026-W16|00-0038618|Receiving Yards|Underdog": {
    "key": "2026-W16|00-0038618|Receiving Yards|Underdog",
@@ -72875,9 +72915,9 @@
    "book": "PrizePicks",
    "line": 34.5,
    "proj": 44.9,
-   "prob": 0.555,
+   "prob": 0.545,
    "lean": "over",
-   "conf": 0.555,
+   "conf": 0.545,
    "play": true,
    "raw": 44.2,
    "feat": {
@@ -72886,7 +72926,7 @@
     "n": 13
    },
    "strong": false,
-   "bk": 0.539,
+   "bk": 0.522,
    "mv": 0
   },
   "2026-W16|00-0039150|Pass Yards|PrizePicks": {
@@ -73395,9 +73435,9 @@
    "book": "PrizePicks",
    "line": 69.5,
    "proj": 70.4,
-   "prob": 0.506,
+   "prob": 0.514,
    "lean": "over",
-   "conf": 0.506,
+   "conf": 0.514,
    "play": false,
    "raw": 69.7,
    "feat": {
@@ -73406,7 +73446,7 @@
     "n": 14
    },
    "strong": false,
-   "bk": 0.506,
+   "bk": 0.52,
    "mv": -1
   },
   "2026-W16|00-0039338|Receiving Yards|PrizePicks": {
@@ -74430,7 +74470,9 @@
    "line": 0.5,
    "lean": "over",
    "prob": 0.22,
-   "conf": 0.22
+   "conf": 0.22,
+   "actual": 0.0,
+   "result": "loss"
   },
   "2026-W16|00-0039901|Receiving Yards|Underdog": {
    "key": "2026-W16|00-0039901|Receiving Yards|Underdog",
@@ -74880,9 +74922,9 @@
    "book": "PrizePicks",
    "line": 223.5,
    "proj": 200.2,
-   "prob": 0.478,
+   "prob": 0.477,
    "lean": "under",
-   "conf": 0.522,
+   "conf": 0.523,
    "play": false,
    "raw": 205.9,
    "feat": {
@@ -74891,7 +74933,7 @@
     "n": 10
    },
    "strong": false,
-   "bk": 0.5,
+   "bk": 0.501,
    "mv": 1
   },
   "2026-W16|00-0039923|Rush Yards|PrizePicks": {
@@ -74907,9 +74949,9 @@
    "book": "PrizePicks",
    "line": 12.5,
    "proj": 14.3,
-   "prob": 0.529,
+   "prob": 0.527,
    "lean": "over",
-   "conf": 0.529,
+   "conf": 0.527,
    "play": false,
    "raw": 14.9,
    "feat": {
@@ -74918,7 +74960,7 @@
     "n": 10
    },
    "strong": false,
-   "bk": 0.533,
+   "bk": 0.529,
    "mv": 0
   },
   "2026-W16|00-0040009|Rush Yards|PrizePicks": {
@@ -76418,7 +76460,9 @@
    },
    "strong": false,
    "bk": 0.509,
-   "mv": -1
+   "mv": -1,
+   "actual": 55.0,
+   "result": "win"
   },
   "2026-W16|00-0040730|Rush Yards|Underdog": {
    "key": "2026-W16|00-0040730|Rush Yards|Underdog",
@@ -77791,7 +77835,9 @@
    },
    "strong": false,
    "bk": 0.524,
-   "mv": 1
+   "mv": 1,
+   "actual": 287.0,
+   "result": "win"
   },
   "2026-W16|00-0033077|Pass TDs|Underdog": {
    "key": "2026-W16|00-0033077|Pass TDs|Underdog",
@@ -77818,7 +77864,9 @@
    },
    "strong": false,
    "bk": 0.615,
-   "mv": 0
+   "mv": 0,
+   "actual": 3.0,
+   "result": "win"
   },
   "2026-W16|00-0033077|Rush Yards|Underdog": {
    "key": "2026-W16|00-0033077|Rush Yards|Underdog",
@@ -77845,7 +77893,9 @@
    },
    "strong": false,
    "bk": 0.528,
-   "mv": 0
+   "mv": 0,
+   "actual": 4.0,
+   "result": "loss"
   },
   "2026-W16|00-0033077|Pass Attempts|Underdog": {
    "key": "2026-W16|00-0033077|Pass Attempts|Underdog",
@@ -77872,7 +77922,9 @@
    },
    "strong": false,
    "bk": 0.509,
-   "mv": 0
+   "mv": 0,
+   "actual": 41.0,
+   "result": "win"
   },
   "2026-W16|00-0033906|Anytime TD|Rallo": {
    "key": "2026-W16|00-0033906|Anytime TD|Rallo",
@@ -78208,7 +78260,9 @@
    },
    "strong": false,
    "bk": 0.534,
-   "mv": -1
+   "mv": -1,
+   "actual": 41.0,
+   "result": "loss"
   },
   "2026-W16|00-0034960|Receptions|Underdog": {
    "key": "2026-W16|00-0034960|Receptions|Underdog",
@@ -78235,7 +78289,9 @@
    },
    "strong": false,
    "bk": 0.556,
-   "mv": 0
+   "mv": 0,
+   "actual": 4.0,
+   "result": "win"
   },
   "2026-W16|00-0035021|Receiving Yards|Underdog": {
    "key": "2026-W16|00-0035021|Receiving Yards|Underdog",
@@ -78513,7 +78569,9 @@
    },
    "strong": false,
    "bk": 0.532,
-   "mv": 1
+   "mv": 1,
+   "actual": 79.0,
+   "result": "win"
   },
   "2026-W16|00-0036158|Receiving Yards|Underdog": {
    "key": "2026-W16|00-0036158|Receiving Yards|Underdog",
@@ -78540,7 +78598,9 @@
    },
    "strong": false,
    "bk": 0.5,
-   "mv": 0
+   "mv": 0,
+   "actual": 10.0,
+   "result": "win"
   },
   "2026-W16|00-0036158|Rush + Rec Yards|Underdog": {
    "key": "2026-W16|00-0036158|Rush + Rec Yards|Underdog",
@@ -78567,7 +78627,9 @@
    },
    "strong": false,
    "bk": 0.5,
-   "mv": -1
+   "mv": -1,
+   "actual": 89.0,
+   "result": "win"
   },
   "2026-W16|00-0036158|Receptions|Underdog": {
    "key": "2026-W16|00-0036158|Receptions|Underdog",
@@ -78594,7 +78656,9 @@
    },
    "strong": false,
    "bk": 0.5,
-   "mv": 0
+   "mv": 0,
+   "actual": 1.0,
+   "result": "win"
   },
   "2026-W16|00-0036358|Receiving Yards|Underdog": {
    "key": "2026-W16|00-0036358|Receiving Yards|Underdog",
@@ -78621,7 +78685,9 @@
    },
    "strong": false,
    "bk": 0.509,
-   "mv": 1
+   "mv": 1,
+   "actual": 72.0,
+   "result": "loss"
   },
   "2026-W16|00-0036358|Receptions|Underdog": {
    "key": "2026-W16|00-0036358|Receptions|Underdog",
@@ -78648,7 +78714,9 @@
    },
    "strong": false,
    "bk": 0.595,
-   "mv": 0
+   "mv": 0,
+   "actual": 4.0,
+   "result": "loss"
   },
   "2026-W16|00-0036646|Receiving Yards|PrizePicks": {
    "key": "2026-W16|00-0036646|Receiving Yards|PrizePicks",
@@ -79081,7 +79149,9 @@
    },
    "strong": false,
    "bk": 0.51,
-   "mv": 0
+   "mv": 0,
+   "actual": 93.0,
+   "result": "win"
   },
   "2026-W16|00-0037247|Receptions|Underdog": {
    "key": "2026-W16|00-0037247|Receptions|Underdog",
@@ -79108,7 +79178,9 @@
    },
    "strong": false,
    "bk": 0.48,
-   "mv": 0
+   "mv": 0,
+   "actual": 10.0,
+   "result": "win"
   },
   "2026-W16|00-0037744|Receiving Yards|Underdog": {
    "key": "2026-W16|00-0037744|Receiving Yards|Underdog",
@@ -79183,7 +79255,9 @@
    "line": 0.5,
    "lean": "over",
    "prob": 0.085,
-   "conf": 0.085
+   "conf": 0.085,
+   "actual": 0.0,
+   "result": "loss"
   },
   "2026-W16|00-0037801|Rush Yards|PrizePicks": {
    "key": "2026-W16|00-0037801|Rush Yards|PrizePicks",
@@ -79210,7 +79284,9 @@
    },
    "strong": false,
    "bk": 0.5,
-   "mv": 0
+   "mv": 0,
+   "actual": 0.0,
+   "result": "loss"
   },
   "2026-W16|00-0037801|Receiving Yards|Underdog": {
    "key": "2026-W16|00-0037801|Receiving Yards|Underdog",
@@ -79237,7 +79313,9 @@
    },
    "strong": false,
    "bk": 0.495,
-   "mv": 1
+   "mv": 1,
+   "actual": 8.0,
+   "result": "win"
   },
   "2026-W16|00-0037801|Receptions|Underdog": {
    "key": "2026-W16|00-0037801|Receptions|Underdog",
@@ -79264,7 +79342,9 @@
    },
    "strong": false,
    "bk": 0.551,
-   "mv": 0
+   "mv": 0,
+   "actual": 1.0,
+   "result": "win"
   },
   "2026-W16|00-0038129|Receiving Yards|Underdog": {
    "key": "2026-W16|00-0038129|Receiving Yards|Underdog",
@@ -79349,7 +79429,9 @@
    },
    "strong": false,
    "bk": 0.495,
-   "mv": -1
+   "mv": -1,
+   "actual": 4.0,
+   "result": "win"
   },
   "2026-W16|00-0038606|Receptions|Underdog": {
    "key": "2026-W16|00-0038606|Receptions|Underdog",
@@ -79376,7 +79458,9 @@
    },
    "strong": false,
    "bk": 0.544,
-   "mv": -1
+   "mv": -1,
+   "actual": 1.0,
+   "result": "win"
   },
   "2026-W16|00-0038935|Receiving Yards|PrizePicks": {
    "key": "2026-W16|00-0038935|Receiving Yards|PrizePicks",
@@ -79403,7 +79487,9 @@
    },
    "strong": false,
    "bk": 0.51,
-   "mv": 1
+   "mv": 1,
+   "actual": 40.0,
+   "result": "win"
   },
   "2026-W16|00-0038935|Receiving Yards|Underdog": {
    "key": "2026-W16|00-0038935|Receiving Yards|Underdog",
@@ -79430,7 +79516,9 @@
    },
    "strong": false,
    "bk": 0.51,
-   "mv": 1
+   "mv": 1,
+   "actual": 40.0,
+   "result": "win"
   },
   "2026-W16|00-0038935|Receptions|Underdog": {
    "key": "2026-W16|00-0038935|Receptions|Underdog",
@@ -79457,7 +79545,9 @@
    },
    "strong": false,
    "bk": 0.558,
-   "mv": 0
+   "mv": 0,
+   "actual": 3.0,
+   "result": "win"
   },
   "2026-W16|00-0039041|Anytime TD|Rallo": {
    "key": "2026-W16|00-0039041|Anytime TD|Rallo",
@@ -80007,7 +80097,9 @@
    },
    "strong": false,
    "bk": 0.508,
-   "mv": 1
+   "mv": 1,
+   "actual": 0.0,
+   "result": "loss"
   },
   "2026-W16|00-0039410|Receiving Yards|Underdog": {
    "key": "2026-W16|00-0039410|Receiving Yards|Underdog",
@@ -80034,7 +80126,9 @@
    },
    "strong": false,
    "bk": 0.508,
-   "mv": 1
+   "mv": 1,
+   "actual": 0.0,
+   "result": "loss"
   },
   "2026-W16|00-0039410|Receptions|Underdog": {
    "key": "2026-W16|00-0039410|Receptions|Underdog",
@@ -80061,7 +80155,9 @@
    },
    "strong": false,
    "bk": 0.61,
-   "mv": 0
+   "mv": 0,
+   "actual": 0.0,
+   "result": "loss"
   },
   "2026-W16|00-0039424|Receiving Yards|PrizePicks": {
    "key": "2026-W16|00-0039424|Receiving Yards|PrizePicks",
@@ -80256,7 +80352,9 @@
    },
    "strong": false,
    "bk": 0.524,
-   "mv": 0
+   "mv": 0,
+   "actual": 25.0,
+   "result": "win"
   },
   "2026-W16|00-0040129|Receiving Yards|Underdog": {
    "key": "2026-W16|00-0040129|Receiving Yards|Underdog",
@@ -80341,7 +80439,9 @@
    },
    "strong": false,
    "bk": 0.497,
-   "mv": 0
+   "mv": 0,
+   "actual": 0.0,
+   "result": "loss"
   },
   "2026-W16|00-0040719|Rush Yards|Underdog": {
    "key": "2026-W16|00-0040719|Rush Yards|Underdog",
@@ -80368,7 +80468,9 @@
    },
    "strong": false,
    "bk": 0.472,
-   "mv": -1
+   "mv": -1,
+   "actual": 55.0,
+   "result": "win"
   },
   "2026-W16|00-0040719|Receiving Yards|Underdog": {
    "key": "2026-W16|00-0040719|Receiving Yards|Underdog",
@@ -80395,7 +80497,9 @@
    },
    "strong": false,
    "bk": 0.497,
-   "mv": 0
+   "mv": 0,
+   "actual": 0.0,
+   "result": "loss"
   },
   "2026-W16|00-0040719|Rush + Rec Yards|Underdog": {
    "key": "2026-W16|00-0040719|Rush + Rec Yards|Underdog",
@@ -80422,7 +80526,9 @@
    },
    "strong": false,
    "bk": 0.491,
-   "mv": -1
+   "mv": -1,
+   "actual": 55.0,
+   "result": "win"
   },
   "2026-W16|00-0040719|Receptions|Underdog": {
    "key": "2026-W16|00-0040719|Receptions|Underdog",
@@ -80449,7 +80555,9 @@
    },
    "strong": false,
    "bk": 0.574,
-   "mv": 0
+   "mv": 0,
+   "actual": 0.0,
+   "result": "loss"
   },
   "2026-W16|00-0041029|Receiving Yards|Underdog": {
    "key": "2026-W16|00-0041029|Receiving Yards|Underdog",
@@ -80708,7 +80816,9 @@
    },
    "strong": false,
    "bk": 0.491,
-   "mv": -1
+   "mv": -1,
+   "actual": 0.0,
+   "result": "loss"
   },
   "2026-W16|00-0041100|Receiving Yards|Underdog": {
    "key": "2026-W16|00-0041100|Receiving Yards|Underdog",
@@ -80735,7 +80845,9 @@
    },
    "strong": false,
    "bk": 0.491,
-   "mv": -1
+   "mv": -1,
+   "actual": 0.0,
+   "result": "loss"
   },
   "2026-W16|00-0041100|Receptions|Underdog": {
    "key": "2026-W16|00-0041100|Receptions|Underdog",
@@ -80762,7 +80874,9 @@
    },
    "strong": false,
    "bk": 0.51,
-   "mv": 0
+   "mv": 0,
+   "actual": 0.0,
+   "result": "loss"
   },
   "2026-W16|00-0041368|Receiving Yards|Underdog": {
    "key": "2026-W16|00-0041368|Receiving Yards|Underdog",
@@ -80837,7 +80951,9 @@
    "line": 0.5,
    "lean": "over",
    "prob": 0.138,
-   "conf": 0.138
+   "conf": 0.138,
+   "actual": 0.0,
+   "result": "loss"
   },
   "2026-W16|00-0041503|Receiving Yards|PrizePicks": {
    "key": "2026-W16|00-0041503|Receiving Yards|PrizePicks",
@@ -80864,7 +80980,9 @@
    },
    "strong": false,
    "bk": 0.525,
-   "mv": -1
+   "mv": -1,
+   "actual": 14.0,
+   "result": "win"
   },
   "2026-W16|00-0041503|Receiving Yards|Underdog": {
    "key": "2026-W16|00-0041503|Receiving Yards|Underdog",
@@ -80891,7 +81009,9 @@
    },
    "strong": false,
    "bk": 0.491,
-   "mv": 0
+   "mv": 0,
+   "actual": 14.0,
+   "result": "win"
   },
   "2026-W16|00-0041503|Receptions|Underdog": {
    "key": "2026-W16|00-0041503|Receptions|Underdog",
@@ -80918,7 +81038,9 @@
    },
    "strong": false,
    "bk": 0.629,
-   "mv": -1
+   "mv": -1,
+   "actual": 1.0,
+   "result": "win"
   },
   "2026-W16|00-0029604|Pass Attempts|PrizePicks": {
    "key": "2026-W16|00-0029604|Pass Attempts|PrizePicks",
@@ -81318,7 +81440,9 @@
    },
    "strong": false,
    "bk": 0.481,
-   "mv": -1
+   "mv": -1,
+   "actual": 42.0,
+   "result": "loss"
   },
   "2026-W16|00-0036997|Receiving Yards|Underdog": {
    "key": "2026-W16|00-0036997|Receiving Yards|Underdog",
@@ -81345,7 +81469,9 @@
    },
    "strong": false,
    "bk": 0.499,
-   "mv": 1
+   "mv": 1,
+   "actual": 7.0,
+   "result": "loss"
   },
   "2026-W16|00-0036997|Rush + Rec Yards|Underdog": {
    "key": "2026-W16|00-0036997|Rush + Rec Yards|Underdog",
@@ -81372,7 +81498,9 @@
    },
    "strong": false,
    "bk": 0.504,
-   "mv": -1
+   "mv": -1,
+   "actual": 49.0,
+   "result": "loss"
   },
   "2026-W16|00-0036997|Receptions|Underdog": {
    "key": "2026-W16|00-0036997|Receptions|Underdog",
@@ -81399,7 +81527,9 @@
    },
    "strong": false,
    "bk": 0.466,
-   "mv": 0
+   "mv": 0,
+   "actual": 1.0,
+   "result": "loss"
   },
   "2026-W16|00-0037816|Anytime TD|Rallo": {
    "key": "2026-W16|00-0037816|Anytime TD|Rallo",
@@ -82891,7 +83021,9 @@
    },
    "strong": false,
    "bk": 0.475,
-   "mv": 1
+   "mv": 1,
+   "actual": 41.0,
+   "result": "win"
   },
   "2026-W16|00-0033090|Receiving Yards|PrizePicks": {
    "key": "2026-W16|00-0033090|Receiving Yards|PrizePicks",
@@ -82993,9 +83125,9 @@
    "book": "PrizePicks",
    "line": 32.5,
    "proj": 33.6,
-   "prob": 0.518,
+   "prob": 0.508,
    "lean": "over",
-   "conf": 0.518,
+   "conf": 0.508,
    "play": false,
    "raw": 33.7,
    "feat": {
@@ -83004,7 +83136,7 @@
     "n": 14
    },
    "strong": false,
-   "bk": 0.509,
+   "bk": 0.493,
    "mv": 0
   },
   "2026-W16|00-0033106|Pass Yards|Underdog": {
@@ -83019,19 +83151,19 @@
    "stat": "Pass Yards",
    "book": "Underdog",
    "line": 257.5,
-   "proj": 267.8,
-   "prob": 0.507,
+   "proj": 267.9,
+   "prob": 0.51,
    "lean": "over",
-   "conf": 0.507,
+   "conf": 0.51,
    "play": false,
-   "raw": 273.5,
+   "raw": 273.6,
    "feat": {
     "ssn": 0.037,
     "hr": 0.714,
     "n": 14
    },
    "strong": false,
-   "bk": 0.5,
+   "bk": 0.505,
    "mv": 0
   },
   "2026-W16|00-0033106|Pass TDs|Underdog": {
@@ -83047,9 +83179,9 @@
    "book": "Underdog",
    "line": 2.5,
    "proj": 2.0,
-   "prob": 0.369,
+   "prob": 0.372,
    "lean": "under",
-   "conf": 0.631,
+   "conf": 0.628,
    "play": true,
    "raw": 2.1,
    "feat": {
@@ -83058,7 +83190,7 @@
     "n": 14
    },
    "strong": false,
-   "bk": 0.646,
+   "bk": 0.641,
    "mv": 0
   },
   "2026-W16|00-0033106|Rush Yards|Underdog": {
@@ -83074,9 +83206,9 @@
    "book": "Underdog",
    "line": 2.5,
    "proj": 4.9,
-   "prob": 0.557,
+   "prob": 0.552,
    "lean": "over",
-   "conf": 0.557,
+   "conf": 0.552,
    "play": false,
    "raw": 5.5,
    "feat": {
@@ -83085,7 +83217,7 @@
     "n": 14
    },
    "strong": false,
-   "bk": 0.515,
+   "bk": 0.506,
    "mv": 0
   },
   "2026-W16|00-0033106|Pass Attempts|Underdog": {
@@ -83101,9 +83233,9 @@
    "book": "Underdog",
    "line": 32.5,
    "proj": 33.6,
-   "prob": 0.518,
+   "prob": 0.508,
    "lean": "over",
-   "conf": 0.518,
+   "conf": 0.508,
    "play": false,
    "raw": 33.7,
    "feat": {
@@ -83112,7 +83244,7 @@
     "n": 14
    },
    "strong": false,
-   "bk": 0.509,
+   "bk": 0.493,
    "mv": 0
   },
   "2026-W16|00-0033119|Pass Attempts|PrizePicks": {
@@ -84052,7 +84184,9 @@
    },
    "strong": false,
    "bk": 0.507,
-   "mv": 1
+   "mv": 1,
+   "actual": 141.0,
+   "result": "loss"
   },
   "2026-W16|00-0036971|Pass Attempts|PrizePicks": {
    "key": "2026-W16|00-0036971|Pass Attempts|PrizePicks",
@@ -84079,7 +84213,9 @@
    },
    "strong": false,
    "bk": 0.523,
-   "mv": 1
+   "mv": 1,
+   "actual": 24.0,
+   "result": "loss"
   },
   "2026-W16|00-0036971|Rush Yards|PrizePicks": {
    "key": "2026-W16|00-0036971|Rush Yards|PrizePicks",
@@ -84106,7 +84242,9 @@
    },
    "strong": false,
    "bk": 0.5,
-   "mv": 0
+   "mv": 0,
+   "actual": 20.0,
+   "result": "win"
   },
   "2026-W16|00-0036971|Pass Yards|Underdog": {
    "key": "2026-W16|00-0036971|Pass Yards|Underdog",
@@ -84133,7 +84271,9 @@
    },
    "strong": false,
    "bk": 0.507,
-   "mv": 1
+   "mv": 1,
+   "actual": 141.0,
+   "result": "loss"
   },
   "2026-W16|00-0036971|Pass TDs|Underdog": {
    "key": "2026-W16|00-0036971|Pass TDs|Underdog",
@@ -84160,7 +84300,9 @@
    },
    "strong": false,
    "bk": 0.635,
-   "mv": 0
+   "mv": 0,
+   "actual": 2.0,
+   "result": "win"
   },
   "2026-W16|00-0036971|Rush Yards|Underdog": {
    "key": "2026-W16|00-0036971|Rush Yards|Underdog",
@@ -84187,7 +84329,9 @@
    },
    "strong": false,
    "bk": 0.5,
-   "mv": 0
+   "mv": 0,
+   "actual": 20.0,
+   "result": "win"
   },
   "2026-W16|00-0036971|Pass Attempts|Underdog": {
    "key": "2026-W16|00-0036971|Pass Attempts|Underdog",
@@ -84214,7 +84358,9 @@
    },
    "strong": false,
    "bk": 0.484,
-   "mv": 1
+   "mv": 1,
+   "actual": 24.0,
+   "result": "loss"
   },
   "2026-W16|00-0037740|Receiving Yards|Underdog": {
    "key": "2026-W16|00-0037740|Receiving Yards|Underdog",
@@ -84517,20 +84663,20 @@
    "opp": "DET",
    "stat": "Receiving Yards",
    "book": "Underdog",
-   "line": 52.5,
-   "proj": 49.2,
-   "prob": 0.502,
+   "line": 53.5,
+   "proj": 49.3,
+   "prob": 0.499,
    "lean": "under",
-   "conf": 0.502,
+   "conf": 0.501,
    "play": false,
-   "raw": 48.5,
+   "raw": 48.6,
    "feat": {
-    "ssn": 0.065,
-    "hr": 0.571,
+    "ssn": 0.045,
+    "hr": 0.5,
     "n": 14
    },
    "strong": false,
-   "bk": 0.482,
+   "bk": 0.484,
    "mv": -1
   },
   "2026-W16|00-0037838|Receptions|Underdog": {
@@ -84546,9 +84692,9 @@
    "book": "Underdog",
    "line": 4.5,
    "proj": 4.4,
-   "prob": 0.518,
+   "prob": 0.519,
    "lean": "under",
-   "conf": 0.518,
+   "conf": 0.519,
    "play": false,
    "raw": 4.3,
    "feat": {
@@ -84557,7 +84703,7 @@
     "n": 14
    },
    "strong": false,
-   "bk": 0.468,
+   "bk": 0.466,
    "mv": 0
   },
   "2026-W16|00-0038120|Receiving Yards|PrizePicks": {
@@ -85353,19 +85499,19 @@
    "stat": "Receiving Yards",
    "book": "Underdog",
    "line": 35.5,
-   "proj": 45.0,
-   "prob": 0.54,
+   "proj": 45.1,
+   "prob": 0.529,
    "lean": "over",
-   "conf": 0.54,
+   "conf": 0.529,
    "play": true,
-   "raw": 44.3,
+   "raw": 44.4,
    "feat": {
     "ssn": 0.216,
     "hr": 0.462,
     "n": 13
    },
    "strong": false,
-   "bk": 0.518,
+   "bk": 0.5,
    "mv": -1
   },
   "2026-W16|00-0039139|Rush + Rec Yards|Underdog": {
@@ -85381,9 +85527,9 @@
    "book": "Underdog",
    "line": 144.5,
    "proj": 156.1,
-   "prob": 0.519,
+   "prob": 0.522,
    "lean": "over",
-   "conf": 0.519,
+   "conf": 0.522,
    "play": false,
    "raw": 157.6,
    "feat": {
@@ -85392,7 +85538,7 @@
     "n": 13
    },
    "strong": false,
-   "bk": 0.508,
+   "bk": 0.513,
    "mv": -1
   },
   "2026-W16|00-0039139|Receptions|Underdog": {
@@ -85464,9 +85610,9 @@
    "book": "Underdog",
    "line": 69.5,
    "proj": 70.4,
-   "prob": 0.506,
+   "prob": 0.514,
    "lean": "over",
-   "conf": 0.506,
+   "conf": 0.514,
    "play": false,
    "raw": 69.7,
    "feat": {
@@ -85475,7 +85621,7 @@
     "n": 14
    },
    "strong": false,
-   "bk": 0.506,
+   "bk": 0.52,
    "mv": 1
   },
   "2026-W16|00-0039337|Receptions|Underdog": {
@@ -85535,9 +85681,9 @@
    "book": "PrizePicks",
    "line": 23.5,
    "proj": 29.3,
-   "prob": 0.521,
+   "prob": 0.52,
    "lean": "over",
-   "conf": 0.521,
+   "conf": 0.52,
    "play": false,
    "raw": 29.9,
    "feat": {
@@ -85546,7 +85692,7 @@
     "n": 9
    },
    "strong": false,
-   "bk": 0.497,
+   "bk": 0.495,
    "mv": -1
   },
   "2026-W16|00-0039384|Receiving Yards|PrizePicks": {
@@ -85561,12 +85707,12 @@
    "stat": "Receiving Yards",
    "book": "PrizePicks",
    "line": 7.5,
-   "proj": 16.1,
+   "proj": 16.2,
    "prob": 0.575,
    "lean": "over",
    "conf": 0.575,
    "play": true,
-   "raw": 15.4,
+   "raw": 15.5,
    "feat": {
     "ssn": 0.011,
     "hr": 0.333,
@@ -85589,9 +85735,9 @@
    "book": "Underdog",
    "line": 22.5,
    "proj": 29.0,
-   "prob": 0.544,
+   "prob": 0.542,
    "lean": "over",
-   "conf": 0.544,
+   "conf": 0.542,
    "play": false,
    "raw": 29.6,
    "feat": {
@@ -85600,7 +85746,7 @@
     "n": 9
    },
    "strong": false,
-   "bk": 0.53,
+   "bk": 0.528,
    "mv": -1
   },
   "2026-W16|00-0039384|Receiving Yards|Underdog": {
@@ -85615,12 +85761,12 @@
    "stat": "Receiving Yards",
    "book": "Underdog",
    "line": 7.5,
-   "proj": 16.1,
+   "proj": 16.2,
    "prob": 0.575,
    "lean": "over",
    "conf": 0.575,
    "play": true,
-   "raw": 15.4,
+   "raw": 15.5,
    "feat": {
     "ssn": 0.011,
     "hr": 0.333,
@@ -85643,9 +85789,9 @@
    "book": "Underdog",
    "line": 35.5,
    "proj": 45.8,
-   "prob": 0.524,
+   "prob": 0.536,
    "lean": "over",
-   "conf": 0.524,
+   "conf": 0.536,
    "play": true,
    "raw": 47.3,
    "feat": {
@@ -85654,7 +85800,7 @@
     "n": 9
    },
    "strong": false,
-   "bk": 0.475,
+   "bk": 0.496,
    "mv": -1
   },
   "2026-W16|00-0039384|Receptions|Underdog": {
@@ -85941,7 +86087,9 @@
    },
    "strong": false,
    "bk": 0.491,
-   "mv": 1
+   "mv": 1,
+   "actual": 25.0,
+   "result": "win"
   },
   "2026-W16|00-0039893|Receptions|Underdog": {
    "key": "2026-W16|00-0039893|Receptions|Underdog",
@@ -85968,7 +86116,9 @@
    },
    "strong": false,
    "bk": 0.418,
-   "mv": 0
+   "mv": 0,
+   "actual": 1.0,
+   "result": "loss"
   },
   "2026-W16|00-0039894|Receiving Yards|PrizePicks": {
    "key": "2026-W16|00-0039894|Receiving Yards|PrizePicks",
@@ -86097,9 +86247,9 @@
    "book": "Underdog",
    "line": 223.5,
    "proj": 200.2,
-   "prob": 0.478,
+   "prob": 0.477,
    "lean": "under",
-   "conf": 0.522,
+   "conf": 0.523,
    "play": false,
    "raw": 205.9,
    "feat": {
@@ -86108,7 +86258,7 @@
     "n": 10
    },
    "strong": false,
-   "bk": 0.5,
+   "bk": 0.501,
    "mv": 0
   },
   "2026-W16|00-0039923|Pass TDs|Underdog": {
@@ -86124,9 +86274,9 @@
    "book": "Underdog",
    "line": 1.5,
    "proj": 1.2,
-   "prob": 0.41,
+   "prob": 0.411,
    "lean": "under",
-   "conf": 0.59,
+   "conf": 0.589,
    "play": true,
    "raw": 1.3,
    "feat": {
@@ -86135,7 +86285,7 @@
     "n": 10
    },
    "strong": false,
-   "bk": 0.583,
+   "bk": 0.582,
    "mv": 0
   },
   "2026-W16|00-0039923|Rush Yards|Underdog": {
@@ -86151,9 +86301,9 @@
    "book": "Underdog",
    "line": 12.5,
    "proj": 14.3,
-   "prob": 0.529,
+   "prob": 0.527,
    "lean": "over",
-   "conf": 0.529,
+   "conf": 0.527,
    "play": false,
    "raw": 14.9,
    "feat": {
@@ -86162,7 +86312,7 @@
     "n": 10
    },
    "strong": false,
-   "bk": 0.533,
+   "bk": 0.529,
    "mv": -1
   },
   "2026-W16|00-0039923|Pass Attempts|Underdog": {
@@ -87312,19 +87462,19 @@
    "stat": "Receiving Yards",
    "book": "PrizePicks",
    "line": 40.5,
-   "proj": 40.5,
-   "prob": 0.481,
+   "proj": 40.6,
+   "prob": 0.472,
    "lean": "over",
-   "conf": 0.519,
+   "conf": 0.528,
    "play": false,
-   "raw": 39.8,
+   "raw": 39.9,
    "feat": {
     "ssn": -0.041,
     "hr": 0.286,
     "n": 14
    },
    "strong": false,
-   "bk": 0.469,
+   "bk": 0.454,
    "mv": 1
   },
   "2026-W16|00-0041042|Receiving Yards|Underdog": {
@@ -87340,9 +87490,9 @@
    "book": "Underdog",
    "line": 39.0,
    "proj": 40.2,
-   "prob": 0.503,
+   "prob": 0.494,
    "lean": "over",
-   "conf": 0.503,
+   "conf": 0.506,
    "play": false,
    "raw": 39.5,
    "feat": {
@@ -87351,7 +87501,7 @@
     "n": 14
    },
    "strong": false,
-   "bk": 0.5,
+   "bk": 0.485,
    "mv": 1
   },
   "2026-W16|00-0041042|Receptions|Underdog": {
@@ -88893,12 +89043,12 @@
    "stat": "Receiving Yards",
    "book": "PrizePicks",
    "line": 67.5,
-   "proj": 80.6,
+   "proj": 80.7,
    "prob": 0.544,
    "lean": "over",
    "conf": 0.544,
    "play": true,
-   "raw": 79.9,
+   "raw": 80.0,
    "feat": {
     "ssn": 0.19,
     "hr": 0.571,
@@ -89039,7 +89189,9 @@
    },
    "strong": false,
    "bk": 0.495,
-   "mv": 1
+   "mv": 1,
+   "actual": 8.0,
+   "result": "win"
   },
   "2026-W16|00-0038128|Pass Attempts|PrizePicks": {
    "key": "2026-W16|00-0038128|Pass Attempts|PrizePicks",
@@ -89143,7 +89295,9 @@
    "line": 0.5,
    "lean": "over",
    "prob": 0.538,
-   "conf": 0.538
+   "conf": 0.538,
+   "actual": 0.0,
+   "result": "loss"
   },
   "2026-W16|00-0038611|Rush Yards|PrizePicks": {
    "key": "2026-W16|00-0038611|Rush Yards|PrizePicks",
@@ -89170,7 +89324,9 @@
    },
    "strong": false,
    "bk": 0.525,
-   "mv": -1
+   "mv": -1,
+   "actual": 3.0,
+   "result": "loss"
   },
   "2026-W16|00-0038611|Rush Yards|Underdog": {
    "key": "2026-W16|00-0038611|Rush Yards|Underdog",
@@ -89197,7 +89353,9 @@
    },
    "strong": false,
    "bk": 0.492,
-   "mv": -1
+   "mv": -1,
+   "actual": 3.0,
+   "result": "loss"
   },
   "2026-W16|00-0038611|Receiving Yards|Underdog": {
    "key": "2026-W16|00-0038611|Receiving Yards|Underdog",
@@ -89224,7 +89382,9 @@
    },
    "strong": false,
    "bk": 0.5,
-   "mv": 0
+   "mv": 0,
+   "actual": 0.0,
+   "result": "loss"
   },
   "2026-W16|00-0038611|Rush + Rec Yards|Underdog": {
    "key": "2026-W16|00-0038611|Rush + Rec Yards|Underdog",
@@ -89251,7 +89411,9 @@
    },
    "strong": false,
    "bk": 0.5,
-   "mv": -1
+   "mv": -1,
+   "actual": 3.0,
+   "result": "loss"
   },
   "2026-W16|00-0038611|Receptions|Underdog": {
    "key": "2026-W16|00-0038611|Receptions|Underdog",
@@ -89278,7 +89440,9 @@
    },
    "strong": false,
    "bk": 0.435,
-   "mv": 0
+   "mv": 0,
+   "actual": 0.0,
+   "result": "loss"
   },
   "2026-W16|00-0038951|Receiving Yards|PrizePicks": {
    "key": "2026-W16|00-0038951|Receiving Yards|PrizePicks",
@@ -89440,7 +89604,9 @@
    "line": 0.5,
    "lean": "over",
    "prob": 0.109,
-   "conf": 0.109
+   "conf": 0.109,
+   "actual": 1.0,
+   "result": "win"
   },
   "2026-W16|00-0039530|Receiving Yards|PrizePicks": {
    "key": "2026-W16|00-0039530|Receiving Yards|PrizePicks",
@@ -89467,7 +89633,9 @@
    },
    "strong": false,
    "bk": 0.501,
-   "mv": -1
+   "mv": -1,
+   "actual": 93.0,
+   "result": "loss"
   },
   "2026-W16|00-0039530|Receiving Yards|Underdog": {
    "key": "2026-W16|00-0039530|Receiving Yards|Underdog",
@@ -89494,7 +89662,9 @@
    },
    "strong": false,
    "bk": 0.501,
-   "mv": 0
+   "mv": 0,
+   "actual": 93.0,
+   "result": "loss"
   },
   "2026-W16|00-0039530|Receptions|Underdog": {
    "key": "2026-W16|00-0039530|Receptions|Underdog",
@@ -89521,7 +89691,9 @@
    },
    "strong": false,
    "bk": 0.586,
-   "mv": -1
+   "mv": -1,
+   "actual": 6.0,
+   "result": "loss"
   },
   "2026-W16|00-0039875|Rush Yards|PrizePicks": {
    "key": "2026-W16|00-0039875|Rush Yards|PrizePicks",
@@ -90401,9 +90573,9 @@
    "book": "PrizePicks",
    "line": 2.0,
    "proj": 1.9,
-   "prob": 0.364,
+   "prob": 0.367,
    "lean": "under",
-   "conf": 0.636,
+   "conf": 0.633,
    "play": false,
    "raw": 2.0,
    "feat": {
@@ -90412,7 +90584,7 @@
     "n": 14
    },
    "strong": false,
-   "bk": 0.646,
+   "bk": 0.641,
    "mv": 0
   },
   "2026-W16|00-0033885|Receiving Yards|PrizePicks": {
@@ -90688,12 +90860,12 @@
    "stat": "Receiving Yards",
    "book": "Underdog",
    "line": 67.5,
-   "proj": 80.6,
+   "proj": 80.7,
    "prob": 0.544,
    "lean": "over",
    "conf": 0.544,
    "play": true,
-   "raw": 79.9,
+   "raw": 80.0,
    "feat": {
     "ssn": 0.19,
     "hr": 0.571,
@@ -94159,8 +94331,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.186,
-   "conf": 0.186
+   "prob": 0.183,
+   "conf": 0.183
   },
   "2026-W16|00-0032775|Anytime TD|Rallo": {
    "key": "2026-W16|00-0032775|Anytime TD|Rallo",
@@ -94282,8 +94454,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.11,
-   "conf": 0.11
+   "prob": 0.109,
+   "conf": 0.109
   },
   "2026-W17|00-0034348|Anytime TD|Rallo": {
    "key": "2026-W17|00-0034348|Anytime TD|Rallo",
@@ -94299,8 +94471,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.18,
-   "conf": 0.18
+   "prob": 0.179,
+   "conf": 0.179
   },
   "2026-W17|00-0034827|Anytime TD|Rallo": {
    "key": "2026-W17|00-0034827|Anytime TD|Rallo",
@@ -94456,8 +94628,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.554,
-   "conf": 0.554
+   "prob": 0.549,
+   "conf": 0.549
   },
   "2026-W16|00-0036463|Anytime TD|Rallo": {
    "key": "2026-W16|00-0036463|Anytime TD|Rallo",
@@ -94579,8 +94751,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.241,
-   "conf": 0.241
+   "prob": 0.239,
+   "conf": 0.239
   },
   "2026-W17|00-0037248|Anytime TD|Rallo": {
    "key": "2026-W17|00-0037248|Anytime TD|Rallo",
@@ -95193,8 +95365,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.143,
-   "conf": 0.143
+   "prob": 0.142,
+   "conf": 0.142
   },
   "2026-W17|00-0039901|Anytime TD|Rallo": {
    "key": "2026-W17|00-0039901|Anytime TD|Rallo",
@@ -95227,8 +95399,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.209,
-   "conf": 0.209
+   "prob": 0.206,
+   "conf": 0.206
   },
   "2026-W17|00-0039919|Anytime TD|Rallo": {
    "key": "2026-W17|00-0039919|Anytime TD|Rallo",
@@ -95244,8 +95416,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.282,
-   "conf": 0.282
+   "prob": 0.279,
+   "conf": 0.279
   },
   "2026-W17|00-0040126|Anytime TD|Rallo": {
    "key": "2026-W17|00-0040126|Anytime TD|Rallo",
@@ -95261,8 +95433,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.292,
-   "conf": 0.292
+   "prob": 0.288,
+   "conf": 0.288
   },
   "2026-W17|00-0040134|Anytime TD|Rallo": {
    "key": "2026-W17|00-0040134|Anytime TD|Rallo",
@@ -95278,8 +95450,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.373,
-   "conf": 0.373
+   "prob": 0.37,
+   "conf": 0.37
   },
   "2026-W16|00-0040172|Anytime TD|Rallo": {
    "key": "2026-W16|00-0040172|Anytime TD|Rallo",
@@ -95482,8 +95654,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.295,
-   "conf": 0.295
+   "prob": 0.291,
+   "conf": 0.291
   },
   "2026-W16|00-0041044|Receiving Yards|PrizePicks": {
    "key": "2026-W16|00-0041044|Receiving Yards|PrizePicks",
@@ -95586,8 +95758,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.484,
-   "conf": 0.484
+   "prob": 0.48,
+   "conf": 0.48
   },
   "2026-W17|00-0026498|Anytime TD|Rallo": {
    "key": "2026-W17|00-0026498|Anytime TD|Rallo",
@@ -95603,8 +95775,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.077,
-   "conf": 0.077
+   "prob": 0.076,
+   "conf": 0.076
   },
   "2026-W16|00-0031236|Anytime TD|Rallo": {
    "key": "2026-W16|00-0031236|Anytime TD|Rallo",
@@ -95718,8 +95890,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.084,
-   "conf": 0.084
+   "prob": 0.083,
+   "conf": 0.083
   },
   "2026-W17|00-0033908|Anytime TD|Rallo": {
    "key": "2026-W17|00-0033908|Anytime TD|Rallo",
@@ -95858,8 +96030,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.137,
-   "conf": 0.137
+   "prob": 0.139,
+   "conf": 0.139
   },
   "2026-W17|00-0034869|Anytime TD|Rallo": {
    "key": "2026-W17|00-0034869|Anytime TD|Rallo",
@@ -95892,8 +96064,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.539,
-   "conf": 0.539
+   "prob": 0.533,
+   "conf": 0.533
   },
   "2026-W16|00-0035891|Anytime TD|Rallo": {
    "key": "2026-W16|00-0035891|Anytime TD|Rallo",
@@ -95986,8 +96158,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.152,
-   "conf": 0.152
+   "prob": 0.149,
+   "conf": 0.149
   },
   "2026-W17|00-0036264|Anytime TD|Rallo": {
    "key": "2026-W17|00-0036264|Anytime TD|Rallo",
@@ -96003,8 +96175,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.217,
-   "conf": 0.217
+   "prob": 0.214,
+   "conf": 0.214
   },
   "2026-W17|00-0036554|Anytime TD|Rallo": {
    "key": "2026-W17|00-0036554|Anytime TD|Rallo",
@@ -96020,8 +96192,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.292,
-   "conf": 0.292
+   "prob": 0.297,
+   "conf": 0.297
   },
   "2026-W17|00-0036849|Anytime TD|Rallo": {
    "key": "2026-W17|00-0036849|Anytime TD|Rallo",
@@ -96037,8 +96209,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.092,
-   "conf": 0.092
+   "prob": 0.09,
+   "conf": 0.09
   },
   "2026-W17|00-0037545|Anytime TD|Rallo": {
    "key": "2026-W17|00-0037545|Anytime TD|Rallo",
@@ -96071,8 +96243,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.356,
-   "conf": 0.356
+   "prob": 0.351,
+   "conf": 0.351
   },
   "2026-W17|00-0038543|Anytime TD|Rallo": {
    "key": "2026-W17|00-0038543|Anytime TD|Rallo",
@@ -96105,8 +96277,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.237,
-   "conf": 0.237
+   "prob": 0.241,
+   "conf": 0.241
   },
   "2026-W16|00-0039065|Receiving Yards|PrizePicks": {
    "key": "2026-W16|00-0039065|Receiving Yards|PrizePicks",
@@ -96119,20 +96291,20 @@
    "opp": "NYG",
    "stat": "Receiving Yards",
    "book": "PrizePicks",
-   "line": 47.5,
-   "proj": 46.0,
-   "prob": 0.504,
+   "line": 48.5,
+   "proj": 46.2,
+   "prob": 0.486,
    "lean": "under",
-   "conf": 0.504,
+   "conf": 0.514,
    "play": false,
-   "raw": 45.3,
+   "raw": 45.5,
    "feat": {
-    "ssn": -0.12,
-    "hr": 0.357,
+    "ssn": -0.138,
+    "hr": 0.286,
     "n": 14
    },
    "strong": false,
-   "bk": 0.484,
+   "bk": 0.508,
    "mv": -1
   },
   "2026-W16|00-0039065|Receiving Yards|Underdog": {
@@ -96203,8 +96375,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.136,
-   "conf": 0.136
+   "prob": 0.138,
+   "conf": 0.138
   },
   "2026-W17|00-0039165|Anytime TD|Rallo": {
    "key": "2026-W17|00-0039165|Anytime TD|Rallo",
@@ -96237,8 +96409,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.505,
-   "conf": 0.505
+   "prob": 0.498,
+   "conf": 0.498
   },
   "2026-W17|00-0039793|Anytime TD|Rallo": {
    "key": "2026-W17|00-0039793|Anytime TD|Rallo",
@@ -96271,8 +96443,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.305,
-   "conf": 0.305
+   "prob": 0.311,
+   "conf": 0.311
   },
   "2026-W16|00-0039874|Rush Yards|PrizePicks": {
    "key": "2026-W16|00-0039874|Rush Yards|PrizePicks",
@@ -96433,8 +96605,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.191,
-   "conf": 0.191
+   "prob": 0.188,
+   "conf": 0.188
   },
   "2026-W16|00-0040509|Anytime TD|Rallo": {
    "key": "2026-W16|00-0040509|Anytime TD|Rallo",
@@ -96556,8 +96728,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.356,
-   "conf": 0.356
+   "prob": 0.362,
+   "conf": 0.362
   },
   "2026-W17|00-0040590|Anytime TD|Rallo": {
    "key": "2026-W17|00-0040590|Anytime TD|Rallo",
@@ -96573,8 +96745,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.182,
-   "conf": 0.182
+   "prob": 0.179,
+   "conf": 0.179
   },
   "2026-W17|00-0040667|Anytime TD|Rallo": {
    "key": "2026-W17|00-0040667|Anytime TD|Rallo",
@@ -96590,8 +96762,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.318,
-   "conf": 0.318
+   "prob": 0.314,
+   "conf": 0.314
   },
   "2026-W16|00-0041096|Anytime TD|Rallo": {
    "key": "2026-W16|00-0041096|Anytime TD|Rallo",
@@ -96771,8 +96943,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.065,
-   "conf": 0.065
+   "prob": 0.064,
+   "conf": 0.064
   },
   "2026-W16|00-0036754|Anytime TD|Rallo": {
    "key": "2026-W16|00-0036754|Anytime TD|Rallo",
@@ -96802,21 +96974,21 @@
    "opp": "NYG",
    "stat": "Receiving Yards",
    "book": "PrizePicks",
-   "line": 3.5,
-   "proj": 11.3,
-   "prob": 0.665,
+   "line": 0.5,
+   "proj": 10.5,
+   "prob": 0.666,
    "lean": "over",
-   "conf": 0.665,
+   "conf": 0.666,
    "play": true,
-   "raw": 10.6,
+   "raw": 9.8,
    "feat": {
-    "ssn": 0.242,
-    "hr": 0.667,
+    "ssn": 0.362,
+    "hr": 0.778,
     "n": 9
    },
    "strong": false,
-   "bk": 0.686,
-   "mv": 0
+   "bk": null,
+   "mv": -1
   },
   "2026-W16|00-0036754|Receiving Yards|Underdog": {
    "key": "2026-W16|00-0036754|Receiving Yards|Underdog",
@@ -96883,21 +97055,21 @@
    "opp": "NYG",
    "stat": "Receiving Yards",
    "book": "PrizePicks",
-   "line": 67.5,
-   "proj": 73.1,
-   "prob": 0.515,
+   "line": 69.5,
+   "proj": 73.5,
+   "prob": 0.5,
    "lean": "over",
-   "conf": 0.515,
+   "conf": 0.5,
    "play": false,
-   "raw": 72.4,
+   "raw": 72.8,
    "feat": {
-    "ssn": -0.03,
-    "hr": 0.5,
+    "ssn": -0.058,
+    "hr": 0.429,
     "n": 14
    },
    "strong": false,
-   "bk": 0.5,
-   "mv": -1
+   "bk": 0.482,
+   "mv": 0
   },
   "2026-W16|00-0037240|Receiving Yards|Underdog": {
    "key": "2026-W16|00-0037240|Receiving Yards|Underdog",
@@ -97045,21 +97217,21 @@
    "opp": "DET",
    "stat": "Receiving Yards",
    "book": "PrizePicks",
-   "line": 3.5,
-   "proj": 3.1,
-   "prob": 0.476,
+   "line": 4.5,
+   "proj": 3.7,
+   "prob": 0.458,
    "lean": "under",
-   "conf": 0.524,
+   "conf": 0.542,
    "play": false,
-   "raw": 2.4,
+   "raw": 3.0,
    "feat": {
-    "ssn": 0.108,
+    "ssn": 0.068,
     "hr": 0.6,
     "n": 5
    },
    "strong": false,
    "bk": 0.5,
-   "mv": 0
+   "mv": -1
   },
   "2026-W16|00-0038496|Receiving Yards|Underdog": {
    "key": "2026-W16|00-0038496|Receiving Yards|Underdog",
@@ -97072,21 +97244,21 @@
    "opp": "DET",
    "stat": "Receiving Yards",
    "book": "Underdog",
-   "line": 3.5,
-   "proj": 3.1,
-   "prob": 0.476,
+   "line": 4.5,
+   "proj": 3.7,
+   "prob": 0.458,
    "lean": "under",
-   "conf": 0.524,
+   "conf": 0.542,
    "play": false,
-   "raw": 2.4,
+   "raw": 3.0,
    "feat": {
-    "ssn": 0.108,
+    "ssn": 0.068,
     "hr": 0.6,
     "n": 5
    },
    "strong": false,
    "bk": 0.5,
-   "mv": 0
+   "mv": -1
   },
   "2026-W16|00-0038496|Receptions|Underdog": {
    "key": "2026-W16|00-0038496|Receptions|Underdog",
@@ -97101,9 +97273,9 @@
    "book": "Underdog",
    "line": 0.5,
    "proj": 0.5,
-   "prob": 0.515,
+   "prob": 0.519,
    "lean": "over",
-   "conf": 0.515,
+   "conf": 0.519,
    "play": false,
    "raw": 0.4,
    "feat": {
@@ -97112,7 +97284,7 @@
     "n": 5
    },
    "strong": false,
-   "bk": 0.519,
+   "bk": 0.526,
    "mv": 0
   },
   "2026-W16|00-0038573|Receiving Yards|PrizePicks": {
@@ -97340,10 +97512,10 @@
    "book": "Underdog",
    "line": 0.5,
    "proj": 1.9,
-   "prob": 0.551,
+   "prob": 0.571,
    "lean": "over",
-   "conf": 0.551,
-   "play": false,
+   "conf": 0.571,
+   "play": true,
    "raw": 1.8,
    "feat": {
     "ssn": 0.5,
@@ -97351,7 +97523,7 @@
     "n": 6
    },
    "strong": false,
-   "bk": 0.444,
+   "bk": 0.478,
    "mv": 0
   },
   "2026-W16|00-0040184|Anytime TD|Rallo": {
@@ -97543,8 +97715,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.206,
-   "conf": 0.206
+   "prob": 0.202,
+   "conf": 0.202
   },
   "2026-W17|00-0031588|Anytime TD|Rallo": {
    "key": "2026-W17|00-0031588|Anytime TD|Rallo",
@@ -97560,8 +97732,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.268,
-   "conf": 0.268
+   "prob": 0.25,
+   "conf": 0.25
   },
   "2026-W17|00-0032951|Anytime TD|Rallo": {
    "key": "2026-W17|00-0032951|Anytime TD|Rallo",
@@ -97577,8 +97749,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.103,
-   "conf": 0.103
+   "prob": 0.101,
+   "conf": 0.101
   },
   "2026-W17|00-0034829|Anytime TD|Rallo": {
    "key": "2026-W17|00-0034829|Anytime TD|Rallo",
@@ -97594,8 +97766,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.31,
-   "conf": 0.31
+   "prob": 0.316,
+   "conf": 0.316
   },
   "2026-W17|00-0035021|Anytime TD|Rallo": {
    "key": "2026-W17|00-0035021|Anytime TD|Rallo",
@@ -97611,8 +97783,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.085,
-   "conf": 0.085
+   "prob": 0.084,
+   "conf": 0.084
   },
   "2026-W17|00-0035229|Anytime TD|Rallo": {
    "key": "2026-W17|00-0035229|Anytime TD|Rallo",
@@ -97628,8 +97800,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.306,
-   "conf": 0.306
+   "prob": 0.301,
+   "conf": 0.301
   },
   "2026-W17|00-0036223|Anytime TD|Rallo": {
    "key": "2026-W17|00-0036223|Anytime TD|Rallo",
@@ -97645,8 +97817,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.477,
-   "conf": 0.477
+   "prob": 0.468,
+   "conf": 0.468
   },
   "2026-W17|00-0036322|Anytime TD|Rallo": {
    "key": "2026-W17|00-0036322|Anytime TD|Rallo",
@@ -97662,8 +97834,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.378,
-   "conf": 0.378
+   "prob": 0.372,
+   "conf": 0.372
   },
   "2026-W17|00-0036410|Anytime TD|Rallo": {
    "key": "2026-W17|00-0036410|Anytime TD|Rallo",
@@ -97679,8 +97851,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.346,
-   "conf": 0.346
+   "prob": 0.353,
+   "conf": 0.353
   },
   "2026-W17|00-0036442|Anytime TD|Rallo": {
    "key": "2026-W17|00-0036442|Anytime TD|Rallo",
@@ -97696,8 +97868,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.299,
-   "conf": 0.299
+   "prob": 0.304,
+   "conf": 0.304
   },
   "2026-W17|00-0036900|Anytime TD|Rallo": {
    "key": "2026-W17|00-0036900|Anytime TD|Rallo",
@@ -97713,8 +97885,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.411,
-   "conf": 0.411
+   "prob": 0.418,
+   "conf": 0.418
   },
   "2026-W17|00-0037525|Anytime TD|Rallo": {
    "key": "2026-W17|00-0037525|Anytime TD|Rallo",
@@ -97747,8 +97919,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.18,
-   "conf": 0.18
+   "prob": 0.168,
+   "conf": 0.168
   },
   "2026-W17|00-0037809|Anytime TD|Rallo": {
    "key": "2026-W17|00-0037809|Anytime TD|Rallo",
@@ -97764,8 +97936,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.122,
-   "conf": 0.122
+   "prob": 0.111,
+   "conf": 0.111
   },
   "2026-W17|00-0038597|Anytime TD|Rallo": {
    "key": "2026-W17|00-0038597|Anytime TD|Rallo",
@@ -97781,8 +97953,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.425,
-   "conf": 0.425
+   "prob": 0.432,
+   "conf": 0.432
   },
   "2026-W17|00-0038619|Anytime TD|Rallo": {
    "key": "2026-W17|00-0038619|Anytime TD|Rallo",
@@ -97798,8 +97970,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.11,
-   "conf": 0.11
+   "prob": 0.112,
+   "conf": 0.112
   },
   "2026-W17|00-0038994|Anytime TD|Rallo": {
    "key": "2026-W17|00-0038994|Anytime TD|Rallo",
@@ -97815,8 +97987,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.236,
-   "conf": 0.236
+   "prob": 0.232,
+   "conf": 0.232
   },
   "2026-W17|00-0039164|Anytime TD|Rallo": {
    "key": "2026-W17|00-0039164|Anytime TD|Rallo",
@@ -97832,8 +98004,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.294,
-   "conf": 0.294
+   "prob": 0.288,
+   "conf": 0.288
   },
   "2026-W17|00-0039816|Anytime TD|Rallo": {
    "key": "2026-W17|00-0039816|Anytime TD|Rallo",
@@ -97849,8 +98021,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.117,
-   "conf": 0.117
+   "prob": 0.115,
+   "conf": 0.115
   },
   "2026-W17|00-0039910|Anytime TD|Rallo": {
    "key": "2026-W17|00-0039910|Anytime TD|Rallo",
@@ -97866,8 +98038,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.256,
-   "conf": 0.256
+   "prob": 0.229,
+   "conf": 0.229
   },
   "2026-W17|00-0040128|Anytime TD|Rallo": {
    "key": "2026-W17|00-0040128|Anytime TD|Rallo",
@@ -97883,8 +98055,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.267,
-   "conf": 0.267
+   "prob": 0.261,
+   "conf": 0.261
   },
   "2026-W17|00-0040242|Anytime TD|Rallo": {
    "key": "2026-W17|00-0040242|Anytime TD|Rallo",
@@ -97900,8 +98072,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.441,
-   "conf": 0.441
+   "prob": 0.398,
+   "conf": 0.398
   },
   "2026-W17|00-0040506|Anytime TD|Rallo": {
    "key": "2026-W17|00-0040506|Anytime TD|Rallo",
@@ -97917,8 +98089,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.222,
-   "conf": 0.222
+   "prob": 0.219,
+   "conf": 0.219
   },
   "2026-W17|00-0041040|Anytime TD|Rallo": {
    "key": "2026-W17|00-0041040|Anytime TD|Rallo",
@@ -97934,8 +98106,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.223,
-   "conf": 0.223
+   "prob": 0.208,
+   "conf": 0.208
   },
   "2026-W17|00-0030565|Anytime TD|Rallo": {
    "key": "2026-W17|00-0030565|Anytime TD|Rallo",
@@ -97951,8 +98123,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.056,
-   "conf": 0.056
+   "prob": 0.057,
+   "conf": 0.057
   },
   "2026-W17|00-0032764|Anytime TD|Rallo": {
    "key": "2026-W17|00-0032764|Anytime TD|Rallo",
@@ -97968,8 +98140,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.504,
-   "conf": 0.504
+   "prob": 0.508,
+   "conf": 0.508
   },
   "2026-W17|00-0033090|Anytime TD|Rallo": {
    "key": "2026-W17|00-0033090|Anytime TD|Rallo",
@@ -97985,8 +98157,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.211,
-   "conf": 0.211
+   "prob": 0.213,
+   "conf": 0.213
   },
   "2026-W17|00-0033119|Anytime TD|Rallo": {
    "key": "2026-W17|00-0033119|Anytime TD|Rallo",
@@ -98002,8 +98174,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.148,
-   "conf": 0.148
+   "prob": 0.149,
+   "conf": 0.149
   },
   "2026-W17|00-0033555|Anytime TD|Rallo": {
    "key": "2026-W17|00-0033555|Anytime TD|Rallo",
@@ -98019,8 +98191,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.173,
-   "conf": 0.173
+   "prob": 0.175,
+   "conf": 0.175
   },
   "2026-W17|00-0033885|Anytime TD|Rallo": {
    "key": "2026-W17|00-0033885|Anytime TD|Rallo",
@@ -98053,8 +98225,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.115,
-   "conf": 0.115
+   "prob": 0.116,
+   "conf": 0.116
   },
   "2026-W17|00-0034855|Anytime TD|Rallo": {
    "key": "2026-W17|00-0034855|Anytime TD|Rallo",
@@ -98070,8 +98242,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.181,
-   "conf": 0.181
+   "prob": 0.185,
+   "conf": 0.185
   },
   "2026-W17|00-0035640|Anytime TD|Rallo": {
    "key": "2026-W17|00-0035640|Anytime TD|Rallo",
@@ -98155,8 +98327,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.17,
-   "conf": 0.17
+   "prob": 0.167,
+   "conf": 0.167
   },
   "2026-W17|00-0036555|Anytime TD|Rallo": {
    "key": "2026-W17|00-0036555|Anytime TD|Rallo",
@@ -98206,8 +98378,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.37,
-   "conf": 0.37
+   "prob": 0.374,
+   "conf": 0.374
   },
   "2026-W17|00-0036894|Anytime TD|Rallo": {
    "key": "2026-W17|00-0036894|Anytime TD|Rallo",
@@ -98376,8 +98548,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.14,
-   "conf": 0.14
+   "prob": 0.143,
+   "conf": 0.143
   },
   "2026-W17|00-0037741|Anytime TD|Rallo": {
    "key": "2026-W17|00-0037741|Anytime TD|Rallo",
@@ -98427,8 +98599,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.179,
-   "conf": 0.179
+   "prob": 0.181,
+   "conf": 0.181
   },
   "2026-W17|00-0038120|Anytime TD|Rallo": {
    "key": "2026-W17|00-0038120|Anytime TD|Rallo",
@@ -98444,8 +98616,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.228,
-   "conf": 0.228
+   "prob": 0.232,
+   "conf": 0.232
   },
   "2026-W17|00-0038128|Anytime TD|Rallo": {
    "key": "2026-W17|00-0038128|Anytime TD|Rallo",
@@ -98478,8 +98650,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.104,
-   "conf": 0.104
+   "prob": 0.106,
+   "conf": 0.106
   },
   "2026-W17|00-0038476|Anytime TD|Rallo": {
    "key": "2026-W17|00-0038476|Anytime TD|Rallo",
@@ -98495,8 +98667,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.1,
-   "conf": 0.1
+   "prob": 0.101,
+   "conf": 0.101
   },
   "2026-W17|00-0038542|Anytime TD|Rallo": {
    "key": "2026-W17|00-0038542|Anytime TD|Rallo",
@@ -98546,8 +98718,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.165,
-   "conf": 0.165
+   "prob": 0.167,
+   "conf": 0.167
   },
   "2026-W17|00-0038951|Anytime TD|Rallo": {
    "key": "2026-W17|00-0038951|Anytime TD|Rallo",
@@ -98563,8 +98735,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.544,
-   "conf": 0.544
+   "prob": 0.552,
+   "conf": 0.552
   },
   "2026-W17|00-0039064|Anytime TD|Rallo": {
    "key": "2026-W17|00-0039064|Anytime TD|Rallo",
@@ -98580,8 +98752,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.33,
-   "conf": 0.33
+   "prob": 0.333,
+   "conf": 0.333
   },
   "2026-W17|00-0039150|Anytime TD|Rallo": {
    "key": "2026-W17|00-0039150|Anytime TD|Rallo",
@@ -98648,8 +98820,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.185,
-   "conf": 0.185
+   "prob": 0.189,
+   "conf": 0.189
   },
   "2026-W17|00-0039890|Anytime TD|Rallo": {
    "key": "2026-W17|00-0039890|Anytime TD|Rallo",
@@ -98665,8 +98837,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.105,
-   "conf": 0.105
+   "prob": 0.106,
+   "conf": 0.106
   },
   "2026-W17|00-0039915|Anytime TD|Rallo": {
    "key": "2026-W17|00-0039915|Anytime TD|Rallo",
@@ -98716,8 +98888,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.217,
-   "conf": 0.217
+   "prob": 0.222,
+   "conf": 0.222
   },
   "2026-W17|00-0040198|Anytime TD|Rallo": {
    "key": "2026-W17|00-0040198|Anytime TD|Rallo",
@@ -98750,8 +98922,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.35,
-   "conf": 0.35
+   "prob": 0.345,
+   "conf": 0.345
   },
   "2026-W17|00-0040666|Anytime TD|Rallo": {
    "key": "2026-W17|00-0040666|Anytime TD|Rallo",
@@ -98784,8 +98956,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.259,
-   "conf": 0.259
+   "prob": 0.254,
+   "conf": 0.254
   },
   "2026-W17|00-0040727|Anytime TD|Rallo": {
    "key": "2026-W17|00-0040727|Anytime TD|Rallo",
@@ -98818,8 +98990,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.106,
-   "conf": 0.106
+   "prob": 0.109,
+   "conf": 0.109
   },
   "2026-W17|00-0040743|Anytime TD|Rallo": {
    "key": "2026-W17|00-0040743|Anytime TD|Rallo",
@@ -98852,8 +99024,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.418,
-   "conf": 0.418
+   "prob": 0.412,
+   "conf": 0.412
   },
   "2026-W17|00-0040870|Anytime TD|Rallo": {
    "key": "2026-W17|00-0040870|Anytime TD|Rallo",
@@ -98869,8 +99041,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.136,
-   "conf": 0.136
+   "prob": 0.137,
+   "conf": 0.137
   },
   "2026-W17|00-0040876|Anytime TD|Rallo": {
    "key": "2026-W17|00-0040876|Anytime TD|Rallo",
@@ -98886,8 +99058,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.194,
-   "conf": 0.194
+   "prob": 0.195,
+   "conf": 0.195
   },
   "2026-W17|00-0041027|Anytime TD|Rallo": {
    "key": "2026-W17|00-0041027|Anytime TD|Rallo",
@@ -98937,8 +99109,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.267,
-   "conf": 0.267
+   "prob": 0.263,
+   "conf": 0.263
   },
   "2026-W17|00-0041044|Anytime TD|Rallo": {
    "key": "2026-W17|00-0041044|Anytime TD|Rallo",
@@ -98971,8 +99143,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.198,
-   "conf": 0.198
+   "prob": 0.202,
+   "conf": 0.202
   },
   "2026-W17|00-0041070|Anytime TD|Rallo": {
    "key": "2026-W17|00-0041070|Anytime TD|Rallo",
@@ -99039,8 +99211,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.137,
-   "conf": 0.137
+   "prob": 0.14,
+   "conf": 0.14
   },
   "2026-W17|00-0041523|Anytime TD|Rallo": {
    "key": "2026-W17|00-0041523|Anytime TD|Rallo",
@@ -99107,8 +99279,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.254,
-   "conf": 0.254
+   "prob": 0.25,
+   "conf": 0.25
   },
   "2026-W17|00-0041561|Anytime TD|Rallo": {
    "key": "2026-W17|00-0041561|Anytime TD|Rallo",
@@ -99547,19 +99719,19 @@
    "stat": "Rush Yards",
    "book": "PrizePicks",
    "line": 49.5,
-   "proj": 62.1,
-   "prob": 0.595,
+   "proj": 62.2,
+   "prob": 0.538,
    "lean": "over",
-   "conf": 0.595,
+   "conf": 0.538,
    "play": false,
-   "raw": 62.7,
+   "raw": 62.8,
    "feat": {
     "ssn": 0.301,
     "hr": 0.667,
     "n": 15
    },
    "strong": false,
-   "bk": null,
+   "bk": 0.5,
    "mv": 0
   },
   "2026-W17|00-0033119|Pass Yards|PrizePicks": {
@@ -99574,19 +99746,19 @@
    "stat": "Pass Yards",
    "book": "PrizePicks",
    "line": 239.5,
-   "proj": 248.6,
-   "prob": 0.518,
+   "proj": 249.8,
+   "prob": 0.508,
    "lean": "over",
-   "conf": 0.518,
+   "conf": 0.508,
    "play": false,
-   "raw": 254.3,
+   "raw": 255.5,
    "feat": {
     "ssn": -0.02,
     "hr": 0.571,
     "n": 14
    },
    "strong": false,
-   "bk": null,
+   "bk": 0.5,
    "mv": 0
   },
   "2026-W17|00-0033119|Rush Yards|PrizePicks": {
@@ -99602,9 +99774,9 @@
    "book": "PrizePicks",
    "line": 6.5,
    "proj": 7.9,
-   "prob": 0.543,
+   "prob": 0.517,
    "lean": "over",
-   "conf": 0.543,
+   "conf": 0.517,
    "play": false,
    "raw": 8.5,
    "feat": {
@@ -99613,7 +99785,7 @@
     "n": 14
    },
    "strong": false,
-   "bk": null,
+   "bk": 0.5,
    "mv": 0
   },
   "2026-W17|00-0033526|Anytime TD|Rallo": {
@@ -99630,8 +99802,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.417,
-   "conf": 0.417
+   "prob": 0.424,
+   "conf": 0.424
   },
   "2026-W17|00-0033526|Rush Yards|PrizePicks": {
    "key": "2026-W17|00-0033526|Rush Yards|PrizePicks",
@@ -99644,21 +99816,21 @@
    "opp": "BAL",
    "stat": "Rush Yards",
    "book": "PrizePicks",
-   "line": 34.5,
-   "proj": 45.8,
-   "prob": 0.562,
+   "line": 35.5,
+   "proj": 46.0,
+   "prob": 0.524,
    "lean": "over",
-   "conf": 0.562,
+   "conf": 0.524,
    "play": false,
-   "raw": 46.4,
+   "raw": 46.6,
    "feat": {
-    "ssn": -0.119,
+    "ssn": -0.144,
     "hr": 0.267,
     "n": 15
    },
    "strong": false,
-   "bk": null,
-   "mv": 0
+   "bk": 0.502,
+   "mv": 1
   },
   "2026-W17|00-0034975|Anytime TD|Rallo": {
    "key": "2026-W17|00-0034975|Anytime TD|Rallo",
@@ -99674,8 +99846,8 @@
    "book": "Rallo",
    "line": 0.5,
    "lean": "over",
-   "prob": 0.291,
-   "conf": 0.291
+   "prob": 0.294,
+   "conf": 0.294
   },
   "2026-W17|00-0034975|Rush Yards|PrizePicks": {
    "key": "2026-W17|00-0034975|Rush Yards|PrizePicks",
@@ -99688,21 +99860,21 @@
    "opp": "CIN",
    "stat": "Rush Yards",
    "book": "PrizePicks",
-   "line": 39.5,
-   "proj": 45.7,
-   "prob": 0.564,
+   "line": 38.5,
+   "proj": 45.5,
+   "prob": 0.506,
    "lean": "over",
-   "conf": 0.564,
+   "conf": 0.506,
    "play": false,
-   "raw": 46.3,
+   "raw": 46.1,
    "feat": {
-    "ssn": -0.036,
+    "ssn": -0.011,
     "hr": 0.4,
     "n": 15
    },
    "strong": false,
-   "bk": 0.581,
-   "mv": 0
+   "bk": 0.481,
+   "mv": -1
   },
   "2026-W17|00-0036442|Pass Yards|PrizePicks": {
    "key": "2026-W17|00-0036442|Pass Yards|PrizePicks",
@@ -99716,19 +99888,19 @@
    "stat": "Pass Yards",
    "book": "PrizePicks",
    "line": 277.5,
-   "proj": 256.9,
-   "prob": 0.445,
+   "proj": 258.5,
+   "prob": 0.493,
    "lean": "under",
-   "conf": 0.555,
+   "conf": 0.507,
    "play": false,
-   "raw": 262.6,
+   "raw": 264.2,
    "feat": {
     "ssn": -0.007,
     "hr": 0.467,
     "n": 15
    },
    "strong": false,
-   "bk": 0.567,
+   "bk": 0.488,
    "mv": 0
   },
   "2026-W17|00-0036442|Rush Yards|PrizePicks": {
@@ -99771,9 +99943,9 @@
    "book": "PrizePicks",
    "line": 43.5,
    "proj": 52.0,
-   "prob": 0.577,
+   "prob": 0.534,
    "lean": "over",
-   "conf": 0.577,
+   "conf": 0.534,
    "play": false,
    "raw": 52.6,
    "feat": {
@@ -99782,7 +99954,471 @@
     "n": 14
    },
    "strong": false,
-   "bk": null,
+   "bk": 0.505,
+   "mv": 0
+  },
+  "2026-W17|00-0033077|Anytime TD|Rallo": {
+   "key": "2026-W17|00-0033077|Anytime TD|Rallo",
+   "kind": "td",
+   "week": "2026-W17",
+   "week_no": 17,
+   "game_start": "2027-01-03T18:00:00+00:00",
+   "id": "00-0033077",
+   "name": "Dak Prescott",
+   "team": "DAL",
+   "opp": "NYG",
+   "stat": "Anytime TD",
+   "book": "Rallo",
+   "line": 0.5,
+   "lean": "over",
+   "prob": 0.299,
+   "conf": 0.299
+  },
+  "2026-W17|00-0033119|Pass Attempts|PrizePicks": {
+   "key": "2026-W17|00-0033119|Pass Attempts|PrizePicks",
+   "week": "2026-W17",
+   "week_no": 17,
+   "game_start": "2027-01-01T01:15:00+00:00",
+   "id": "00-0033119",
+   "name": "Jacoby Brissett",
+   "team": "BAL",
+   "opp": "CIN",
+   "stat": "Pass Attempts",
+   "book": "PrizePicks",
+   "line": 34.5,
+   "proj": 36.6,
+   "prob": 0.502,
+   "lean": "over",
+   "conf": 0.502,
+   "play": false,
+   "raw": 36.7,
+   "feat": {
+    "ssn": 0.068,
+    "hr": 0.643,
+    "n": 14
+   },
+   "strong": false,
+   "bk": 0.468,
+   "mv": 0
+  },
+  "2026-W17|00-0033293|Anytime TD|Rallo": {
+   "key": "2026-W17|00-0033293|Anytime TD|Rallo",
+   "kind": "td",
+   "week": "2026-W17",
+   "week_no": 17,
+   "game_start": "2027-01-03T18:00:00+00:00",
+   "id": "00-0033293",
+   "name": "Aaron Jones",
+   "team": "MIN",
+   "opp": "NYJ",
+   "stat": "Anytime TD",
+   "book": "Rallo",
+   "line": 0.5,
+   "lean": "over",
+   "prob": 0.415,
+   "conf": 0.415
+  },
+  "2026-W17|00-0034753|Receiving Yards|PrizePicks": {
+   "key": "2026-W17|00-0034753|Receiving Yards|PrizePicks",
+   "week": "2026-W17",
+   "week_no": 17,
+   "game_start": "2027-01-01T01:15:00+00:00",
+   "id": "00-0034753",
+   "name": "Mark Andrews",
+   "team": "BAL",
+   "opp": "CIN",
+   "stat": "Receiving Yards",
+   "book": "PrizePicks",
+   "line": 25.5,
+   "proj": 29.5,
+   "prob": 0.519,
+   "lean": "over",
+   "conf": 0.519,
+   "play": true,
+   "raw": 28.8,
+   "feat": {
+    "ssn": 0.135,
+    "hr": 0.4,
+    "n": 15
+   },
+   "strong": false,
+   "bk": 0.5,
+   "mv": 0
+  },
+  "2026-W17|00-0034829|Receiving Yards|PrizePicks": {
+   "key": "2026-W17|00-0034829|Receiving Yards|PrizePicks",
+   "week": "2026-W17",
+   "week_no": 17,
+   "game_start": "2027-01-01T01:15:00+00:00",
+   "id": "00-0034829",
+   "name": "Mike Gesicki",
+   "team": "CIN",
+   "opp": "BAL",
+   "stat": "Receiving Yards",
+   "book": "PrizePicks",
+   "line": 23.5,
+   "proj": 31.9,
+   "prob": 0.526,
+   "lean": "over",
+   "conf": 0.526,
+   "play": true,
+   "raw": 31.2,
+   "feat": {
+    "ssn": 0.234,
+    "hr": 0.429,
+    "n": 14
+   },
+   "strong": false,
+   "bk": 0.5,
+   "mv": 0
+  },
+  "2026-W17|00-0034960|Anytime TD|Rallo": {
+   "key": "2026-W17|00-0034960|Anytime TD|Rallo",
+   "kind": "td",
+   "week": "2026-W17",
+   "week_no": 17,
+   "game_start": "2027-01-02T21:30:00+00:00",
+   "id": "00-0034960",
+   "name": "Jakobi Meyers",
+   "team": "JAX",
+   "opp": "WAS",
+   "stat": "Anytime TD",
+   "book": "Rallo",
+   "line": 0.5,
+   "lean": "over",
+   "prob": 0.27,
+   "conf": 0.27
+  },
+  "2026-W17|00-0034975|Receiving Yards|PrizePicks": {
+   "key": "2026-W17|00-0034975|Receiving Yards|PrizePicks",
+   "week": "2026-W17",
+   "week_no": 17,
+   "game_start": "2027-01-01T01:15:00+00:00",
+   "id": "00-0034975",
+   "name": "Justice Hill",
+   "team": "BAL",
+   "opp": "CIN",
+   "stat": "Receiving Yards",
+   "book": "PrizePicks",
+   "line": 15.5,
+   "proj": 19.0,
+   "prob": 0.528,
+   "lean": "over",
+   "conf": 0.528,
+   "play": false,
+   "raw": 18.3,
+   "feat": {
+    "ssn": 0.049,
+    "hr": 0.467,
+    "n": 15
+   },
+   "strong": false,
+   "bk": 0.5,
+   "mv": 0
+  },
+  "2026-W17|00-0036358|Anytime TD|Rallo": {
+   "key": "2026-W17|00-0036358|Anytime TD|Rallo",
+   "kind": "td",
+   "week": "2026-W17",
+   "week_no": 17,
+   "game_start": "2027-01-03T18:00:00+00:00",
+   "id": "00-0036358",
+   "name": "CeeDee Lamb",
+   "team": "DAL",
+   "opp": "NYG",
+   "stat": "Anytime TD",
+   "book": "Rallo",
+   "line": 0.5,
+   "lean": "over",
+   "prob": 0.415,
+   "conf": 0.415
+  },
+  "2026-W17|00-0036410|Receiving Yards|PrizePicks": {
+   "key": "2026-W17|00-0036410|Receiving Yards|PrizePicks",
+   "week": "2026-W17",
+   "week_no": 17,
+   "game_start": "2027-01-01T01:15:00+00:00",
+   "id": "00-0036410",
+   "name": "Tee Higgins",
+   "team": "CIN",
+   "opp": "BAL",
+   "stat": "Receiving Yards",
+   "book": "PrizePicks",
+   "line": 63.5,
+   "proj": 69.6,
+   "prob": 0.518,
+   "lean": "over",
+   "conf": 0.518,
+   "play": false,
+   "raw": 68.9,
+   "feat": {
+    "ssn": 0.226,
+    "hr": 0.538,
+    "n": 13
+   },
+   "strong": false,
+   "bk": 0.512,
+   "mv": 0
+  },
+  "2026-W17|00-0036900|Receiving Yards|PrizePicks": {
+   "key": "2026-W17|00-0036900|Receiving Yards|PrizePicks",
+   "week": "2026-W17",
+   "week_no": 17,
+   "game_start": "2027-01-01T01:15:00+00:00",
+   "id": "00-0036900",
+   "name": "Ja'Marr Chase",
+   "team": "CIN",
+   "opp": "BAL",
+   "stat": "Receiving Yards",
+   "book": "PrizePicks",
+   "line": 84.5,
+   "proj": 96.7,
+   "prob": 0.522,
+   "lean": "over",
+   "conf": 0.522,
+   "play": false,
+   "raw": 96.0,
+   "feat": {
+    "ssn": 0.047,
+    "hr": 0.4,
+    "n": 15
+   },
+   "strong": false,
+   "bk": 0.507,
+   "mv": 0
+  },
+  "2026-W17|00-0036971|Anytime TD|Rallo": {
+   "key": "2026-W17|00-0036971|Anytime TD|Rallo",
+   "kind": "td",
+   "week": "2026-W17",
+   "week_no": 17,
+   "game_start": "2027-01-02T21:30:00+00:00",
+   "id": "00-0036971",
+   "name": "Trevor Lawrence",
+   "team": "JAX",
+   "opp": "WAS",
+   "stat": "Anytime TD",
+   "book": "Rallo",
+   "line": 0.5,
+   "lean": "over",
+   "prob": 0.206,
+   "conf": 0.206
+  },
+  "2026-W17|00-0036997|Anytime TD|Rallo": {
+   "key": "2026-W17|00-0036997|Anytime TD|Rallo",
+   "kind": "td",
+   "week": "2026-W17",
+   "week_no": 17,
+   "game_start": "2027-01-03T18:00:00+00:00",
+   "id": "00-0036997",
+   "name": "Javonte Williams",
+   "team": "DAL",
+   "opp": "NYG",
+   "stat": "Anytime TD",
+   "book": "Rallo",
+   "line": 0.5,
+   "lean": "over",
+   "prob": 0.58,
+   "conf": 0.58
+  },
+  "2026-W17|00-0037247|Anytime TD|Rallo": {
+   "key": "2026-W17|00-0037247|Anytime TD|Rallo",
+   "kind": "td",
+   "week": "2026-W17",
+   "week_no": 17,
+   "game_start": "2027-01-03T18:00:00+00:00",
+   "id": "00-0037247",
+   "name": "George Pickens",
+   "team": "DAL",
+   "opp": "NYG",
+   "stat": "Anytime TD",
+   "book": "Rallo",
+   "line": 0.5,
+   "lean": "over",
+   "prob": 0.396,
+   "conf": 0.396
+  },
+  "2026-W17|00-0038597|Receiving Yards|PrizePicks": {
+   "key": "2026-W17|00-0038597|Receiving Yards|PrizePicks",
+   "week": "2026-W17",
+   "week_no": 17,
+   "game_start": "2027-01-01T01:15:00+00:00",
+   "id": "00-0038597",
+   "name": "Chase Brown",
+   "team": "CIN",
+   "opp": "BAL",
+   "stat": "Receiving Yards",
+   "book": "PrizePicks",
+   "line": 16.5,
+   "proj": 22.8,
+   "prob": 0.547,
+   "lean": "over",
+   "conf": 0.547,
+   "play": true,
+   "raw": 22.1,
+   "feat": {
+    "ssn": 0.337,
+    "hr": 0.714,
+    "n": 14
+   },
+   "strong": false,
+   "bk": 0.528,
+   "mv": 0
+  },
+  "2026-W17|00-0038606|Anytime TD|Rallo": {
+   "key": "2026-W17|00-0038606|Anytime TD|Rallo",
+   "kind": "td",
+   "week": "2026-W17",
+   "week_no": 17,
+   "game_start": "2027-01-02T21:30:00+00:00",
+   "id": "00-0038606",
+   "name": "Parker Washington",
+   "team": "JAX",
+   "opp": "WAS",
+   "stat": "Anytime TD",
+   "book": "Rallo",
+   "line": 0.5,
+   "lean": "over",
+   "prob": 0.344,
+   "conf": 0.344
+  },
+  "2026-W17|00-0038935|Anytime TD|Rallo": {
+   "key": "2026-W17|00-0038935|Anytime TD|Rallo",
+   "kind": "td",
+   "week": "2026-W17",
+   "week_no": 17,
+   "game_start": "2027-01-02T21:30:00+00:00",
+   "id": "00-0038935",
+   "name": "Brenton Strange",
+   "team": "JAX",
+   "opp": "WAS",
+   "stat": "Anytime TD",
+   "book": "Rallo",
+   "line": 0.5,
+   "lean": "over",
+   "prob": 0.179,
+   "conf": 0.179
+  },
+  "2026-W17|00-0039064|Receiving Yards|PrizePicks": {
+   "key": "2026-W17|00-0039064|Receiving Yards|PrizePicks",
+   "week": "2026-W17",
+   "week_no": 17,
+   "game_start": "2027-01-01T01:15:00+00:00",
+   "id": "00-0039064",
+   "name": "Zay Flowers",
+   "team": "BAL",
+   "opp": "CIN",
+   "stat": "Receiving Yards",
+   "book": "PrizePicks",
+   "line": 74.5,
+   "proj": 76.5,
+   "prob": 0.51,
+   "lean": "over",
+   "conf": 0.51,
+   "play": false,
+   "raw": 75.8,
+   "feat": {
+    "ssn": 0.057,
+    "hr": 0.5,
+    "n": 14
+   },
+   "strong": false,
+   "bk": 0.51,
+   "mv": 0
+  },
+  "2026-W17|00-0039410|Anytime TD|Rallo": {
+   "key": "2026-W17|00-0039410|Anytime TD|Rallo",
+   "kind": "td",
+   "week": "2026-W17",
+   "week_no": 17,
+   "game_start": "2027-01-03T18:00:00+00:00",
+   "id": "00-0039410",
+   "name": "Ryan Flournoy",
+   "team": "DAL",
+   "opp": "NYG",
+   "stat": "Anytime TD",
+   "book": "Rallo",
+   "line": 0.5,
+   "lean": "over",
+   "prob": 0.212,
+   "conf": 0.212
+  },
+  "2026-W17|00-0039530|Anytime TD|Rallo": {
+   "key": "2026-W17|00-0039530|Anytime TD|Rallo",
+   "kind": "td",
+   "week": "2026-W17",
+   "week_no": 17,
+   "game_start": "2027-01-03T18:00:00+00:00",
+   "id": "00-0039530",
+   "name": "Brevyn Spann-Ford",
+   "team": "DAL",
+   "opp": "NYG",
+   "stat": "Anytime TD",
+   "book": "Rallo",
+   "line": 0.5,
+   "lean": "over",
+   "prob": 0.141,
+   "conf": 0.141
+  },
+  "2026-W17|00-0039893|Anytime TD|Rallo": {
+   "key": "2026-W17|00-0039893|Anytime TD|Rallo",
+   "kind": "td",
+   "week": "2026-W17",
+   "week_no": 17,
+   "game_start": "2027-01-02T21:30:00+00:00",
+   "id": "00-0039893",
+   "name": "Brian Thomas Jr.",
+   "team": "JAX",
+   "opp": "WAS",
+   "stat": "Anytime TD",
+   "book": "Rallo",
+   "line": 0.5,
+   "lean": "over",
+   "prob": 0.175,
+   "conf": 0.175
+  },
+  "2026-W17|00-0040719|Anytime TD|Rallo": {
+   "key": "2026-W17|00-0040719|Anytime TD|Rallo",
+   "kind": "td",
+   "week": "2026-W17",
+   "week_no": 17,
+   "game_start": "2027-01-02T21:30:00+00:00",
+   "id": "00-0040719",
+   "name": "Bhayshul Tuten",
+   "team": "JAX",
+   "opp": "WAS",
+   "stat": "Anytime TD",
+   "book": "Rallo",
+   "line": 0.5,
+   "lean": "over",
+   "prob": 0.495,
+   "conf": 0.495
+  },
+  "2026-W17|00-0040870|Receiving Yards|PrizePicks": {
+   "key": "2026-W17|00-0040870|Receiving Yards|PrizePicks",
+   "week": "2026-W17",
+   "week_no": 17,
+   "game_start": "2027-01-01T01:15:00+00:00",
+   "id": "00-0040870",
+   "name": "Ja'Kobi Lane",
+   "team": "BAL",
+   "opp": "CIN",
+   "stat": "Receiving Yards",
+   "book": "PrizePicks",
+   "line": 40.5,
+   "proj": 46.7,
+   "prob": 0.52,
+   "lean": "over",
+   "conf": 0.52,
+   "play": true,
+   "raw": 46.0,
+   "feat": {
+    "ssn": 0.018,
+    "hr": 0.444,
+    "n": 9
+   },
+   "strong": false,
+   "bk": 0.502,
    "mv": 0
   }
  }
