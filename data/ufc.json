@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-29T09:43:42.653227+00:00",
+ "updated_at": "2026-12-29T21:18:51.597394+00:00",
  "event": {
   "id": "600062421",
   "name": "UFC Fight Night: Rodriguez vs. Garcia",
@@ -423,12 +423,12 @@
      }
     ],
     "sample_minutes": 56.7,
-    "odds": 384.0,
+    "odds": 451.0,
     "odds_open": null,
-    "books": 1,
-    "model_prob": 0.226,
+    "books": 2,
+    "model_prob": 0.209,
     "research_prob": 0.3,
-    "market_prob": 0.199
+    "market_prob": 0.177
    },
    "blue": {
     "id": "4274796",
@@ -511,18 +511,18 @@
     ],
     "notes": [],
     "sample_minutes": 15.0,
-    "odds": -495.0,
+    "odds": -550.0,
     "odds_open": null,
-    "books": 1,
-    "model_prob": 0.774,
+    "books": 2,
+    "model_prob": 0.791,
     "research_prob": 0.7,
-    "market_prob": 0.801
+    "market_prob": 0.823
    },
    "pick": "blue",
-   "confidence": 0.774,
+   "confidence": 0.791,
    "research": 0.7,
-   "market": 0.801,
-   "edge": -0.101,
+   "market": 0.823,
+   "edge": -0.123,
    "underdog": "red",
    "tag": "fade_risk",
    "reasons": [
@@ -580,48 +580,48 @@
     {
      "side": "red",
      "method": "KO",
-     "prob": 0.093,
+     "prob": 0.086,
      "odds": null
     },
     {
      "side": "red",
      "method": "SUB",
-     "prob": 0.033,
+     "prob": 0.031,
      "odds": null
     },
     {
      "side": "red",
      "method": "DEC",
-     "prob": 0.1,
+     "prob": 0.092,
      "odds": null
     },
     {
      "side": "blue",
      "method": "KO",
-     "prob": 0.409,
+     "prob": 0.419,
      "odds": null
     },
     {
      "side": "blue",
      "method": "SUB",
-     "prob": 0.094,
+     "prob": 0.096,
      "odds": null
     },
     {
      "side": "blue",
      "method": "DEC",
-     "prob": 0.27,
+     "prob": 0.276,
      "odds": null
     }
    ],
    "method_pick": {
     "side": "blue",
     "method": "KO",
-    "prob": 0.409,
+    "prob": 0.419,
     "name": "Roberto Soldi\u0107"
    },
    "method_value": null,
-   "distance": 0.37
+   "distance": 0.368
   },
   {
    "order": 3,
