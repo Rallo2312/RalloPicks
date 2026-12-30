@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-29T21:18:51.597394+00:00",
+ "updated_at": "2026-12-30T09:31:22.092224+00:00",
  "event": {
   "id": "600062421",
   "name": "UFC Fight Night: Rodriguez vs. Garcia",
@@ -423,12 +423,12 @@
      }
     ],
     "sample_minutes": 56.7,
-    "odds": 451.0,
-    "odds_open": null,
-    "books": 2,
-    "model_prob": 0.209,
+    "odds": 455.0,
+    "odds_open": 410.0,
+    "books": 3,
+    "model_prob": 0.206,
     "research_prob": 0.3,
-    "market_prob": 0.177
+    "market_prob": 0.173
    },
    "blue": {
     "id": "4274796",
@@ -511,18 +511,18 @@
     ],
     "notes": [],
     "sample_minutes": 15.0,
-    "odds": -550.0,
-    "odds_open": null,
-    "books": 2,
-    "model_prob": 0.791,
+    "odds": -625.0,
+    "odds_open": -550.0,
+    "books": 3,
+    "model_prob": 0.794,
     "research_prob": 0.7,
-    "market_prob": 0.823
+    "market_prob": 0.827
    },
    "pick": "blue",
-   "confidence": 0.791,
+   "confidence": 0.794,
    "research": 0.7,
-   "market": 0.823,
-   "edge": -0.123,
+   "market": 0.827,
+   "edge": -0.127,
    "underdog": "red",
    "tag": "fade_risk",
    "reasons": [
@@ -580,44 +580,44 @@
     {
      "side": "red",
      "method": "KO",
-     "prob": 0.086,
+     "prob": 0.085,
      "odds": null
     },
     {
      "side": "red",
      "method": "SUB",
-     "prob": 0.031,
+     "prob": 0.03,
      "odds": null
     },
     {
      "side": "red",
      "method": "DEC",
-     "prob": 0.092,
+     "prob": 0.091,
      "odds": null
     },
     {
      "side": "blue",
      "method": "KO",
-     "prob": 0.419,
+     "prob": 0.42,
      "odds": null
     },
     {
      "side": "blue",
      "method": "SUB",
-     "prob": 0.096,
+     "prob": 0.097,
      "odds": null
     },
     {
      "side": "blue",
      "method": "DEC",
-     "prob": 0.276,
+     "prob": 0.277,
      "odds": null
     }
    ],
    "method_pick": {
     "side": "blue",
     "method": "KO",
-    "prob": 0.419,
+    "prob": 0.42,
     "name": "Roberto Soldi\u0107"
    },
    "method_value": null,
